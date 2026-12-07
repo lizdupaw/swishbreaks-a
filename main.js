@@ -542,3 +542,10 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(hove
     });
   });
 }
+
+/* legal pages aren't built yet: these links stay put instead of opening a missing page.
+   When a page goes live, remove data-soon from its link. */
+document.querySelectorAll('[data-soon]').forEach((a) => {
+  a.title = 'Page coming soon';
+  a.addEventListener('click', (e) => e.preventDefault());
+});

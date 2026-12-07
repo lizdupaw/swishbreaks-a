@@ -1161,3 +1161,9 @@ p, li, .faq__q, .pull__name, .sched__prod { text-wrap: pretty; }
 }
 /* wide-but-short screens (open foldables, tablets): keep the Rare Finds card within one screen */
 @media (min-width: 601px) and (max-width: 900px) { .rare__art { width: 600px; margin-left: calc(50% - 400px); } }
+/* footer legal links + non-affiliation disclaimer */
+.footer__legal { display: flex; flex-wrap: wrap; gap: 10px calc(32 * var(--u)); }
+.footer__legal a { transition: color .25s; }
+.footer__legal a:hover, .footer__legal a:focus-visible { color: #fff; }
+.footer__disclaimer { margin-top: calc(18 * var(--u)); padding-bottom: calc(40 * var(--u)); max-width: 1000px; font-size: max(11px, calc(13 * var(--u))); line-height: 1.6; color: rgba(255, 255, 255, .45); }
+@media (max-width: 900px) { .footer__legal { gap: 10px 18px; } .footer__disclaimer { margin-top: 14px; padding-bottom: 32px; } }
