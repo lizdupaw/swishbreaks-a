@@ -1167,3 +1167,8 @@ p, li, .faq__q, .pull__name, .sched__prod { text-wrap: pretty; }
 .footer__legal a:hover, .footer__legal a:focus-visible { color: #fff; }
 .footer__disclaimer { margin-top: calc(18 * var(--u)); padding-bottom: calc(40 * var(--u)); max-width: 1000px; font-size: max(11px, calc(13 * var(--u))); line-height: 1.6; color: rgba(255, 255, 255, .45); }
 @media (max-width: 900px) { .footer__legal { gap: 10px 18px; } .footer__disclaimer { margin-top: 14px; padding-bottom: 32px; } }
+
+/* First Break: button to Breaks 101 */
+.faq__cta { margin-top: calc(40 * var(--u)); }
+@media (max-width: 900px) { .faq__cta { margin-top: 24px; } }
+.faq__cta { height: max(46px, calc(56 * var(--u))); padding-inline: max(22px, calc(30 * var(--u))); border: 1.5px solid #fff; font-size: max(12px, calc(14 * var(--u))); }
