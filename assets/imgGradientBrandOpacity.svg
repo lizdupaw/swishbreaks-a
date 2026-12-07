@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="684.444" height="684.444" viewBox="0 0 684.444 684.444" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Gradient: brand opacity" style="mix-blend-mode:hard-light">
+<path d="M0 29.3333C0 13.1329 13.133 0 29.3333 0H655.111C671.312 0 684.444 13.133 684.444 29.3333V471.778C684.444 487.978 671.311 501.111 655.111 501.111H457.111C440.911 501.111 427.778 514.244 427.778 530.444V655.111C427.778 671.312 414.645 684.444 398.444 684.444H29.3334C13.133 684.444 0 671.311 0 655.111V29.3333Z" fill="url(#paint0_linear_0_92)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_92" x1="342.222" y1="0" x2="342.222" y2="684.444" gradientUnits="userSpaceOnUse">
+<stop offset="0.591346" stop-color="#02F0F8" stop-opacity="0"/>
+<stop offset="1" stop-color="#0182FD"/>
+</linearGradient>
+</defs>
+</svg>
