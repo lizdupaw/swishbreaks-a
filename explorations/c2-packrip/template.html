@@ -74,8 +74,8 @@ nav.top.solid{background:#0A0A0Cee;backdrop-filter:blur(12px);-webkit-backdrop-f
 .slide .ph{position:absolute;inset:0 0 -3%;background:center 30%/cover;transform:scale(calc(var(--z,1)*1.03));transform-origin:50% 100%;transition:transform 8s linear}
 .slide.on .ph{transform:scale(var(--z,1))}
 /* slide 1: group photo lifted + zoomed from the bottom edge so faces clear the headline */
-.slide .ph.lift{inset:0;--z:1.16}
-@media (max-aspect-ratio:4/3){.slide .ph.lift{--z:1}}
+html.hlift .slide .ph.lift{inset:0;--z:1.16}
+@media (max-aspect-ratio:4/3){html.hlift .slide .ph.lift{--z:1}}
 .hero .par{position:absolute;inset:0;will-change:transform}
 .hero .sh{position:absolute;inset:0;background:linear-gradient(90deg,#0A0A0Cc8 0%,#0A0A0C55 45%,#0A0A0C10 75%)}
 .hero .wash{position:absolute;inset:0;background:linear-gradient(180deg,#0182FD00 0%,#0182FD00 50%,#0182FD59 78%,#0182FD 100%);mix-blend-mode:hard-light}
@@ -97,7 +97,7 @@ nav.top.solid{background:#0A0A0Cee;backdrop-filter:blur(12px);-webkit-backdrop-f
 @keyframes up{from{opacity:0;transform:translateY(30px)}}
 .hero .ctl{position:absolute;right:var(--pad);bottom:13%;display:flex;gap:10px;align-items:center;animation:fade 1s 1.2s both}
 .hero .ctl .arw{width:44px;height:44px}.hero .ctl .arw svg{width:14px;height:14px}
-.arw{width:62px;height:62px;border-radius:50%;border:1.5px solid #ffffffcc;background:none;display:grid;place-items:center;cursor:pointer;transition:background .25s,color .25s}
+.arw{width:62px;height:62px;flex:none;aspect-ratio:1;padding:0;border-radius:50%;border:1.5px solid #ffffffcc;background:none;display:grid;place-items:center;cursor:pointer;transition:background .25s,color .25s}
 .arw:hover{background:#fff;color:var(--ink)}.arw[disabled]{opacity:.35;cursor:default;background:none;color:#fff}
 .hero .dots{display:flex;gap:6px;margin-right:10px}.hero .dots i{width:8px;height:8px;border-radius:9px;background:#fff6;transition:.4s}.hero .dots i.on{width:26px;background:var(--cyan)}
 
@@ -153,9 +153,12 @@ nav.top.solid{background:#0A0A0Cee;backdrop-filter:blur(12px);-webkit-backdrop-f
 .who .play:hover{transform:scale(1.08)}
 .who .next{position:relative;display:flex;justify-content:center;color:var(--cyan);font-weight:500;font-size:18px;padding:10px 0 40px;gap:10px;align-items:center}
 .who .next i{font-style:normal;display:inline-block;animation:bob 1.6s infinite ease-in-out}
-@media (max-width:900px){.who{height:auto!important}.who .pin{position:relative;height:auto;grid-template-columns:1fr;padding:60px 0 20px var(--pad);overflow:visible}
- .who .intro{padding-right:var(--pad)}.who .hprog{display:none}.who .win{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.who .win::-webkit-scrollbar{display:none}
- .who .track{transform:none!important}.who .mc{width:min(66vw,300px);scroll-snap-align:start}}
+/* mobile: same pinned scroll — stacked, cards slide sideways as you scroll down */
+@media (max-width:900px){.who .pin{height:100svh;grid-template-columns:1fr;align-content:center;gap:22px;padding:64px 0 0 var(--pad)}
+ .who .intro{padding-right:var(--pad)}.who h2{font-size:clamp(24px,6.4vw,40px)}.who p{margin:12px 0 18px;font-size:15px}.who .hprog{margin-top:18px}
+ .who .win{padding:30px 0 60px;margin:-30px 0 -60px}
+ .who .mc{width:min(62vw,300px,calc((100svh - 400px)*439/674))}.who figcaption{margin-top:10px;font-size:15px}.who .play{width:64px;height:64px;margin:-32px}}
+@media (max-width:900px) and (max-height:620px){.who p{display:none}}
 @keyframes bob{50%{transform:translateY(5px)}}
 
 /* ---------- CREW ---------- */
@@ -170,6 +173,13 @@ nav.top.solid{background:#0A0A0Cee;backdrop-filter:blur(12px);-webkit-backdrop-f
 .tab{height:46px;padding:0 20px;border-radius:999px;border:1.5px solid #ffffffaa;background:#0A0A0C66;color:#fff;font:600 12px var(--f-b);letter-spacing:.12em;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
 .tab:hover{border-color:#fff}
 .tab[aria-selected=true]{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+/* mobile: channel chips become a dropdown */
+.chsel{display:none;position:relative}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.chsel select{appearance:none;-webkit-appearance:none;width:100%;height:52px;padding:0 54px 0 22px;border-radius:999px;border:1.5px solid var(--lime);background:var(--lime);color:var(--ink);font:700 13px var(--f-b);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.chsel select:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.chsel::after{content:"";position:absolute;right:24px;top:50%;width:9px;height:9px;margin-top:-7px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+@media (max-width:600px){.tabs{display:none}.chsel{display:block}}
 .rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 4*clamp(12px,1.5vw,34px))/5);gap:clamp(12px,1.5vw,34px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 0 10px}
 .rail::-webkit-scrollbar{display:none}
 .card{scroll-snap-align:start;background:var(--card);border-radius:22px;padding:14px;opacity:0;transform:translateY(60px) rotate(2deg);transition:opacity .7s,transform .7s var(--ease),box-shadow .3s}
@@ -217,6 +227,8 @@ nav.top.solid{background:#0A0A0Cee;backdrop-filter:blur(12px);-webkit-backdrop-f
 .scrub .trk{flex:1;height:2px;background:#ffffff33;position:relative}
 .scrub .trk b{position:absolute;left:0;top:-.5px;height:3px;background:var(--cyan);transition:left .4s var(--ease),width .4s var(--ease)}
 .scrub .ct{font:600 14px var(--f-b);letter-spacing:.12em;min-width:110px;text-align:right}
+.chscrub{display:none}
+@media (max-width:760px){.chscrub{display:flex;gap:16px;margin-top:28px}.chscrub .ct{min-width:0}}
 
 /* ---------- BIG HITS (pinned) ---------- */
 .rip{position:relative;height:280vh;background:var(--char)}
@@ -372,11 +384,12 @@ body.notes .tag{display:block}
 
  .size{height:auto}.size .stage{position:relative;height:auto;grid-template-columns:1fr;padding:60px 20px}
  .rail{grid-auto-columns:72%}
- .ring{display:none}
+ /* ring kept on mobile (was hidden) */ .hits{overflow:hidden}
  .hero h1{font-size:30px}.hero .over{font-size:10px;letter-spacing:.18em}.hero p.sub{font-size:14px;margin:16px 0 22px}.hero .cta .btn{height:46px;padding:0 22px;font-size:11px}.hero .cnt{bottom:12%}
  .rip{height:auto}.rip .stage{position:relative;height:auto;padding:60px 0}.fan,.ripbtn,.rip .lead{display:none}
  .hits{position:relative;grid-template-columns:1fr;pointer-events:auto;padding:0 20px}.hits .l>*,.hits .r>*,.pc,.ring{opacity:1;transform:none}
- .slot{width:60vw;margin:50px auto}
+ .slot{width:44vw;margin:24vw auto}.ring text{font-size:30px}.hits .ring{width:202%;transform:translate(-50%,-50%)}
+ #rp{transition:opacity .3s}#rp.away{opacity:0;pointer-events:none}
  .chs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.c{flex:0 0 62%;scroll-snap-align:start}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .fgrid{grid-template-columns:1fr 1fr}
@@ -433,7 +446,7 @@ html.isolid #intro{background:radial-gradient(60% 55% at 50% 50%,#0a2a55 0%,#0A0
 </style>
 </head>
 <body>
-<div id="intro" aria-hidden="true"><script>if(/[?&]intro=solid/.test(location.search))document.documentElement.classList.add('isolid')</script>
+<div id="intro" aria-hidden="true"><script>if(/[?&]intro=solid/.test(location.search))document.documentElement.classList.add('isolid');if(/[?&]hero=lift/.test(location.search))document.documentElement.classList.add('hlift')</script>
  <div class="stage">
   <div class="pull"><div>LOGO_SVG</div></div>
   <div class="pk body"><div class="foil"></div><div class="face"><i>LIVE BREAKS · NYC</i>LOGO_SVG<b>BREAK THE SEAL</b></div></div>
@@ -544,7 +557,7 @@ html.isolid #intro{background:radial-gradient(60% 55% at 50% 50%,#0a2a55 0%,#0A0
   <div class="in-wrap">
     <h2 class="d rv">Meet the crew</h2>
     <p class="lead rv d1">Pull up and say what’s up. The people behind every stream, every rip, every single day.</p>
-    <div class="bar"><div class="tabs" role="tablist" aria-label="Channel" id="tabs"></div><a class="btn" href="#">Meet the full crew</a></div>
+    <div class="bar"><div class="tabs" role="tablist" aria-label="Channel" id="tabs"></div><label class="chsel"><span class="sr">Channel</span><select id="chsel"></select></label><a class="btn" href="#">Meet the full crew</a></div>
     <div class="rail" id="rail" role="tabpanel"></div>
     <div class="scrub"><button class="arw" id="cprev" aria-label="Previous crew"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><div class="trk"><b id="cbar"></b></div><span class="ct" id="cct"></span><button class="arw" id="cnext" aria-label="Next crew"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
   </div>
@@ -579,6 +592,7 @@ html.isolid #intro{background:radial-gradient(60% 55% at 50% 50%,#0a2a55 0%,#0A0
     <div class="side rv d1"><b>20 HOURS A DAY. 7 DAYS A WEEK.</b><span>A community for every collector. Dozens of streamers, always live.</span><a class="btn blue" href="#">See all channels</a></div>
   </div>
   <div class="chs" id="chs"></div>
+  <div class="scrub chscrub"><button class="arw" id="chprev" aria-label="Previous channel"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><div class="trk"><b id="chbar"></b></div><span class="ct" id="chct"></span><button class="arw" id="chnext" aria-label="Next channel"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
   <div class="tag" style="right:var(--pad);top:40px">Channels · hover = clip plays (Breaks + Bats have clips; others zoom the still). ⚠ Rips still has TikTok caption burned in; Wax still is a Fanatics replay frame with the auction bar — need clean exports. One-liners are drafts.</div>
 </section>
 
@@ -610,7 +624,7 @@ html.isolid #intro{background:radial-gradient(60% 55% at 50% 50%,#0a2a55 0%,#0A0
   </div>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="sgrad" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#02F0F8"/><stop offset="1" stop-color="#0182FD"/></linearGradient></defs></svg>
-<div id="soon" role="status" aria-live="polite"></div><button id="rp" type="button">↺ RIP AGAIN</button>
+<div id="soon" role="status" aria-live="polite"></div><button id="rp" type="button">↺ RIP AGAIN</button><script>/* mobile: Rip again only while the hero is on screen, so it never sits on sliders */addEventListener('scroll',()=>document.getElementById('rp').classList.toggle('away',innerWidth<=760&&scrollY>innerHeight*.8),{passive:true})</script>
 
 <script>
 {
@@ -684,9 +698,9 @@ function drawGlobe(p){ // p 0..1
 
 /* ---------- WHO: play with sound ---------- */
 /* ---------- WHO: pinned horizontal scroll (like hatchmarkstudio.com services) ---------- */
-{const sec=$('#who'),win=$('#whoWin'),tr=$('#whoTrack'),bar=$('#whoBar'),mob=()=>innerWidth<=900;let dist=0;
- const size=()=>{if(mob()){sec.style.height='';tr.style.transform='';return;}dist=Math.max(0,tr.scrollWidth-win.clientWidth);sec.style.height=(innerHeight+dist+innerHeight*.35)+'px';move();};
- const move=()=>{if(mob())return;const r=sec.getBoundingClientRect(),run=sec.offsetHeight-innerHeight,k=clamp(-r.top/Math.max(1,run));
+{const sec=$('#who'),win=$('#whoWin'),tr=$('#whoTrack'),bar=$('#whoBar');let dist=0;
+ const size=()=>{dist=Math.max(0,tr.scrollWidth-win.clientWidth);sec.style.height=(innerHeight+dist+innerHeight*.35)+'px';move();};
+ const move=()=>{const r=sec.getBoundingClientRect(),run=sec.offsetHeight-innerHeight,k=clamp(-r.top/Math.max(1,run));
   tr.style.transform=`translate3d(${-k*dist}px,0,0)`;bar.style.transform=`scaleX(${Math.max(.04,k)})`;};
  addEventListener('scroll',()=>requestAnimationFrame(move),{passive:true});addEventListener('resize',size);addEventListener('load',size);size();
  // reel plays only while it's on screen
@@ -733,7 +747,9 @@ function updScrub(){const rail=$('#rail'),n=R2[cur].length,c=rail.querySelector(
 $('#rail').addEventListener('scroll',()=>requestAnimationFrame(updScrub),{passive:true});
 const stepRail=d=>{const rail=$('#rail'),c=rail.querySelector('.card'),gap=parseFloat(getComputedStyle(rail).columnGap)||0;rail.scrollBy({left:d*(c.offsetWidth+gap)*per(),behavior:reduce?'auto':'smooth'});};
 $('#cprev').onclick=()=>stepRail(-1);$('#cnext').onclick=()=>stepRail(1);
-$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;cur=b.dataset.k;$$('.tab').forEach(t=>t.setAttribute('aria-selected',t===b));renderCrew();});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;cur=b.dataset.k;$$('.tab').forEach(t=>t.setAttribute('aria-selected',t===b));$('#chsel').value=cur;renderCrew();});
+$('#chsel').innerHTML=Object.keys(R2).map(k=>`<option value="${k}"${k===cur?' selected':''}>${k}</option>`).join('');
+$('#chsel').addEventListener('change',e=>{cur=e.target.value;$$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.k===cur));renderCrew();});
 $('#rail').addEventListener('click',e=>{const b=e.target.closest('.rb');if(!b)return;const c=b.closest('.card'),on=!c.classList.contains('open');
  $$('#rail .card.open').forEach(x=>{x.classList.remove('open');x.querySelector('.rb').setAttribute('aria-expanded','false');x.querySelector('.rb').firstChild.textContent='Read Bio ';x.querySelector('.rb i').textContent='→';});
  if(on){c.classList.add('open');b.setAttribute('aria-expanded','true');b.firstChild.textContent='Close ';b.querySelector('i').textContent='×';c.querySelector('.bp').scrollTop=0;}});
@@ -751,6 +767,13 @@ const CH=[
  ['SWISH POKE','poke','The dedicated home for all things Pokémon.',[['vin',''],['amaan','']],'SWISH POKE',[W,T]]];
 $('#chs').innerHTML=CH.map(([n,k,line,faces,rk,pf,vid])=>{const more=R2[rk].length-faces.length;
  return `<article class="c"${vid?` data-v="assets/ch/${vid}"`:''}><div class="im"><img src="assets/ch/${k}.jpg" alt="${esc(n)} stream still" loading="lazy">${vid?'<video muted loop playsinline preload="none"></video>':''}</div><h3>${n}</h3><p>${line}</p><div class="crewrow">${faces.map(([f])=>`<img src="assets/faces/${f}.jpg" alt="" loading="lazy">`).join('')}${more>0?`<button class="more" type="button" aria-expanded="false" aria-label="Show all ${R2[rk].length} ${esc(n)} streamers">+${more}</button>`:''}<em>THE CREW</em></div><div class="clist" role="dialog" aria-label="${esc(n)} crew"><h5>${esc(n)} · ${R2[rk].length} STREAMERS</h5><ul>${R2[rk].map(([nm,h,p])=>`<li><b${nm==='Name needed'?' class="tbd"':''}>${esc(nm)}</b><span${h?'':' class="tbd"'}>${h?esc(h):'Handle needed'}${p?' · '+p:''}</span></li>`).join('')}</ul></div><div class="pf">${pf.map(x=>`<a href="#">${x}<i>↗</i></a>`).join('')}</div></article>`;}).join('');
+/* mobile channel slider (arrows + bar + counter) */
+{const row=$('#chs'),n=CH.length,pad=x=>String(x).padStart(2,'0');
+ const w=()=>{const c=row.querySelector('.c');return c?c.offsetWidth+(parseFloat(getComputedStyle(row).columnGap)||0):1;};
+ const upd=()=>{const i=Math.min(n-1,Math.round(row.scrollLeft/w()));$('#chct').textContent=`${pad(i+1)} / ${pad(n)}`;
+  $('#chbar').style.left=(i/n*100)+'%';$('#chbar').style.width=(100/n)+'%';$('#chprev').disabled=i<=0;$('#chnext').disabled=i>=n-1;};
+ row.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd);
+ $('#chprev').onclick=()=>row.scrollBy({left:-w(),behavior:reduce?'auto':'smooth'});$('#chnext').onclick=()=>row.scrollBy({left:w(),behavior:reduce?'auto':'smooth'});upd();}
 $$('#chs .c[data-v]').forEach(c=>{const v=c.querySelector('video');
  c.addEventListener('mouseenter',()=>{if(!v.src)v.src=c.dataset.v;v.play().then(()=>c.classList.add('vplay')).catch(()=>{});});
  c.addEventListener('mouseleave',()=>{c.classList.remove('vplay');v.pause();});});
