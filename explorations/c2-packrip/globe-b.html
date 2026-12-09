@@ -53,6 +53,8 @@ nav.top.solid{background:#0A0A0Cee;backdrop-filter:blur(12px);-webkit-backdrop-f
 .ltab svg{width:50px;height:auto;overflow:visible}
 .ltab svg .logo-word{fill:#fff}
 .ltab .logo-top{animation:ltop 1s .2s both var(--ease)}.ltab .logo-bot{animation:lbot 1s .2s both var(--ease)}
+/* 12/9: with the pack-rip intro the card lands on the logo, so no slide/fade entry; hover wiggle kept */
+html.ripintro .ltab:not(:hover):not(:focus-visible) .logo-top,html.ripintro .ltab:not(:hover):not(:focus-visible) .logo-bot{animation:none}
 /* hover: halves slide apart and back (same as live site styles.css logoTop/logoBot) */
 @keyframes logoTop{0%,100%{transform:translateX(0)}45%{transform:translateX(-7px)}}@keyframes logoBot{0%,100%{transform:translateX(0)}45%{transform:translateX(7px)}}
 .ltab:hover .logo-top,.ltab:focus-visible .logo-top{animation:logoTop .7s cubic-bezier(.45,0,.2,1)}.ltab:hover .logo-bot,.ltab:focus-visible .logo-bot{animation:logoBot .7s cubic-bezier(.45,0,.2,1)}
@@ -995,7 +997,7 @@ onScroll();
 </script>
 <script>
 // INTRO — pack rip
-(function(){const I=document.getElementById('intro');if(!I||matchMedia('(prefers-reduced-motion: reduce)').matches){I&&I.remove();return;}
+(function(){const I=document.getElementById('intro');if(!I||matchMedia('(prefers-reduced-motion: reduce)').matches){I&&I.remove();return;}document.documentElement.classList.add('ripintro');
  const B=document.body;let tm=[],done=false;
  const at=(ms,f)=>tm.push(setTimeout(f,ms));
  function restartHero(){document.querySelectorAll('nav.top *,.hero *').forEach(e=>{const a=getComputedStyle(e).animationName;if(a&&a!=='none'){e.style.animation='none';e.offsetWidth;e.style.animation='';}});}
