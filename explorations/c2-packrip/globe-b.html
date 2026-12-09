@@ -264,6 +264,7 @@ html:not(.crewphoto) .crew .band{display:none}
 .pc img{width:100%;height:100%;object-fit:cover}
 .pc::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff66 45%,#02F0F855 50%,transparent 65%);transform:translateX(-120%);transition:transform 1s}
 .slot:hover .pc::after{transform:translateX(120%)}
+.hits .r{padding-left:clamp(48px,4.6vw,120px)} /* 12/9: clear the spinning ring */
 .hits .r dl{margin:0;font-family:var(--f-c)}
 .hits .r dt{color:var(--cyan);font-weight:700;letter-spacing:.06em;font-size:clamp(15px,1.05vw,20px);display:flex;align-items:center;gap:12px}.hits .r dt::after{content:"";width:40px;height:2px;background:var(--cyan)}
 .hits .r dd{margin:6px 0 28px;font-weight:700;font-size:clamp(17px,1.35vw,28px);line-height:1.2;text-transform:uppercase;max-width:420px}
