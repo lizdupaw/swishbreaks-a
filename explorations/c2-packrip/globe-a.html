@@ -249,7 +249,7 @@ html:not(.crewphoto) .crew .band{display:none}
 .hits{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);align-items:center;padding:76px var(--pad) 20px;gap:30px;pointer-events:none}
 .hits.on{pointer-events:auto}
 .hits .l>*,.hits .r>*{opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s var(--ease)}
-.hits.on .l>*,.hits.on .r>*{opacity:1;transform:none}
+.hits.on .l>*,.hits.on .r>*,.hits.cp .l>*,.hits.cp .r>*{opacity:1;transform:none}
 .hits .l>*:nth-child(2),.hits .r>*:nth-child(2){transition-delay:.08s}.hits .l>*:nth-child(3),.hits .r>*:nth-child(3){transition-delay:.16s}.hits .l>*:nth-child(4){transition-delay:.24s}.hits .l>*:nth-child(5){transition-delay:.32s}
 .hits h2{font-size:clamp(48px,5.3vw,112px);line-height:.95}
 .hits .tg{font:700 clamp(20px,1.65vw,34px) var(--f-c);color:var(--cyan);letter-spacing:.03em;margin:26px 0 44px}
@@ -460,6 +460,7 @@ body.intro.heroin nav.top *,body.intro.heroin .hero *{animation-play-state:runni
 @media(min-width:901px) and (max-height:760px){.crew{padding:84px 0 6px}.crew .lead{margin-bottom:14px}}
 @media(min-width:901px) and (max-width:1400px){.crew .tab{height:40px;padding:0 15px;font-size:11px}.crew .bar .btn{height:40px;padding:0 20px;font-size:11px}.crew .tabs{gap:8px}}
 
+html.hcard .hit .m{background:#111114}html.hcard .hit .m img{object-fit:contain;padding:8%}
 </style>
 </head>
 <body>
@@ -850,7 +851,9 @@ const chIO=new IntersectionObserver(es=>{if(es[0].isIntersecting){$$('#chs .c').
 /* ---------- BIG HITS POP-UP ---------- */
 // Captions per Swish “Hits of the Year” graphics; Kobe + Leclerc per Dropbox folder names + card. Clips: Dropbox /Photography/Swish_BiggestHits_CardPics.
 const HITS=[['ae','Anthony Edwards','Eminence Logoman Patch Auto 1/1'],['kobe','Kobe Bryant','Prizm Gold'],['elly','Elly De La Cruz','Topps Dynasty Patch Auto RC 1/1'],['clark','Caitlin Clark','Panini Royalty Green Kaboom RC 1/1'],['steph','Stephen Curry','Flawless Star Swatches Patch Auto 1/1'],['wemby','Victor Wembanyama','Flawless Star Swatches Patch RC 1/1'],['flagg','Cooper Flagg','’25 Topps Midnight Rookie Patch Auto 1/1'],['brunson','Jalen Brunson','25–26 Topps Chrome Ultraviolet 1/1 Superfractor'],['leclerc','Charles Leclerc','Topps Dynasty F1 · Ferrari 1/1'],['sga','Dončić · SGA · Trae Young','Flawless Triple Logoman 1/1']];
-$('#grid').innerHTML=HITS.map(([k,n,c],i)=>`<button class="hit" style="transition-delay:${.05*i+.15}s" data-k="${k}" aria-label="${esc(n)} — ${esc(c)}. Play the rip"><div class="m"><img src="assets/hits/${k}.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none"></video><span class="wr"><span class="dot"></span>WATCH THE RIP</span><span class="pg"><b></b></span></div><h4>${esc(n)}</h4><p>${esc(c)}</p></button>`).join('');
+/* 12/9: wall shows the card only (cropped from the same stills). ?hits=frame = full Hits of the Year graphics */
+const HCARD=!/[?&]hits=frame/.test(location.search);if(HCARD)document.documentElement.classList.add('hcard');
+$('#grid').innerHTML=HITS.map(([k,n,c],i)=>`<button class="hit" style="transition-delay:${.05*i+.15}s" data-k="${k}" aria-label="${esc(n)} — ${esc(c)}. Play the rip"><div class="m"><img src="assets/hits/${HCARD?'card-':''}${k}.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none"></video><span class="wr"><span class="dot"></span>WATCH THE RIP</span><span class="pg"><b></b></span></div><h4>${esc(n)}</h4><p>${esc(c)}</p></button>`).join('');
 const modal=$('#modal');let lastFocus=null,raf=0;
 function playHit(h){const v=h.querySelector('video');if(!v.src)v.src=`assets/rips/${h.dataset.k}.mp4`;v.currentTime=0;v.play().catch(()=>{});h.classList.add('play');
  const pg=h.querySelector('.pg b');cancelAnimationFrame(raf);const tick=()=>{if(v.duration)pg.style.transform=`scaleX(${v.currentTime/v.duration})`;if(h.classList.contains('play'))raf=requestAnimationFrame(tick);};tick();}
@@ -901,7 +904,7 @@ function onScroll(){const vh=innerHeight,sy=scrollY;
   fcs.forEach((c,i)=>{const side=[-1,1,0][i];
    if(c.id==='fcm'){const sc=1+(sr.width/fw-1)*go;c.style.transform=`translate(${-fw/2+tx*go}px,${-fh/2-14*open*(1-go)+ty*go}px) scale(${sc})`;fcmi.style.transform=`rotateY(${180*clamp((go-0.35)/0.6)}deg)`;c.style.opacity=go>0.995?0:1;c.style.zIndex=3;}
    else{const rot=side*16*open,dx=side*fw*0.62*open;c.style.transform=`translate(${-fw/2+dx+side*innerWidth*0.45*go}px,${-fh/2+vh*0.7*go}px) rotate(${rot+side*35*go}deg)`;c.style.opacity=1-go;}});
-  hits.classList.toggle('on',go>0.99);}
+  hits.classList.toggle('on',go>0.99);hits.classList.toggle('cp',open>0.9);} /* 12/9: copy comes in as the pack fans out, not after */
  }
 let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{onScroll();tick=false;});}},{passive:true});
 $('#join').addEventListener('submit',e=>{e.preventDefault();e.target.querySelector('button').textContent='Prototype ✓';});
