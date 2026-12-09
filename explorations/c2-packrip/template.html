@@ -384,8 +384,11 @@ body.notes .tag{display:block}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.card,.c,.hit,.hits .l>*,.hits .r>*{opacity:1;transform:none}.hero svg.border rect{stroke-dashoffset:0}}
 /* INTRO — pack rip (C4) */
 body.intro{overflow:hidden}
+body.intro #rp{visibility:hidden}
 body.intro nav.top *,body.intro .hero *{animation-play-state:paused!important}
-#intro{position:fixed;inset:0;z-index:200;background:radial-gradient(60% 55% at 50% 50%,#0a2a55 0%,#0A0A0C 70%);display:grid;place-items:center;overflow:hidden;cursor:pointer}
+/* boss note 12/9: pack rip sits over the hero, crew photo faded back behind it. ?intro=solid = previous solid backdrop */
+#intro{position:fixed;inset:0;z-index:200;background:radial-gradient(60% 55% at 50% 50%,#0a2a55b3 0%,#0A0A0Cc7 75%);-webkit-backdrop-filter:blur(3px) saturate(.85);backdrop-filter:blur(3px) saturate(.85);display:grid;place-items:center;overflow:hidden;cursor:pointer}
+html.isolid #intro{background:radial-gradient(60% 55% at 50% 50%,#0a2a55 0%,#0A0A0C 70%);-webkit-backdrop-filter:none;backdrop-filter:none}
 #intro.out{animation:introOut .7s forwards cubic-bezier(.7,0,.3,1)}
 @keyframes introOut{to{opacity:0;visibility:hidden}}
 #intro .stage{position:relative;width:clamp(220px,22vw,330px);aspect-ratio:330/480;animation:packIn .7s both cubic-bezier(.2,.9,.25,1.2)}
@@ -430,7 +433,7 @@ body.intro nav.top *,body.intro .hero *{animation-play-state:paused!important}
 </style>
 </head>
 <body>
-<div id="intro" aria-hidden="true">
+<div id="intro" aria-hidden="true"><script>if(/[?&]intro=solid/.test(location.search))document.documentElement.classList.add('isolid')</script>
  <div class="stage">
   <div class="pull"><div>LOGO_SVG</div></div>
   <div class="pk body"><div class="foil"></div><div class="face"><i>LIVE BREAKS · NYC</i>LOGO_SVG<b>BREAK THE SEAL</b></div></div>
