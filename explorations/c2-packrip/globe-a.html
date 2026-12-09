@@ -265,7 +265,7 @@ html:not(.crewphoto) .crew .band{display:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 .pc{position:absolute;inset:0;border-radius:14px;overflow:hidden;box-shadow:0 14px 30px #0006;opacity:0;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:opacity .3s,transform .2s}
 .hits.on .pc{opacity:1}
-@media(min-width:761px){.pc{opacity:var(--land,0);transition:transform .2s}.hits.on .pc{opacity:var(--land,1)}.hits .ring{opacity:var(--land,0)!important;transition:none!important}}
+@media(min-width:761px){.pc{opacity:var(--land,0);transition:transform .2s}.hits.on .pc{opacity:var(--land,1)}.hits .ring{opacity:var(--ringo,0)!important;transition:none!important}}
 .pc img{width:100%;height:100%;object-fit:cover}
 .pc::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff66 45%,#02F0F855 50%,transparent 65%);transform:translateX(-120%);transition:transform 1s}
 .slot:hover .pc::after{transform:translateX(120%)}
@@ -907,9 +907,9 @@ function onScroll(){const vh=innerHeight,sy=scrollY;
   $('#ripbtn').style.opacity=1-clamp(go*3);$('#ripbtn').style.pointerEvents=go>0.1?'none':'auto';
   const sr=slot.getBoundingClientRect();const tx=sr.left+sr.width/2-innerWidth/2,ty=sr.top+sr.height/2-vh/2;
   fcs.forEach((c,i)=>{const side=[-1,1,0][i];
-   if(c.id==='fcm'){const gm=clamp(go/0.88),sc=1+(sr.width/fw-1)*gm;c.style.transform=`translate(${-fw/2+tx*gm}px,${-fh/2-14*open*(1-gm)+ty*gm}px) scale(${sc})`;/* 12/9: arrives at go .88, then crossfades in place (no ghosting) *//* 12/9: no edge-on flip (front is the AE card now) and a scrubbed crossfade into the slot card, so it lands without a flash */fcmi.style.transform='none';c.style.opacity=1-clamp((go-0.9)/0.1);c.style.zIndex=3;}
+   if(c.id==='fcm'){const gm=clamp(go/0.88),sc=1+(sr.width/fw-1)*gm;c.style.transform=`translate(${-fw/2+tx*gm}px,${-fh/2-14*open*(1-gm)+ty*gm}px) scale(${sc})`;/* 12/9: arrives at go .88, then crossfades in place (no ghosting) *//* 12/9: no edge-on flip (front is the AE card now) and a scrubbed crossfade into the slot card, so it lands without a flash */fcmi.style.transform='none';c.style.opacity=go>0.9?0:1;c.style.zIndex=3;}/* 12/9 v3: hard swap (both layers aligned to 1px) so nothing ever goes semi-transparent */
    else{const rot=side*16*open,dx=side*fw*0.62*open;c.style.transform=`translate(${-fw/2+dx+side*innerWidth*0.45*go}px,${-fh/2+vh*0.7*go}px) rotate(${rot+side*35*go}deg)`;c.style.opacity=1-go;}});
-  hits.classList.toggle('on',go>0.99);hits.style.setProperty('--land',clamp((go-0.9)/0.1));/* 12/9 v2: copy mirrors the side cards. As they fall out and rotate away, the copy drops in from above with the opposite tilt, scrubbed by scroll */
+  hits.classList.toggle('on',go>0.99);hits.style.setProperty('--land',go>0.885?1:0);hits.style.setProperty('--ringo',clamp((go-0.88)/0.12));/* 12/9 v2: copy mirrors the side cards. As they fall out and rotate away, the copy drops in from above with the opposite tilt, scrubbed by scroll */
   const ct=clamp((go-0.3)/0.62);[['.l',-1],['.r',1]].forEach(([q,side])=>[...hits.querySelector(q).children].forEach((e,i)=>{const t=clamp(ct*1.35-i*0.09),k=1-t*t*(3-2*t);
    e.style.opacity=t;e.style.transform=`translate(${-side*40*k}px,${-vh*0.22*k}px) rotate(${-side*10*k}deg)`;}));}
  }
