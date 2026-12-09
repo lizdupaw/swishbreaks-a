@@ -2,7 +2,10 @@
 # small vertical "live stream" tiles pop in over them, more and more as you scroll.
 # Builds globe-b.html from index.html; the working prototype (index.html) is NOT changed.
 # Run after build.py:  python3 build.py && python3 build_globe_b.py
-s = open('index.html').read()
+orig = open('index.html').read()
+if 'GLOBE OPTION B' in orig: raise SystemExit('index.html already has Option B: run build.py first')
+open('globe-a.html','w').write(orig)  # Option A (original globe) kept as its own page
+s = orig
 
 def rep(a, b):
     global s
@@ -45,7 +48,7 @@ rep('<div class="nycbox" id="nycbox">', '<div class="live" id="live"></div><div 
 
 rep('Globe · pinned: globe turns as you scroll, arcs draw in to NYC, HQ label lands.',
     'Globe OPTION B · as you scroll, cities light up and live-stream tiles pop in over them, more and more until it feels like everywhere is live. '
-    'Tiles reuse Swish clips already in the prototype (Big Hits rips, channel clips) — NOT real streams from those cities. Option A (original) = index.html.')
+    'Tiles reuse Swish clips already in the prototype (Big Hits rips, channel clips) — NOT real streams from those cities. Option A (original globe) = globe-a.html.')
 
 JS = r"""
 /* GLOBE OPTION B — cities light up on scroll; vertical live tiles populate over them */
@@ -89,6 +92,6 @@ JS = r"""
  drawGlobe(0);}
 """
 rep('onScroll();\n}\n</script>', JS + 'onScroll();\n}\n</script>')
-rep('<title>', '<title>Globe Option B · ')
-open('globe-b.html', 'w').write(s)
-print('globe-b.html written')
+open('index.html', 'w').write(s)  # 12/9 Liz: lit cities applied to the main prototype
+open('globe-b.html', 'w').write(s.replace('<title>', '<title>Globe Option B · ', 1))
+print('index.html = Option B, globe-a.html = original, globe-b.html written')
