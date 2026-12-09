@@ -42,7 +42,7 @@ rep('</style>', CSS + '</style>')
 # counter under the copy (counts tiles that are live on screen right now; it is a prototype counter, not real data)
 rep('<p class="rv d1">Collectors tune in from everywhere. Every break, every hit and every order runs through one room in New York.</p>',
     '<p class="rv d1">Collectors tune in from everywhere. Every break, every hit and every order runs through one room in New York.</p>'
-    '<div class="lcount rv d1"><b id="lnum">0</b><span>Cities live now<br><em>Prototype counter · illustrative</em></span></div>')
+    '')  # 12/9: 'cities live now' counter removed at Liz's request
 
 rep('<div class="nycbox" id="nycbox">', '<div class="live" id="live"></div><div class="nycbox" id="nycbox">')
 
@@ -88,7 +88,7 @@ JS = r"""
     if(on&&!o.t.classList.contains('on')){o.t.classList.add('on');if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{});}
     else if(!on&&o.t.classList.contains('on')){o.t.classList.remove('on');v.pause();}}
    if(on)live++;});
-  $('#lnum').textContent=live;};
+  };
  drawGlobe(0);}
 """
 rep('onScroll();\n}\n</script>', JS + 'onScroll();\n}\n</script>')

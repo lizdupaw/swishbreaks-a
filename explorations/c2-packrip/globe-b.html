@@ -594,7 +594,7 @@ html.isolid #intro{background:radial-gradient(60% 55% at 50% 50%,#0a2a55 0%,#0A0
     </div>
     <div class="txt">
       <h2 class="d rv">Worldwide fans.<br><span class="cy">New York home.</span></h2>
-      <p class="rv d1">Collectors tune in from everywhere. Every break, every hit and every order runs through one room in New York.</p><div class="lcount rv d1"><b id="lnum">0</b><span>Cities live now<br><em>Prototype counter · illustrative</em></span></div>
+      <p class="rv d1">Collectors tune in from everywhere. Every break, every hit and every order runs through one room in New York.</p>
     </div>
   </div>
   <div class="tag" style="left:var(--pad);top:40vh">Globe OPTION B · as you scroll, cities light up and live-stream tiles pop in over them, more and more until it feels like everywhere is live. Tiles reuse Swish clips already in the prototype (Big Hits rips, channel clips) — NOT real streams from those cities. Option A (original globe) = globe-a.html. ⚠ City names are ILLUSTRATIVE (ours, not client-sourced) — Swish to confirm where buyers are.</div>
@@ -952,7 +952,7 @@ addEventListener('load',onScroll);
     if(on&&!o.t.classList.contains('on')){o.t.classList.add('on');if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{});}
     else if(!on&&o.t.classList.contains('on')){o.t.classList.remove('on');v.pause();}}
    if(on)live++;});
-  $('#lnum').textContent=live;};
+  };
  drawGlobe(0);}
 onScroll();
 }
