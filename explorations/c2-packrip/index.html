@@ -39,10 +39,9 @@ button{font:inherit;color:inherit}
 /* ---------- NAV ---------- */
 nav.top{position:fixed;inset:0 0 auto;z-index:50;height:76px;display:flex;align-items:center;justify-content:flex-end;padding:0 var(--pad);background:#0A0A0C;transition:background .3s,height .3s}
 nav.top.solid{background:#0A0A0Cee;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #ffffff14}
-.ltab{position:absolute;left:var(--pad);top:0;width:94px;height:100px;background:var(--tab);border-radius:0 0 8px 8px;display:grid;place-items:center;transform-origin:50% 0;transition:height .35s var(--ease),width .35s var(--ease);box-shadow:0 10px 30px #03D2FF33}
-nav.top.solid .ltab{height:76px;width:80px}
-.ltab svg{width:52px;height:auto;overflow:visible}
-.ltab svg path{fill:#fff!important}
+.ltab{position:absolute;left:var(--pad);top:0;height:76px;display:grid;place-items:center}
+.ltab svg{width:50px;height:auto;overflow:visible}
+.ltab svg .logo-word{fill:#fff}
 .ltab .logo-top{animation:ltop 1s .2s both var(--ease)}.ltab .logo-bot{animation:lbot 1s .2s both var(--ease)}
 @keyframes ltop{from{transform:translateY(-14px);opacity:0}}@keyframes lbot{from{transform:translateY(14px);opacity:0}}@keyframes fade{from{opacity:0}}
 .links{display:flex;align-items:center;gap:34px;font-size:14px}
@@ -81,7 +80,8 @@ nav.top.solid .ltab{height:76px;width:80px}
 .hero .cta .btn{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);transition:opacity .4s,background .25s}
 .hero .cnt>*{animation:up 1s both var(--ease)}.hero .cnt>*:nth-child(2){animation-delay:.15s}.hero .cnt>*:nth-child(3){animation-delay:.3s}.hero .cnt>*:nth-child(4){animation-delay:.45s}
 @keyframes up{from{opacity:0;transform:translateY(30px)}}
-.hero .ctl{position:absolute;right:var(--pad);bottom:13%;display:flex;gap:14px;align-items:center;animation:fade 1s 1.2s both}
+.hero .ctl{position:absolute;right:var(--pad);bottom:13%;display:flex;gap:10px;align-items:center;animation:fade 1s 1.2s both}
+.hero .ctl .arw{width:44px;height:44px}.hero .ctl .arw svg{width:14px;height:14px}
 .arw{width:62px;height:62px;border-radius:50%;border:1.5px solid #ffffffcc;background:none;display:grid;place-items:center;cursor:pointer;transition:background .25s,color .25s}
 .arw:hover{background:#fff;color:var(--ink)}.arw[disabled]{opacity:.35;cursor:default;background:none;color:#fff}
 .hero .dots{display:flex;gap:6px;margin-right:10px}.hero .dots i{width:8px;height:8px;border-radius:9px;background:#fff6;transition:.4s}.hero .dots i.on{width:26px;background:var(--cyan)}
@@ -150,8 +150,11 @@ nav.top.solid .ltab{height:76px;width:80px}
 .well img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .well.raw img{filter:saturate(.9) contrast(1.05)}
 .well.raw::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#0A1A3344,#0A1A33aa);mix-blend-mode:multiply}
-.well .s{position:absolute;inset:0;z-index:2;width:100%;height:100%}
-.well .s path{fill:#fff}
+.well .s{position:absolute;width:82.6%;height:29%;fill:#fff;opacity:0;transition:opacity .35s,transform .5s var(--ease);pointer-events:none}
+.well .st{left:6.6%;top:8.4%;z-index:0;transform:translateX(-18%)}
+.well .sb{left:8.7%;top:64.2%;z-index:2;transform:translateX(18%)}
+.well img{z-index:1}
+.card:hover .well .s,.card:focus-within .well .s{opacity:1;transform:none}
 .well .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--lime);font:600 13px/1.5 var(--f-b);background:#1b1f27;z-index:3}
 .card h3{font:400 clamp(28px,2.1vw,46px)/1 var(--f-n);margin:20px 8px 6px;letter-spacing:.01em}
 .card .h{font-size:clamp(10px,.78vw,13px);opacity:.75;margin:0 8px 22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -214,7 +217,7 @@ nav.top.solid .ltab{height:76px;width:80px}
 .x{width:58px;height:58px;border-radius:50%;border:1.5px solid #fff;background:none;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .25s,color .25s}
 .x:hover{background:#fff;color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2vw,40px) clamp(12px,1.6vw,36px)}
-.hit{background:none;border:0;padding:0;text-align:left;cursor:pointer;opacity:0;transform:translateY(30px);transition:opacity .5s,transform .5s var(--ease)}
+.hit{scroll-snap-align:start;background:none;border:0;padding:0;text-align:left;cursor:pointer;opacity:0;transform:translateY(30px);transition:opacity .5s,transform .5s var(--ease)}
 .modal.open .hit{opacity:1;transform:none}
 .hit .m{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 0 0 0 var(--cyan);transition:box-shadow .3s}
 .hit .m img,.hit .m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -246,13 +249,23 @@ nav.top.solid .ltab{height:76px;width:80px}
 .c .im video{opacity:0}
 .c:hover .im{box-shadow:0 0 0 2px var(--cyan)}
 .c:hover .im img{transform:scale(1.06)}
+.c .im::after{content:"";position:absolute;inset:0;z-index:1;background:#000;opacity:0;transition:opacity .35s;pointer-events:none}
+.c:hover .im::after{opacity:.38}
 .c.vplay .im video{opacity:1}
 .c h3{font:900 clamp(12px,.98vw,24px) var(--f-d);letter-spacing:.03em;margin:20px 0 8px;text-transform:uppercase;white-space:nowrap}
 .c p{font-size:clamp(12px,.75vw,14px);font-weight:300;opacity:.85;margin:0 0 20px;min-height:3em}
 .crewrow{display:flex;align-items:center;margin-bottom:20px}
 .crewrow img,.crewrow span{width:clamp(28px,2.05vw,46px);height:clamp(28px,2.05vw,46px);border-radius:50%;border:2px solid var(--char);object-fit:cover;margin-left:-8px;background:#2a2a2e}
 .crewrow>:first-child{margin-left:0}
-.crewrow span{display:grid;place-items:center;font:600 11px var(--f-b);border-color:#ffffff55}
+.crewrow span,.crewrow button.more{display:grid;place-items:center;font:600 11px var(--f-b);border-color:#ffffff55}
+.crewrow button.more{width:clamp(28px,2.05vw,46px);height:clamp(28px,2.05vw,46px);border-radius:50%;border:2px solid #ffffff55;margin-left:-8px;background:#2a2a2e;color:#fff;cursor:pointer;padding:0;transition:background .25s,color .25s,border-color .25s}
+.crewrow button.more:hover,.crewrow button.more[aria-expanded=true]{background:var(--cyan);color:var(--ink);border-color:var(--cyan)}
+.c{position:relative}
+.clist{position:absolute;left:0;right:0;top:0;aspect-ratio:9/16;z-index:5;overflow:auto;scrollbar-width:thin;background:#0E0E10f5;border:1px solid #ffffff22;border-radius:14px;padding:14px 16px;box-shadow:0 24px 50px #000b;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .25s}
+.clist.open{opacity:1;transform:none;pointer-events:auto}
+.clist h5{margin:0 0 8px;font:700 13px var(--f-c);letter-spacing:.1em;color:var(--cyan)}
+.clist li{display:block;padding:6px 0;border-top:1px solid #ffffff12;font-size:12px;line-height:1.35}
+.clist ul{list-style:none;margin:0;padding:0}.clist li b{font-weight:600}.clist li span{display:block;opacity:.65;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.clist li .tbd{color:var(--lime);opacity:1}
 .crewrow em{font:700 clamp(11px,.8vw,15px) var(--f-c);font-style:normal;color:var(--cyan);letter-spacing:.08em;margin-left:14px}
 .pf{display:flex;gap:6px;flex-wrap:wrap}.pf a{font-size:clamp(10px,.68vw,13px);font-weight:600;border:1px solid #fff5;border-radius:99px;padding:4px 10px;white-space:nowrap;transition:border-color .2s,color .2s}.pf a:hover{border-color:var(--cyan);color:var(--cyan)}
 .pf a i{font-style:normal;color:var(--cyan);margin-left:4px}
@@ -277,6 +290,8 @@ footer{padding:clamp(50px,5vw,90px) var(--pad) 40px;position:relative;background
 /* ---------- notes ---------- */
 .tag{display:none;position:absolute;z-index:40;max-width:380px;background:#0A0A0Cee;border:1.5px dashed var(--lime);color:var(--lime);border-radius:14px;padding:8px 14px;font:600 12px/1.45 var(--f-b);pointer-events:none}
 body.notes .tag{display:block}
+#soon{position:fixed;left:50%;top:96px;z-index:70;transform:translate(-50%,-10px);background:#0E0E10f2;border:1px solid var(--cyan);color:#fff;border-radius:99px;padding:10px 20px;font:600 12px var(--f-b);letter-spacing:.1em;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+#soon.on{opacity:1;transform:translate(-50%,0)}
 #nt{position:fixed;right:18px;bottom:18px;z-index:60;height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--lime);background:#0A0A0Cdd;color:var(--lime);font:600 12px var(--f-b);letter-spacing:.1em;cursor:pointer}
 
 @media (max-width:1100px){
@@ -287,7 +302,7 @@ body.notes .tag{display:block}
 }
 @media (max-width:760px){
  .links>a:not(.pill){display:none}
- .ltab{width:70px;height:78px}.ltab svg{width:40px}
+ .ltab svg{width:40px}
  .hero .kick{display:none}.hero .ctl{bottom:3%;right:20px}.hero .cnt{bottom:14%}
  .hero h1 span{white-space:normal}
  .stats{grid-template-columns:1fr;gap:30px}.stat{border:0}
@@ -344,7 +359,7 @@ body.intro nav.top *,body.intro .hero *{animation-play-state:paused!important}
 #intro.land .pull{transition:transform .8s cubic-bezier(.7,0,.2,1),opacity .6s .3s;transform:var(--land);opacity:0}
 #intro .skip{position:absolute;right:28px;bottom:24px;font:600 11px/1 var(--f-b);letter-spacing:.2em;color:#ffffff88;background:none;border:0;cursor:pointer}
 #intro .hint{position:absolute;bottom:9%;left:0;right:0;text-align:center;font:400 18px/1 var(--f-n);letter-spacing:.4em;color:#ffffff66}
-#rp{position:fixed;right:170px;bottom:20px;z-index:60;height:34px;padding:0 16px;border-radius:99px;border:1.5px solid #ffffff55;background:#0A0A0Ccc;color:#fff;font:600 11px/1 var(--f-b);letter-spacing:.14em;cursor:pointer}
+#rp{position:fixed;right:18px;bottom:20px;z-index:60;height:34px;padding:0 16px;border-radius:99px;border:1.5px solid #ffffff55;background:#0A0A0Ccc;color:#fff;font:600 11px/1 var(--f-b);letter-spacing:.14em;cursor:pointer}
 @media (prefers-reduced-motion:reduce){#intro{display:none}}
 </style>
 </head>
@@ -395,6 +410,7 @@ body.intro nav.top *,body.intro .hero *{animation-play-state:paused!important}
  <div class="hint">TAP TO RIP</div>
  <button class="skip" type="button">SKIP ›</button>
 </div>
+<div class="tag" style="position:fixed;left:24px;top:96px;z-index:60;max-width:300px">Nav · Watch / About / Community / Learn / Help / Watch Live go to their own pages (to come) — here they show “page to come”.</div>
 <div class="tag" style="position:fixed;left:24px;bottom:20px;z-index:60;max-width:360px">Intro (from C4) · Pack rip → the S card pulls out and lands in the nav logo tab. Our idea (HatchMark), not client-asked; inspired by the premium-barbershop.ca loader. Plays every load here; on the live site, once per visit. Copy on pack (“Break the Seal”, “Live Breaks · NYC”) reuses existing site lines.</div>
 <nav class="top" aria-label="Main">
   <a class="ltab" href="#top" aria-label="Swish Breaks home">        <svg class="logo-svg" viewBox="0 0 59.2376 65.4703" width="59" height="65" aria-hidden="true">
@@ -411,12 +427,12 @@ body.intro nav.top *,body.intro .hero *{animation-play-state:paused!important}
       </svg>
 </a>
   <div class="links">
-    <a href="#ch">Watch <span class="badge" aria-label="6 channels">6</span></a>
-    <a href="#who" class="hide-md">About <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-    <a href="#crew">Swish Community <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-    <a href="#footer" class="hide-md">Learn <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-    <a href="#footer" class="hide-md">Help <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-    <a class="pill" href="#ch"><span class="dot"></span>WATCH LIVE</a>
+    <a href="#" data-soon>Watch <span class="badge" aria-label="6 channels">6</span></a>
+    <a href="#" data-soon class="hide-md">About <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    <a href="#" data-soon>Swish Community <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    <a href="#" data-soon class="hide-md">Learn <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    <a href="#" data-soon class="hide-md">Help <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    <a class="pill" href="#" data-soon><span class="dot"></span>WATCH LIVE</a>
   </div>
 </nav>
 <div id="page">
@@ -473,7 +489,6 @@ body.intro nav.top *,body.intro .hero *{animation-play-state:paused!important}
     <div class="txt">
       <h2 class="d rv">Worldwide fans.<br><span class="cy">New York home.</span></h2>
       <p class="rv d1">Collectors tune in from everywhere. Every break, every hit and every order runs through one room in New York.</p>
-      <div class="prog" id="gprog" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
     </div>
   </div>
   <div class="tag" style="left:var(--pad);top:40vh">Globe · pinned: globe turns as you scroll, arcs draw in to NYC, HQ label lands. ⚠ City names are ILLUSTRATIVE (ours, not client-sourced) — Swish to confirm where buyers are.</div>
@@ -501,7 +516,7 @@ body.intro nav.top *,body.intro .hero *{animation-play-state:paused!important}
     <div class="rail" id="rail" role="tabpanel"></div>
     <div class="scrub"><button class="arw" id="cprev" aria-label="Previous crew"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><div class="trk"><b id="cbar"></b></div><span class="ct" id="cct"></span><button class="arw" id="cnext" aria-label="Next crew"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
   </div>
-  <div class="tag" style="right:var(--pad);top:60px">Crew · rosters + handles from client STREAMER INFO sheet (12/02). Sheet has 17 SwishBreaks names (Figma counter says 18). Wax tab = sheet’s “Swish Hits” trio — confirm. Headshots: “needed” where none on file.</div>
+  <div class="tag" style="right:var(--pad);top:60px">Crew · rosters + handles from client STREAMER INFO sheet (12/02). SwishBreaks = 18 (confirmed with Cael 12/9); the sheet only names 17, so card 18 is “Name needed” — sheet also lists a “Jordan” with no channel: confirm if that’s #18. S logo shows on hover only (Figma 219:1864: top half behind the cut-out, bottom half in front). Wax tab = sheet’s “Swish Hits” trio — confirm. Headshots: “needed” where none on file.</div>
 </section>
 
 <!-- 3 · BIG HITS (pinned) -->
@@ -557,11 +572,12 @@ body.intro nav.top *,body.intro .hero *{animation-play-state:paused!important}
       <div><div class="eye"><b>02</b>BIG HITS</div><h2 class="d" id="mTitle">Biggest hits</h2><div class="tg">STRAIGHT OFF THE STREAM.</div><p>Real pulls from real breaks. Hover a card to watch the rip.</p></div>
       <div class="meta"><b>22 HITS</b><button class="x" data-close aria-label="Close">×</button></div>
     </div>
-    <div class="grid" id="grid"></div>
-    <p class="more">SHOWING 10 OF 22 · THE REST LAND IN THE FULL GALLERY</p>
+    <div class="rail hrail" id="grid"></div>
+    <div class="scrub"><button class="arw" id="hprev" aria-label="Previous hits"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><div class="trk"><b id="hbar"></b></div><span class="ct" id="hct"></span><button class="arw" id="hnext" aria-label="Next hits"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+    <p class="more">10 OF 22 SHOWN HERE · THE REST LAND IN THE FULL GALLERY</p>
   </div>
 </div>
-<button id="rp" type="button">↺ RIP AGAIN</button><button id="nt" type="button">SHOW NOTES</button>
+<div id="soon" role="status" aria-live="polite"></div><button id="rp" type="button">↺ RIP AGAIN</button>
 
 <script>
 {
@@ -574,7 +590,7 @@ const desk=()=>innerWidth>760;
 // nav
 const nav=$('nav.top');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60),{passive:true});
 // notes
-$('#nt').onclick=()=>{document.body.classList.toggle('notes');$('#nt').textContent=document.body.classList.contains('notes')?'HIDE NOTES':'SHOW NOTES';};
+
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.2});
 $$('.rv').forEach(el=>io.observe(el));
@@ -628,7 +644,6 @@ function drawGlobe(p){ // p 0..1
   aPaths[i].setAttribute('d',k>0?line(pts):'');});
  const landed=p>0.62;gEl.classList.toggle('landed',landed);
  const box=$('#nycbox'),sc=gEl.clientWidth/600*1.24;box.style.left=(gEl.clientWidth/2+nx*sc+28)+'px';box.style.top=(gEl.clientWidth/2+ny*sc+10)+'px';
- $$('#gprog b').forEach((b,i)=>b.style.transform=`scaleX(${clamp(p*3-i)})`);
 }
 
 /* ---------- WHO: play with sound ---------- */
@@ -638,20 +653,20 @@ $('#whoPlay').onclick=()=>{const v=$('#whoVid video');v.muted=!v.muted;v.current
 // [name, handle, platform, headshot] — handle '' = not on sheet
 const W='Whatnot',T='TikTok',F='Fanatics Live';
 const R2={
- 'SWISH BREAKS':[['Smalls','@stephiesmalls',W,'smalls.webp'],['Coop','@swish_coop',W,'coop.webp'],['Lese','@swishlese',W,'lese.webp'],['Zuck','@swish_zucky',W,'zuck.webp'],['Splat','@swishsplat',W,'splat.jpg'],['Chef','@swish_chef',W],['Rosey','@swishrosey',W],['Moose','@_mooseeee_',F,'moose.jpg'],['Jayo','@swish.jayo',F],['Fife','@swishfife',F],['Donzy','@Swish_Donzy',F],['Deuce','@swish.deuce',F],['Mads','@Swish_mads',F],['Lasky','@swishlasky',T],['Cowboy','@Swish.Cowboy',T],['Trix','@swish.trix',T],['Jay','',T]],
+ 'SWISH BREAKS':[['Smalls','@stephiesmalls',W,'smalls.webp'],['Coop','@swish_coop',W,'coop.webp'],['Lese','@swishlese',W,'lese.webp'],['Zuck','@swish_zucky',W,'zuck.webp'],['Splat','@swishsplat',W,'splat.webp'],['Chef','@swish_chef',W],['Rosey','@swishrosey',W],['Moose','@_mooseeee_',F,'moose.jpg'],['Jayo','@swish.jayo',F],['Fife','@swishfife',F],['Donzy','@Swish_Donzy',F],['Deuce','@swish.deuce',F],['Mads','@Swish_mads',F],['Lasky','@swishlasky',T],['Cowboy','@Swish.Cowboy',T],['Trix','@swish.trix',T],['Jay','',T],['Name needed','','']],
  'SWISH BATS':[['BT','@swish_bt',F,'bt.jpg'],['JB','@jb_swishbreaks',F,'jb.jpg'],['Glen','@swish_glen',F],['Slice','@swish_slice',F],['Squintz','@swish_squintz',F],['Zeus','@swish_zeus',F]],
  'SWISH WAX':[['Big Country','@Swish_BigCountry',W,'big-country.jpg'],['Witz','@swish_witz',W,'witz.jpg'],['Vandy','@swish.vandy',W,'vandy.jpg']],
  'SWISH RIPS':[['Natedawg','@swish_natedawg',T,'nate-dawg.jpg'],['Clover','@swish.clover',T,'clover.jpg'],['Joey','@swish.joey',T]],
  'SWISH SMASH':[['Mr. C','@swishmrc',W,'mr-c.jpg'],['RC','@swish.rc',W,'rc.jpg']],
  'SWISH POKE':[['Vin','',W,'vin.jpg'],['Amaan','@swishamaan',W,'amaan.jpg'],['Will','@swish_willy',W],['T-Rose','@troseswish',T],['Saint','@swish_saint',T],['Mikey','',T],['ChiChi','',T]]};
-// raw sheet photos have no cut-out, so no S overlay (it would cover faces) — final cards need the cut-out treatment like Smalls/Coop/Lese/Zuck/Splat
-const S_SVG='';
+// raw sheet photos have no cut-out: only the lower S half shows on hover (the top half would cover faces) — final cards need the cut-out treatment like Smalls/Coop/Lese/Zuck/Splat
+const S_TOP='<svg class="s st" viewBox="0 0 247 95" aria-hidden="true"><path d="M 0 0 L 0 31.81 L 79.24 94.5 L 79.24 61.99 C 79.24 57.4 82.97 53.68 87.57 53.68 L 164.55 53.68 C 169.28 53.68 173.11 57.5 173.11 62.22 L 173.11 95 L 246.99 95 L 246.99 74.91 L 175.26 0 Z"/></svg>',S_BOT='<svg class="s sb" viewBox="0 0 247 95" aria-hidden="true"><path d="M 246.99 94.99 L 246.99 63.18 L 167.75 0.5 L 167.75 33 C 167.75 37.6 164.02 41.32 159.42 41.32 L 82.44 41.32 C 77.72 41.32 73.88 37.49 73.88 32.77 L 73.88 0 L 0 0 L 0 20.09 L 71.74 95 Z"/></svg>';
 let cur='SWISH BREAKS',dealt=false;
 $('#tabs').innerHTML=Object.keys(R2).map(k=>`<button class="tab" role="tab" aria-selected="${k===cur}" data-k="${k}">${k}</button>`).join('');
 function well(n,img){if(!img)return `<div class="well"><div class="ph">Headshot needed<br><small style="opacity:.7">${esc(n)}</small></div></div>`;
- return img.endsWith('.webp')||img==='splat.jpg'?`<div class="well"><img src="assets/crew/${img}" alt="${esc(n)}" loading="lazy"></div>`:`<div class="well raw"><img src="assets/crew/${img}" alt="${esc(n)}" loading="lazy">${S_SVG}</div>`;}
+ return img.endsWith('.webp')?`<div class="well">${S_TOP}<img src="assets/crew/${img}" alt="${esc(n)}" loading="lazy">${S_BOT}</div>`:`<div class="well raw"><img src="assets/crew/${img}" alt="${esc(n)}" loading="lazy">${S_BOT}</div>`;}
 function renderCrew(){const list=R2[cur];
- $('#rail').innerHTML=list.map(([n,h,p,img])=>`<article class="card">${well(n,img)}<h3>${esc(n).toUpperCase()}</h3><p class="h">${h?esc(h)+' on '+p+' <i>↗</i>':'<span style="color:var(--lime)">Handle needed</span> · '+p}</p><div class="rb">Read Bio <i>→</i></div></article>`).join('');
+ $('#rail').innerHTML=list.map(([n,h,p,img])=>`<article class="card">${well(n,img)}<h3>${esc(n).toUpperCase()}</h3><p class="h">${h?esc(h)+' on '+p+' <i>↗</i>':'<span style="color:var(--lime)">Handle needed</span>'+(p?' · '+p:'')}</p><div class="rb">Read Bio <i>→</i></div></article>`).join('');
  $('#rail').scrollLeft=0;updScrub();if(dealt)deal();}
 function deal(){dealt=true;$$('#rail .card').forEach((c,i)=>setTimeout(()=>c.classList.add('in'),reduce?0:110*Math.min(i,6)));}
 function per(){const c=$('#rail .card');if(!c)return 1;const gap=parseFloat(getComputedStyle($('#rail')).columnGap)||0;return Math.max(1,Math.round(($('#rail').clientWidth+gap)/(c.offsetWidth+gap)));}
@@ -676,10 +691,13 @@ const CH=[
  ['SWISH SMASH','smash','The dedicated home for all things entertainment.',[['mr-c',''],['rc','']],'SWISH SMASH',[W]],
  ['SWISH POKE','poke','The dedicated home for all things Pokémon.',[['vin',''],['amaan','']],'SWISH POKE',[W,T]]];
 $('#chs').innerHTML=CH.map(([n,k,line,faces,rk,pf,vid])=>{const more=R2[rk].length-faces.length;
- return `<article class="c"${vid?` data-v="assets/ch/${vid}"`:''}><div class="im"><img src="assets/ch/${k}.jpg" alt="${esc(n)} stream still" loading="lazy">${vid?'<video muted loop playsinline preload="none"></video>':''}</div><h3>${n}</h3><p>${line}</p><div class="crewrow">${faces.map(([f])=>`<img src="assets/faces/${f}.jpg" alt="" loading="lazy">`).join('')}${more>0?`<span>+${more}</span>`:''}<em>THE CREW</em></div><div class="pf">${pf.map(x=>`<a href="#">${x}<i>↗</i></a>`).join('')}</div></article>`;}).join('');
+ return `<article class="c"${vid?` data-v="assets/ch/${vid}"`:''}><div class="im"><img src="assets/ch/${k}.jpg" alt="${esc(n)} stream still" loading="lazy">${vid?'<video muted loop playsinline preload="none"></video>':''}</div><h3>${n}</h3><p>${line}</p><div class="crewrow">${faces.map(([f])=>`<img src="assets/faces/${f}.jpg" alt="" loading="lazy">`).join('')}${more>0?`<button class="more" type="button" aria-expanded="false" aria-label="Show all ${R2[rk].length} ${esc(n)} streamers">+${more}</button>`:''}<em>THE CREW</em></div><div class="clist" role="dialog" aria-label="${esc(n)} crew"><h5>${esc(n)} · ${R2[rk].length} STREAMERS</h5><ul>${R2[rk].map(([nm,h,p])=>`<li><b${nm==='Name needed'?' class="tbd"':''}>${esc(nm)}</b><span${h?'':' class="tbd"'}>${h?esc(h):'Handle needed'}${p?' · '+p:''}</span></li>`).join('')}</ul></div><div class="pf">${pf.map(x=>`<a href="#">${x}<i>↗</i></a>`).join('')}</div></article>`;}).join('');
 $$('#chs .c[data-v]').forEach(c=>{const v=c.querySelector('video');
  c.addEventListener('mouseenter',()=>{if(!v.src)v.src=c.dataset.v;v.play().then(()=>c.classList.add('vplay')).catch(()=>{});});
  c.addEventListener('mouseleave',()=>{c.classList.remove('vplay');v.pause();});});
+document.addEventListener('click',e=>{const b=e.target.closest('.crewrow .more');$$('.clist.open').forEach(l=>{if(!b||l!==b.closest('.c').querySelector('.clist')){l.classList.remove('open');l.closest('.c').querySelector('.more').setAttribute('aria-expanded','false');}});
+ if(b){const l=b.closest('.c').querySelector('.clist');const on=l.classList.toggle('open');b.setAttribute('aria-expanded',on);}});
+addEventListener('keydown',e=>{if(e.key==='Escape')$$('.clist.open').forEach(l=>{l.classList.remove('open');l.closest('.c').querySelector('.more').setAttribute('aria-expanded','false');});});
 const chIO=new IntersectionObserver(es=>{if(es[0].isIntersecting){$$('#chs .c').forEach((c,i)=>setTimeout(()=>c.classList.add('in'),reduce?0:120*i));chIO.disconnect();}},{threshold:.15});chIO.observe($('#chs'));
 
 /* ---------- BIG HITS POP-UP ---------- */
@@ -697,6 +715,14 @@ $$('.hit').forEach(h=>{
 function openHits(e){if(e)e.preventDefault();lastFocus=document.activeElement;modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('lock');setTimeout(()=>modal.querySelector('.x').focus(),50);}
 function closeHits(){$$('.hit.play').forEach(stopHit);modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('lock');if(lastFocus)lastFocus.focus();}
 $('#openHits').onclick=openHits;
+let soonT;document.addEventListener('click',e=>{const a=e.target.closest('[data-soon]');if(!a)return;e.preventDefault();const s=$('#soon');s.textContent=a.textContent.replace(/\d/g,'').trim().toUpperCase()+' · PAGE TO COME';s.classList.add('on');clearTimeout(soonT);soonT=setTimeout(()=>s.classList.remove('on'),1800);});
+(function(){const rail=$('#grid'),n=HITS.length,pad=x=>String(x).padStart(2,'0');
+ const geo=()=>{const c=rail.querySelector('.hit'),gap=parseFloat(getComputedStyle(rail).columnGap)||0;return {s:c.offsetWidth+gap,pp:Math.max(1,Math.round((rail.clientWidth+gap)/(c.offsetWidth+gap)))};};
+ const upd=()=>{const {s,pp}=geo();const first=Math.round(rail.scrollLeft/s),last=Math.min(n,first+pp);$('#hct').textContent=last-first>1?`${pad(first+1)}–${pad(last)} / ${pad(n)}`:`${pad(first+1)} / ${pad(n)}`;$('#hbar').style.left=(first/n*100)+'%';$('#hbar').style.width=((last-first)/n*100)+'%';$('#hprev').disabled=first<=0;$('#hnext').disabled=last>=n;};
+ const step=d=>{const {s,pp}=geo();rail.scrollBy({left:d*s*pp,behavior:reduce?'auto':'smooth'});};
+ $('#hprev').onclick=()=>step(-1);$('#hnext').onclick=()=>step(1);rail.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+ new ResizeObserver(upd).observe(rail);modal.addEventListener('transitionend',upd);
+ modal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1);}if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}});})();
 document.addEventListener('click',e=>{if(e.target.closest('[data-open-hits]'))openHits(e);if(e.target.closest('[data-close]'))closeHits();});
 document.addEventListener('keydown',e=>{if(!modal.classList.contains('open'))return;if(e.key==='Escape')closeHits();
  if(e.key==='Tab'){const f=[...modal.querySelectorAll('button')];const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}});
