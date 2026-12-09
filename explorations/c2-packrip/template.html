@@ -164,6 +164,8 @@ html.hlift .slide .ph.lift{inset:0;--z:1.16}
 
 /* ---------- CREW ---------- */
 .crew{position:relative;padding:clamp(60px,6vw,110px) 0 clamp(60px,6vw,110px);overflow:hidden;background:var(--ink)}
+/* 12/9: photo + gradient killed; ?crew=photo brings them back */
+html:not(.crewphoto) .crew .band{display:none}
 .crew .band{position:absolute;inset:0;background:url(assets/imgCrewPhoto.webp) center 20%/cover;will-change:transform}
 .crew .band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0A0A0Ccc 0%,#0A0A0C55 60%,#0A0A0C88 100%),linear-gradient(180deg,#0A0A0C66 0%,#0A0A0C88 45%,#0182FDcc 85%,#0182FD 100%)}
 .crew .in-wrap{position:relative;padding:0 var(--pad)}
@@ -447,7 +449,7 @@ html.isolid #intro{background:radial-gradient(60% 55% at 50% 50%,#0a2a55 0%,#0A0
 </style>
 </head>
 <body>
-<div id="intro" aria-hidden="true"><script>if(/[?&]intro=solid/.test(location.search))document.documentElement.classList.add('isolid');if(/[?&]hero=lift/.test(location.search))document.documentElement.classList.add('hlift')</script>
+<div id="intro" aria-hidden="true"><script>if(/[?&]intro=solid/.test(location.search))document.documentElement.classList.add('isolid');if(/[?&]hero=lift/.test(location.search))document.documentElement.classList.add('hlift');if(/[?&]crew=photo/.test(location.search))document.documentElement.classList.add('crewphoto')</script>
  <div class="stage">
   <div class="pull"><div>LOGO_SVG</div></div>
   <div class="pk body"><div class="foil"></div><div class="face"><i>LIVE BREAKS · NYC</i>LOGO_SVG<b>BREAK THE SEAL</b></div></div>
