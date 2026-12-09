@@ -241,7 +241,7 @@ html:not(.crewphoto) .crew .band{display:none}
 .fan{position:absolute;left:50%;top:50%;width:0;height:0}
 .fc{position:absolute;width:clamp(150px,13vw,250px);aspect-ratio:430/611;left:0;top:0;will-change:transform;perspective:1200px}
 .fc .fi{position:absolute;inset:0;transform-style:preserve-3d;transition:none}
-.fc .fa{position:absolute;inset:0;border-radius:12px;overflow:hidden;backface-visibility:hidden;box-shadow:0 30px 60px #000b}
+.fc .fa{position:absolute;inset:0;border-radius:12px;overflow:hidden;backface-visibility:hidden;box-shadow:0 14px 30px #0006}/* 12/9: was 0 30px 60px #000b, read as a dark haze on --char */
 .fc .fa img{width:100%;height:100%;object-fit:cover}
 .fc .fa.bk{transform:rotateY(180deg)}
 .ripbtn{position:absolute;left:50%;top:calc(50% + clamp(150px,13vw,250px)*.95);transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:99px;background:#2a2a2e;border:1px solid #ffffff22;font:700 11px var(--f-b);letter-spacing:.16em;cursor:pointer;transition:background .25s}
@@ -258,18 +258,18 @@ html:not(.crewphoto) .crew .band{display:none}
 .hits .tg{font:700 clamp(20px,1.65vw,34px) var(--f-c);color:var(--cyan);letter-spacing:.03em;margin:26px 0 44px}
 .hits .l p{font-weight:300;max-width:360px;color:#ffffffe6;margin:0 0 30px}
 .slot{position:relative;justify-self:center;width:clamp(200px,18vw,400px);aspect-ratio:430/611}
-.ring{position:absolute;left:50%;top:50%;width:178%;aspect-ratio:1;transform:translate(-50%,-50%);opacity:0;transition:opacity .8s;pointer-events:none}
+.ring{position:absolute;left:50%;top:50%;width:198%;/* 12/9: was 178%, letters clipped the slab corners */aspect-ratio:1;transform:translate(-50%,-50%);opacity:0;transition:opacity .8s;pointer-events:none}
 .hits.on .ring{opacity:1}
 .ring svg{width:100%;height:100%;animation:spin 40s linear infinite}
 .ring text{font:700 26px var(--f-d);letter-spacing:15px;fill:var(--lime)}
 @keyframes spin{to{transform:rotate(360deg)}}
-.pc{position:absolute;inset:0;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px #000c;opacity:0;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:opacity .3s,transform .2s}
+.pc{position:absolute;inset:0;border-radius:14px;overflow:hidden;box-shadow:0 14px 30px #0006;opacity:0;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:opacity .3s,transform .2s}
 .hits.on .pc{opacity:1}
 @media(min-width:761px){.pc{opacity:var(--land,0);transition:transform .2s}.hits.on .pc{opacity:var(--land,1)}.hits .ring{opacity:var(--land,0)!important;transition:none!important}}
 .pc img{width:100%;height:100%;object-fit:cover}
 .pc::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff66 45%,#02F0F855 50%,transparent 65%);transform:translateX(-120%);transition:transform 1s}
 .slot:hover .pc::after{transform:translateX(120%)}
-.hits .r{padding-left:clamp(48px,4.6vw,120px)} /* 12/9: clear the spinning ring */
+.hits .r{padding-left:clamp(64px,6vw,150px)} /* 12/9: clear the spinning ring */
 .hits .r dl{margin:0;font-family:var(--f-c)}
 .hits .r dt{color:var(--cyan);font-weight:700;letter-spacing:.06em;font-size:clamp(15px,1.05vw,20px);display:flex;align-items:center;gap:12px}.hits .r dt::after{content:"";width:40px;height:2px;background:var(--cyan)}
 .hits .r dd{margin:6px 0 28px;font-weight:700;font-size:clamp(17px,1.35vw,28px);line-height:1.2;text-transform:uppercase;max-width:420px}
