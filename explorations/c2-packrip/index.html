@@ -1082,7 +1082,8 @@ if(/[?&]pull=lotg/.test(location.search)){document.querySelectorAll('.pullimg').
 (function(){if(/[?&]eggs=off/.test(location.search)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const E=document.getElementById('eggs'),P=document.getElementById('eggpop'),H=window.SWISH_HITS||[],B=document.body;
  let last=scrollY,acc=0,found=0,seen=[],next=900+Math.random()*900;
- function spawn(){if(B.classList.contains('intro')||P.classList.contains('on')||E.children.length>=2||!H.length)return;
+ const HERO=document.querySelector('.hero');/* 12/9 v7: no glows while the hero (top of page) is on screen */
+ function spawn(){if(HERO&&HERO.getBoundingClientRect().bottom>80)return;if(B.classList.contains('intro')||P.classList.contains('on')||E.children.length>=2||!H.length)return;
   const b=document.createElement('button');b.className='egg';b.setAttribute('aria-label','Hidden glow. Click to reveal a hidden pull');b.innerHTML='<i></i>';
   const spot=findSpot();if(!spot)return;b.style.left=spot[0]+'px';b.style.top=spot[1]+'px';b.dataset.phr=Math.random()<.5?'1':'';
   E.appendChild(b);requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('in')));
@@ -1093,7 +1094,7 @@ if(/[?&]pull=lotg/.test(location.search)){document.querySelectorAll('.pullimg').
  function rects(){const out=[];document.querySelectorAll('#page,nav.top').forEach(root=>root.querySelectorAll(CONTENT).forEach(e=>{if(e.matches('svg.border'))return;const r=e.getBoundingClientRect();if(r.width<2||r.height<2||r.bottom<0||r.top>innerHeight||r.right<0||r.left>innerWidth)return;const cs=getComputedStyle(e);if(cs.visibility==='hidden'||cs.display==='none')return;if(r.width*r.height>innerWidth*innerHeight*.7&&!e.matches('img,video,canvas'))return;out.push(r);}));return out;}
  function clear(x,y,R){const m=18;return !R.some(r=>x>r.left-m&&x<r.right+m&&y>r.top-m&&y<r.bottom+m);}
  function findSpot(){const R=rects(),top=100,bot=innerHeight-70;for(let i=0;i<40;i++){const band=Math.max(22,Math.min(innerWidth*.09,150)),off=18+Math.random()*band,x=Math.random()<.5?off:innerWidth-off,y=top+Math.random()*(bot-top);/* 12/9 v4: outer edges only */if(clear(x,y,R)&&![...E.children].some(o=>Math.hypot(parseFloat(o.style.left)-x,parseFloat(o.style.top)-y)<160))return [x,y];}return null;}
- let chk=0;addEventListener('scroll',()=>{if(chk||!E.children.length)return;chk=requestAnimationFrame(()=>{chk=0;const R=rects();[...E.children].forEach(o=>{if(!o.classList.contains('gone')&&!clear(parseFloat(o.style.left),parseFloat(o.style.top),R)){o.classList.add('gone');setTimeout(()=>o.remove(),650);}});});},{passive:true});
+ let chk=0;addEventListener('scroll',()=>{if(chk||!E.children.length)return;chk=requestAnimationFrame(()=>{chk=0;const R=rects();if(HERO){const h=HERO.getBoundingClientRect();if(h.bottom>0)R.push(h);}[...E.children].forEach(o=>{if(!o.classList.contains('gone')&&!clear(parseFloat(o.style.left),parseFloat(o.style.top),R)){o.classList.add('gone');setTimeout(()=>o.remove(),650);}});});},{passive:true});
  // phrase eggs: common breaking slang. Copy is a placeholder for Swish to confirm
  const PHR=['NUKE!','BANGER!','HEATER!','CASE HIT!','GRAIL!','SLAB IT!','MOJO!','ONE OF ONE!','HUGE PULL!','LET\'S GO!'];let pi=Math.floor(Math.random()*PHR.length);
  let clicks=0,lastP='';function slam(x,y){let w;do{w=PHR[Math.floor(Math.random()*PHR.length)];}while(w===lastP);lastP=w;const nuke=w==='NUKE!';const t=document.createElement('div');t.className='slam'+(nuke?' nuke':'');t.textContent=w;if(nuke){B.classList.add('bigquake');setTimeout(()=>B.classList.remove('bigquake'),900);}t.setAttribute('aria-live','polite');document.body.appendChild(t);
