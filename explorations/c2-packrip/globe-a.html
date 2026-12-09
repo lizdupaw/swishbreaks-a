@@ -818,15 +818,15 @@ function drawGlobe(p){ // p 0..1
 $('#whoPlay').onclick=()=>{const v=$('#whoVid video');v.muted=!v.muted;v.currentTime=0;v.play();$('#whoPlay').style.opacity=v.muted?1:0;};
 
 /* ---------- CREW (client STREAMER INFO sheet 12/02) ---------- */
-// [name, handle, platform, headshot] — handle '' = not on sheet
+// [name, handle, platform, headshot] — handle '' = not on sheet. Headshots: Dropbox /Swish Breaks/Photography/NEW HEADSHOTS 2026 (T-Rose: /Website/Headshots), face-cropped 12/9
 const W='Whatnot',T='TikTok',F='Fanatics Live';
 const R2={
- 'SWISH BREAKS':[['Smalls','@stephiesmalls',W,'smalls.webp'],['Coop','@swish_coop',W,'coop.webp'],['Lese','@swishlese',W,'lese.webp'],['Zuck','@swish_zucky',W,'zuck.webp'],['Splat','@swishsplat',W,'splat.webp'],['Chef','@swish_chef',W],['Rosey','@swishrosey',W],['Moose','@_mooseeee_',F,'moose.jpg'],['Jayo','@swish.jayo',F],['Fife','@swishfife',F],['Donzy','@Swish_Donzy',F],['Deuce','@swish.deuce',F],['Mads','@Swish_mads',F],['Lasky','@swishlasky',T],['Cowboy','@Swish.Cowboy',T],['Trix','@swish.trix',T],['Jay','',T],['Name needed','','']],
- 'SWISH BATS':[['BT','@swish_bt',F,'bt.jpg'],['JB','@jb_swishbreaks',F,'jb.jpg'],['Glen','@swish_glen',F],['Slice','@swish_slice',F],['Squintz','@swish_squintz',F],['Zeus','@swish_zeus',F]],
+ 'SWISH BREAKS':[['Smalls','@stephiesmalls',W,'smalls.webp'],['Coop','@swish_coop',W,'coop.webp'],['Lese','@swishlese',W,'lese.webp'],['Zuck','@swish_zucky',W,'zuck.webp'],['Splat','@swishsplat',W,'splat.webp'],['Chef','@swish_chef',W,'chef.jpg'],['Rosey','@swishrosey',W,'rosey.jpg'],['Moose','@_mooseeee_',F,'moose.jpg'],['Jayo','@swish.jayo',F],['Fife','@swishfife',F,'fife.jpg'],['Donzy','@Swish_Donzy',F,'donzy.jpg'],['Deuce','@swish.deuce',F,'deuce.jpg'],['Mads','@Swish_mads',F,'mads.jpg'],['Lasky','@swishlasky',T,'lasky.jpg'],['Cowboy','@Swish.Cowboy',T,'cowboy.jpg'],['Trix','@swish.trix',T,'trix.jpg'],['Jay','',T],['Name needed','','']],
+ 'SWISH BATS':[['BT','@swish_bt',F,'bt.jpg'],['JB','@jb_swishbreaks',F,'jb.jpg'],['Glen','@swish_glen',F,'glen.jpg'],['Slice','@swish_slice',F,'slice.jpg'],['Squintz','@swish_squintz',F],['Zeus','@swish_zeus',F,'zeus.jpg']],
  'SWISH WAX':[['Big Country','@Swish_BigCountry',W,'big-country.jpg'],['Witz','@swish_witz',W,'witz.jpg'],['Vandy','@swish.vandy',W,'vandy.jpg']],
- 'SWISH RIPS':[['Natedawg','@swish_natedawg',T,'nate-dawg.jpg'],['Clover','@swish.clover',T,'clover.jpg'],['Joey','@swish.joey',T]],
+ 'SWISH RIPS':[['Natedawg','@swish_natedawg',T,'nate-dawg.jpg'],['Clover','@swish.clover',T,'clover.jpg'],['Joey','@swish.joey',T,'joey.jpg']],
  'SWISH SMASH':[['Mr. C','@swishmrc',W,'mr-c.jpg'],['RC','@swish.rc',W,'rc.jpg']],
- 'SWISH POKE':[['Vin','',W,'vin.jpg'],['Amaan','@swishamaan',W,'amaan.jpg'],['Will','@swish_willy',W],['T-Rose','@troseswish',T],['Saint','@swish_saint',T],['Mikey','',T],['ChiChi','',T]]};
+ 'SWISH POKE':[['Vin','',W,'vin.jpg'],['Amaan','@swishamaan',W,'amaan.jpg'],['Will','@swish_willy',W],['T-Rose','@troseswish',T,'t-rose.jpg'],['Saint','@swish_saint',T],['Mikey','',T,'mikey.jpg'],['ChiChi','',T,'chichi.jpg']]};
 // S = Figma 219:1866/1869 exactly: white, top half behind the cut-out, bottom half in front. Raw sheet photos have no cut-out, so only the lower half shows on hover (the top half would cover faces)
 const S_TOP='<svg class="s st" viewBox="0 0 247 95" aria-hidden="true"><path d="M 0 0 L 0 31.81 L 79.24 94.5 L 79.24 61.99 C 79.24 57.4 82.97 53.68 87.57 53.68 L 164.55 53.68 C 169.28 53.68 173.11 57.5 173.11 62.22 L 173.11 95 L 246.99 95 L 246.99 74.91 L 175.26 0 Z"/></svg>',S_BOT='<svg class="s sb" viewBox="0 0 247 95" aria-hidden="true"><path d="M 246.99 94.99 L 246.99 63.18 L 167.75 0.5 L 167.75 33 C 167.75 37.6 164.02 41.32 159.42 41.32 L 82.44 41.32 C 77.72 41.32 73.88 37.49 73.88 32.77 L 73.88 0 L 0 0 L 0 20.09 L 71.74 95 Z"/></svg>';
 // bios: client STREAMER INFO sheet (Google Drive, snapshot 12/9 in data/). Bio text verbatim; '???' and blank fields left off.
