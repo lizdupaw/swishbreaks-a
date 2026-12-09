@@ -340,8 +340,8 @@ html:not(.crewphoto) .crew .band{display:none}
 .crewrow{display:flex;align-items:center;margin-bottom:20px}
 .crewrow img,.crewrow span{width:clamp(28px,2.05vw,46px);height:clamp(28px,2.05vw,46px);border-radius:50%;border:2px solid var(--char);object-fit:cover;margin-left:-8px;background:#2a2a2e}
 .crewrow>:first-child{margin-left:0}
-.crewrow span,.crewrow button.more{display:grid;place-items:center;font:600 11px var(--f-b);border-color:#ffffff55}
-.crewrow button.more{width:clamp(28px,2.05vw,46px);height:clamp(28px,2.05vw,46px);border-radius:50%;border:2px solid #ffffff55;margin-left:-8px;background:#2a2a2e;color:#fff;cursor:pointer;padding:0;transition:background .25s,color .25s,border-color .25s}
+.crewrow span,.crewrow button.more{display:grid;place-items:center;font:600 11px var(--f-b);border-color:var(--char)}
+.crewrow button.more{width:clamp(28px,2.05vw,46px);height:clamp(28px,2.05vw,46px);border-radius:50%;border:2px solid var(--char);margin-left:-8px;background:#2f2f34;/* 12/9: was a light grey ring, now matches the avatars */color:#fff;cursor:pointer;padding:0;transition:background .25s,color .25s,border-color .25s}
 .crewrow button.more:hover,.crewrow button.more[aria-expanded=true]{background:var(--cyan);color:var(--ink);border-color:var(--cyan)}
 .c{position:relative}
 .clist{position:absolute;left:0;right:0;top:0;aspect-ratio:9/16;z-index:5;overflow:auto;scrollbar-width:thin;background:#0E0E10f5;border:1px solid #ffffff22;border-radius:14px;padding:14px 16px;box-shadow:0 24px 50px #000b;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .25s}
