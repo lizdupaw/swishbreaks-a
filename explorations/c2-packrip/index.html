@@ -59,7 +59,7 @@ nav.top.solid{background:#0A0A0Cee;backdrop-filter:blur(12px);-webkit-backdrop-f
 .slides{position:absolute;inset:0}
 .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
 .slide.on{opacity:1}
-.slide .ph{position:absolute;inset:-4%;background:center 30%/cover;transform:scale(1.06);transition:transform 8s linear}
+.slide .ph{position:absolute;inset:0 0 -3%;background:center 30%/cover;transform:scale(1.03);transform-origin:50% 100%;transition:transform 8s linear}
 .slide.on .ph{transform:scale(1)}
 .hero .par{position:absolute;inset:0;will-change:transform}
 .hero .sh{position:absolute;inset:0;background:linear-gradient(90deg,#0A0A0Cc8 0%,#0A0A0C55 45%,#0A0A0C10 75%)}
@@ -87,10 +87,13 @@ nav.top.solid{background:#0A0A0Cee;backdrop-filter:blur(12px);-webkit-backdrop-f
 .hero .dots{display:flex;gap:6px;margin-right:10px}.hero .dots i{width:8px;height:8px;border-radius:9px;background:#fff6;transition:.4s}.hero .dots i.on{width:26px;background:var(--cyan)}
 
 /* ---------- STATS ---------- */
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:clamp(40px,5vw,90px) var(--pad) 10px;background:var(--char)}
-.stat{text-align:center;padding:0 10px;border-left:1px solid #ffffff1f}.stat:first-child{border:0}
-.stat .n{font:600 clamp(42px,5.2vw,112px)/1 var(--f-b);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.stat .l{font:500 12px var(--f-b);letter-spacing:.18em;text-transform:uppercase;opacity:.75;margin-top:14px}
+.stats{--u:clamp(.75px,calc(100vw / 2240),1px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:calc(96*var(--u)) var(--pad) calc(40*var(--u));background:var(--char)}
+.stat{display:grid;justify-items:center;align-content:start;gap:calc(10*var(--u));text-align:center;padding-inline:calc(24*var(--u))}
+.stat+.stat{border-left:1px solid rgba(255,255,255,.12)}
+.stat .n{font:700 calc(104*var(--u))/1 var(--f-b);letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}
+.stat .l{font:600 calc(17*var(--u))/1.3 var(--f-b);letter-spacing:.12em;text-transform:uppercase;color:#C1C1C1}
+.stats .stat{opacity:0;translate:0 28px;transition:opacity .9s cubic-bezier(.16,1,.3,1),translate .9s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
+.stats.in .stat{opacity:1;translate:0 0}
 
 /* ---------- GLOBE (pinned) ---------- */
 .size{position:relative;height:240vh;background:var(--char)}
@@ -125,6 +128,17 @@ nav.top.solid{background:#0A0A0Cee;backdrop-filter:blur(12px);-webkit-backdrop-f
 .who .vid::after{content:"";position:absolute;inset:16px;border:3px solid var(--blue);border-radius:14px;mix-blend-mode:hard-light;pointer-events:none}
 .who .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;background:#0006;backdrop-filter:blur(4px);cursor:pointer;transition:transform .3s}
 .who .play:hover{transform:scale(1.08)}
+.who .vid .bm{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s;pointer-events:none}
+.who .vid .bm.on{opacity:1}
+.who .vid video{transition:opacity .5s}.who .vid.photo video{opacity:0}.who .vid.photo .play{opacity:0!important;pointer-events:none}
+.who .bmbar{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:46px 26px 26px;background:linear-gradient(transparent,#000c);display:grid;gap:10px}
+.who .bmcap{font:600 10px/1.3 var(--f-b);letter-spacing:.14em;text-transform:uppercase;color:#fff;min-height:2.6em;display:flex;align-items:flex-end}
+.who .bmtabs{display:flex;gap:6px}
+.who .bmtabs button{flex:1;aspect-ratio:1;max-width:40px;padding:0;border:2px solid #ffffff55;border-radius:8px;background:#222 center/cover;cursor:pointer;transition:border-color .25s,transform .25s;position:relative}
+.who .bmtabs button:hover{transform:translateY(-2px)}
+.who .bmtabs button[aria-pressed=true]{border-color:var(--cyan)}
+.who .bmtabs button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.who .bmtabs .rl svg{position:absolute;inset:0;margin:auto;width:12px;height:12px}
 .who .next{grid-column:1/-1;justify-self:center;color:var(--cyan);font-weight:500;font-size:18px;margin-top:20px;display:inline-flex;gap:10px;align-items:center}
 .who .next i{font-style:normal;display:inline-block;animation:bob 1.6s infinite ease-in-out}
 @keyframes bob{50%{transform:translateY(5px)}}
@@ -147,7 +161,7 @@ nav.top.solid{background:#0A0A0Cee;backdrop-filter:blur(12px);-webkit-backdrop-f
 .card.in{opacity:1;transform:none}
 .card.in:hover{transform:translateY(-8px);box-shadow:0 24px 50px #0009}
 .well{position:relative;aspect-ratio:346/380;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#0A1A33,#13294a)}
-.well img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.well img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .well.raw img{filter:saturate(.9) contrast(1.05)}
 .well.raw::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#0A1A3344,#0A1A33aa);mix-blend-mode:multiply}
 .well .s{position:absolute;width:82.6%;height:29%;fill:#fff;opacity:0;transition:opacity .35s,transform .5s var(--ease);pointer-events:none}
@@ -305,7 +319,7 @@ body.notes .tag{display:block}
  .ltab svg{width:40px}
  .hero .kick{display:none}.hero .ctl{bottom:3%;right:20px}.hero .cnt{bottom:14%}
  .hero h1 span{white-space:normal}
- .stats{grid-template-columns:1fr;gap:30px}.stat{border:0}
+
  .size{height:auto}.size .stage{position:relative;height:auto;grid-template-columns:1fr;padding:60px 20px}
  .who{grid-template-columns:1fr}
  .rail{grid-auto-columns:72%}
@@ -361,6 +375,9 @@ body.intro nav.top *,body.intro .hero *{animation-play-state:paused!important}
 #intro .hint{position:absolute;bottom:9%;left:0;right:0;text-align:center;font:400 18px/1 var(--f-n);letter-spacing:.4em;color:#ffffff66}
 #rp{position:fixed;right:18px;bottom:20px;z-index:60;height:34px;padding:0 16px;border-radius:99px;border:1.5px solid #ffffff55;background:#0A0A0Ccc;color:#fff;font:600 11px/1 var(--f-b);letter-spacing:.14em;cursor:pointer}
 @media (prefers-reduced-motion:reduce){#intro{display:none}}
+@media (max-width:900px){.stats{padding:40px var(--pad)}.stat{padding-inline:8px;gap:6px}.stat .n{font-size:clamp(30px,9vw,56px)}.stat .l{font-size:11px;letter-spacing:.08em}}
+@media (max-width:600px){.stats{padding:48px var(--pad) 16px;grid-template-columns:minmax(0,1fr)}.stat{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:18px 0;text-align:left}.stat+.stat{border-left:0;border-top:1px solid rgba(255,255,255,.12)}.stat .n{font-size:clamp(34px,11vw,46px)}.stat .l{font-size:12px;letter-spacing:.1em;text-align:right}}
+@media (prefers-reduced-motion:reduce){.stats .stat{opacity:1;translate:none;transition:none}}
 </style>
 </head>
 <body>
@@ -441,7 +458,7 @@ body.intro nav.top *,body.intro .hero *{animation-play-state:paused!important}
 <header class="hero" id="top">
   <div class="par" id="heroPar">
     <div class="slides" id="slides">
-      <div class="slide on"><div class="ph" style="background-image:url(assets/hero/slide1.jpg)"></div></div>
+      <div class="slide on"><div class="ph" style="background-image:url(assets/hero/slide1.jpg);background-position:50% 100%"></div></div>
       <div class="slide"><div class="ph" style="background-image:url(assets/hero/slide2.jpg)"></div></div>
       <div class="slide"><div class="ph" style="background-image:url(assets/hero/slide3.jpg)"></div></div>
     </div>
@@ -464,8 +481,8 @@ body.intro nav.top *,body.intro .hero *{animation-play-state:paused!important}
 <!-- 1b · STATS -->
 <section class="stats" id="stats" aria-label="Swish by the numbers">
   <div class="stat"><div class="n" data-v="2.9" data-s="M+">2.9M+</div><div class="l">Orders shipped</div></div>
-  <div class="stat"><div class="n" data-v="825" data-s="K+">825K+</div><div class="l">Followers</div></div>
-  <div class="stat"><div class="n" data-v="55" data-s="+">55+</div><div class="l">On-air personalities</div></div>
+  <div class="stat" style="--d:.1s"><div class="n" data-v="825" data-s="K+">825K+</div><div class="l">Followers</div></div>
+  <div class="stat" style="--d:.2s"><div class="n" data-v="55" data-s="+">55+</div><div class="l">On-air personalities</div></div>
 </section>
 
 <!-- 1c · GLOBE (pinned) -->
@@ -502,7 +519,10 @@ body.intro nav.top *,body.intro .hero *{animation-play-state:paused!important}
     <p class="rv d1">Two brothers, a stack of binders, and a debate over who had the better collection. That energy still runs through everything we do. Welcome to Swish.</p>
     <a class="btn rv d2" href="#">Read our story</a>
   </div>
-  <div class="vid rv" id="whoVid"><video src="assets/who-reel.mp4" poster="assets/who-reel.jpg" autoplay muted loop playsinline></video><button class="play" id="whoPlay" aria-label="Play with sound"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z" fill="#fff"/></svg></button></div>
+  <div class="vid rv" id="whoVid"><video src="assets/who-reel.mp4" poster="assets/who-reel.jpg" autoplay muted loop playsinline></video><button class="play" id="whoPlay" aria-label="Play with sound"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z" fill="#fff"/></svg></button>
+    <div class="bmbar"><div class="bmcap" id="bmcap" aria-live="polite">Swish reel</div><div class="bmtabs" id="bmtabs" role="group" aria-label="Reel or brand moments"></div></div>
+    <div class="tag" style="left:10px;top:10px;max-width:90%">Brand moments: photo picks are ours from the Swish Photography Dropbox (folders: NBA Store x Stephan A Smith x Topps, Fanatics HQ Private Event, Swish vs Big Bodega Photos, Release Day Photos - Finals). Client to confirm picks, captions and any partner sign-off.</div>
+  </div>
   <a class="next" href="#crew"><i>↓</i> Meet the people behind it</a>
 </section>
 
@@ -607,7 +627,7 @@ $('.hero').addEventListener('mouseenter',()=>clearInterval(st));$('.hero').addEv
 renderCta();restart();
 
 /* ---------- STATS count-up ---------- */
-const sIO=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;sIO.disconnect();if(reduce)return;
+const sIO=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;sIO.disconnect();$('#stats').classList.add('in');if(reduce)return;
  $$('#stats .n').forEach(n=>{const v=n.dataset.v,s=n.dataset.s,tv=parseFloat(v),dec=v.includes('.')?1:0,t0=performance.now();
   const step=t=>{const k=clamp((t-t0)/1600),e=1-Math.pow(1-k,3);n.textContent=(tv*e).toFixed(dec)+s;if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);});},{threshold:.4});
 sIO.observe($('#stats'));
@@ -647,6 +667,16 @@ function drawGlobe(p){ // p 0..1
 }
 
 /* ---------- WHO: play with sound ---------- */
+/* ---------- WHO: reel / brand-moment toggle ---------- */
+{const BM=[['reel','Swish reel','assets/who-reel.jpg'],['nba-store','NBA Store × Stephen A. Smith × Topps','assets/brand/nba-store.jpg'],['fanatics-hq','Fanatics HQ private event','assets/brand/fanatics-hq.jpg'],['big-bodega','Swish vs Big Bodega','assets/brand/big-bodega.jpg'],['release-day','Release Day','assets/brand/release-day.jpg']];
+ const box=$('#whoVid'),tabs=$('#bmtabs'),cap=$('#bmcap'),v=$('#whoVid video');
+ BM.slice(1).forEach(([k,,src])=>{const im=document.createElement('img');im.className='bm';im.src=src;im.alt='';im.loading='lazy';im.dataset.k=k;box.insertBefore(im,box.querySelector('.play'));});
+ BM.forEach(([k,label,th],i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',i?'false':'true');b.setAttribute('aria-label',label);b.style.backgroundImage=`url(${th})`;
+  if(!i){b.className='rl';b.innerHTML='<svg viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z" fill="#fff"/></svg>';}
+  b.onclick=()=>{tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));cap.textContent=label;
+   box.querySelectorAll('.bm').forEach(im=>im.classList.toggle('on',im.dataset.k===k));box.classList.toggle('photo',!!i);
+   if(i){v.pause();}else{v.play().catch(()=>{});}};
+  tabs.appendChild(b);});}
 $('#whoPlay').onclick=()=>{const v=$('#whoVid video');v.muted=!v.muted;v.currentTime=0;v.play();$('#whoPlay').style.opacity=v.muted?1:0;};
 
 /* ---------- CREW (client STREAMER INFO sheet 12/02) ---------- */
