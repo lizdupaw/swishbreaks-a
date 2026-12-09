@@ -30,8 +30,8 @@ CSS = r"""
 .ltile b::before{content:"";display:inline-block;width:5px;height:5px;margin:0 4px 1px 0;border-radius:50%;background:#fff;animation:lblink 1.2s infinite}
 @keyframes lblink{50%{opacity:.25}}
 .ltile i{position:absolute;left:7px;right:6px;bottom:6px;z-index:2;font:600 8px/1.1 var(--f-b);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#fff}
-.lstem{position:absolute;width:1.5px;margin-left:-.75px;background:linear-gradient(var(--blue),#C6FF4F);opacity:0;transform-origin:50% 100%;transform:scaleY(0);transition:opacity .3s,transform .4s}
-.lstem.on{opacity:.9;transform:none}
+.lstem{position:absolute;width:1.5px;margin-left:-.75px;background:linear-gradient(var(--blue),#C6FF4F);opacity:0;transform-origin:50% 100%;transform:rotate(var(--a,0rad)) scaleY(0);transition:opacity .3s,transform .4s}
+.lstem.on{opacity:.9;transform:rotate(var(--a,0rad))}
 .lcount{margin-top:28px;display:flex;align-items:center;gap:14px;font:600 13px var(--f-b);letter-spacing:.16em;text-transform:uppercase;color:#cfd6dd}
 .lcount b{font:900 clamp(28px,2.6vw,52px)/1 var(--f-d);color:var(--lime);letter-spacing:.02em;min-width:2.2ch}
 .lcount em{font-style:normal;color:#ffffff66;font-size:11px}
@@ -82,8 +82,9 @@ JS = r"""
   items.forEach(o=>{const [x,y,z]=proj(rot(o.la,o.lo));const vis=z>.12,on=vis&&p>=o.at,X=c+x*sc,Y=c+y*sc;
    o.d.style.left=X+'px';o.d.style.top=Y+'px';o.d.classList.toggle('on',on);o.d.style.visibility=vis?'':'hidden';
    if(o.t){const th=tw*16/9,tx=X+o.dx*tw,ty=Y+o.dy*tw-th;o.t.style.left=tx+'px';o.t.style.top=ty+'px';o.t.style.visibility=vis?'':'hidden';
-    // stem from the dot to the tile's bottom edge
-    const sx=X,sy=Math.min(Y,ty+th),len=Math.max(0,Y-(ty+th));o.st.style.left=sx+'px';o.st.style.top=(Y-len)+'px';o.st.style.height=len+'px';o.st.classList.toggle('on',on&&len>4);o.st.style.visibility=vis?'':'hidden';
+    // 12/9: connector runs from the dot straight to its own tile's bottom-centre (no lines that miss a video)
+    const vx=tx-X,vy=(ty+th-6)-Y,len=Math.hypot(vx,vy);o.st.style.left=X+'px';o.st.style.top=(Y-len)+'px';o.st.style.height=len+'px';
+    o.st.style.setProperty('--a',Math.atan2(vx,-vy)+'rad');o.st.classList.toggle('on',on&&len>4);o.st.style.visibility=vis?'':'hidden';
     const v=o.t.querySelector('video');
     if(on&&!o.t.classList.contains('on')){o.t.classList.add('on');if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{});}
     else if(!on&&o.t.classList.contains('on')){o.t.classList.remove('on');v.pause();}}
