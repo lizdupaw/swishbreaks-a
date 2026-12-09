@@ -473,6 +473,14 @@ body.intro.heroin nav.top *,body.intro.heroin .hero *{animation-play-state:runni
 html.hcard .hit .m{background:#111114;aspect-ratio:5/7}html.hcard .sheet .hrail{grid-auto-columns:min(calc((100% - 4*clamp(12px,1.5vw,34px))/5),calc((100vh - 620px - max(0px,(100vh - 900px)*.6))*.714))}html.hcard .sheet .hrail .hit .m{max-height:calc(100vh - 620px - max(0px,(100vh - 900px)*.6))}
 /* 12/9: captions one line so every tile lines up and the slider stays on screen */.sheet .hrail{align-items:start}.sheet .hit h4,.sheet .hit p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html.hcard .hit .m img{object-fit:cover}html.hcard .hit[data-k=leclerc] .m img,html.hcard .hit[data-k=sga] .m img{object-fit:contain}
 
+
+/* 12/9 v2: some glows are phrase eggs (hobby slang) with a screen shake */
+.slam{position:fixed;left:50%;top:50%;z-index:161;pointer-events:none;font:900 clamp(64px,13vw,220px)/.9 var(--f-d);letter-spacing:-.01em;white-space:nowrap;background:linear-gradient(100deg,#02F0F8,#0182FD 45%,#B5FF00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 30px #02F0F888) drop-shadow(0 10px 30px #000a);animation:slam 1.6s cubic-bezier(.2,.9,.25,1) forwards}
+@keyframes slam{0%{transform:translate(-50%,-50%) scale(3) rotate(-8deg);opacity:0}14%{transform:translate(-50%,-50%) scale(.92) rotate(-4deg);opacity:1}22%{transform:translate(-50%,-50%) scale(1.04) rotate(-4deg)}70%{transform:translate(-50%,-50%) scale(1) rotate(-4deg);opacity:1}100%{transform:translate(-50%,-60%) scale(1.05) rotate(-4deg);opacity:0}}
+.flash{position:fixed;inset:0;z-index:159;pointer-events:none;background:radial-gradient(circle at var(--x) var(--y),#02F0F855,transparent 60%);animation:flash .7s ease-out forwards}
+@keyframes flash{from{opacity:1}to{opacity:0}}
+body.quake #page,body.quake nav.top{animation:quake .55s cubic-bezier(.36,.07,.19,.97)}
+@keyframes quake{10%,90%{transform:translate(-2px,1px)}20%,80%{transform:translate(5px,-3px)}30%,50%,70%{transform:translate(-9px,4px) rotate(-.4deg)}40%,60%{transform:translate(9px,-4px) rotate(.4deg)}}
 /* 12/9 EASTER EGGS (concept): small blue glows appear at random while scrolling; click one to reveal a hidden pull. ?eggs=off disables. Cards and names come from the Biggest Hits list; no prize or reward is implied */
 #eggs{position:fixed;inset:0;z-index:150;pointer-events:none}
 .egg{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;padding:0;background:none;cursor:pointer;pointer-events:auto;opacity:0;transform:scale(.3);transition:opacity .5s,transform .5s cubic-bezier(.2,.9,.25,1.4)}
@@ -484,7 +492,7 @@ html.hcard .hit .m{background:#111114;aspect-ratio:5/7}html.hcard .sheet .hrail{
 .spark{position:fixed;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:151;animation:spk .8s cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes spk{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
 #eggpop{position:fixed;inset:0;z-index:160;display:grid;place-items:center;background:#0A0A0Ceb;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
-#eggpop.on{opacity:1;visibility:visible;transition:opacity .35s}
+#eggpop.on{opacity:1;visibility:visible;transition:opacity .35s}#eggpop .ex{position:absolute;top:22px;right:22px;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff33;background:#ffffff0d;color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}#eggpop .ex:hover,#eggpop .ex:focus-visible{background:#02F0F822;border-color:var(--cyan);transform:rotate(90deg);outline:none}#eggpop>div{display:flex;flex-direction:column;align-items:center;max-width:92vw}
 #eggpop .ec{position:relative;width:min(260px,58vw);aspect-ratio:5/7;border-radius:14px;overflow:hidden;background:#111114;box-shadow:0 0 0 2px #02F0F8,0 0 60px #02F0F866,0 30px 60px #000c;transform:translate(var(--fx,0),var(--fy,0)) scale(.1) rotate(-14deg);transition:transform .8s cubic-bezier(.2,.9,.25,1.15)}
 #eggpop.on .ec{transform:none}
 #eggpop .ec img{width:100%;height:100%;object-fit:cover}
@@ -1068,7 +1076,7 @@ onScroll();
 </script>
 <script>/* 12/9: Big Hits card now matches its rip video (assets/rips/ae.mp4 = AE Logoman rip). Card photo: Dropbox /Swish Breaks/Photography/Foil 1of1 Photos/Anthony Edwards Logoman.jpg. Set name per Swish's own graphic "Eminence Logoman Patch Auto 1/1"; year not stated in sources, TBC. ?pull=lotg restores the Figma card (Love of the Game), which has no rip video */
 if(/[?&]pull=lotg/.test(location.search)){document.querySelectorAll('.pullimg').forEach(i=>{i.src='assets/imgPullOfTheWeekCard.webp';});const d=document.getElementById('pullset');if(d)d.textContent='2024-25 Panini Eminence Love of the Game Signatures Platinum';const im=document.querySelector('#pc .pullimg');if(im)im.alt='2024-25 Panini Eminence Love of the Game Signatures Platinum, Anthony Edwards, 1/1';}</script>
-<div id="eggs" aria-live="polite"></div><div id="eggpop" role="dialog" aria-label="Hidden pull"><div><div class="ec"><img alt=""></div><div class="et"><small></small><b></b><span></span><em>CLICK ANYWHERE TO KEEP SCROLLING</em></div></div></div>
+<div id="eggs" aria-live="polite"></div><div id="eggpop" role="dialog" aria-modal="true" aria-label="Hidden pull"><button class="ex" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div><div class="ec"><img alt=""></div><div class="et"><small></small><b></b><span></span><em>CLOSE TO KEEP SCROLLING</em></div></div></div>
 <script>
 // EASTER EGGS (concept, 12/9): blue glows spawn at random spots as you scroll; click one to reveal a hidden pull from the Biggest Hits list. ?eggs=off disables
 (function(){if(/[?&]eggs=off/.test(location.search)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -1076,19 +1084,36 @@ if(/[?&]pull=lotg/.test(location.search)){document.querySelectorAll('.pullimg').
  let last=scrollY,acc=0,found=0,seen=[],next=900+Math.random()*900;
  function spawn(){if(B.classList.contains('intro')||P.classList.contains('on')||E.children.length>=2||!H.length)return;
   const b=document.createElement('button');b.className='egg';b.setAttribute('aria-label','Hidden glow. Click to reveal a hidden pull');b.innerHTML='<i></i>';
-  const side=Math.random()<.5;b.style.left=(side?6+Math.random()*22:72+Math.random()*22)+'vw';b.style.top=(18+Math.random()*68)+'vh';
+  const spot=findSpot();if(!spot)return;b.style.left=spot[0]+'px';b.style.top=spot[1]+'px';b.dataset.phr=Math.random()<.4?'1':'';
   E.appendChild(b);requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('in')));
   const t=setTimeout(()=>{b.classList.add('gone');setTimeout(()=>b.remove(),650);},6500+Math.random()*2500);
   b.addEventListener('click',e=>{e.stopPropagation();clearTimeout(t);pop(b);});}
+ // keep glows off content: a spot must sit at least 26px clear of any visible text, image, video, button, card or graphic
+ const CONTENT='h1,h2,h3,h4,h5,p,span,dd,dt,a,button,img,video,canvas,svg,dl,li,label,input,.hit,.slot,.fc,.pc,.tag,.chip,[class*=card],[class*=pill]';
+ function rects(){const out=[];document.querySelectorAll('#page,nav.top').forEach(root=>root.querySelectorAll(CONTENT).forEach(e=>{if(e.matches('svg.border'))return;const r=e.getBoundingClientRect();if(r.width<2||r.height<2||r.bottom<0||r.top>innerHeight||r.right<0||r.left>innerWidth)return;const cs=getComputedStyle(e);if(cs.visibility==='hidden'||cs.display==='none')return;if(r.width*r.height>innerWidth*innerHeight*.7&&!e.matches('img,video,canvas'))return;out.push(r);}));return out;}
+ function clear(x,y,R){const m=26;return !R.some(r=>x>r.left-m&&x<r.right+m&&y>r.top-m&&y<r.bottom+m);}
+ function findSpot(){const R=rects(),top=100,bot=innerHeight-70;for(let i=0;i<40;i++){const x=30+Math.random()*(innerWidth-60),y=top+Math.random()*(bot-top);if(clear(x,y,R)&&![...E.children].some(o=>Math.hypot(parseFloat(o.style.left)-x,parseFloat(o.style.top)-y)<160))return [x,y];}return null;}
+ let chk=0;addEventListener('scroll',()=>{if(chk||!E.children.length)return;chk=requestAnimationFrame(()=>{chk=0;const R=rects();[...E.children].forEach(o=>{if(!o.classList.contains('gone')&&!clear(parseFloat(o.style.left),parseFloat(o.style.top),R)){o.classList.add('gone');setTimeout(()=>o.remove(),650);}});});},{passive:true});
+ // phrase eggs: common breaking slang. Copy is a placeholder for Swish to confirm
+ const PHR=['NUKE!','BANGER!','HEATER!','CASE HIT!','GRAIL!','SLAB IT!','MOJO!','ONE OF ONE!','HUGE PULL!','LET\'S GO!'];let pi=Math.floor(Math.random()*PHR.length);
+ function slam(x,y){const t=document.createElement('div');t.className='slam';t.textContent=PHR[pi++%PHR.length];t.setAttribute('aria-live','polite');document.body.appendChild(t);
+  const f=document.createElement('div');f.className='flash';f.style.setProperty('--x',x+'px');f.style.setProperty('--y',y+'px');document.body.appendChild(f);
+  B.classList.remove('quake');B.offsetWidth;B.classList.add('quake');setTimeout(()=>B.classList.remove('quake'),600);
+  for(let k=0;k<2;k++)setTimeout(()=>burst(innerWidth/2+(Math.random()-.5)*innerWidth*.5,innerHeight/2+(Math.random()-.5)*200),120+k*120);
+  setTimeout(()=>{t.remove();f.remove();},1700);}
  function burst(x,y){for(let i=0;i<18;i++){const d=document.createElement('i');d.className='spark';const a=Math.random()*Math.PI*2,r=40+Math.random()*70;
   d.style.cssText=`left:${x-3}px;top:${y-3}px;background:${i%3?'#02F0F8':'#B5FF00'};--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px`;document.body.appendChild(d);setTimeout(()=>d.remove(),850);}}
- function pop(b){const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;burst(x,y);b.remove();
+ function pop(b){const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;burst(x,y);b.remove();if(b.dataset.phr){slam(x,y);return;}
   let pool=H.filter(h=>!seen.includes(h[0]));if(!pool.length){seen=[];pool=H;}const [k,n,c]=pool[Math.floor(Math.random()*pool.length)];seen.push(k);found++;
   const hc=document.documentElement.classList.contains('hcard');P.querySelector('img').src=`assets/hits/${hc?'card-':''}${k}.jpg`;P.querySelector('img').alt=`${n}, ${c}`;
   P.querySelector('small').textContent=found===1?'YOU FOUND A HIDDEN PULL':`HIDDEN PULL #${found}`;P.querySelector('b').textContent=n;P.querySelector('span').textContent=c;
   const ec=P.querySelector('.ec');ec.style.setProperty('--fx',(x-innerWidth/2)+'px');ec.style.setProperty('--fy',(y-innerHeight/2)+'px');
-  P.classList.remove('on');P.offsetWidth;setTimeout(()=>P.classList.add('on'),120);}
- P.addEventListener('click',()=>P.classList.remove('on'));addEventListener('keydown',e=>{if(e.key==='Escape')P.classList.remove('on');});
+  P.classList.remove('on');P.offsetWidth;setTimeout(()=>{P.classList.add('on');P.querySelector('.ex').focus({preventScroll:true});},120);}
+ // 12/9 v3: X button closes; page scroll is locked while the reveal is open
+ function close(){P.classList.remove('on');}
+ P.querySelector('.ex').addEventListener('click',e=>{e.stopPropagation();close();});P.addEventListener('click',e=>{if(e.target===P)close();});
+ addEventListener('keydown',e=>{if(!P.classList.contains('on'))return;if(e.key==='Escape')close();else if([' ','ArrowDown','ArrowUp','PageDown','PageUp','Home','End'].includes(e.key))e.preventDefault();});
+ const lock=e=>{if(P.classList.contains('on'))e.preventDefault();};addEventListener('wheel',lock,{passive:false});addEventListener('touchmove',lock,{passive:false});
  addEventListener('scroll',()=>{const d=Math.abs(scrollY-last);last=scrollY;acc+=d;if(acc>next){acc=0;next=1100+Math.random()*1400;if(Math.random()<.7)spawn();}},{passive:true});})();
 </script>
 </body>
