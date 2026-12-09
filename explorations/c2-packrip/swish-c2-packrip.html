@@ -415,7 +415,7 @@ html.isolid #intro{--ibg:radial-gradient(60% 55% at 50% 50%,#0a2a55 0%,#0A0A0C 7
 /* 12/9: hero copy starts coming in while the pack is still ripping (from the pull), backdrop eases back so it reads */
 #intro.pulled::before{opacity:.3}#intro.pulled{-webkit-backdrop-filter:none;backdrop-filter:none}
 body.intro.heroin nav.top *,body.intro.heroin .hero *{animation-play-state:running!important}
-#intro.out{animation:introOut .7s forwards cubic-bezier(.7,0,.3,1)}
+#intro.out{visibility:hidden}
 @keyframes introOut{to{opacity:0;visibility:hidden}}
 #intro .stage{position:relative;width:clamp(220px,22vw,330px);aspect-ratio:330/480;animation:packIn .7s both cubic-bezier(.2,.9,.25,1.2)}
 @keyframes packIn{from{transform:translateY(60px) scale(.85) rotate(-6deg);opacity:0}}
@@ -448,7 +448,9 @@ body.intro.heroin nav.top *,body.intro.heroin .hero *{animation-play-state:runni
 .pull svg{width:62%;height:auto}
 #intro.pulled .pull{transform:translateY(-62%)}
 #intro.pulled .pull>div::after{animation:sheen .9s .5s}
-#intro.land .pull{transition:transform .8s cubic-bezier(.7,0,.2,1),opacity .6s .3s;transform:var(--land);opacity:0}
+/* 12/9 v2: card stays solid and lands on the logo; overlay clears around it instead of fading the card */
+#intro.land .pull{transition:transform .75s cubic-bezier(.5,0,.15,1);transform:var(--land);opacity:1}
+#intro.land{pointer-events:none;-webkit-backdrop-filter:none;backdrop-filter:none;transition:backdrop-filter .45s,-webkit-backdrop-filter .45s}#intro.land::before{opacity:0;transition:opacity .45s}#intro.land .skip,#intro.land .hint{opacity:0;transition:opacity .2s}
 #intro .skip{position:absolute;right:28px;bottom:24px;font:600 11px/1 var(--f-b);letter-spacing:.2em;color:#ffffff88;background:none;border:0;cursor:pointer}
 #intro .hint{position:absolute;bottom:9%;left:0;right:0;text-align:center;font:400 18px/1 var(--f-n);letter-spacing:.4em;color:#ffffff66}
 #rp{position:fixed;right:18px;bottom:20px;z-index:60;height:34px;padding:0 16px;border-radius:99px;border:1.5px solid #ffffff55;background:#0A0A0Ccc;color:#fff;font:600 11px/1 var(--f-b);letter-spacing:.14em;cursor:pointer}
@@ -1007,7 +1009,7 @@ onScroll();
   const off=I.classList.contains('pulled')?pc.height*0.62:0;const dx=(nl.left+nl.width/2)-(pc.left+pc.width/2),dy=(nl.top+nl.height/2)-(pc.top+pc.height/2);
   I.querySelector('.pull').style.setProperty('--land',`translate(${dx}px,${dy-off}px) scale(${nl.width/pc.width})`);
   I.classList.add('land','drop');heroIn();B.classList.remove('intro','heroin');dispatchEvent(new Event('introdone'));
-  setTimeout(()=>I.classList.add('out'),350);}
+  setTimeout(()=>I.classList.add('out'),780);}
  function play(){done=false;tm.forEach(clearTimeout);tm=[];scrollTo(0,0);B.classList.remove('heroin');B.classList.add('intro');
   I.className='';I.style.display='';const st=I.querySelector('.stage');st.style.animation='none';st.offsetWidth;st.style.animation='';
   at(900,()=>I.classList.add('shake'));at(1150,()=>I.classList.add('tearing'));
