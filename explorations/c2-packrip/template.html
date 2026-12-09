@@ -483,10 +483,10 @@ body.quake #page,body.quake nav.top{animation:quake .55s cubic-bezier(.36,.07,.1
 @keyframes quake{10%,90%{transform:translate(-2px,1px)}20%,80%{transform:translate(5px,-3px)}30%,50%,70%{transform:translate(-9px,4px) rotate(-.4deg)}40%,60%{transform:translate(9px,-4px) rotate(.4deg)}}
 /* 12/9 EASTER EGGS (concept): small blue glows appear at random while scrolling; click one to reveal a hidden pull. ?eggs=off disables. Cards and names come from the Biggest Hits list; no prize or reward is implied */
 #eggs{position:fixed;inset:0;z-index:150;pointer-events:none}
-.egg{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;padding:0;background:none;cursor:pointer;pointer-events:auto;opacity:0;transform:scale(.3);transition:opacity .5s,transform .5s cubic-bezier(.2,.9,.25,1.4)}
+.egg{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;border:0;padding:0;background:none;cursor:pointer;pointer-events:auto;opacity:0;transform:scale(.3);transition:opacity .5s,transform .5s cubic-bezier(.2,.9,.25,1.4)}
 .egg.in{opacity:1;transform:scale(1)}.egg.gone{opacity:0;transform:scale(.2);transition:opacity .6s,transform .6s}
-.egg i{position:absolute;inset:14px;border-radius:50%;background:radial-gradient(circle,#fff 0 18%,#02F0F8 40%,#0182FD 70%,transparent 72%);box-shadow:0 0 14px 4px #02F0F8aa,0 0 34px 10px #0182FD55;animation:eggp 1.6s ease-in-out infinite}
-.egg:hover i,.egg:focus-visible i{box-shadow:0 0 18px 7px #02F0F8cc,0 0 46px 16px #0182FD77}
+.egg i{position:absolute;inset:13px;border-radius:50%;background:radial-gradient(circle,#fff 0 18%,#02F0F8 40%,#0182FD 70%,transparent 72%);box-shadow:0 0 8px 2px #02F0F8aa,0 0 20px 6px #0182FD55;animation:eggp 1.6s ease-in-out infinite}
+.egg:hover i,.egg:focus-visible i{box-shadow:0 0 12px 4px #02F0F8cc,0 0 28px 10px #0182FD77}
 .egg:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:50%}
 @keyframes eggp{0%,100%{transform:scale(.85);opacity:.85}50%{transform:scale(1.12);opacity:1}}
 .spark{position:fixed;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:151;animation:spk .8s cubic-bezier(.2,.7,.3,1) forwards}
@@ -968,8 +968,8 @@ if(/[?&]pull=lotg/.test(location.search)){document.querySelectorAll('.pullimg').
  // keep glows off content: a spot must sit at least 26px clear of any visible text, image, video, button, card or graphic
  const CONTENT='h1,h2,h3,h4,h5,p,span,dd,dt,a,button,img,video,canvas,svg,dl,li,label,input,.hit,.slot,.fc,.pc,.tag,.chip,[class*=card],[class*=pill]';
  function rects(){const out=[];document.querySelectorAll('#page,nav.top').forEach(root=>root.querySelectorAll(CONTENT).forEach(e=>{if(e.matches('svg.border'))return;const r=e.getBoundingClientRect();if(r.width<2||r.height<2||r.bottom<0||r.top>innerHeight||r.right<0||r.left>innerWidth)return;const cs=getComputedStyle(e);if(cs.visibility==='hidden'||cs.display==='none')return;if(r.width*r.height>innerWidth*innerHeight*.7&&!e.matches('img,video,canvas'))return;out.push(r);}));return out;}
- function clear(x,y,R){const m=26;return !R.some(r=>x>r.left-m&&x<r.right+m&&y>r.top-m&&y<r.bottom+m);}
- function findSpot(){const R=rects(),top=100,bot=innerHeight-70;for(let i=0;i<40;i++){const x=30+Math.random()*(innerWidth-60),y=top+Math.random()*(bot-top);if(clear(x,y,R)&&![...E.children].some(o=>Math.hypot(parseFloat(o.style.left)-x,parseFloat(o.style.top)-y)<160))return [x,y];}return null;}
+ function clear(x,y,R){const m=18;return !R.some(r=>x>r.left-m&&x<r.right+m&&y>r.top-m&&y<r.bottom+m);}
+ function findSpot(){const R=rects(),top=100,bot=innerHeight-70;for(let i=0;i<40;i++){const band=Math.max(22,Math.min(innerWidth*.09,150)),off=18+Math.random()*band,x=Math.random()<.5?off:innerWidth-off,y=top+Math.random()*(bot-top);/* 12/9 v4: outer edges only */if(clear(x,y,R)&&![...E.children].some(o=>Math.hypot(parseFloat(o.style.left)-x,parseFloat(o.style.top)-y)<160))return [x,y];}return null;}
  let chk=0;addEventListener('scroll',()=>{if(chk||!E.children.length)return;chk=requestAnimationFrame(()=>{chk=0;const R=rects();[...E.children].forEach(o=>{if(!o.classList.contains('gone')&&!clear(parseFloat(o.style.left),parseFloat(o.style.top),R)){o.classList.add('gone');setTimeout(()=>o.remove(),650);}});});},{passive:true});
  // phrase eggs: common breaking slang. Copy is a placeholder for Swish to confirm
  const PHR=['NUKE!','BANGER!','HEATER!','CASE HIT!','GRAIL!','SLAB IT!','MOJO!','ONE OF ONE!','HUGE PULL!','LET\'S GO!'];let pi=Math.floor(Math.random()*PHR.length);
