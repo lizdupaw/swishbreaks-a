@@ -71,11 +71,21 @@ JS = r"""
  ['Madrid',40.42,-3.7,'assets/who-reel.mp4',.6,-1.0],
  ['Minneapolis',44.98,-93.27,''],['Las Vegas',36.17,-115.14,''],['Charlotte',35.23,-80.84,''],
  ['Caracas',10.48,-66.9,''],['San Juan',18.47,-66.1,''],['Santiago',-33.45,-70.67,''],['Dublin',53.35,-6.26,''],['Lisbon',38.72,-9.14,'']];
- const host=$('#live'),N=LIVE.length,items=LIVE.map(([n,la,lo,clip,dx,dy],i)=>{
+ // 12/9: extra lit dots only (no video) across populated land, so the sphere reads busier — ILLUSTRATIVE
+ const DOTS=[[47.6,-117.4],[45.5,-122.7],[37.8,-122.4],[38.6,-121.5],[32.7,-117.2],[33.4,-111.9],[35.1,-106.6],[40.8,-111.9],[39.1,-94.6],
+  [41.3,-96.0],[44.9,-93.2],[43.0,-87.9],[42.3,-83.0],[39.8,-86.2],[39.1,-84.5],[38.3,-85.8],[35.1,-90.0],[29.9,-90.1],[30.3,-97.7],
+  [29.4,-98.5],[35.5,-97.5],[36.2,-95.9],[32.3,-90.2],[33.5,-86.8],[30.3,-81.7],[28.5,-81.4],[27.9,-82.5],[32.1,-81.1],[35.8,-78.6],
+  [37.5,-77.4],[38.9,-77.0],[39.3,-76.6],[40.4,-80.0],[41.5,-81.7],[43.0,-78.9],[42.7,-73.8],[41.8,-71.4],[44.0,-79.5],[45.4,-75.7],
+  [46.8,-71.2],[51.0,-114.1],[53.5,-113.5],[49.9,-97.1],[44.6,-63.6],[20.7,-103.3],[25.7,-100.3],[21.2,-86.8],[14.6,-90.5],[9.0,-79.5],
+  [18.0,-76.8],[18.5,-69.9],[10.4,-75.5],[6.2,-75.6],[-0.2,-78.5],[-2.2,-79.9],[-12.0,-77.0],[-16.5,-68.1],[-22.9,-43.2],[-19.9,-43.9],
+  [-15.8,-47.9],[-25.4,-49.3],[-30.0,-51.2],[-34.9,-56.2],[-31.4,-64.2],[-8.1,-34.9],[-3.7,-38.5],[53.5,-2.2],[52.5,-1.9],[55.9,-3.2],
+  [48.9,2.4],[50.8,4.4],[52.4,4.9],[43.3,-2.9],[41.4,2.2],[37.4,-6.0],[45.8,-1.6],[64.1,-21.9],[14.7,-17.4],[6.5,3.4],[5.6,-0.2],[33.6,-7.6]];
+ DOTS.forEach(([la,lo],j)=>LIVE.push(['',la,lo,'',0,0,.08+((j*37)%DOTS.length)/DOTS.length*.84]));
+ const N0=LIVE.length-DOTS.length,host=$('#live'),N=N0,items=LIVE.map(([n,la,lo,clip,dx,dy,at],i)=>{
   const d=document.createElement('span');d.className='ldot';host.appendChild(d);let t=null,st=null;
   if(clip){st=document.createElement('span');st.className='lstem';host.appendChild(st);
    t=document.createElement('div');t.className='ltile';t.innerHTML=`<video muted loop playsinline preload="none" data-src="${clip}"></video><b>LIVE</b><i>${esc(n)}</i>`;host.appendChild(t);}
-  return {la,lo,dx:dx||0,dy:dy||-1.2,d,t,st,at:.06+i*(.78/N)};});
+  return {la,lo,dx:dx||0,dy:dy||-1.2,d,t,st,at:at??(.06+i*(.78/N))};});
  const base=drawGlobe;
  drawGlobe=function(p){base(p);
   const W=gEl.clientWidth,sc=W/600*1.24,c=W/2,tw=Math.max(46,Math.min(92,W*.105));host.style.setProperty('--tw',tw+'px');let live=0;

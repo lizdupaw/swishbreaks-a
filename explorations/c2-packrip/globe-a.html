@@ -163,14 +163,14 @@ html.hlift .slide .ph.lift{inset:0;--z:1.16}
 @keyframes bob{50%{transform:translateY(5px)}}
 
 /* ---------- CREW ---------- */
-.crew{position:relative;padding:clamp(60px,6vw,110px) 0 clamp(60px,6vw,110px);overflow:hidden;background:var(--ink)}
+.crew{position:relative;padding:clamp(60px,6vw,110px) 0 clamp(60px,6vw,110px);overflow:hidden;background:var(--char)}/* 12/9: was --ink */
 /* 12/9: photo + gradient killed; ?crew=photo brings them back */
 html:not(.crewphoto) .crew .band{display:none}
 .crew .band{position:absolute;inset:0;background:url(assets/imgCrewPhoto.webp) center 20%/cover;will-change:transform}
 .crew .band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0A0A0Ccc 0%,#0A0A0C55 60%,#0A0A0C88 100%),linear-gradient(180deg,#0A0A0C66 0%,#0A0A0C88 45%,#0182FDcc 85%,#0182FD 100%)}
 .crew .in-wrap{position:relative;padding:0 var(--pad)}
 .crew h2{font-size:clamp(46px,6.2vw,134px);letter-spacing:.005em}
-.crew .lead{max-width:760px;font-size:clamp(15px,1.15vw,20px);margin:16px 0 clamp(36px,4.5vw,84px)}
+.crew .lead{max-width:none;font-size:clamp(15px,1.15vw,20px);margin:16px 0 clamp(36px,4.5vw,84px)}
 .crew .bar{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:28px}
 .tabs{display:flex;flex-wrap:wrap;gap:10px}
 .tab{height:46px;padding:0 20px;border-radius:999px;border:1.5px solid #ffffffaa;background:#0A0A0C66;color:#fff;font:600 12px var(--f-b);letter-spacing:.12em;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
@@ -405,8 +405,12 @@ body.intro{overflow:hidden}
 body.intro #rp{visibility:hidden}
 body.intro nav.top *,body.intro .hero *{animation-play-state:paused!important}
 /* boss note 12/9: pack rip sits over the hero, crew photo faded back behind it. ?intro=solid = previous solid backdrop */
-#intro{position:fixed;inset:0;z-index:200;background:radial-gradient(60% 55% at 50% 50%,#0a2a55b3 0%,#0A0A0Cc7 75%);-webkit-backdrop-filter:blur(3px) saturate(.85);backdrop-filter:blur(3px) saturate(.85);display:grid;place-items:center;overflow:hidden;cursor:pointer}
-html.isolid #intro{background:radial-gradient(60% 55% at 50% 50%,#0a2a55 0%,#0A0A0C 70%);-webkit-backdrop-filter:none;backdrop-filter:none}
+#intro{position:fixed;inset:0;z-index:200;--ibg:radial-gradient(60% 55% at 50% 50%,#0a2a55b3 0%,#0A0A0Cc7 75%);-webkit-backdrop-filter:blur(3px) saturate(.85);backdrop-filter:blur(3px) saturate(.85);transition:backdrop-filter .9s,-webkit-backdrop-filter .9s;display:grid;place-items:center;overflow:hidden;cursor:pointer}
+html.isolid #intro{--ibg:radial-gradient(60% 55% at 50% 50%,#0a2a55 0%,#0A0A0C 70%);-webkit-backdrop-filter:none;backdrop-filter:none}
+#intro::before{content:"";position:absolute;inset:0;background:var(--ibg);transition:opacity .9s}
+/* 12/9: hero copy starts coming in while the pack is still ripping (from the pull), backdrop eases back so it reads */
+#intro.pulled::before{opacity:.3}#intro.pulled{-webkit-backdrop-filter:none;backdrop-filter:none}
+body.intro.heroin nav.top *,body.intro.heroin .hero *{animation-play-state:running!important}
 #intro.out{animation:introOut .7s forwards cubic-bezier(.7,0,.3,1)}
 @keyframes introOut{to{opacity:0;visibility:hidden}}
 #intro .stage{position:relative;width:clamp(220px,22vw,330px);aspect-ratio:330/480;animation:packIn .7s both cubic-bezier(.2,.9,.25,1.2)}
@@ -448,6 +452,14 @@ html.isolid #intro{background:radial-gradient(60% 55% at 50% 50%,#0a2a55 0%,#0A0
 @media (max-width:900px){.stats{padding:40px var(--pad)}.stat{padding-inline:8px;gap:6px}.stat .n{font-size:clamp(30px,9vw,56px)}.stat .l{font-size:11px;letter-spacing:.08em}}
 @media (max-width:600px){.stats{padding:48px var(--pad) 16px;grid-template-columns:minmax(0,1fr)}.stat{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:18px 0;text-align:left}.stat+.stat{border-left:0;border-top:1px solid rgba(255,255,255,.12)}.stat .n{font-size:clamp(34px,11vw,46px)}.stat .l{font-size:12px;letter-spacing:.1em;text-align:right}}
 @media (prefers-reduced-motion:reduce){.stats .stat{opacity:1;translate:none;transition:none}}
+@media(min-width:1000px){.crew .lead{white-space:nowrap}}
+/* 12/9: Meet the Crew fits one screen on desktop. Type, spacing and card width scale with viewport height */
+@media(min-width:901px){.crew{padding:calc(76px + 2.5vh) 0 3vh}.crew h2{font-size:clamp(40px,min(6.2vw,8vh),134px)}
+.crew .lead{margin:10px 0 clamp(18px,3vh,60px)}.crew .bar{margin-bottom:clamp(14px,2.2vh,28px)}
+.crew .rail{grid-auto-columns:min(calc((100% - 4*clamp(12px,1.5vw,34px))/5),calc((100svh - var(--crewfix,430px))*.62))}}
+@media(min-width:901px) and (max-height:760px){.crew{padding:84px 0 6px}.crew .lead{margin-bottom:14px}}
+@media(min-width:901px) and (max-width:1400px){.crew .tab{height:40px;padding:0 15px;font-size:11px}.crew .bar .btn{height:40px;padding:0 20px;font-size:11px}.crew .tabs{gap:8px}}
+
 </style>
 </head>
 <body>
@@ -904,18 +916,19 @@ onScroll();
  const B=document.body;let tm=[],done=false;
  const at=(ms,f)=>tm.push(setTimeout(f,ms));
  function restartHero(){document.querySelectorAll('nav.top *,.hero *').forEach(e=>{const a=getComputedStyle(e).animationName;if(a&&a!=='none'){e.style.animation='none';e.offsetWidth;e.style.animation='';}});}
+ function heroIn(){if(!B.classList.contains('heroin')){restartHero();B.classList.add('heroin');}}
  function finish(){if(done)return;done=true;tm.forEach(clearTimeout);
   const nl=document.querySelector('nav.top .ltab svg').getBoundingClientRect(),pc=I.querySelector('.pull').getBoundingClientRect();
   const off=I.classList.contains('pulled')?pc.height*0.62:0;const dx=(nl.left+nl.width/2)-(pc.left+pc.width/2),dy=(nl.top+nl.height/2)-(pc.top+pc.height/2);
   I.querySelector('.pull').style.setProperty('--land',`translate(${dx}px,${dy-off}px) scale(${nl.width/pc.width})`);
-  I.classList.add('land','drop');restartHero();B.classList.remove('intro');dispatchEvent(new Event('introdone'));
+  I.classList.add('land','drop');heroIn();B.classList.remove('intro','heroin');dispatchEvent(new Event('introdone'));
   setTimeout(()=>I.classList.add('out'),350);}
- function play(){done=false;tm.forEach(clearTimeout);tm=[];scrollTo(0,0);B.classList.add('intro');
+ function play(){done=false;tm.forEach(clearTimeout);tm=[];scrollTo(0,0);B.classList.remove('heroin');B.classList.add('intro');
   I.className='';I.style.display='';const st=I.querySelector('.stage');st.style.animation='none';st.offsetWidth;st.style.animation='';
   at(900,()=>I.classList.add('shake'));at(1150,()=>I.classList.add('tearing'));
-  at(1750,()=>I.classList.add('torn'));at(2050,()=>I.classList.add('pulled'));
+  at(1750,()=>I.classList.add('torn'));at(2050,()=>{I.classList.add('pulled');heroIn();});
   at(2350,()=>I.classList.add('drop'));at(3300,finish);}
- I.addEventListener('click',()=>{if(I.classList.contains('torn'))finish();else{tm.forEach(clearTimeout);tm=[];I.classList.add('tearing');at(450,()=>I.classList.add('torn'));at(700,()=>I.classList.add('pulled','drop'));at(1500,finish);}});
+ I.addEventListener('click',()=>{if(I.classList.contains('torn'))finish();else{tm.forEach(clearTimeout);tm=[];I.classList.add('tearing');at(450,()=>I.classList.add('torn'));at(700,()=>{I.classList.add('pulled','drop');heroIn();});at(1500,finish);}});
  I.querySelector('.skip').addEventListener('click',e=>{e.stopPropagation();finish();});
  addEventListener('keydown',e=>{if(B.classList.contains('intro')&&e.key==='Escape')finish();});
  document.getElementById('rp').onclick=play;play();})();
