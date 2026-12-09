@@ -446,14 +446,14 @@ body.intro.heroin nav.top *,body.intro.heroin .hero *{animation-play-state:runni
 #intro.torn .tear,#intro.torn .perf{opacity:0;transition:opacity .2s}
 .tear::after{content:"";position:absolute;right:-6px;top:-6px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 18px 6px var(--lime)}
 /* the card inside */
-.pull{position:absolute;left:9%;right:9%;top:16%;bottom:8%;border-radius:14px;background:conic-gradient(from 200deg,#02F0F8,#0182FD,#B5FF00,#02F0F8,#0182FD,#02F0F8);padding:7px;transition:transform .9s cubic-bezier(.2,.8,.2,1);z-index:-1}
-.pull>div{width:100%;height:100%;border-radius:9px;background:#0A0A0C;display:grid;place-items:center;overflow:hidden;position:relative}
+.pull{position:absolute;left:9%;right:9%;top:16%;bottom:8%;border-radius:14px;padding:7px;transition:transform .9s cubic-bezier(.2,.8,.2,1);z-index:-1}
+.pull::before{content:"";position:absolute;inset:0;border-radius:inherit;background:conic-gradient(from 200deg,#02F0F8,#0182FD,#B5FF00,#02F0F8,#0182FD,#02F0F8);z-index:-1}.pull>div{width:100%;height:100%;border-radius:9px;background:#0A0A0C;display:grid;place-items:center;overflow:hidden;position:relative}
 .pull>div::after{content:"";position:absolute;inset:-30%;background:linear-gradient(115deg,transparent 35%,#ffffff55 50%,transparent 65%);transform:translateX(-90%)}
 .pull svg{width:62%;height:auto}
 #intro.pulled .pull{transform:translateY(-62%)}
 #intro.pulled .pull>div::after{animation:sheen .9s .5s}
 /* 12/9 v2: card stays solid and lands on the logo; overlay clears around it instead of fading the card */
-#intro.land .pull{transition:transform .75s cubic-bezier(.5,0,.15,1);transform:var(--land);opacity:1}
+#intro.land .pull{transition:transform .75s cubic-bezier(.5,0,.15,1);transform:var(--land);opacity:1}#intro.land .pull::before{opacity:0;transition:opacity .4s .1s}#intro.land .pull>div{background-color:transparent;transition:background-color .4s .1s}#intro.land .pull>div::after{opacity:0}html.logowait nav.top .ltab svg{opacity:0}/* 12/9 v4: card frame melts away in flight; only its logo lands, sized and centred on the nav logo, then hands over pixel for pixel */
 #intro.land{pointer-events:none;-webkit-backdrop-filter:none;backdrop-filter:none;transition:backdrop-filter .45s,-webkit-backdrop-filter .45s}#intro.land::before{opacity:0;transition:opacity .45s}#intro.land .skip,#intro.land .hint{opacity:0;transition:opacity .2s}
 #intro .skip{position:absolute;right:28px;bottom:24px;font:600 11px/1 var(--f-b);letter-spacing:.2em;color:#ffffff88;background:none;border:0;cursor:pointer}
 #intro .hint{position:absolute;bottom:9%;left:0;right:0;text-align:center;font:400 18px/1 var(--f-n);letter-spacing:.4em;color:#ffffff66}
@@ -1026,11 +1026,12 @@ onScroll();
  function restartHero(){document.querySelectorAll('nav.top *,.hero *').forEach(e=>{const a=getComputedStyle(e).animationName;if(a&&a!=='none'){e.style.animation='none';e.offsetWidth;e.style.animation='';}});}
  function heroIn(){if(!B.classList.contains('heroin')){restartHero();B.classList.add('heroin');}}
  function finish(){if(done)return;done=true;tm.forEach(clearTimeout);
-  const nl=document.querySelector('nav.top .ltab svg').getBoundingClientRect(),pc=I.querySelector('.pull').getBoundingClientRect();
-  const off=I.classList.contains('pulled')?pc.height*0.62:0;const dx=(nl.left+nl.width/2)-(pc.left+pc.width/2),dy=(nl.top+nl.height/2)-(pc.top+pc.height/2);
-  I.querySelector('.pull').style.setProperty('--land',`translate(${dx}px,${dy-off}px) scale(${nl.width/pc.width})`);
+  const nl=document.querySelector('nav.top .ltab svg').getBoundingClientRect(),pc=I.querySelector('.pull').getBoundingClientRect(),ps=I.querySelector('.pull svg').getBoundingClientRect();
+  const off=I.classList.contains('pulled')?pc.height*0.62:0,k=nl.width/ps.width,cx=pc.left+pc.width/2,cy=pc.top+pc.height/2,sx=ps.left+ps.width/2,sy=ps.top+ps.height/2;
+  const dx=(nl.left+nl.width/2)-(cx+(sx-cx)*k),dy=(nl.top+nl.height/2)-(cy+(sy-cy)*k);document.documentElement.classList.add('logowait');
+  I.querySelector('.pull').style.setProperty('--land',`translate(${dx}px,${dy-off}px) scale(${k})`);
   I.classList.add('land','drop');heroIn();B.classList.remove('intro','heroin');dispatchEvent(new Event('introdone'));
-  setTimeout(()=>I.classList.add('out'),780);}
+  setTimeout(()=>{I.classList.add('out');document.documentElement.classList.remove('logowait');},780);}
  function play(){done=false;tm.forEach(clearTimeout);tm=[];scrollTo(0,0);B.classList.remove('heroin');B.classList.add('intro');
   I.className='';I.style.display='';const st=I.querySelector('.stage');st.style.animation='none';st.offsetWidth;st.style.animation='';
   at(900,()=>I.classList.add('shake'));at(1150,()=>I.classList.add('tearing'));
