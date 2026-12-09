@@ -32,8 +32,9 @@ button{font:inherit;color:inherit}
 .btn:hover,.btn.blue:hover,.hero .cta .btn:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(1,130,253,.35);border-color:transparent;color:#fff}
 .btn:focus-visible,.tab:focus-visible,.arw:focus-visible,.hit:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .eye{display:flex;align-items:center;gap:14px;font:900 13px var(--f-d);letter-spacing:.22em;margin:0 0 18px}
-.eye b{display:inline-flex;align-items:center;gap:6px;color:var(--lime);font-weight:900}
-.eye b::before,.eye b::after{content:"";width:6px;height:20px;border:3px solid var(--lime)}.eye b::before{border-right:0}.eye b::after{border-left:0}
+.eye b{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:900} /* 12/9: numbers removed, copy sits inside the brackets */
+/* brackets = live site (Option A) logo-cut SVGs, assets/imgBracketL|RLogoCut.svg */
+.eye b{gap:8px}.eye b::before,.eye b::after{content:"";flex:none;width:12.6px;height:22px;background:url(assets/brk-l.svg) center/100% 100% no-repeat}.eye b::after{background-image:url(assets/brk-r.svg)}
 /* reveal */
 .rv{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .rv.in{opacity:1;transform:none}
@@ -580,7 +581,7 @@ html.isolid #intro{background:radial-gradient(60% 55% at 50% 50%,#0a2a55 0%,#0A0
 <section class="who" id="who">
   <div class="pin">
     <div class="intro">
-      <div class="eye rv"><b>01</b>WHO WE ARE</div>
+      <div class="eye rv"><b>WHO WE ARE</b></div>
       <h2 class="d rv">Started with binders.<br><span class="cy">Built for the hobby.</span></h2>
       <p class="rv d1">Two brothers, a stack of binders, and a debate over who had the better collection. That energy still runs through everything we do. Welcome to Swish.</p>
       <a class="btn rv d2" href="#">Read our story</a>
@@ -622,7 +623,7 @@ html.isolid #intro{background:radial-gradient(60% 55% at 50% 50%,#0a2a55 0%,#0A0
     </div>
     <button class="ripbtn" id="ripbtn"><span class="dot"></span>RIP A NEW PACK</button>
     <div class="hits" id="hits">
-      <div class="l"><div class="eye"><b>02</b>BIG HITS</div><h2 class="d">Big<br>hits</h2><div class="tg">STRAIGHT OFF THE STREAM.</div><p>Big hits get noticed. Browse the rare cards our streamers have pulled recently.</p><button class="btn" id="openHits" aria-haspopup="dialog">Check out biggest hits</button></div>
+      <div class="l"><div class="eye"><b>BIG HITS</b></div><h2 class="d">Big<br>hits</h2><div class="tg">STRAIGHT OFF THE STREAM.</div><p>Big hits get noticed. Browse the rare cards our streamers have pulled recently.</p><button class="btn" id="openHits" aria-haspopup="dialog">Check out biggest hits</button></div>
       <div class="slot" id="slot">
         <div class="ring"><svg viewBox="0 0 600 600" aria-hidden="true"><defs><path id="circ" d="M300,300 m-262,0 a262,262 0 1,1 524,0 a262,262 0 1,1 -524,0"/></defs><text><textPath href="#circ">SWISH BREAKS · BIG HITS · SWISH BREAKS · BIG HITS · SWISH BREAKS · BIG HITS ·</textPath></text></svg></div>
         <div class="pc" id="pc"><img src="assets/imgPullOfTheWeekCard.webp" alt="2024-25 Panini Eminence Love of the Game Signatures Platinum, Anthony Edwards, 1/1"></div>
@@ -636,7 +637,7 @@ html.isolid #intro{background:radial-gradient(60% 55% at 50% 50%,#0a2a55 0%,#0A0
 <!-- 4 · CHANNELS -->
 <section class="ch" id="ch">
   <div class="hd">
-    <div><div class="eye rv"><b>03</b>CHANNELS</div><h2 class="d rv">A channel for<br><span class="cy">every collector.</span></h2></div>
+    <div><div class="eye rv"><b>CHANNELS</b></div><h2 class="d rv">A channel for<br><span class="cy">every collector.</span></h2></div>
     <div class="side rv d1"><b>20 HOURS A DAY. 7 DAYS A WEEK.</b><span>A community for every collector. Dozens of streamers, always live.</span><a class="btn blue" href="#">See all channels</a></div>
   </div>
   <div class="chs" id="chs"></div>
@@ -663,7 +664,7 @@ html.isolid #intro{background:radial-gradient(60% 55% at 50% 50%,#0a2a55 0%,#0A0
   <div class="bd" data-close></div>
   <div class="sheet" id="sheet">
     <div class="hd">
-      <div><div class="eye"><b>02</b>BIG HITS</div><h2 class="d" id="mTitle">Biggest hits</h2><div class="tg">STRAIGHT OFF THE STREAM.</div><p>Real pulls from real breaks. Hover a card to watch the rip.</p></div>
+      <div><div class="eye"><b>BIG HITS</b></div><h2 class="d" id="mTitle">Biggest hits</h2><div class="tg">STRAIGHT OFF THE STREAM.</div><p>Real pulls from real breaks. Hover a card to watch the rip.</p></div>
       <div class="meta"><b>22 HITS</b><button class="x" data-close aria-label="Close">×</button></div>
     </div>
     <div class="rail hrail" id="grid"></div>

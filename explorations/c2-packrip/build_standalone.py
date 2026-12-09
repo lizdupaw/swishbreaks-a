@@ -13,6 +13,6 @@ for d in dyn:
 t=re.sub(r"assets/[\w./-]+\.(?:jpg|webp|mp4|png|svg)",lambda m:M.get(m.group(0)) or uri(m.group(0)),t)
 js="<script>const __A=%s;function A(p){return __A[p]||p;}</script>"%json.dumps(M)
 t=t.replace('</head>',js+'</head>',1)
-assert 'assets/' not in re.sub(r"A\('assets/|\"assets/[^\"]*\":",'',t), re.findall(r'.{30}assets/.{30}',t)[:5]
+assert 'assets/' not in re.sub(r"A\('assets/|\"assets/[^\"]*\":",'',re.sub(r"data:[\w/+.-]+;base64,[A-Za-z0-9+/=]+",'',t)), re.findall(r'.{30}assets/.{30}',t)[:5]
 open('swish-c2-packrip.html','w').write(t)
 print(len(t)//1024//1024,'MB')
