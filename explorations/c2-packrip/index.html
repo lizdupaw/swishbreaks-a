@@ -71,8 +71,11 @@ nav.top.solid{background:#0A0A0Cee;backdrop-filter:blur(12px);-webkit-backdrop-f
 .slides{position:absolute;inset:0}
 .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
 .slide.on{opacity:1}
-.slide .ph{position:absolute;inset:0 0 -3%;background:center 30%/cover;transform:scale(1.03);transform-origin:50% 100%;transition:transform 8s linear}
-.slide.on .ph{transform:scale(1)}
+.slide .ph{position:absolute;inset:0 0 -3%;background:center 30%/cover;transform:scale(calc(var(--z,1)*1.03));transform-origin:50% 100%;transition:transform 8s linear}
+.slide.on .ph{transform:scale(var(--z,1))}
+/* slide 1: group photo lifted + zoomed from the bottom edge so faces clear the headline */
+.slide .ph.lift{inset:0;--z:1.16}
+@media (max-aspect-ratio:4/3){.slide .ph.lift{--z:1}}
 .hero .par{position:absolute;inset:0;will-change:transform}
 .hero .sh{position:absolute;inset:0;background:linear-gradient(90deg,#0A0A0Cc8 0%,#0A0A0C55 45%,#0A0A0C10 75%)}
 .hero .wash{position:absolute;inset:0;background:linear-gradient(180deg,#0182FD00 0%,#0182FD00 50%,#0182FD59 78%,#0182FD 100%);mix-blend-mode:hard-light}
@@ -342,7 +345,7 @@ footer{padding:clamp(50px,5vw,90px) var(--pad) 40px;position:relative;background
 .fgrid{display:grid;grid-template-columns:1.6fr repeat(3,auto);gap:clamp(30px,4vw,80px);margin-top:clamp(50px,5vw,100px);font-size:13px;letter-spacing:.06em}
 .fgrid img{width:clamp(110px,7.5vw,168px)}
 .fgrid .tagl{margin-top:24px;opacity:.85;text-transform:uppercase;line-height:1.7}
-.fgrid h4{font:900 clamp(15px,1.1vw,22px) var(--f-d);color:var(--lime);letter-spacing:.08em;margin:0 0 20px}
+.fgrid h4{font:900 clamp(15px,1.1vw,22px) var(--f-d);color:var(--lime);letter-spacing:.08em;margin:0 0 20px;text-transform:uppercase}
 .fgrid a{display:block;margin-bottom:16px;opacity:.95;text-transform:uppercase;transition:color .2s}.fgrid a:hover{color:var(--cyan)}
 .legal{border-top:1px solid #ffffff22;margin-top:40px;padding-top:22px;font-size:10px;letter-spacing:.08em;opacity:.7;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;text-transform:uppercase}
 .legal nav{display:flex;gap:28px;flex-wrap:wrap}
@@ -504,7 +507,7 @@ body.intro nav.top *,body.intro .hero *{animation-play-state:paused!important}
 <header class="hero" id="top">
   <div class="par" id="heroPar">
     <div class="slides" id="slides">
-      <div class="slide on"><div class="ph" style="background-image:url(assets/hero/slide1.jpg);background-position:50% 100%"></div></div>
+      <div class="slide on"><div class="ph lift" style="background-image:url(assets/hero/slide1.jpg);background-position:50% 100%"></div></div>
       <div class="slide"><div class="ph" style="background-image:url(assets/hero/slide2.jpg)"></div></div>
       <div class="slide"><div class="ph" style="background-image:url(assets/hero/slide3.jpg)"></div></div>
     </div>
