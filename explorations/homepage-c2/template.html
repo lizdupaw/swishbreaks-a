@@ -370,7 +370,7 @@ html:not(.chold) .chs::-webkit-scrollbar{display:none}
 html:not(.chold) .c{flex:0 0 calc((100% - 5*clamp(12px,1.35vw,30px))/6);scroll-snap-align:start;min-width:0}
 html:not(.chold) .c.off{display:none}
 .c .pfb{position:absolute;left:10px;bottom:12px;z-index:2;font:700 clamp(9px,.6vw,11px) var(--f-b);letter-spacing:.1em;text-transform:uppercase;background:#0A0A0Ccc;color:#fff;border-radius:99px;padding:5px 9px;pointer-events:none}
-html:not(.chold) .c .im,html:not(.chold) .clist{aspect-ratio:3/4}.c.nocrew .crewrow em{color:#ff8a8a}.c.nocrew .clist{display:none}
+html:not(.chold) .c .im,html:not(.chold) .clist{aspect-ratio:9/16}/* 12/10: covers + clips are now 1080x1920, so the tiles match the vertical video */.c.nocrew .crewrow em{color:#ff8a8a}.c.nocrew .clist{display:none}
 .nuke{position:fixed;inset:0;width:100vw;height:100vh;z-index:9999;pointer-events:none}
 .slot.nk .pc{animation:nkshake .7s linear}@keyframes nkshake{0%,100%{translate:0 0}20%{translate:-3px 2px}40%{translate:4px -2px}60%{translate:-4px -1px}80%{translate:3px 3px}}
 /* flip card (C2 12/10): description moved from under the tile to the back */
@@ -1008,7 +1008,7 @@ let soonT;document.addEventListener('click',e=>{const a=e.target.closest('[data-
  $('#hprev').onclick=()=>step(-1);$('#hnext').onclick=()=>step(1);rail.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
  new ResizeObserver(upd).observe(rail);modal.addEventListener('transitionend',upd);
  modal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1);}if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}});})();
-document.addEventListener('click',e=>{if(e.target.closest('[data-open-hits]'))openHits(e);if(e.target.closest('[data-close]'))closeHits();});
+document.addEventListener('click',e=>{const oh=e.target.closest('[data-open-hits]');if(oh){e.preventDefault();burst(oh,()=>openHits());}if(e.target.closest('[data-close]'))closeHits();});/* 12/10: every way into the hits list gets the explosion, not just the pack */
 document.addEventListener('keydown',e=>{if(!modal.classList.contains('open'))return;if(e.key==='Escape')closeHits();
  if(e.key==='Tab'){const f=[...modal.querySelectorAll('button')];const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}});
 
@@ -1067,7 +1067,54 @@ function nuke(el,done){if(NUKE_OFF||reduce||nuking){if(!nuking)done();return;}nu
    g.globalCompositeOperation='source-over';g.fillStyle=`rgba(225,252,255,${.85*(1-cl((t-900)/380))*cl((t-860)/40)})`;g.fillRect(0,0,W,H);
    if(!opened&&t>=920){opened=true;el.classList.remove('nk');done();}}
   if(t<1300)requestAnimationFrame(f);else{cv.remove();nuking=false;if(!opened){el.classList.remove('nk');done();}}})(t0);}
-slot.addEventListener('click',()=>nuke(slot,openHits));slot.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();nuke(slot,openHits);}});
+/* 12/10 v2 brand pass of the Big Hits explosion: same beats as the reference Cael shared (charge, flare, flat ring blast, debris, collapse, shockwave, open) rebuilt from brand parts: the Swish S at the core splits open top/bottom (the 11/11 "S box opening" motion idea) and the blast comes out of the gap; brand gradient #02F0F8 to #0182FD instead of white/cyan; logo-cut brackets and little cards as the debris instead of lightning; a card-shaped shockwave instead of a circle; a blue gradient flash instead of white. ?nuke=v1 = the first version, ?nuke=off = none */
+const NUKE_V1=/[?&]nuke=v1/.test(location.search),BRP=new Path2D('M0.5 1.5C0.5 0.947716 0.947715 0.5 1.5 0.5H9.23779C9.503 0.5 9.75736 0.605357 9.94489 0.792893L15.5716 6.41956C16.2015 7.04953 15.7554 8.12667 14.8645 8.12667H9.12667C8.57438 8.12667 8.12667 8.57438 8.12667 9.12667V21.2067C8.12667 21.759 8.57438 22.2067 9.12667 22.2067H9.23779C9.503 22.2067 9.75736 22.312 9.94489 22.4996L15.5716 28.1262C16.2015 28.7562 15.7554 29.8333 14.8645 29.8333H1.5C0.947715 29.8333 0.5 29.3856 0.5 28.8333V1.5Z'),STP=new Path2D('M41.3567 0L58.286 17.667V22.4059H40.8516V14.6747C40.8516 13.5619 39.9467 12.6594 38.8311 12.6594H20.6664C19.5803 12.6594 18.6999 13.5374 18.6999 14.6208V22.2883L0.00170455 7.50232V0H41.3567Z'),SBP=new Path2D('M18.3876 43.0632V50.7943C18.3877 51.9071 19.2925 52.8098 20.4081 52.8098H38.5728C39.6591 52.8098 40.5394 51.9316 40.5394 50.8481V43.1805L59.2376 57.9666V65.4703H17.8825L0.953377 47.8018V43.0632H18.3876Z');
+/* reduced motion: no movement, just a short brand-gradient fade so the moment still reads */
+function calm(done){nuking=true;const d=document.createElement('div');d.className='nuke';d.style.cssText='background:radial-gradient(circle at 50% 50%,#02F0F8cc,#0182FDd9 60%,#0A0A0Ce6);opacity:0;transition:opacity .22s';document.body.appendChild(d);requestAnimationFrame(()=>d.style.opacity=1);setTimeout(()=>{done();d.style.opacity=0;setTimeout(()=>{d.remove();nuking=false;},260);},240);}
+function burst(el,done){if(NUKE_V1)return nuke(el,done);if(NUKE_OFF||nuking){if(!nuking)done();return;}if(reduce)return calm(done);nuking=true;
+ const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,W=innerWidth,H=innerHeight,D=Math.min(devicePixelRatio||1,2),S=Math.max(.55,Math.min(W,H)/800);
+ const cv=document.createElement('canvas');cv.className='nuke';cv.width=W*D;cv.height=H*D;document.body.appendChild(cv);const g=cv.getContext('2d');
+ el.classList.add('nk');
+ const rnd=(a,b)=>a+Math.random()*(b-a),cl=t=>Math.min(1,Math.max(0,t)),ease=t=>1-Math.pow(1-cl(t),3),back=t=>{t=cl(t);const c=1.7;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2);};
+ const brand=(x0,y0,x1,y1,a)=>{const gr=g.createLinearGradient(x0,y0,x1,y1);gr.addColorStop(0,`rgba(2,240,248,${a})`);gr.addColorStop(1,`rgba(1,130,253,${a})`);return gr;};
+ const foil=(x0,y0,x1,y1,a)=>{const gr=g.createLinearGradient(x0,y0,x1,y1);gr.addColorStop(0,`rgba(1,130,253,${a})`);gr.addColorStop(.45,`rgba(2,240,248,${a})`);gr.addColorStop(.55,`rgba(225,250,255,${a})`);gr.addColorStop(1,`rgba(1,130,253,${a})`);return gr;};
+ const spike=(a,len,w,al)=>{g.save();g.translate(cx,cy);g.rotate(a);const gr=g.createLinearGradient(0,0,len,0);gr.addColorStop(0,`rgba(225,250,255,${al})`);gr.addColorStop(.2,`rgba(2,240,248,${al*.85})`);gr.addColorStop(1,'rgba(1,130,253,0)');g.fillStyle=gr;g.beginPath();g.moveTo(0,-w);g.lineTo(len,0);g.lineTo(0,w);g.fill();g.restore();};
+ const glow=(rad,al)=>{if(rad<=0)return;const gr=g.createRadialGradient(cx,cy,0,cx,cy,rad);gr.addColorStop(0,`rgba(225,250,255,${al})`);gr.addColorStop(.28,`rgba(2,240,248,${al*.8})`);gr.addColorStop(1,'rgba(1,130,253,0)');g.fillStyle=gr;g.beginPath();g.arc(cx,cy,rad,0,7);g.fill();};
+ const crect=(w,h)=>{g.beginPath();const x=cx-w/2,y=cy-h/2,rad=Math.min(w,h)*.06;g.roundRect?g.roundRect(x,y,w,h,rad):g.rect(x,y,w,h);};
+ /* the S: drawn centred on the core; gap = how far the halves have split */
+ const logo=(size,gap,a)=>{if(a<=0)return;const k=size/65.47;g.save();g.translate(cx,cy);g.scale(k,k);g.translate(-29.6,-32.7);g.globalAlpha=a;const gr=g.createLinearGradient(59.2,0,1,0);gr.addColorStop(0,'#02F0F8');gr.addColorStop(1,'#0182FD');g.fillStyle=gr;
+  g.save();g.translate(-gap*.18,-gap);g.fill(STP);g.restore();g.save();g.translate(gap*.18,gap);g.fill(SBP);g.restore();g.restore();};
+ /* debris: logo-cut brackets + little cards, spinning out flat like the ring */
+ const P=[...Array(34)].map(()=>{const a=rnd(0,Math.PI*2),v=rnd(5,15)*S;return{x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v*rnd(.4,.9),r:rnd(0,7),vr:rnd(-.25,.25),s:rnd(.6,1.4)*S,b:Math.random()<.5,l:1};});
+ const K=[...Array(70)].map(()=>{const a=rnd(0,Math.PI*2),v=rnd(4,18)*S;return{x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v*rnd(.35,1),l:rnd(.5,1),w:rnd(1,2.4)*S,c:Math.random()<.3?'225,250,255':Math.random()<.5?'2,240,248':'1,130,253'};});
+ const t0=performance.now();let opened=false;const LS=Math.min(150,Math.max(90,Math.min(W,H)*.16))*S/Math.max(S,.8);
+ (function f(now){const t=now-t0;g.setTransform(D,0,0,D,0,0);g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);
+  /* the room goes dark */ g.fillStyle=`rgba(10,10,12,${.72*cl(t/240)*(1-cl((t-1020)/280))})`;g.fillRect(0,0,W,H);
+  g.globalCompositeOperation='lighter';
+  const charge=ease(t/300),open=ease((t-260)/260),collapse=cl((t-760)/140),life=1-collapse;
+  /* 1. charge: brand glow builds behind the S */
+  if(t<900){glow((30+80*Math.max(charge*.5,open))*S*life+4,.9*Math.max(.45,open));
+  /* 2. the S splits and light pours out of the gap: horizontal seam + vertical flare (longest, like the ref) */
+   if(t>250){const L=(90+280*open)*S*life,fl=.8+.2*Math.sin(t/24);spike(0,L*1.05*fl,2.8*S,1);spike(Math.PI,L*1.05*fl,2.8*S,1);spike(-Math.PI/2,L*1.3*fl,2.4*S,.9);spike(Math.PI/2,L*1.3*fl,2.4*S,.9);
+    [.42,-.42,Math.PI-.42,Math.PI+.42].forEach(a=>spike(a,L*.45*fl,1.4*S,.5));}}
+  /* the S itself sits on top in normal blending so it reads as the logo */
+  g.globalCompositeOperation='source-over';logo(LS*back(t/260)*(1-collapse*.85),open*LS*.32*life,cl(t/120)*(1-cl((t-820)/80)));g.globalCompositeOperation='lighter';
+  /* 3. flat ring blast (brand gradient) */
+  [[290,0],[400,.5]].forEach(([d,i])=>{const q=cl((t-d)/640);if(q<=0||q>=1)return;const rx=(70+440*ease(q))*S,ry=rx*.3;
+   g.strokeStyle=brand(cx-rx,cy,cx+rx,cy,(1-q)*.9);g.lineWidth=(15*(1-q)+1)*S;g.beginPath();g.ellipse(cx,cy,rx,ry,0,0,7);g.stroke();
+   g.fillStyle=`rgba(1,130,253,${(1-q)*.16})`;g.fill();});
+  /* 4. debris: brackets and cards */
+  if(t>280){P.forEach(o=>{if(o.l<=0)return;o.x+=o.vx;o.y+=o.vy;o.vx*=.955;o.vy*=.955;o.r+=o.vr;o.l-=.016;const a=Math.max(0,o.l);g.save();g.translate(o.x,o.y);g.rotate(o.r);
+    if(o.b){const k=o.s*.9;g.scale(k,k);g.translate(-8,-15);g.fillStyle=foil(0,0,16,30,a*.9);g.fill(BRP);}else{const w=14*o.s,h=19.6*o.s;g.fillStyle=foil(-w/2,-h/2,w/2,h/2,a*.55);g.strokeStyle=`rgba(2,240,248,${a})`;g.lineWidth=1.2;g.beginPath();g.roundRect?g.roundRect(-w/2,-h/2,w,h,2):g.rect(-w/2,-h/2,w,h);g.fill();g.stroke();}
+    g.restore();});
+   K.forEach(o=>{if(o.l<=0)return;const px=o.x,py=o.y;o.x+=o.vx;o.y+=o.vy;o.vx*=.95;o.vy*=.95;o.l-=.018;g.strokeStyle=`rgba(${o.c},${Math.max(0,o.l)})`;g.lineWidth=o.w;g.beginPath();g.moveTo(px,py);g.lineTo(o.x,o.y);g.stroke();});}
+  /* 5. collapse, then a card-shaped shockwave + brand gradient flash, and the hits list opens */
+  if(t>=860){const q=cl((t-860)/440),k=ease(q),cw=k*Math.max(W,H*.714)*1.6,ch=cw*1.4;
+   crect(cw,ch);g.strokeStyle=brand(cx-cw/2,cy,cx+cw/2,cy,(1-q)*.95);g.lineWidth=(34*(1-q)+2)*S;g.stroke();
+   g.globalCompositeOperation='source-over';const fa=.82*(1-cl((t-900)/380))*cl((t-860)/40);if(fa>0){const gr=g.createRadialGradient(cx,cy,0,cx,cy,Math.hypot(W,H)*.75);gr.addColorStop(0,`rgba(200,250,255,${fa})`);gr.addColorStop(.35,`rgba(2,240,248,${fa*.85})`);gr.addColorStop(1,`rgba(1,130,253,${fa*.9})`);g.fillStyle=gr;g.fillRect(0,0,W,H);}
+   if(!opened&&t>=920){opened=true;el.classList.remove('nk');done();}}
+  if(t<1300)requestAnimationFrame(f);else{cv.remove();nuking=false;if(!opened){el.classList.remove('nk');done();}}})(t0);}
+slot.addEventListener('click',()=>burst(slot,openHits));slot.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();burst(slot,openHits);}});
 // rip a new pack: shuffle the fan
 /* 12/10 mobile menu */
 {const b=$('#burger'),m=$('#mnav');const set=on=>{document.body.classList.toggle('mopen',on);document.body.classList.toggle('lock',on);b.setAttribute('aria-expanded',on);b.setAttribute('aria-label',on?'Close menu':'Open menu');m.setAttribute('aria-hidden',!on);};
