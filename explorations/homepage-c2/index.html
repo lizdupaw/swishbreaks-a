@@ -747,7 +747,7 @@ body.quake #page,body.quake nav.top{animation:quake .55s cubic-bezier(.36,.07,.1
     </div>
     <button class="ripbtn" id="ripbtn"><span class="dot"></span>RIP A NEW PACK</button>
     <div class="hits" id="hits">
-      <div class="l"><div class="eye"><b>BIG HITS</b></div><h2 class="d">Big<br>hits</h2><div class="tg">STRAIGHT OFF THE STREAM.</div><p>Big hits get noticed. Browse the rare cards our streamers have pulled recently.</p><button class="btn" id="openHits" aria-haspopup="dialog">Check out biggest hits</button></div>
+      <div class="l"><div class="eye"><b>BIG HITS</b></div><h2 class="d">Big<br>hits</h2><div class="tg">STRAIGHT OFF THE STREAM.</div><p>Big hits get noticed. Browse the rare cards our streamers have pulled recently.</p><!-- C2 12/10: "Check out biggest hits" button removed; the landed card in the circle opens the pop-up --></div>
       <div class="slot" id="slot" role="button" tabindex="0" aria-label="Check out biggest hits" aria-haspopup="dialog">
         <div class="ring"><svg viewBox="0 0 600 600" aria-hidden="true"><defs><path id="circ" d="M300,300 m-262,0 a262,262 0 1,1 524,0 a262,262 0 1,1 -524,0"/></defs><text><textPath href="#circ">SWISH BREAKS · BIG HITS · SWISH BREAKS · BIG HITS · SWISH BREAKS · BIG HITS ·</textPath></text></svg></div>
         <div class="pc" id="pc"><div class="pci"><div class="face front"><img class="pullimg" src="assets/imgAELogomanCard.jpg" alt="Panini Eminence Logoman Patch Auto, Anthony Edwards, 1/1"></div><div class="face back"><video muted loop playsinline preload="none" aria-hidden="true"></video></div></div><span class="wr"><i></i><em>WATCH THE RIP</em></span><span class="tap">CHECK OUT BIGGEST HITS</span></div>
@@ -975,7 +975,7 @@ $$('.hit').forEach(h=>{
  h.addEventListener('click',()=>{if(hover)return;const on=h.classList.contains('play');$$('.hit.play').forEach(stopHit);if(!on)playHit(h);});});
 function openHits(e){if(e)e.preventDefault();lastFocus=document.activeElement;modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('lock');setTimeout(()=>modal.querySelector('.x').focus(),50);}
 function closeHits(){$$('.hit.play').forEach(stopHit);modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('lock');if(lastFocus)lastFocus.focus();}
-$('#openHits').onclick=openHits;
+
 let soonT;document.addEventListener('click',e=>{const a=e.target.closest('[data-soon]');if(!a)return;e.preventDefault();const s=$('#soon');s.textContent=a.textContent.replace(/\d/g,'').trim().toUpperCase()+' · PAGE TO COME';s.classList.add('on');clearTimeout(soonT);soonT=setTimeout(()=>s.classList.remove('on'),1800);});
 (function(){const rail=$('#grid'),n=HITS.length,pad=x=>String(x).padStart(2,'0');
  const geo=()=>{const c=rail.querySelector('.hit'),gap=parseFloat(getComputedStyle(rail).columnGap)||0;return {s:c.offsetWidth+gap,pp:Math.max(1,Math.round((rail.clientWidth+gap)/(c.offsetWidth+gap)))};};
