@@ -17,7 +17,7 @@ CSS = r"""
 .size{height:360vh}
 .globe .city text{display:none}
 .globe .city circle{fill:#E6EEF566}
-.live{position:absolute;inset:0;pointer-events:none}
+.live{position:absolute;inset:0;pointer-events:none;z-index:1}/* 12/10: NYC box sits in front of the live tiles */.nycbox{z-index:5}
 .ldot{position:absolute;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 #C6FF4F88,0 0 12px var(--lime);opacity:0;transform:scale(.2);transition:opacity .35s,transform .45s cubic-bezier(.3,1.6,.5,1)}
 .ldot.on{opacity:1;transform:none;animation:lping 2.2s infinite}
 @keyframes lping{0%{box-shadow:0 0 0 0 #C6FF4F99,0 0 12px var(--lime)}100%{box-shadow:0 0 0 16px #C6FF4F00,0 0 12px var(--lime)}}
