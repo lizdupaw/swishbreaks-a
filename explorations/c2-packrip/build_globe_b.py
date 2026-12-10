@@ -35,7 +35,7 @@ CSS = r"""
 .lcount{margin-top:28px;display:flex;align-items:center;gap:14px;font:600 13px var(--f-b);letter-spacing:.16em;text-transform:uppercase;color:#cfd6dd}
 .lcount b{font:900 clamp(28px,2.6vw,52px)/1 var(--f-d);color:var(--lime);letter-spacing:.02em;min-width:2.2ch}
 .lcount em{font-style:normal;color:#ffffff66;font-size:11px}
-@media (max-width:760px){.size{height:auto}.ltile b{font-size:7px}}
+@media (max-width:760px),(pointer:coarse) and (max-height:500px){.size{height:auto}.ltile b{font-size:9px;padding:3px 5px 2px;left:4px;top:4px}.ltile i{font-size:9px;letter-spacing:.04em;left:5px;right:3px;bottom:5px}}
 """
 rep('</style>', CSS + '</style>')
 
@@ -87,13 +87,13 @@ JS = r"""
   const d=document.createElement('span');d.className='ldot';host.appendChild(d);let t=null,st=null;
   if(clip){st=document.createElement('span');st.className='lstem';host.appendChild(st);
    t=document.createElement('div');t.className='ltile';t.innerHTML=`<video muted loop playsinline preload="none" data-src="${clip}"></video><b>LIVE</b><i>${esc(n)}</i>`;host.appendChild(t);}
-  return {la,lo,dx:dx||0,dy:dy||-1.2,d,t,st,m:MOB.includes(n),at:at??(.06+i*(.78/N))};});
+  return {la,lo,dx:dx||0,dy:dy||-1.2,d,t,st,m:MOB.includes(n),mdx:n==='Lima'?-.3:(dx||0),at:at??(.06+i*(.78/N))};});
  const base=drawGlobe;
  drawGlobe=function(p){base(p);
-  const W=gEl.clientWidth,sc=W/600*1.24,c=W/2,mob=innerWidth<=760,tw=mob?Math.max(46,W*.14):Math.max(46,Math.min(92,W*.105));host.style.setProperty('--tw',tw+'px');let live=0;
+  const W=gEl.clientWidth,sc=W/600*1.24,c=W/2,mob=PHONE(),tw=mob?Math.max(54,W*.15):Math.max(46,Math.min(92,W*.105));host.style.setProperty('--tw',tw+'px');let live=0;
   items.forEach(o=>{const [x,y,z]=proj(rot(o.la,o.lo));const vis=z>.12,on=vis&&p>=o.at,X=c+x*sc,Y=c+y*sc;
    o.d.style.left=X+'px';o.d.style.top=Y+'px';o.d.classList.toggle('on',on);o.d.style.visibility=vis?'':'hidden';
-   if(o.t){const hideT=mob&&!o.m,von=on&&!hideT,vvis=vis&&!hideT;const th=tw*16/9,tx=mob?Math.max(tw/2+2,Math.min(W-tw/2-2,X+o.dx*tw)):X+o.dx*tw,ty=Y+o.dy*tw-th;o.t.style.left=tx+'px';o.t.style.top=ty+'px';o.t.style.visibility=vvis?'':'hidden';
+   if(o.t){const hideT=mob&&!o.m,von=on&&!hideT,vvis=vis&&!hideT;const th=tw*16/9,tx=mob?Math.max(tw/2+2,Math.min(W-tw/2-2,X+o.mdx*tw)):X+o.dx*tw,ty=Y+o.dy*tw-th;o.t.style.left=tx+'px';o.t.style.top=ty+'px';o.t.style.visibility=vvis?'':'hidden';
     // 12/9: connector runs from the dot straight to its own tile's bottom-centre (no lines that miss a video)
     const vx=tx-X,vy=(ty+th-6)-Y,len=Math.hypot(vx,vy);o.st.style.left=X+'px';o.st.style.top=(Y-len)+'px';o.st.style.height=len+'px';
     o.st.style.setProperty('--a',Math.atan2(vx,-vy)+'rad');o.st.classList.toggle('on',von&&len>4);o.st.style.visibility=vvis?'':'hidden';
