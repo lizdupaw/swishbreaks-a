@@ -63,7 +63,7 @@ html.ripintro .ltab:not(:hover):not(:focus-visible) .logo-top,html.ripintro .lta
 .links>a:not(.pill){display:inline-flex;align-items:center;gap:6px;opacity:.9;transition:color .2s}
 .links>a:not(.pill):hover{opacity:1;color:var(--cyan)}
 .chev{width:9px;height:9px;transition:transform .25s}.links>a:hover .chev{transform:rotate(180deg)}
-.badge{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--lime);color:var(--ink);font:700 10px var(--f-b)}
+.pill .badge{margin-left:-2px;letter-spacing:0}.badge{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--lime);color:var(--ink);font:700 10px var(--f-b)}
 .pill{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 22px;margin-left:14px;border:1.5px solid var(--blue);border-radius:999px;font:600 12px var(--f-b);letter-spacing:.14em;transition:background .25s}
 .pill:hover{background:var(--blue)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--live);animation:blink 1.2s infinite}
@@ -598,7 +598,7 @@ body.quake #page,body.quake nav.top{animation:quake .55s cubic-bezier(.36,.07,.1
  <div class="hint">TAP TO RIP</div>
  <button class="skip" type="button">SKIP ›</button>
 </div>
-<div class="tag" style="position:fixed;left:24px;top:96px;z-index:60;max-width:300px">Nav · Watch / About / Community / Learn / Help / Watch Live go to their own pages (to come) — here they show “page to come”.</div>
+<div class="tag" style="position:fixed;left:24px;top:96px;z-index:60;max-width:300px">Nav · About / Community / Learn / Help / Watch Live (green count) go to their own pages (to come) — here they show “page to come”.</div>
 <div class="tag" style="position:fixed;left:24px;bottom:20px;z-index:60;max-width:360px">Intro (from C4) · Pack rip → the S card pulls out and lands in the nav logo tab. Our idea (HatchMark), not client-asked; inspired by the premium-barbershop.ca loader. Plays every load here; on the live site, once per visit. Copy on pack (“Break the Seal”, “Live Breaks · NYC”) reuses existing site lines.</div>
 <nav class="top" aria-label="Main">
   <a class="ltab" href="#top" aria-label="Swish Breaks home">        <svg class="logo-svg" viewBox="0 0 59.2376 65.4703" width="59" height="65" aria-hidden="true">
@@ -615,17 +615,16 @@ body.quake #page,body.quake nav.top{animation:quake .55s cubic-bezier(.36,.07,.1
       </svg>
 </a>
   <div class="links">
-    <a href="#" data-soon>Watch <span class="badge" aria-label="6 channels">6</span></a>
     <a href="#" data-soon class="hide-md">About <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
     <a href="#" data-soon>Swish Community <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
     <a href="#" data-soon class="hide-md">Learn <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
     <a href="#" data-soon class="hide-md">Help <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-    <a class="pill" href="#" data-soon><span class="dot"></span>WATCH LIVE</a>
+    <a class="pill" href="#" data-soon><span class="dot"></span>WATCH LIVE <span class="badge" aria-label="9 live">9</span></a>
     <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
   </div>
 </nav>
 <div id="mnav" aria-hidden="true"><div class="mi">
-  <a href="#" data-soon>Watch <span class="badge">6</span></a><a href="#" data-soon>About</a><a href="#" data-soon>Swish Community</a><a href="#" data-soon>Learn</a><a href="#" data-soon>Help</a>
+  <a href="#" data-soon>About</a><a href="#" data-soon>Swish Community</a><a href="#" data-soon>Learn</a><a href="#" data-soon>Help</a>
   <div class="mf"><span>Follow</span><a href="#" data-soon>Whatnot ↗</a><a href="#" data-soon>TikTok ↗</a><a href="#" data-soon>Fanatics Live ↗</a></div>
 </div></div>
 <div id="page">
