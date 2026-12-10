@@ -792,7 +792,7 @@ function drawGlobe(p){ // p 0..1
   for(let j=0;j<=Math.round(N*k);j++){const tt=j/N;const v=slerp(cv,nv,tt);const [a,b]=fromVec(v);const lift=1+0.22*Math.sin(Math.PI*tt)*Math.min(1,Math.acos(clamp(cv[0]*nv[0]+cv[1]*nv[1]+cv[2]*nv[2],-1,1))*1.4);const r=rot(a,b);pts.push([r[0]*R*lift,-r[1]*R*lift,r[2]+(lift-1)*1.6]);}
   aPaths[i].setAttribute('d',k>0?line(pts):'');});
  const landed=p>0.62;gEl.classList.toggle('landed',landed);
- const box=$('#nycbox'),sc=gEl.clientWidth/600*1.24;{const X=gEl.clientWidth/2+nx*sc,bw=box.offsetWidth;let L=X+28;if(L+bw>gEl.clientWidth+8){L=Math.max(0,gEl.clientWidth-bw);box.dataset.under=1;}else delete box.dataset.under;box.style.left=L+'px';}/* 12/10: on a phone the label sits under NYC, right-aligned, instead of running off screen */box.style.top=(gEl.clientWidth/2+ny*sc+(box.dataset.under?26:10))+'px';
+ /* 12/10 fix: the side (right of NYC, or under it) is chosen once per size from where NYC ends up when the globe stops turning, so the box can no longer jump sides mid-scroll */const box=$('#nycbox'),gw=gEl.clientWidth,sc=gw/600*1.24;{const X=gw/2+nx*sc,bw=box.offsetWidth,key=gw+'x'+bw;if(box._k!==key){const l0=lon0;lon0=-78;const fx=proj(rot(...NYC))[0];lon0=l0;box._k=key;if(gw/2+fx*sc+28+bw>gw+8)box.dataset.under=1;else delete box.dataset.under;}const L=box.dataset.under?Math.max(0,gw-bw):Math.min(X+28,gw+8-bw);box.style.left=Math.round(L)+'px';}/* 12/10: on a phone the label sits under NYC, right-aligned, instead of running off screen */box.style.top=Math.round(gw/2+ny*sc+(box.dataset.under?26:10))+'px';
 }
 
 /* ---------- WHO: play with sound ---------- */

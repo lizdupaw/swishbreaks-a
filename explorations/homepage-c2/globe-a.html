@@ -371,6 +371,8 @@ html:not(.chold) .c{flex:0 0 calc((100% - 5*clamp(12px,1.35vw,30px))/6);scroll-s
 html:not(.chold) .c.off{display:none}
 .c .pfb{position:absolute;left:10px;bottom:12px;z-index:2;font:700 clamp(9px,.6vw,11px) var(--f-b);letter-spacing:.1em;text-transform:uppercase;background:#0A0A0Ccc;color:#fff;border-radius:99px;padding:5px 9px;pointer-events:none}
 html:not(.chold) .c .im,html:not(.chold) .clist{aspect-ratio:3/4}.c.nocrew .crewrow em{color:#ff8a8a}.c.nocrew .clist{display:none}
+.nuke{position:fixed;inset:0;width:100vw;height:100vh;z-index:9999;pointer-events:none}
+.slot.nk .pc{animation:nkshake .7s linear}@keyframes nkshake{0%,100%{translate:0 0}20%{translate:-3px 2px}40%{translate:4px -2px}60%{translate:-4px -1px}80%{translate:3px 3px}}
 /* flip card (C2 12/10): description moved from under the tile to the back */
 html:not(.chold) .c>p{display:none}
 html:not(.chold) .c h3{margin-bottom:14px}
@@ -901,7 +903,7 @@ function drawGlobe(p){ // p 0..1
   for(let j=0;j<=Math.round(N*k);j++){const tt=j/N;const v=slerp(cv,nv,tt);const [a,b]=fromVec(v);const lift=1+0.22*Math.sin(Math.PI*tt)*Math.min(1,Math.acos(clamp(cv[0]*nv[0]+cv[1]*nv[1]+cv[2]*nv[2],-1,1))*1.4);const r=rot(a,b);pts.push([r[0]*R*lift,-r[1]*R*lift,r[2]+(lift-1)*1.6]);}
   aPaths[i].setAttribute('d',k>0?line(pts):'');});
  const landed=p>0.62;gEl.classList.toggle('landed',landed);
- const box=$('#nycbox'),sc=gEl.clientWidth/600*1.24;{const X=gEl.clientWidth/2+nx*sc,bw=box.offsetWidth;let L=X+28;if(L+bw>gEl.clientWidth+8){L=Math.max(0,gEl.clientWidth-bw);box.dataset.under=1;}else delete box.dataset.under;box.style.left=L+'px';}/* 12/10: on a phone the label sits under NYC, right-aligned, instead of running off screen */box.style.top=(gEl.clientWidth/2+ny*sc+(box.dataset.under?26:10))+'px';
+ /* 12/10 fix: the side (right of NYC, or under it) is chosen once per size from where NYC ends up when the globe stops turning, so the box can no longer jump sides mid-scroll */const box=$('#nycbox'),gw=gEl.clientWidth,sc=gw/600*1.24;{const X=gw/2+nx*sc,bw=box.offsetWidth,key=gw+'x'+bw;if(box._k!==key){const l0=lon0;lon0=-78;const fx=proj(rot(...NYC))[0];lon0=l0;box._k=key;if(gw/2+fx*sc+28+bw>gw+8)box.dataset.under=1;else delete box.dataset.under;}const L=box.dataset.under?Math.max(0,gw-bw):Math.min(X+28,gw+8-bw);box.style.left=Math.round(L)+'px';}/* 12/10: on a phone the label sits under NYC, right-aligned, instead of running off screen */box.style.top=Math.round(gw/2+ny*sc+(box.dataset.under?26:10))+'px';
 }
 
 /* ---------- WHO: play with sound ---------- */
@@ -1077,7 +1079,43 @@ function setCard(on,silent){showCard=on;if(!silent){pc.classList.add('anim');cle
  pc.classList.toggle('vid',!on);wrT.textContent=on?'THE CARD':'WATCH THE RIP';
  if(on)pv.pause();else if(vState===2)pv.play().catch(()=>{});}
 function flipLanded(){if(hits.classList.contains('landed'))setCard(!showCard);}
-/* C2 12/10: the landed card opens the Big Hits pop-up (was: flip between card and rip video) */slot.addEventListener('click',openHits);slot.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openHits();}});
+/* C2 12/10: the landed card opens the Big Hits pop-up (was: flip between card and rip video).
+   C2 12/10 v2 "nuke": Cael's idea (Slack, ref = old Swish "Nuke Render" video, NOT used directly): click the card = blue explosion (spark, star flare, flat ring blast, electric crackle, collapse, white shockwave) then the hits list opens. ~1.2s. ?nuke=off = straight to the list. Reduced motion = straight to the list. */
+const NUKE_OFF=/[?&]nuke=off/.test(location.search);let nuking=false;
+function nuke(el,done){if(NUKE_OFF||reduce||nuking){if(!nuking)done();return;}nuking=true;
+ const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,W=innerWidth,H=innerHeight,D=Math.min(devicePixelRatio||1,2),S=Math.max(.55,Math.min(W,H)/800);
+ const cv=document.createElement('canvas');cv.className='nuke';cv.width=W*D;cv.height=H*D;document.body.appendChild(cv);const g=cv.getContext('2d');g.scale(D,D);
+ el.classList.add('nk');
+ const rnd=(a,b)=>a+Math.random()*(b-a),ease=t=>1-Math.pow(1-Math.min(1,Math.max(0,t)),3),cl=t=>Math.min(1,Math.max(0,t));
+ const P=[...Array(90)].map(()=>{const a=rnd(0,Math.PI*2),v=rnd(4,17)*S;return{x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v*rnd(.35,1),l:rnd(.5,1),w:rnd(1,2.6)*S,c:Math.random()<.3?'255,255,255':'2,240,248'};});
+ const rays=[...Array(14)].map(()=>({a:rnd(0,Math.PI*2),l:rnd(.4,1),w:rnd(.6,2)}));
+ const bolt=(a,len)=>{g.beginPath();let x=cx,y=cy;g.moveTo(x,y);const n=7;for(let i=1;i<=n;i++){const d=len*i/n,j=rnd(-1,1)*len*.09;x=cx+Math.cos(a)*d-Math.sin(a)*j;y=cy+Math.sin(a)*d*.55+Math.cos(a)*j;g.lineTo(x,y);}g.stroke();};
+ const spike=(a,len,w,al)=>{g.save();g.translate(cx,cy);g.rotate(a);const gr=g.createLinearGradient(0,0,len,0);gr.addColorStop(0,`rgba(255,255,255,${al})`);gr.addColorStop(.25,`rgba(2,240,248,${al*.8})`);gr.addColorStop(1,'rgba(2,240,248,0)');g.fillStyle=gr;g.beginPath();g.moveTo(0,-w);g.lineTo(len,0);g.lineTo(0,w);g.fill();g.restore();};
+ const glow=(rad,al)=>{if(rad<=0)return;const gr=g.createRadialGradient(cx,cy,0,cx,cy,rad);gr.addColorStop(0,`rgba(255,255,255,${al})`);gr.addColorStop(.3,`rgba(2,240,248,${al*.75})`);gr.addColorStop(1,'rgba(1,130,253,0)');g.fillStyle=gr;g.beginPath();g.arc(cx,cy,rad,0,7);g.fill();};
+ const t0=performance.now();let opened=false;
+ (function f(now){const t=now-t0;g.setTransform(D,0,0,D,0,0);g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);
+  /* dim the page */ g.fillStyle=`rgba(5,8,14,${.62*cl(t/250)*(1-cl((t-1000)/260))})`;g.fillRect(0,0,W,H);
+  g.globalCompositeOperation='lighter';
+  const grow=ease(t/320),collapse=cl((t-760)/140),life=1-collapse;
+  /* core + star flare (vertical spike longest, like the ref) */
+  if(t<900){glow((26+70*grow)*S*life+4,.95);const L=(80+260*grow)*S*life,fl=.75+.25*Math.sin(t/22);
+   spike(-Math.PI/2,L*1.25*fl,3*S,1);spike(Math.PI/2,L*1.25*fl,3*S,1);spike(0,L*.8*fl,2.4*S,.9);spike(Math.PI,L*.8*fl,2.4*S,.9);
+   rays.forEach(o=>spike(o.a,L*.6*o.l*fl,o.w*S,.55));}
+  /* flat ring blast (the ellipse in the ref) */
+  [[180,0],[300,.55]].forEach(([d,k])=>{const q=cl((t-d)/620);if(q<=0||q>=1)return;const rx=(60+430*ease(q))*S,ry=rx*.3;
+   g.strokeStyle=`rgba(2,240,248,${(1-q)*.85})`;g.lineWidth=(16*(1-q)+1)*S;g.beginPath();g.ellipse(cx,cy,rx,ry,0,0,7);g.stroke();
+   g.fillStyle=`rgba(1,130,253,${(1-q)*.18})`;g.fill();});
+  /* electric crackle */
+  if(t>220&&t<820){g.strokeStyle='rgba(160,250,255,.85)';g.lineWidth=1.3*S;for(let i=0;i<5;i++)bolt(rnd(0,Math.PI*2),rnd(60,190)*S*grow);}
+  /* sparks */
+  if(t>200){P.forEach(o=>{if(o.l<=0)return;const px=o.x,py=o.y;o.x+=o.vx;o.y+=o.vy;o.vx*=.95;o.vy*=.95;o.l-=.018;
+   g.strokeStyle=`rgba(${o.c},${Math.max(0,o.l)})`;g.lineWidth=o.w;g.beginPath();g.moveTo(px,py);g.lineTo(o.x,o.y);g.stroke();});}
+  /* collapse to a point, then white shockwave + flash */
+  if(t>=860){const q=cl((t-860)/420);const R=ease(q)*Math.hypot(W,H);g.strokeStyle=`rgba(255,255,255,${(1-q)*.9})`;g.lineWidth=(40*(1-q)+2)*S;g.beginPath();g.arc(cx,cy,R,0,7);g.stroke();
+   g.globalCompositeOperation='source-over';g.fillStyle=`rgba(225,252,255,${.85*(1-cl((t-900)/380))*cl((t-860)/40)})`;g.fillRect(0,0,W,H);
+   if(!opened&&t>=920){opened=true;el.classList.remove('nk');done();}}
+  if(t<1300)requestAnimationFrame(f);else{cv.remove();nuking=false;if(!opened){el.classList.remove('nk');done();}}})(t0);}
+slot.addEventListener('click',()=>nuke(slot,openHits));slot.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();nuke(slot,openHits);}});
 // rip a new pack: shuffle the fan
 /* 12/10 mobile menu */
 {const b=$('#burger'),m=$('#mnav');const set=on=>{document.body.classList.toggle('mopen',on);document.body.classList.toggle('lock',on);b.setAttribute('aria-expanded',on);b.setAttribute('aria-label',on?'Close menu':'Open menu');m.setAttribute('aria-hidden',!on);};
