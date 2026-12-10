@@ -370,6 +370,7 @@ html:not(.chold) .chs::-webkit-scrollbar{display:none}
 html:not(.chold) .c{flex:0 0 calc((100% - 5*clamp(12px,1.35vw,30px))/6);scroll-snap-align:start;min-width:0}
 html:not(.chold) .c.off{display:none}
 .c .pfb{position:absolute;left:10px;bottom:12px;z-index:2;font:700 clamp(9px,.6vw,11px) var(--f-b);letter-spacing:.1em;text-transform:uppercase;background:#0A0A0Ccc;color:#fff;border-radius:99px;padding:5px 9px;pointer-events:none}
+html:not(.chold) .c .im,html:not(.chold) .clist{aspect-ratio:3/4}.c.nocrew .crewrow em{color:#ff8a8a}.c.nocrew .clist{display:none}
 .c .pf a.one{width:100%;justify-content:center;display:inline-flex;align-items:center;padding:8px 10px}
 html:not(.chold) .chscrub.ovf{display:flex;gap:16px;margin-top:28px}
 @media (max-width:1100px){html:not(.chold) .c{flex-basis:calc((100% - 2*clamp(12px,1.35vw,30px))/3)}}
@@ -662,7 +663,7 @@ body.quake #page,body.quake nav.top{animation:quake .55s cubic-bezier(.36,.07,.1
   <div class="pfbar" id="pfbar" role="group" aria-label="Filter channels by platform"></div>
   <div class="chs" id="chs"></div>
   <div class="scrub chscrub"><button class="arw" id="chprev" aria-label="Previous channel"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><div class="trk"><b id="chbar"></b></div><span class="ct" id="chct"></span><button class="arw" id="chnext" aria-label="Next channel"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
-  <div class="tag" style="right:var(--pad);top:40px">C2 12/10: one tile per channel × platform (9) + platform filter. ⚠ Each channel has ONE clip so far: its platform tiles reuse it until per-platform clips come in; platform buttons have no real URLs yet (href="#"); crew lists are per channel, not per platform. ?ch=channel = old one-card-per-channel. Channels · hover = clip plays (Breaks + Bats have clips; others zoom the still). ⚠ Rips still has TikTok caption burned in; Wax still is a Fanatics replay frame with the auction bar — need clean exports. One-liners are drafts.</div>
+  <div class="tag" style="right:var(--pad);top:40px">C2 12/10: covers from Dropbox Streamer Groups; clip plays on hover (touch: plays on screen). ⚠ No cover yet for Wax (Fanatics) or Poke (Whatnot): stream still. Folder also has Hits (Whatnot) + Grails (TikTok) covers: see ?ch=covers. One tile per channel × platform (9) + platform filter. ⚠ Each channel has ONE clip so far: its platform tiles reuse it until per-platform clips come in; platform buttons have no real URLs yet (href="#"); crew lists are per channel, not per platform. ?ch=channel = old one-card-per-channel. Channels · hover = clip plays (Breaks + Bats have clips; others zoom the still). ⚠ Rips still has TikTok caption burned in; Wax still is a Fanatics replay frame with the auction bar — need clean exports. One-liners are drafts.</div>
 </section>
 
 <!-- 2b · CREW -->
@@ -886,9 +887,14 @@ const CH=[
  ['SWISH POKE','poke','The dedicated home for all things Pokémon.',[['vin',''],['amaan','']],'SWISH POKE',[W,T],'poke.mp4']];/* 12/10: smash.mp4 = clip from @swishsmash, poke.mp4 = clip from @pokeswish (each channel's public Whatnot clips, no chat in frame). wax.mp4 (12/10, placeholder) = first minutes of a public Swish Wax Fanatics Live replay (2026-10-01, Jayden), before any viewer chat appears; checked every second for chat. rips.mp4 (12/10, v2) = client's phone screen recording of a Swish Rips TikTok, zoomed out to show the TikTok UI (Swish Rips avatar, like/comment/save buttons, Swish's own caption) on a blurred fill; starts after the phone notification and is cropped above the viewer comments and below the search bar. */
 /* C2 12/10: one tile per channel x platform (9) + platform filter. ?ch=channel = old one-card-per-channel */
 const CHOLD=/[?&]ch=channel/.test(location.search);if(CHOLD)document.documentElement.classList.add('chold');
-const PFS=[W,F,T],TILES=CHOLD?CH.map(r=>[...r,null]):CH.flatMap(r=>r[5].map(x=>[...r.slice(0,5),[x],r[6],x]));
-$('#chs').innerHTML=TILES.map(([n,k,line,faces,rk,pf,vid,one])=>{const more=R2[rk].length-faces.length;
- return `<article class="c"${one?` data-pf="${one}"`:''}${vid?` data-v="assets/ch/${vid}"`:''}><div class="im"><img src="assets/ch/${k}.jpg" alt="${esc(n)} stream still" loading="lazy">${one?`<span class="pfb">${one}</span>`:''}${vid?'<video muted loop playsinline preload="none"></video>':''}</div><h3>${n}</h3><p>${line}</p><div class="crewrow">${faces.map(([f])=>`<img src="assets/faces/${f}.jpg" alt="" loading="lazy">`).join('')}${more>0?`<button class="more" type="button" aria-expanded="false" aria-label="Show all ${R2[rk].length} ${esc(n)} streamers">+${more}</button>`:''}<em>THE CREW</em></div><div class="clist" role="dialog" aria-label="${esc(n)} crew"><h5>${esc(n)} · ${R2[rk].length} STREAMERS</h5><ul>${R2[rk].map(([nm,h,p])=>`<li><b${nm==='Name needed'?' class="tbd"':''}>${esc(nm)}</b><span${h?'':' class="tbd"'}>${h?esc(h):'Handle needed'}${p?' · '+p:''}</span></li>`).join('')}</ul></div><div class="pf">${one?`<a class="one" href="#" aria-label="Watch ${esc(n)} on ${one}">Watch on ${one}<i>↗</i></a>`:pf.map(x=>`<a href="#">${x}<i>↗</i></a>`).join('')}</div></article>`;}).join('');
+/* C2 12/10: channel covers from Dropbox /Swish Breaks/Photography/Streamer Groups (3:4, platform logo baked in). Default = the lineup Liz gave (Breaks x3, Bats, Wax, Rips, Smash, Poke x2); Wax + Poke/Whatnot have no cover yet, so they keep the stream still.
+   ?ch=covers = the 9 channels that folder has covers for: adds Swish Hits (Whatnot) + Swish Grails (TikTok), drops Wax + Poke/Whatnot. Hits/Grails one-liners and crews not supplied yet. */
+const COVQ=/[?&]ch=covers/.test(location.search);
+const COV={'breaks|Whatnot':'breaks-wn','breaks|Fanatics Live':'breaks-fl','breaks|TikTok':'breaks-tt','bats|Fanatics Live':'bats-fl','rips|TikTok':'rips-tt','smash|Whatnot':'smash-wn','poke|TikTok':'poke-tt','hits|Whatnot':'hits-wn','grails|TikTok':'grails-tt'};
+const CHL=COVQ?[...CH.filter(r=>r[1]!=='wax').map(r=>r[1]==='poke'?[...r.slice(0,5),[T],r[6]]:r),['SWISH HITS','hits','One-liner needed.',[],null,[W],null],['SWISH GRAILS','grails','One-liner needed.',[],null,[T],null]]:CH;
+const PFS=[W,T,F],TILES=CHOLD?CH.map(r=>[...r,null,null]):CHL.flatMap(r=>r[5].map(x=>[...r.slice(0,5),[x],r[6],x,COV[r[1]+'|'+x]||null]));
+$('#chs').innerHTML=TILES.map(([n,k,line,faces,rk,pf,vid,one,cov])=>{const RS=rk&&R2[rk]||[],more=RS.length-faces.length;
+ return `<article class="c${cov?' cov':''}${RS.length?'':' nocrew'}"${one?` data-pf="${one}"`:''}${vid?` data-v="assets/ch/${vid}"`:''}><div class="im"><img src="assets/ch/${cov?'cover/'+cov+'.webp':k+'.jpg'}" alt="${cov?esc(n)+' crew, live on '+one:esc(n)+' stream still'}" loading="lazy">${one&&!cov?`<span class="pfb">${one}</span>`:''}${vid?'<video muted loop playsinline preload="none"></video>':''}</div><h3>${n}</h3><p>${line}</p><div class="crewrow">${faces.map(([f])=>`<img src="assets/faces/${f}.jpg" alt="" loading="lazy">`).join('')}${more>0?`<button class="more" type="button" aria-expanded="false" aria-label="Show all ${RS.length} ${esc(n)} streamers">+${more}</button>`:''}<em>${RS.length?'THE CREW':'CREW NEEDED'}</em></div><div class="clist" role="dialog" aria-label="${esc(n)} crew"><h5>${esc(n)} · ${RS.length} STREAMERS</h5><ul>${RS.map(([nm,h,p])=>`<li><b${nm==='Name needed'?' class="tbd"':''}>${esc(nm)}</b><span${h?'':' class="tbd"'}>${h?esc(h):'Handle needed'}${p?' · '+p:''}</span></li>`).join('')}</ul></div><div class="pf">${one?`<a class="one" href="#" aria-label="Watch ${esc(n)} on ${one}">Watch on ${one}<i>↗</i></a>`:pf.map(x=>`<a href="#">${x}<i>↗</i></a>`).join('')}</div></article>`;}).join('');
 /* mobile channel slider (arrows + bar + counter) */
 {const row=$('#chs'),pad=x=>String(x).padStart(2,'0');
  const vis=()=>$$('#chs .c').filter(c=>!c.classList.contains('off'));
@@ -899,19 +905,19 @@ $('#chs').innerHTML=TILES.map(([n,k,line,faces,rk,pf,vid,one])=>{const more=R2[r
  $('#chprev').onclick=()=>row.scrollBy({left:-w(),behavior:reduce?'auto':'smooth'});$('#chnext').onclick=()=>row.scrollBy({left:w(),behavior:reduce?'auto':'smooth'});upd();
  /* platform filter */
  if(!CHOLD){const cnt=x=>TILES.filter(t=>!x||t[7]===x).length;let cur='';
-  $('#pfbar').innerHTML=['',...PFS].map(x=>`<button class="pft" type="button" aria-pressed="${!x}" data-pf="${x}">${x?x.toUpperCase():'ALL'}<em>${cnt(x)}</em></button>`).join('');
+  $('#pfbar').innerHTML=[...PFS,''].map(x=>`<button class="pft" type="button" aria-pressed="${!x}" data-pf="${x}">${x?x.toUpperCase():'ALL'}<em>${cnt(x)}</em></button>`).join('');
   $('#pfbar').addEventListener('click',e=>{const b=e.target.closest('.pft');if(!b||b.dataset.pf===cur)return;cur=b.dataset.pf;
    $$('#pfbar .pft').forEach(t=>t.setAttribute('aria-pressed',t===b));
    $$('#chs .c').forEach(c=>c.classList.toggle('off',!!cur&&c.dataset.pf!==cur));
    $$('.clist.open').forEach(l=>{l.classList.remove('open');l.closest('.c').querySelector('.more').setAttribute('aria-expanded','false');});
    row.scrollLeft=0;upd();});}
 }
-/* 12/10: channel clips play by themselves while the card is on screen (phones have no hover). ?chv=hover = old hover-to-play */
-{const HOV=/[?&]chv=hover/.test(location.search);
+/* C2 12/10: clips play on hover (mouse/trackpad). Touch screens have no hover, so there the clip plays while the card is on screen. ?chv=auto = play on screen everywhere (previous behaviour), ?chv=hover = hover even on touch */
+{const HOV=/[?&]chv=hover/.test(location.search)||(!/[?&]chv=auto/.test(location.search)&&matchMedia('(hover:hover) and (pointer:fine)').matches);
  const go=(c,v)=>{if(!v.src)v.src=c.dataset.v;v.play().then(()=>c.classList.add('vplay')).catch(()=>{});},stop=(c,v)=>{c.classList.remove('vplay');v.pause();};
  const vio=HOV?null:new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');e.isIntersecting&&!reduce?go(e.target,v):stop(e.target,v);}),{threshold:.35});
  $$('#chs .c[data-v]').forEach(c=>{const v=c.querySelector('video');
-  if(HOV){c.addEventListener('mouseenter',()=>go(c,v));c.addEventListener('mouseleave',()=>stop(c,v));}else vio.observe(c);});}
+  if(HOV){c.addEventListener('mouseenter',()=>go(c,v));c.addEventListener('mouseleave',()=>stop(c,v));c.addEventListener('focusin',()=>go(c,v));c.addEventListener('focusout',e=>{if(!c.contains(e.relatedTarget))stop(c,v);});}else vio.observe(c);});}
 document.addEventListener('click',e=>{const b=PHONE()?e.target.closest('.crewrow')?.querySelector('.more'):e.target.closest('.crewrow .more');/* 12/10: on phones the whole face row opens the list (28px button alone is too small a target) */$$('.clist.open').forEach(l=>{if(!b||l!==b.closest('.c').querySelector('.clist')){l.classList.remove('open');l.closest('.c').querySelector('.more').setAttribute('aria-expanded','false');}});
  if(b){const l=b.closest('.c').querySelector('.clist');const on=l.classList.toggle('open');b.setAttribute('aria-expanded',on);}});
 addEventListener('keydown',e=>{if(e.key==='Escape')$$('.clist.open').forEach(l=>{l.classList.remove('open');l.closest('.c').querySelector('.more').setAttribute('aria-expanded','false');});});
