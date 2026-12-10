@@ -406,7 +406,28 @@ body.notes .tag{display:block}
  .chs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.c{flex:0 0 62%;scroll-snap-align:start}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .fgrid{grid-template-columns:1fr 1fr}
+ /* 12/10 mobile pass */
+ .burger{display:grid}
+ .hero .ctl{left:20px;right:auto;bottom:16px}.hero .dots{margin-right:4px}
+ .scrub{gap:14px}.scrub .ct{min-width:0;font-size:12px}
+ .crew .rail,.chs{margin-inline:calc(-1*var(--pad));padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
+ .fgrid a[href^="mailto"]{overflow-wrap:anywhere;letter-spacing:.02em}
+ html.hcard .sheet .hrail,.sheet .hrail{grid-auto-columns:42%}html.hcard .sheet .hrail .hit .m,.sheet .hrail .hit .m{max-height:none}
+ .nycbox{padding:8px 12px;border-width:2px}.nycbox b{font-size:12px}.nycbox span{font-size:9px;margin-top:4px}
 }
+.burger{display:none;width:44px;height:44px;margin-left:-6px;place-content:center;gap:6px;border:0;background:none;cursor:pointer;color:#fff}
+.burger i{display:block;width:22px;height:2px;border-radius:2px;background:currentColor;transition:transform .3s var(--ease)}
+body.mopen .burger i:first-child{transform:translateY(4px) rotate(45deg)}body.mopen .burger i:last-child{transform:translateY(-4px) rotate(-45deg)}
+#mnav{position:fixed;inset:76px 0 0;z-index:49;background:#0A0A0Cf7;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s;overflow:auto}
+body.mopen #mnav{opacity:1;visibility:visible;transition:opacity .3s}
+#mnav .mi{padding:28px var(--pad) 40px;display:flex;flex-direction:column}
+#mnav .mi>a{display:flex;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid #ffffff14;font:900 26px/1 var(--f-d);letter-spacing:.04em;text-transform:uppercase;transform:translateY(10px);opacity:0;transition:transform .4s var(--ease),opacity .4s}
+body.mopen #mnav .mi>a{transform:none;opacity:1}
+#mnav .mi>a:nth-child(2){transition-delay:.04s}#mnav .mi>a:nth-child(3){transition-delay:.08s}#mnav .mi>a:nth-child(4){transition-delay:.12s}#mnav .mi>a:nth-child(5){transition-delay:.16s}
+#mnav .mf{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px 22px;font:600 13px var(--f-b);letter-spacing:.12em;text-transform:uppercase}
+#mnav .mf span{flex-basis:100%;font:900 14px var(--f-d);color:var(--lime);letter-spacing:.08em}
+@media (min-width:761px){#mnav{display:none}}body.mopen #rp,body.mopen #eggs{visibility:hidden}@media (max-width:760px){#modal .sheet .hrail,html.hcard #modal .sheet .hrail{grid-auto-columns:44%}#modal .sheet .hrail .hit .m,html.hcard #modal .sheet .hrail .hit .m{max-height:none}#modal .sheet{max-height:calc(100svh - 24px);overflow:auto}}@media (max-width:760px){.burger{display:grid}.links{gap:12px}.fgrid>div:last-child{grid-column:1/-1}.ltile i{font-size:7px;letter-spacing:.02em;left:4px;right:3px}.ltile b{left:4px;top:4px}}
+@media (hover:hover){.sheet .tp{display:none}}@media (hover:none){.sheet .hv{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.card,.c,.hit,.hits .l>*,.hits .r>*{opacity:1;transform:none}.hero svg.border rect{stroke-dashoffset:0}}
 /* INTRO — pack rip (C4) */
 body.intro{overflow:hidden}
@@ -576,8 +597,13 @@ body.quake #page,body.quake nav.top{animation:quake .55s cubic-bezier(.36,.07,.1
     <a href="#" data-soon class="hide-md">Learn <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
     <a href="#" data-soon class="hide-md">Help <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
     <a class="pill" href="#" data-soon><span class="dot"></span>WATCH LIVE</a>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
   </div>
 </nav>
+<div id="mnav" aria-hidden="true"><div class="mi">
+  <a href="#" data-soon>Watch <span class="badge">6</span></a><a href="#" data-soon>About</a><a href="#" data-soon>Swish Community</a><a href="#" data-soon>Learn</a><a href="#" data-soon>Help</a>
+  <div class="mf"><span>Follow</span><a href="#" data-soon>Whatnot ↗</a><a href="#" data-soon>TikTok ↗</a><a href="#" data-soon>Fanatics Live ↗</a></div>
+</div></div>
 <div id="page">
 
 <!-- 1 · HERO -->
@@ -725,7 +751,7 @@ body.quake #page,body.quake nav.top{animation:quake .55s cubic-bezier(.36,.07,.1
   <div class="bd" data-close></div>
   <div class="sheet" id="sheet">
     <div class="hd">
-      <div><div class="eye"><b>BIG HITS</b></div><h2 class="d" id="mTitle">Biggest hits</h2><div class="tg">STRAIGHT OFF THE STREAM.</div><p>Real pulls from real breaks. Hover a card to watch the rip.</p></div>
+      <div><div class="eye"><b>BIG HITS</b></div><h2 class="d" id="mTitle">Biggest hits</h2><div class="tg">STRAIGHT OFF THE STREAM.</div><p>Real pulls from real breaks. <span class="hv">Hover</span><span class="tp">Tap</span> a card to watch the rip.</p></div>
       <div class="meta"><b>22 HITS</b><button class="x" data-close aria-label="Close">×</button></div>
     </div>
     <div class="rail hrail" id="grid"></div>
@@ -734,7 +760,7 @@ body.quake #page,body.quake nav.top{animation:quake .55s cubic-bezier(.36,.07,.1
   </div>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="sgrad" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#02F0F8"/><stop offset="1" stop-color="#0182FD"/></linearGradient></defs></svg>
-<div id="soon" role="status" aria-live="polite"></div><button id="rp" type="button">↺ RIP AGAIN</button><script>/* mobile: Rip again only while the hero is on screen, so it never sits on sliders */addEventListener('scroll',()=>document.getElementById('rp').classList.toggle('away',innerWidth<=760&&scrollY>innerHeight*.8),{passive:true})</script>
+<div id="soon" role="status" aria-live="polite"></div><button id="rp" type="button">↺ RIP AGAIN</button><script>/* mobile: Rip again only while the hero is on screen, so it never sits on sliders */addEventListener('scroll',()=>document.getElementById('rp').classList.toggle('away',innerWidth<=760&&scrollY>60),{passive:true})</script>
 
 <script>
 {
@@ -803,7 +829,7 @@ function drawGlobe(p){ // p 0..1
   for(let j=0;j<=Math.round(N*k);j++){const tt=j/N;const v=slerp(cv,nv,tt);const [a,b]=fromVec(v);const lift=1+0.22*Math.sin(Math.PI*tt)*Math.min(1,Math.acos(clamp(cv[0]*nv[0]+cv[1]*nv[1]+cv[2]*nv[2],-1,1))*1.4);const r=rot(a,b);pts.push([r[0]*R*lift,-r[1]*R*lift,r[2]+(lift-1)*1.6]);}
   aPaths[i].setAttribute('d',k>0?line(pts):'');});
  const landed=p>0.62;gEl.classList.toggle('landed',landed);
- const box=$('#nycbox'),sc=gEl.clientWidth/600*1.24;box.style.left=(gEl.clientWidth/2+nx*sc+28)+'px';box.style.top=(gEl.clientWidth/2+ny*sc+10)+'px';
+ const box=$('#nycbox'),sc=gEl.clientWidth/600*1.24;{const X=gEl.clientWidth/2+nx*sc,bw=box.offsetWidth;let L=X+28;if(L+bw>gEl.clientWidth+8){L=Math.max(0,gEl.clientWidth-bw);box.dataset.under=1;}else delete box.dataset.under;box.style.left=L+'px';}/* 12/10: on a phone the label sits under NYC, right-aligned, instead of running off screen */box.style.top=(gEl.clientWidth/2+ny*sc+(box.dataset.under?26:10))+'px';
 }
 
 /* ---------- WHO: play with sound ---------- */
@@ -942,6 +968,14 @@ function setCard(on,silent){showCard=on;if(!silent){pc.classList.add('anim');cle
 function flipLanded(){if(hits.classList.contains('landed'))setCard(!showCard);}
 slot.addEventListener('click',flipLanded);slot.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flipLanded();}});
 // rip a new pack: shuffle the fan
+/* 12/10 mobile menu */
+{const b=$('#burger'),m=$('#mnav');const set=on=>{document.body.classList.toggle('mopen',on);document.body.classList.toggle('lock',on);b.setAttribute('aria-expanded',on);b.setAttribute('aria-label',on?'Close menu':'Open menu');m.setAttribute('aria-hidden',!on);};
+ b.onclick=()=>set(!document.body.classList.contains('mopen'));m.addEventListener('click',e=>{if(e.target===m||e.target.closest('a'))setTimeout(()=>set(false),e.target.closest('a')?250:0);});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('mopen')){set(false);b.focus();}});addEventListener('resize',()=>{if(innerWidth>760)set(false);});}
+/* 12/10 mobile Big Hits: no pinned rip on phones, so the card flips to its rip video once it is on screen; tap flips card/video */
+function mobHits(){const r=slot.getBoundingClientRect(),inV=r.top<innerHeight*.72&&r.bottom>innerHeight*.2;
+ if(inV&&!hits.classList.contains('landed')){hits.classList.add('on','landed');if(!pv.src)pv.src='assets/rips/ae.mp4';vState=2;setCard(true,true);setTimeout(()=>setCard(false),reduce?0:650);}
+ if(hits.classList.contains('landed')){if(!inV&&!pv.paused)pv.pause();else if(inV&&!showCard&&pv.paused)pv.play().catch(()=>{});}}
 $('#ripbtn').onclick=()=>{const r=$('#rip');const target=r.offsetTop+(r.offsetHeight-innerHeight)*0.75;scrollTo({top:target,behavior:reduce?'auto':'smooth'});};
 
 const page=$('#page');
@@ -967,6 +1001,7 @@ function onScroll(){const vh=innerHeight,sy=scrollY;
   hits.classList.toggle('on',go>0.99);hits.classList.toggle('landed',go>0.885);ripVid(go);hits.style.setProperty('--land',go>0.885?1:0);hits.style.setProperty('--ringo',clamp((go-0.88)/0.12));/* 12/9 v2: copy mirrors the side cards. As they fall out and rotate away, the copy drops in from above with the opposite tilt, scrubbed by scroll */
   const ct=clamp((go-0.3)/0.62);[['.l',-1],['.r',1]].forEach(([q,side])=>[...hits.querySelector(q).children].forEach((e,i)=>{const t=clamp(ct*1.35-i*0.09),k=1-t*t*(3-2*t);
    e.style.opacity=t;e.style.transform=`translate(${-side*40*k}px,${-vh*0.22*k}px) rotate(${-side*10*k}deg)`;}));}
+ else mobHits();
  }
 let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{onScroll();tick=false;});}},{passive:true});
 $('#join').addEventListener('submit',e=>{e.preventDefault();e.target.querySelector('button').textContent='Prototype ✓';});

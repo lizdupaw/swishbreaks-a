@@ -81,23 +81,25 @@ JS = r"""
   [-15.8,-47.9],[-25.4,-49.3],[-30.0,-51.2],[-34.9,-56.2],[-31.4,-64.2],[-8.1,-34.9],[-3.7,-38.5],[53.5,-2.2],[52.5,-1.9],[55.9,-3.2],
   [48.9,2.4],[50.8,4.4],[52.4,4.9],[43.3,-2.9],[41.4,2.2],[37.4,-6.0],[45.8,-1.6],[64.1,-21.9],[14.7,-17.4],[6.5,3.4],[5.6,-0.2],[33.6,-7.6]];/* 12/9: 20% fewer green dots overall (111 to 89), taken evenly from dot-only cities; every live city kept. ?dots=all restores */const DROP=Math.round((LIVE.length+DOTS_ALL.length)*.2),DOTS=/[?&]dots=all/.test(location.search)?DOTS_ALL:DOTS_ALL.filter((_,j)=>Math.floor((j+1)*DROP/DOTS_ALL.length)===Math.floor(j*DROP/DOTS_ALL.length));
  DOTS.forEach(([la,lo],j)=>LIVE.push(['',la,lo,'',0,0,.08+((j*37)%DOTS.length)/DOTS.length*.84]));
+ /* 12/10 mobile: tiles piled up on a phone-width globe, so phones show 4 spread-out tiles (every lit dot stays) */
+ const MOB=['Seattle','Mexico City','London','Lima'];
  const N0=LIVE.length-DOTS.length,host=$('#live'),N=N0,items=LIVE.map(([n,la,lo,clip,dx,dy,at],i)=>{
   const d=document.createElement('span');d.className='ldot';host.appendChild(d);let t=null,st=null;
   if(clip){st=document.createElement('span');st.className='lstem';host.appendChild(st);
    t=document.createElement('div');t.className='ltile';t.innerHTML=`<video muted loop playsinline preload="none" data-src="${clip}"></video><b>LIVE</b><i>${esc(n)}</i>`;host.appendChild(t);}
-  return {la,lo,dx:dx||0,dy:dy||-1.2,d,t,st,at:at??(.06+i*(.78/N))};});
+  return {la,lo,dx:dx||0,dy:dy||-1.2,d,t,st,m:MOB.includes(n),at:at??(.06+i*(.78/N))};});
  const base=drawGlobe;
  drawGlobe=function(p){base(p);
-  const W=gEl.clientWidth,sc=W/600*1.24,c=W/2,tw=Math.max(46,Math.min(92,W*.105));host.style.setProperty('--tw',tw+'px');let live=0;
+  const W=gEl.clientWidth,sc=W/600*1.24,c=W/2,mob=innerWidth<=760,tw=mob?Math.max(46,W*.14):Math.max(46,Math.min(92,W*.105));host.style.setProperty('--tw',tw+'px');let live=0;
   items.forEach(o=>{const [x,y,z]=proj(rot(o.la,o.lo));const vis=z>.12,on=vis&&p>=o.at,X=c+x*sc,Y=c+y*sc;
    o.d.style.left=X+'px';o.d.style.top=Y+'px';o.d.classList.toggle('on',on);o.d.style.visibility=vis?'':'hidden';
-   if(o.t){const th=tw*16/9,tx=X+o.dx*tw,ty=Y+o.dy*tw-th;o.t.style.left=tx+'px';o.t.style.top=ty+'px';o.t.style.visibility=vis?'':'hidden';
+   if(o.t){const hideT=mob&&!o.m,von=on&&!hideT,vvis=vis&&!hideT;const th=tw*16/9,tx=mob?Math.max(tw/2+2,Math.min(W-tw/2-2,X+o.dx*tw)):X+o.dx*tw,ty=Y+o.dy*tw-th;o.t.style.left=tx+'px';o.t.style.top=ty+'px';o.t.style.visibility=vvis?'':'hidden';
     // 12/9: connector runs from the dot straight to its own tile's bottom-centre (no lines that miss a video)
     const vx=tx-X,vy=(ty+th-6)-Y,len=Math.hypot(vx,vy);o.st.style.left=X+'px';o.st.style.top=(Y-len)+'px';o.st.style.height=len+'px';
-    o.st.style.setProperty('--a',Math.atan2(vx,-vy)+'rad');o.st.classList.toggle('on',on&&len>4);o.st.style.visibility=vis?'':'hidden';
+    o.st.style.setProperty('--a',Math.atan2(vx,-vy)+'rad');o.st.classList.toggle('on',von&&len>4);o.st.style.visibility=vvis?'':'hidden';
     const v=o.t.querySelector('video');
-    if(on&&!o.t.classList.contains('on')){o.t.classList.add('on');if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{});}
-    else if(!on&&o.t.classList.contains('on')){o.t.classList.remove('on');v.pause();}}
+    if(von&&!o.t.classList.contains('on')){o.t.classList.add('on');if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{});}
+    else if(!von&&o.t.classList.contains('on')){o.t.classList.remove('on');v.pause();}}
    if(on)live++;});
   };
  drawGlobe(0);}
