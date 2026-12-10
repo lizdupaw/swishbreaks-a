@@ -412,7 +412,7 @@ html:not(.chold) .crewrow{align-items:center}
 .c.cx .cfw .cf:hover,.c.cx .cfw .cf:focus-visible,.c.cx .cfw .cf.on{transform:scale(1.4)}
 .chs{overflow-y:visible}
 @media (max-width:760px),(pointer:coarse) and (max-height:500px){.cf{width:36px;height:36px}html:not(.chold) .crewrow{cursor:default}}
-.c .pf a.one{width:100%;justify-content:center;display:inline-flex;align-items:center;padding:8px 10px}
+/* C2 12/10: no pill, plain text link */html body .c .pf a.one{display:inline-flex;align-items:center;gap:2px;border:0;border-radius:0;padding:6px 0;font-size:clamp(11px,.72vw,14px);font-weight:600;letter-spacing:.02em}html body .c .pf a.one:hover{color:var(--cyan)}html body .c .pf a.one i{transition:transform .25s}html body .c .pf a.one:hover i{transform:translate(2px,-2px)}
 html:not(.chold) .chscrub.ovf{display:flex;gap:16px;margin-top:28px}
 @media (max-width:1100px){html:not(.chold) .c{flex-basis:calc((100% - 2*clamp(12px,1.35vw,30px))/3)}}
 @media (max-width:760px),(pointer:coarse) and (max-height:500px){html:not(.chold) .c{flex-basis:84%}.pfbar{margin-inline:calc(-1*var(--pad));padding-inline:var(--pad)}.pfbar{flex-wrap:wrap;gap:8px;overflow:visible}.pft{height:38px;padding:0 13px;font-size:10.5px;letter-spacing:.08em;gap:6px}}
@@ -957,7 +957,8 @@ $('#chs').innerHTML=TILES.map(([n,k,line,faces,rk,pf,vid,one,cov])=>{const RS=rk
    $$('#pfbar .pft').forEach(t=>t.setAttribute('aria-pressed',t===b));
    $$('#chs .c').forEach(c=>c.classList.toggle('off',!!cur&&c.dataset.pf!==cur));
    $$('.clist.open').forEach(l=>{l.classList.remove('open');l.closest('.c').querySelector('.more').setAttribute('aria-expanded','false');});
-   row.scrollLeft=0;upd();});}
+   row.scrollLeft=0;upd();});
+  /* C2 12/10: Whatnot is the default filter (not All) */$('#pfbar .pft[data-pf="'+W+'"]').click();}
 }
 /* C2 12/10: clips play on hover (mouse/trackpad). Touch screens have no hover, so there the clip plays while the card is on screen. ?chv=auto = play on screen everywhere (previous behaviour), ?chv=hover = hover even on touch */
 {const HOV=/[?&]chv=hover/.test(location.search)||(!/[?&]chv=auto/.test(location.search)&&matchMedia('(hover:hover) and (pointer:fine)').matches);
