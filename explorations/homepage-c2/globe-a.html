@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>window.PHONE=()=>innerWidth<=760||matchMedia('(pointer:coarse) and (max-height:500px)').matches;/* 12/10: phones in either orientation get the phone layout */if(/[?&]scroll=long/.test(location.search))document.documentElement.classList.add('slong');if(/[?&]mpin=1/.test(location.search))document.documentElement.classList.add('mpin')/* 12/10: ?mpin=1 keeps the old pinned Who We Are on phones */</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swish Breaks Homepage C2</title><!-- 12/10: tab title + Swish logo icon (was the internal prototype name) --><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="claude:search" content="Internal design prototype of a homepage for a live sports card breaking company, Option C2. Opens with a foil pack that rips open and a card that flies into the logo, then scroll-driven sections: hero slider, stats, a spinning globe, crew cards, a big-hits card fan and pop-up gallery with rip videos, channels and footer. Dark theme with blue, cyan and lime.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Science+Gothic:wdth,wght@50..100,700..900&family=Bebas+Neue&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Option C2 (Figma 184:327, 12/9) coded on the C4 pack-rip build (no dotted thread). HatchMark Studio internal prototype — not site code. */
+:root{--ink:#0A0A0C;--char:#1A1A1A;--card:#0E0E10;--blue:#0182FD;--cyan:#02F0F8;--tab:#03D2FF;--lime:#B5FF00;--live:#FF4040;
+--f-d:"Science Gothic","Arial Black",sans-serif;--f-b:"Poppins",system-ui,sans-serif;--f-n:"Bebas Neue",Impact,sans-serif;--f-c:"Barlow Condensed",sans-serif;
+--pad:clamp(20px,10.5vw,235px);--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--cyan) #0E0E10}html.slong{--riph:280vh;--sizeh:240vh}/* 12/9: branded scrollbar; pinned sections shortened for faster scroll. ?scroll=long restores original lengths */html::-webkit-scrollbar,.sheet::-webkit-scrollbar{width:8px;height:8px}html::-webkit-scrollbar-track,.sheet::-webkit-scrollbar-track{background:#0E0E10}html::-webkit-scrollbar-thumb,.sheet::-webkit-scrollbar-thumb{background:linear-gradient(var(--cyan),var(--lime,#B5F21B));border-radius:8px;border:2px solid #0E0E10}html::-webkit-scrollbar-thumb:hover{background:var(--cyan)}
+body{margin:0;background:var(--char);color:#fff;font:16px/1.55 var(--f-b);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.d{font-family:var(--f-d);font-weight:900;text-transform:uppercase;line-height:1;letter-spacing:.01em;margin:0}
+.cy{color:var(--cyan)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 34px;border-radius:999px;border:1.5px solid rgba(255,255,255,.85);background:none;font:600 13px/1 var(--f-b);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.btn.blue{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+/* hover = live site (styles.css .btn): blue→cyan gradient swipes in from the left, lift + blue glow, border drops */
+.btn{position:relative;isolation:isolate;overflow:hidden;color:#fff;transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .4s cubic-bezier(.16,1,.3,1),border-color .3s,color .3s,opacity .4s}
+.btn::before{content:"";position:absolute;inset:-2px;z-index:-1;background:linear-gradient(90deg,#0182FD 0%,#02F0F8 100%);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.btn:hover::before,.btn:focus-visible::before{transform:scaleX(1)}
+.btn:hover,.btn.blue:hover,.hero .cta .btn:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(1,130,253,.35);border-color:transparent;color:#fff}
+.btn:focus-visible,.tab:focus-visible,.arw:focus-visible,.hit:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.eye{display:flex;align-items:center;gap:14px;font:900 13px var(--f-d);letter-spacing:.22em;margin:0 0 18px}
+.eye b{display:inline-flex;align-items:center;gap:6px;color:var(--lime);font-weight:900} /* 12/9: numbers removed, lime copy sits inside the brackets */
+/* brackets = live site (Option A) logo-cut bracket SVGs (site imgBracketL|RLogoCut) */
+.eye b{gap:8px}.eye b::before,.eye b::after{content:"";flex:none;width:12.6px;height:22px;background:url(assets/brk-l.svg) center/100% 100% no-repeat}.eye b::after{background-image:url(assets/brk-r.svg)}
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}.rv.d3{transition-delay:.36s}
+.btn.rv.in{transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .4s cubic-bezier(.16,1,.3,1),border-color .3s,opacity .9s var(--ease)}
+.btn.rv.in:hover{transform:translateY(-3px)}
+.pill{position:relative;isolation:isolate;overflow:hidden;transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .4s cubic-bezier(.16,1,.3,1),border-color .3s}
+.pill::before{content:"";position:absolute;inset:-2px;z-index:-1;background:linear-gradient(90deg,#0182FD 0%,#02F0F8 100%);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.pill:hover::before,.pill:focus-visible::before{transform:scaleX(1)}
+.pill:hover{background:none!important;transform:translateY(-3px);box-shadow:0 12px 40px rgba(1,130,253,.35);border-color:transparent}
+
+/* ---------- NAV ---------- */
+nav.top{position:fixed;inset:0 0 auto;z-index:50;height:76px;display:flex;align-items:center;justify-content:flex-end;padding:0 var(--pad);background:#0A0A0C;transition:background .3s,height .3s}
+nav.top.solid{background:#0A0A0Cee;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #ffffff14}
+.ltab{position:absolute;left:var(--pad);top:0;height:76px;display:grid;place-items:center}
+.ltab svg{width:50px;height:auto;overflow:visible}
+.ltab svg .logo-word{fill:#fff}
+.ltab .logo-top{animation:ltop 1s .2s both var(--ease)}.ltab .logo-bot{animation:lbot 1s .2s both var(--ease)}
+/* 12/9: with the pack-rip intro the card lands on the logo, so no slide/fade entry; hover wiggle kept */
+html.ripintro .ltab:not(:hover):not(:focus-visible) .logo-top,html.ripintro .ltab:not(:hover):not(:focus-visible) .logo-bot{animation:none}
+/* hover: halves slide apart and back (same as live site styles.css logoTop/logoBot) */
+@keyframes logoTop{0%,100%{transform:translateX(0)}45%{transform:translateX(-7px)}}@keyframes logoBot{0%,100%{transform:translateX(0)}45%{transform:translateX(7px)}}
+.ltab:hover .logo-top,.ltab:focus-visible .logo-top{animation:logoTop .7s cubic-bezier(.45,0,.2,1)}.ltab:hover .logo-bot,.ltab:focus-visible .logo-bot{animation:logoBot .7s cubic-bezier(.45,0,.2,1)}
+@keyframes ltop{from{transform:translateY(-14px);opacity:0}}@keyframes lbot{from{transform:translateY(14px);opacity:0}}@keyframes fade{from{opacity:0}}
+.links{display:flex;align-items:center;gap:34px;font-size:14px}
+.links>a:not(.pill){display:inline-flex;align-items:center;gap:6px;opacity:.9;transition:color .2s}
+.links>a:not(.pill):hover{opacity:1;color:var(--cyan)}
+.chev{width:9px;height:9px;transition:transform .25s}.links>a:hover .chev{transform:rotate(180deg)}
+.badge{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--lime);color:var(--ink);font:700 10px var(--f-b)}
+.pill{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 22px;margin-left:14px;border:1.5px solid var(--blue);border-radius:999px;font:600 12px var(--f-b);letter-spacing:.14em;transition:background .25s}
+.pill:hover{background:var(--blue)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--live);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.2}}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;height:100vh;min-height:640px;overflow:hidden;background:var(--ink)}
+.slides{position:absolute;inset:0}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.slide.on{opacity:1}
+.slide .ph{position:absolute;inset:0 0 -3%;background:center 30%/cover;transform:scale(calc(var(--z,1)*1.03));transform-origin:50% 100%;transition:transform 8s linear}
+.slide.on .ph{transform:scale(var(--z,1))}
+/* slide 1: group photo lifted + zoomed from the bottom edge so faces clear the headline */
+html.hlift .slide .ph.lift{inset:0;--z:1.16}
+@media (max-aspect-ratio:4/3){html.hlift .slide .ph.lift{--z:1}}
+.hero .par{position:absolute;inset:0;will-change:transform}
+.hero .sh{position:absolute;inset:0;background:linear-gradient(90deg,#0A0A0Cc8 0%,#0A0A0C55 45%,#0A0A0C10 75%)}
+.hero .wash{position:absolute;inset:0;background:linear-gradient(180deg,#0182FD00 0%,#0182FD00 50%,#0182FD59 78%,#0182FD 100%);mix-blend-mode:hard-light}
+.hero svg.border{position:absolute;left:1.25%;top:calc(76px + 1.8%);width:97.5%;height:calc(96% - 76px);overflow:visible;pointer-events:none}
+.hero svg.border rect{fill:none;stroke:url(#bgrad);stroke-width:5;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.2s .4s forwards cubic-bezier(.6,0,.2,1)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero .kick{position:absolute;top:calc(76px + 6%);right:var(--pad);display:flex;align-items:center;gap:22px;font:900 clamp(14px,1.55vw,30px)/1 var(--f-d);letter-spacing:.2em;animation:fade 1s 1.4s both}
+.hero .kick i{width:clamp(50px,7vw,150px);height:3px;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.hero .cnt{position:absolute;left:var(--pad);bottom:13%;right:var(--pad)}
+.hero .over{font:900 clamp(11px,.85vw,16px) var(--f-d);letter-spacing:.26em;margin:0 0 14px}
+.hero h1{font-size:clamp(38px,4.6vw,100px);line-height:.98}
+.hero h1 span{display:block;white-space:nowrap}
+.hero h1 span:last-child{padding-left:1.05em;position:relative}
+.hero h1 span:last-child::before{content:"";position:absolute;left:0;top:52%;width:.8em;height:4px;background:var(--blue)}
+.hero p.sub{max-width:560px;font-size:clamp(15px,1.15vw,22px);margin:26px 0 34px;opacity:.95}
+.hero .cta{display:flex;gap:16px;flex-wrap:wrap}
+.hero .cta .btn{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.hero .cnt>*{animation:up 1s both var(--ease)}.hero .cnt>*:nth-child(2){animation-delay:.15s}.hero .cnt>*:nth-child(3){animation-delay:.3s}.hero .cnt>*:nth-child(4){animation-delay:.45s}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+.hero .ctl{position:absolute;right:var(--pad);bottom:13%;display:flex;gap:10px;align-items:center;animation:fade 1s 1.2s both}
+.hero .ctl .arw{width:44px;height:44px}.hero .ctl .arw svg{width:14px;height:14px}
+.arw{width:62px;height:62px;flex:none;aspect-ratio:1;padding:0;border-radius:50%;border:1.5px solid #ffffffcc;background:none;display:grid;place-items:center;cursor:pointer;transition:background .25s,color .25s}
+.arw:hover{background:#fff;color:var(--ink)}.arw[disabled]{opacity:.35;cursor:default;background:none;color:#fff}
+.hero .dots{display:flex;gap:6px;margin-right:10px}.hero .dots i{width:8px;height:8px;border-radius:9px;background:#fff6;transition:.4s}.hero .dots i.on{width:26px;background:var(--cyan)}
+
+/* ---------- STATS ---------- */
+.stats{--u:clamp(.75px,calc(100vw / 2240),1px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:calc(96*var(--u)) var(--pad) calc(40*var(--u));background:var(--char)}
+.stat{display:grid;justify-items:center;align-content:start;gap:calc(10*var(--u));text-align:center;padding-inline:calc(24*var(--u))}
+.stat+.stat{border-left:1px solid rgba(255,255,255,.12)}
+.stat .n{font:700 calc(104*var(--u))/1 var(--f-b);letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}
+.stat .l{font:600 calc(17*var(--u))/1.3 var(--f-b);letter-spacing:.12em;text-transform:uppercase;color:#C1C1C1}
+.stats .stat{opacity:0;translate:0 28px;transition:opacity .9s cubic-bezier(.16,1,.3,1),translate .9s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
+.stats.in .stat{opacity:1;translate:0 0}
+
+/* ---------- GLOBE (pinned) ---------- */
+.size{position:relative;height:var(--sizeh,170vh);background:var(--char)}
+.size .stage{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:30px;padding:76px var(--pad) 0;overflow:hidden}
+.globe{position:relative;aspect-ratio:1;width:min(100%,66vh);justify-self:center}
+.globe svg{position:absolute;inset:-12%;width:124%;height:124%;overflow:visible}
+.globe .glow{fill:url(#gglow)}
+.globe .sphere{fill:url(#gfill);stroke:#02F0F855;stroke-width:1.2}
+.globe .grat{fill:none;stroke:#02F0F81f;stroke-width:1}
+.globe .arc{fill:none;stroke:url(#agrad);stroke-width:2.2;stroke-linecap:round;filter:drop-shadow(0 0 4px #02F0F888)}
+.globe .city circle{fill:#E6EEF5}
+.globe .city text{font:500 11px var(--f-b);letter-spacing:.14em;fill:#cfd6dd;text-transform:uppercase}
+.globe .nyc{fill:var(--lime);filter:drop-shadow(0 0 10px var(--lime))}
+.globe .pulse{fill:none;stroke:var(--lime);opacity:0}
+.globe.landed .pulse{animation:pulse 2.4s infinite}.globe.landed .pulse:nth-of-type(2){animation-delay:.8s}.globe.landed .pulse:nth-of-type(3){animation-delay:1.6s}
+@keyframes pulse{0%{r:8;opacity:.9}100%{r:70;opacity:0}}
+.nycbox{position:absolute;padding:14px 22px;border:3px solid var(--blue);background:#0A0A0Cee;border-radius:8px;opacity:0;transform:translateY(10px) scale(.96);transition:opacity .5s,transform .5s var(--ease);pointer-events:none;white-space:nowrap}
+.globe.landed .nycbox{opacity:1;transform:none}
+.nycbox b{display:block;font:900 clamp(14px,1.3vw,24px) var(--f-d);letter-spacing:.08em}
+.nycbox span{display:block;margin-top:6px;font:500 11px var(--f-b);letter-spacing:.16em;color:var(--lime)}
+.size h2{font-size:clamp(30px,3.6vw,76px);line-height:1}
+.size .txt p{max-width:520px;font-size:clamp(15px,1.1vw,20px);font-weight:300;opacity:.9;margin-top:24px}
+.size .prog{display:flex;gap:6px;margin-top:30px}.size .prog i{height:3px;width:40px;background:#ffffff22;position:relative;overflow:hidden}.size .prog i b{position:absolute;inset:0;background:var(--cyan);transform-origin:0 50%;transform:scaleX(0)}
+
+
+/* ---------- WHO ---------- */
+.who{position:relative;background:var(--char)}
+.who .pin{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:minmax(0,clamp(300px,31vw,640px)) minmax(0,1fr);gap:clamp(30px,4vw,90px);align-items:center;padding:76px 0 0 var(--pad);overflow:hidden}
+.who h2{font-size:clamp(26px,2.5vw,58px);line-height:1.02}
+.who p{max-width:640px;font-weight:300;font-size:clamp(15px,1.15vw,21px);margin:24px 0 34px;opacity:.9}
+.who .hprog{width:clamp(140px,11vw,234px);height:3px;border-radius:3px;background:#ffffff22;margin-top:clamp(30px,3vw,56px);overflow:hidden}
+.who .hprog b{display:block;height:100%;background:var(--cyan);transform-origin:0 50%;transform:scaleX(.04)}
+.who .win{position:relative;overflow:hidden;align-self:center;padding:60px 0 130px;margin:-60px 0 -130px}
+.who .track{display:flex;gap:clamp(16px,1.6vw,34px);width:max-content;padding-right:var(--pad);will-change:transform}
+.who .mc{margin:0;flex:0 0 auto;width:calc(min(64vh,640px)*439/674)}
+.who .mm{position:relative;aspect-ratio:439/674;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 30px 80px #0008}
+.who .mm img,.who .mm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.who .mc:hover .mm img{transform:scale(1.04)}
+.who .mm::after{content:"";position:absolute;inset:16px;border:3px solid var(--blue);border-radius:14px;mix-blend-mode:hard-light;pointer-events:none}
+.who figcaption{margin-top:18px;font:700 clamp(16px,1.3vw,26px)/1.15 var(--f-c);letter-spacing:.04em;text-transform:uppercase}
+.who .play{position:absolute;left:50%;top:50%;z-index:2;width:84px;height:84px;margin:-42px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;background:#0006;backdrop-filter:blur(4px);cursor:pointer;transition:transform .3s,opacity .3s}
+.who .play:hover{transform:scale(1.08)}
+.who .next{position:relative;display:flex;justify-content:center;color:var(--cyan);font-weight:500;font-size:18px;padding:10px 0 40px;gap:10px;align-items:center}
+.who .next i{font-style:normal;display:inline-block;animation:bob 1.6s infinite ease-in-out}
+/* mobile (?mpin=1 only, 12/10): pinned scroll, stacked, cards slide sideways as you scroll down. Default phone version is free-scrolling, see 12/10 v2 */
+@media (max-width:900px),(pointer:coarse) and (max-height:500px){.who .pin{height:100svh;grid-template-columns:1fr;align-content:center;gap:22px;padding:64px 0 0 var(--pad)}
+ .who .intro{padding-right:var(--pad)}.who h2{font-size:clamp(24px,6.4vw,40px)}.who p{margin:12px 0 18px;font-size:15px}.who .hprog{margin-top:18px}
+ .who .win{padding:30px 0 60px;margin:-30px 0 -60px}
+ .who .mc{width:min(62vw,300px,calc((100svh - 400px)*439/674))}.who figcaption{margin-top:10px;font-size:15px}.who .play{width:64px;height:64px;margin:-32px}}
+@media (max-width:900px) and (max-height:620px),(pointer:coarse) and (max-height:500px){.who p{display:none}}
+@keyframes bob{50%{transform:translateY(5px)}}
+
+/* ---------- CREW ---------- */
+.crew{position:relative;padding:clamp(60px,6vw,110px) 0 clamp(60px,6vw,110px);overflow:hidden;background:var(--char)}/* 12/9: was --ink */
+/* 12/9: photo + gradient killed; ?crew=photo brings them back */
+html:not(.crewphoto) .crew .band{display:none}
+.crew .band{position:absolute;inset:0;background:url(assets/imgCrewPhoto.webp) center 20%/cover;will-change:transform}
+.crew .band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0A0A0Ccc 0%,#0A0A0C55 60%,#0A0A0C88 100%),linear-gradient(180deg,#0A0A0C66 0%,#0A0A0C88 45%,#0182FDcc 85%,#0182FD 100%)}
+.crew .in-wrap{position:relative;padding:0 var(--pad)}
+.crew h2{font-size:clamp(46px,6.2vw,134px);letter-spacing:.005em}
+.crew .lead{max-width:none;font-size:clamp(15px,1.15vw,20px);margin:16px 0 clamp(36px,4.5vw,84px)}
+.crew .bar{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px}
+.tab{height:46px;padding:0 20px;border-radius:999px;border:1.5px solid #ffffffaa;background:#0A0A0C66;color:#fff;font:600 12px var(--f-b);letter-spacing:.12em;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.tab:hover{border-color:#fff}
+.tab[aria-selected=true]{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+/* mobile: channel chips become a dropdown */
+.chsel{display:none;position:relative}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.chsel select{appearance:none;-webkit-appearance:none;width:100%;height:52px;padding:0 54px 0 22px;border-radius:999px;border:1.5px solid var(--lime);background:var(--lime);color:var(--ink);font:700 13px var(--f-b);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.chsel select:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.chsel::after{content:"";position:absolute;right:24px;top:50%;width:9px;height:9px;margin-top:-7px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+@media (max-width:600px){.tabs{display:none}.chsel{display:block}}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 4*clamp(12px,1.5vw,34px))/5);gap:clamp(12px,1.5vw,34px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 0 10px}
+.rail::-webkit-scrollbar{display:none}
+.card{scroll-snap-align:start;background:var(--card);border-radius:22px;padding:14px;opacity:0;transform:translateY(60px) rotate(2deg);transition:opacity .7s,transform .7s var(--ease),box-shadow .3s}
+.card.in{opacity:1;transform:none}
+.card.in:hover{transform:translateY(-8px);box-shadow:0 24px 50px #0009}
+.well{position:relative;aspect-ratio:346/380;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#0A1A33,#13294a)}
+.well img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.well.raw img{filter:saturate(.9) contrast(1.05)}
+.well.raw::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#0A1A3344,#0A1A33aa);mix-blend-mode:multiply}
+.well .s{position:absolute;width:82.6%;height:29%;fill:#fff;opacity:0;transition:opacity .35s,transform .5s var(--ease);pointer-events:none}
+.well .st{left:6.6%;top:8.4%;z-index:0;transform:translateX(-18%)}
+.well .sb{left:8.7%;top:64.2%;z-index:2;transform:translateX(18%)}
+.well img{z-index:1}
+.card:hover .well .s,.card:focus-within .well .s{opacity:1;transform:none}
+.well .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--lime);font:600 13px/1.5 var(--f-b);background:#1b1f27;z-index:3}
+.card h3{font:400 clamp(28px,2.1vw,46px)/1 var(--f-n);margin:20px 8px 6px;letter-spacing:.01em}
+.card .h{font-size:clamp(10px,.78vw,13px);opacity:.75;margin:0 8px 22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .h i{font-style:normal;color:var(--cyan)}
+.card .rb{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ffffff22;margin:0 8px;padding-top:16px;font-weight:600;font-size:14px}
+.card .rb i{width:40px;height:40px;border-radius:50%;border:1px solid #fff5;display:grid;place-items:center;font-style:normal;color:var(--cyan);transition:background .25s,color .25s}
+.card:hover .rb i{background:var(--cyan);color:var(--ink)}
+.card{position:relative;overflow:hidden}
+.card .well,.card h3,.card .h{transition:transform .7s var(--ease),opacity .4s}
+.card.open .well,.card.open h3,.card.open .h{transform:translateY(110%);opacity:0}
+.card.open:hover{transform:none}
+.card .rb{width:calc(100% - 16px);background:none;border-left:0;border-right:0;border-bottom:0;color:#fff;font-family:inherit;cursor:pointer;text-align:left;position:relative;z-index:2}
+.card .rb:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+.card.open .rb i{background:var(--cyan);color:var(--ink)}
+.bp{position:absolute;left:0;right:0;top:0;bottom:74px;z-index:1;display:flex;flex-direction:column;gap:12px;padding:22px 20px 14px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ffffff33 transparent;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent);padding-bottom:40px;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .45s}
+.card.open .bp{opacity:1;visibility:visible;transition:opacity .5s .15s,visibility 0s}
+.bp>*{margin:0;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+.card.open .bp>*{opacity:1;transform:none;transition:opacity .45s .2s,transform .55s .2s var(--ease)}
+.card.open .bp>:nth-child(2){transition-delay:.27s}.card.open .bp>:nth-child(3){transition-delay:.34s}.card.open .bp>:nth-child(4){transition-delay:.41s}.card.open .bp>:nth-child(5){transition-delay:.48s}.card.open .bp>:nth-child(6){transition-delay:.55s}
+.bp .pn{font:400 clamp(28px,2.1vw,46px)/.95 var(--f-n)}
+.bp .ln{margin-top:-6px;font-size:12px;color:#9a9aa2}.bp .ln b{color:var(--cyan);font-weight:600}
+.bp .tl{display:grid;gap:2px;padding:10px 12px;border-radius:12px;background:#1c1c21;border:1px solid #ffffff12}
+.bp .tl b{font-weight:700;font-size:14px;line-height:1.2}
+.bp small,.bp .lb{font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#8d8d95}
+.bp .fv{display:flex;flex-wrap:wrap;gap:6px}.bp .lb{width:100%}
+.bp .ch{padding:4px 11px;border-radius:99px;border:1.5px solid transparent;background:linear-gradient(#141418,#141418) padding-box,linear-gradient(90deg,#02F0F8,#0182FD) border-box;font-weight:700;font-size:10px;letter-spacing:.04em;text-transform:uppercase}
+.bp .pl span:last-child{display:block;font-weight:600;font-size:13px;line-height:1.35;color:var(--cyan)}
+.bp .tx{font-size:12.5px;line-height:1.55;color:#d6d6dc}
+.bp .nd{font-size:12px;color:var(--lime)}
+.scrub{display:flex;align-items:center;gap:24px;margin-top:36px}
+.scrub .trk{flex:1;height:2px;background:#ffffff33;position:relative}
+.scrub .trk b{position:absolute;left:0;top:-.5px;height:3px;background:var(--cyan);transition:left .4s var(--ease),width .4s var(--ease)}
+.scrub .ct{font:600 14px var(--f-b);letter-spacing:.12em;min-width:110px;text-align:right}
+.chscrub{display:none}
+@media (max-width:760px),(pointer:coarse) and (max-height:500px){.chscrub{display:flex;gap:16px;margin-top:28px}.chscrub .ct{min-width:0}}
+
+/* ---------- BIG HITS (pinned) ---------- */
+.rip{position:relative;height:var(--riph,200vh);background:var(--char)}
+.rip .stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.fan{position:absolute;left:50%;top:50%;width:0;height:0}
+.fc{position:absolute;width:clamp(150px,13vw,250px);aspect-ratio:430/611;left:0;top:0;will-change:transform;perspective:1200px;pointer-events:none}
+.fc .fi{position:absolute;inset:0;transform-style:preserve-3d;transition:none}
+.fc .fa{position:absolute;inset:0;border-radius:12px;overflow:hidden;backface-visibility:hidden;box-shadow:0 14px 30px #0006}/* 12/9: was 0 30px 60px #000b, read as a dark haze on --char */
+.fc .fa img{width:100%;height:100%;object-fit:cover}
+.fc .fa.bk{transform:rotateY(180deg)}
+.fc .fa.cb{background:conic-gradient(from 200deg,#02F0F8,#0182FD,#B5FF00,#02F0F8,#0182FD,#02F0F8);padding:6px}.fc .fa.cb>div{width:100%;height:100%;border-radius:8px;background:#0A0A0C;display:grid;place-items:center}.fc .fa.cb svg{width:62%;height:auto}
+/* hover the landed card: plays the AE rip clip (assets/rips/ae.mp4 = AE Logoman rip; no Love of the Game rip clip in Dropbox, PLACEHOLDER) */
+.pc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pc .pci{position:absolute;inset:0;transform-style:preserve-3d}.pc .wr em{font-style:normal}.pc.anim .wr,.pc.anim .tap{opacity:0!important;transition:none}.pc.anim .pci{transition:transform .7s cubic-bezier(.6,0,.2,1)}.hits.landed .slot{cursor:pointer}.pc .tap{position:absolute;left:50%;bottom:12px;z-index:2;transform:translateX(-50%) translateZ(2px);white-space:nowrap;padding:6px 11px;border-radius:999px;background:#0A0A0Ccc;font:700 9px var(--f-b);letter-spacing:.16em;color:#fff;opacity:0;transition:opacity .3s}.slot:hover .pc .tap,.slot:focus-visible .pc .tap{opacity:1}.slot:focus-visible{outline:2px solid var(--cyan);outline-offset:6px;border-radius:14px}/* 12/9 v5: click or tap the landed card to flip between the rip video and the card */.fa video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.fa.bk{background:#000}.pc.vid .pci{transform:rotateY(180deg)}.pc .face{position:absolute;inset:0;border-radius:14px;overflow:hidden;backface-visibility:hidden;box-shadow:0 14px 30px #0006}.pc .face.back{transform:rotateY(180deg);background:#000}.pc.vid video{opacity:1}
+.pc .wr{position:absolute;left:10px;top:10px;z-index:2;transform:translateZ(2px);display:flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;background:#0A0A0Ccc;font:700 10px var(--f-b);letter-spacing:.16em;color:#fff;opacity:0;transition:opacity .3s}.pc .wr i{width:7px;height:7px;border-radius:50%;background:var(--lime)}.slot:hover .pc .wr,.pc.vid .wr{opacity:1}
+.ripbtn{position:absolute;left:50%;top:calc(50% + clamp(150px,13vw,250px)*.95);transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:99px;background:#2a2a2e;border:1px solid #ffffff22;font:700 11px var(--f-b);letter-spacing:.16em;cursor:pointer;transition:background .25s}
+.ripbtn:hover{background:#3a3a40}.ripbtn .dot{background:var(--lime);animation:none}
+.ripbtn{display:none!important} /* 12/9: removed, rip-a-new-pack functionality will not exist on the real site */
+.rip .lead{position:absolute;left:50%;top:13%;transform:translateX(-50%);text-align:center;font:900 13px var(--f-d);letter-spacing:.26em;opacity:.75}
+.hits{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);align-items:center;padding:76px var(--pad) 20px;gap:30px;pointer-events:none}
+.hits.on{pointer-events:auto}
+.hits .l>*,.hits .r>*{opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s var(--ease)}
+.hits.on .l>*,.hits.on .r>*{opacity:1;transform:none}
+@media (min-width:761px) and (min-height:501px),(min-width:761px) and (pointer:fine){.hits .l>*,.hits .r>*{transition:none!important;transform-origin:0 50%}}
+.hits .l>*:nth-child(2),.hits .r>*:nth-child(2){transition-delay:.08s}.hits .l>*:nth-child(3),.hits .r>*:nth-child(3){transition-delay:.16s}.hits .l>*:nth-child(4){transition-delay:.24s}.hits .l>*:nth-child(5){transition-delay:.32s}
+.hits h2{font-size:clamp(48px,5.3vw,112px);line-height:.95}
+.hits .tg{font:700 clamp(20px,1.65vw,34px) var(--f-c);color:var(--cyan);letter-spacing:.03em;margin:26px 0 44px}
+.hits .l p{font-weight:300;max-width:360px;color:#ffffffe6;margin:0 0 30px}
+.slot{position:relative;justify-self:center;width:clamp(200px,18vw,400px);aspect-ratio:430/611}
+.ring{position:absolute;left:50%;top:50%;width:198%;/* 12/9: was 178%, letters clipped the slab corners */aspect-ratio:1;transform:translate(-50%,-50%);opacity:0;transition:opacity .8s;pointer-events:none}
+.hits.on .ring{opacity:1}
+.ring svg{width:100%;height:100%;animation:spin 40s linear infinite}
+.ring text{font:700 26px var(--f-d);letter-spacing:15px;fill:var(--lime)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pc{position:absolute;inset:0;border-radius:14px;transform-style:preserve-3d;opacity:0;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:opacity .3s,transform .2s}
+.hits.on .pc{opacity:1}
+@media (min-width:761px) and (min-height:501px),(min-width:761px) and (pointer:fine){.pc{opacity:var(--land,0);transition:transform .2s}.hits.on .pc{opacity:var(--land,1)}.hits .ring{opacity:var(--ringo,0)!important;transition:none!important}}
+.pc img{width:100%;height:100%;object-fit:cover}
+.pc .front::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff66 45%,#02F0F855 50%,transparent 65%);transform:translateX(-120%);transition:transform 1s}
+.slot:hover .pc .front::after{transform:translateX(120%)}
+.hits .r{padding-left:clamp(64px,6vw,150px)} /* 12/9: clear the spinning ring */
+.hits .r dl{margin:0;font-family:var(--f-c)}
+.hits .r dt{color:var(--cyan);font-weight:700;letter-spacing:.06em;font-size:clamp(15px,1.05vw,20px);display:flex;align-items:center;gap:12px}.hits .r dt::after{content:"";width:40px;height:2px;background:var(--cyan)}
+.hits .r dd{margin:6px 0 28px;font-weight:700;font-size:clamp(17px,1.35vw,28px);line-height:1.2;text-transform:uppercase;max-width:420px}
+
+/* ---------- POP-UP ---------- */
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:clamp(10px,3vw,60px);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.modal.open{opacity:1;visibility:visible;transition:opacity .35s}
+.modal .bd{position:absolute;inset:0;background:#05060Acc;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.sheet{position:relative;width:min(1960px,100%);max-height:100%;overflow:auto;background:#1B1B1D;border:1px solid #ffffff1a;border-radius:24px;padding:clamp(24px,3.4vw,76px);transform:translateY(40px) scale(.98);transition:transform .45s var(--ease)}
+.modal.open .sheet{transform:none}
+.sheet .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:clamp(28px,3vw,56px)}
+.sheet h2{font-size:clamp(40px,5vw,112px)}
+.sheet .tg{font:700 clamp(18px,1.6vw,32px) var(--f-c);color:var(--cyan);letter-spacing:.03em;margin:16px 0 8px}
+.sheet .hd p{margin:0;font-weight:300;opacity:.85}
+.sheet .meta{display:flex;align-items:center;gap:26px}
+.sheet .meta b{font:700 18px var(--f-c);letter-spacing:.08em;color:var(--lime)}
+.x{width:58px;height:58px;border-radius:50%;border:1.5px solid #fff;background:none;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .25s,color .25s}
+.x:hover{background:#fff;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2vw,40px) clamp(12px,1.6vw,36px)}
+.hit{scroll-snap-align:start;background:none;border:0;padding:0;text-align:left;cursor:pointer;opacity:0;transform:translateY(30px);transition:opacity .5s,transform .5s var(--ease)}
+.modal.open .hit{opacity:1;transform:none}
+.hit .m{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 0 0 0 var(--cyan);transition:box-shadow .3s}
+.hit .m img,.hit .m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hit .m video{opacity:0;transition:opacity .35s}
+.hit.play .m{box-shadow:0 0 0 3px var(--cyan),0 18px 40px #02F0F833}
+.hit.play .m video{opacity:1}
+.hit .wr{position:absolute;left:10px;top:10px;z-index:2;display:flex;gap:7px;align-items:center;font:700 10px var(--f-b);letter-spacing:.14em;background:#000b;padding:5px 10px;border-radius:99px;opacity:0;transition:opacity .3s}
+.hit .wr .dot{background:var(--lime)}
+.hit.play .wr{opacity:1}
+.hit .pg{position:absolute;left:12px;right:12px;bottom:12px;height:3px;border-radius:3px;background:#ffffff33;z-index:2;opacity:0;transition:opacity .3s}
+.hit .pg b{position:absolute;inset:0;background:var(--cyan);transform-origin:0 50%;transform:scaleX(0)}
+.hit.play .pg{opacity:1}
+.hit h4{font:700 clamp(15px,1.2vw,24px) var(--f-c);letter-spacing:.04em;margin:16px 0 4px;text-transform:uppercase}
+.hit p{margin:0;font:700 clamp(11px,.72vw,14px)/1.35 var(--f-c);letter-spacing:.06em;opacity:.65;text-transform:uppercase}
+.sheet .more{text-align:center;font:600 12px var(--f-b);letter-spacing:.16em;opacity:.65;margin-top:clamp(30px,3vw,56px)}
+/* keep the slider controls on screen: cards size to the window height, header tightens on short screens */
+.sheet h2{font-size:clamp(34px,min(5vw,8.5vh),112px)}
+.sheet .hd{margin-bottom:clamp(18px,min(3vw,3.5vh),56px)}
+.sheet .tg{margin:min(16px,1.4vh) 0 6px}
+.sheet .hrail{grid-auto-columns:min(calc((100% - 4*clamp(12px,1.5vw,34px))/5),calc((100vh - 520px)*.8));justify-content:start}
+.sheet .hrail .hit .m{max-height:calc(100vh - 520px)}
+.sheet .scrub{margin-top:clamp(16px,2.4vh,36px)}
+.sheet .more{margin-top:clamp(12px,2vh,40px)}
+@media (max-height:700px){.sheet .hd p{display:none}}
+
+/* ---------- CHANNELS ---------- */
+.ch{padding:clamp(60px,6vw,110px) var(--pad);position:relative;background:var(--char)}
+/* Figma 184:1371: headline 72/2240, side column at x1478 (66%), 520 wide, top aligned ~23px below the headline top */
+.ch .hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,23.2vw);column-gap:4vw;align-items:start;margin-bottom:clamp(40px,4.5vw,90px)}
+.ch h2{font-size:clamp(28px,3.21vw,72px)}
+.ch .side{padding-top:2.95vw}
+.ch .side b{display:block;font:700 clamp(16px,1.16vw,26px) var(--f-c);color:var(--cyan);letter-spacing:.04em}
+.ch .side span{display:block;opacity:.85;font-weight:300;font-size:clamp(14px,.98vw,22px);line-height:1.4;margin:8px 0 clamp(18px,1.6vw,30px)}
+@media (max-width:900px),(pointer:coarse) and (max-height:500px){.ch .hd{grid-template-columns:1fr;row-gap:24px}.ch .side{padding-top:0}}
+.chs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.35vw,30px)}
+.c{opacity:0;transform:translateY(80px) rotate(1.5deg);transition:opacity .8s,transform .8s var(--ease)}
+.c.in{opacity:1;transform:none}
+.c .im{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 0 0 0 var(--cyan);transition:box-shadow .3s}
+.c .im img,.c .im video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),opacity .4s}
+.c .im video{opacity:0}
+.c:hover .im{box-shadow:0 0 0 2px var(--cyan)}
+.c:hover .im img{transform:scale(1.06)}
+.c .im::after{content:"";position:absolute;inset:0;z-index:1;background:#000;opacity:0;transition:opacity .35s;pointer-events:none}
+.chs:has(.c:hover) .c:not(:hover) .im::after{opacity:.6}
+.chs:has(.c:hover) .c:not(:hover) h3,.chs:has(.c:hover) .c:not(:hover) p{opacity:.45}
+.c h3,.c p{transition:opacity .35s}
+.c.vplay .im video{opacity:1}
+.c h3{font:900 clamp(12px,.98vw,24px) var(--f-d);letter-spacing:.03em;margin:20px 0 8px;text-transform:uppercase;white-space:nowrap}
+.c p{font-size:clamp(12px,.75vw,14px);font-weight:300;opacity:.85;margin:0 0 20px;min-height:3em}
+.crewrow{display:flex;align-items:center;margin-bottom:20px}
+.crewrow img,.crewrow span{width:clamp(28px,2.05vw,46px);height:clamp(28px,2.05vw,46px);border-radius:50%;border:2px solid var(--char);object-fit:cover;margin-left:-8px;background:#2a2a2e}
+.crewrow>:first-child{margin-left:0}
+.crewrow span,.crewrow button.more{display:grid;place-items:center;font:600 11px var(--f-b);border-color:var(--char)}
+.crewrow button.more{width:clamp(28px,2.05vw,46px);height:clamp(28px,2.05vw,46px);border-radius:50%;border:2px solid var(--char);margin-left:-8px;background:#2f2f34;/* 12/9: was a light grey ring, now matches the avatars */color:#fff;cursor:pointer;padding:0;transition:background .25s,color .25s,border-color .25s}
+.crewrow button.more:hover,.crewrow button.more[aria-expanded=true]{background:var(--cyan);color:var(--ink);border-color:var(--cyan)}
+.c{position:relative}
+.clist{position:absolute;left:0;right:0;top:0;aspect-ratio:9/16;z-index:5;overflow:auto;scrollbar-width:thin;background:#0E0E10f5;border:1px solid #ffffff22;border-radius:14px;padding:14px 16px;box-shadow:0 24px 50px #000b;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .25s}
+.clist.open{opacity:1;transform:none;pointer-events:auto}
+.clist h5{margin:0 0 8px;font:700 13px var(--f-c);letter-spacing:.1em;color:var(--cyan)}
+.clist li{display:block;padding:6px 0;border-top:1px solid #ffffff12;font-size:12px;line-height:1.35}
+.clist ul{list-style:none;margin:0;padding:0}.clist li b{font-weight:600}.clist li span{display:block;opacity:.65;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.clist li .tbd{color:var(--lime);opacity:1}
+.crewrow em{font:700 clamp(11px,.8vw,15px) var(--f-c);font-style:normal;color:var(--cyan);letter-spacing:.08em;margin-left:14px}
+.pf{display:flex;gap:6px;flex-wrap:wrap}.pf a{font-size:clamp(10px,.68vw,13px);font-weight:600;border:1px solid #fff5;border-radius:99px;padding:4px 10px;white-space:nowrap;transition:border-color .2s,color .2s}.pf a:hover{border-color:var(--cyan);color:var(--cyan)}
+.pf a i{font-style:normal;color:var(--cyan);margin-left:4px}
+
+/* ---------- FOOTER ---------- */
+footer{padding:clamp(50px,5vw,90px) var(--pad) 40px;position:relative;background:var(--ink)}
+.join{display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap;border-bottom:1px solid #ffffff22;padding-bottom:50px}
+.join h2{font-size:clamp(30px,2.9vw,62px);line-height:1}
+.join p{font-size:14px;opacity:.85;margin:14px 0 0;font-weight:300}
+.join form{display:flex;gap:14px;flex-wrap:wrap}
+.join input{height:64px;width:clamp(240px,30vw,540px);border-radius:99px;border:1px solid #ffffff55;background:#141418;color:#fff;padding:0 26px;font:15px var(--f-b)}
+.join input:focus{outline:none;border-color:var(--cyan)}
+.fgrid{display:grid;grid-template-columns:1.6fr repeat(3,auto);gap:clamp(30px,4vw,80px);margin-top:clamp(50px,5vw,100px);font-size:13px;letter-spacing:.06em}
+.fgrid img{width:clamp(110px,7.5vw,168px)}
+.fgrid .tagl{margin-top:24px;opacity:.85;text-transform:uppercase;line-height:1.7}
+.fgrid h4{font:900 clamp(15px,1.1vw,22px) var(--f-d);color:var(--lime);letter-spacing:.08em;margin:0 0 20px;text-transform:uppercase}
+.fgrid a{display:block;margin-bottom:16px;opacity:.95;text-transform:uppercase;transition:color .2s}.fgrid a:hover{color:var(--cyan)}
+.legal{border-top:1px solid #ffffff22;margin-top:40px;padding-top:22px;font-size:10px;letter-spacing:.08em;opacity:.7;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;text-transform:uppercase}
+.legal nav{display:flex;gap:28px;flex-wrap:wrap}
+.disc{font-size:9.5px;letter-spacing:.08em;opacity:.5;text-transform:uppercase;text-align:center;max-width:820px;margin:22px auto 0;line-height:1.7}
+
+/* ---------- notes ---------- */
+.tag{display:none;position:absolute;z-index:40;max-width:380px;background:#0A0A0Cee;border:1.5px dashed var(--lime);color:var(--lime);border-radius:14px;padding:8px 14px;font:600 12px/1.45 var(--f-b);pointer-events:none}
+body.notes .tag{display:block}
+#soon{position:fixed;left:50%;top:96px;z-index:70;transform:translate(-50%,-10px);background:#0E0E10f2;border:1px solid var(--cyan);color:#fff;border-radius:99px;padding:10px 20px;font:600 12px var(--f-b);letter-spacing:.1em;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+#soon.on{opacity:1;transform:translate(-50%,0)}
+#nt{position:fixed;right:18px;bottom:18px;z-index:60;height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--lime);background:#0A0A0Cdd;color:var(--lime);font:600 12px var(--f-b);letter-spacing:.1em;cursor:pointer}
+
+@media (max-width:1100px){
+ .links{gap:20px;font-size:13px}.links>a.hide-md{display:none}
+ .chs{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:50px}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .rail{grid-auto-columns:calc((100% - 2*16px)/3)}
+}
+@media (max-width:760px),(pointer:coarse) and (max-height:500px){
+ .links>a:not(.pill){display:none}
+ .ltab svg{width:40px}
+ .hero .kick{display:none}.hero .ctl{bottom:3%;right:20px}.hero .cnt{bottom:14%}
+ .hero h1 span{white-space:normal}
+
+ .size{height:auto}.size .stage{position:relative;height:auto;grid-template-columns:1fr;padding:60px 20px}
+ .rail{grid-auto-columns:72%}
+ /* ring kept on mobile (was hidden) */ .hits{overflow:hidden}
+ .hero h1{font-size:30px}.hero .over{font-size:10px;letter-spacing:.18em}.hero p.sub{font-size:14px;margin:16px 0 22px}.hero .cta .btn{height:46px;padding:0 22px;font-size:11px}.hero .cnt{bottom:12%}
+ .rip{height:auto}.rip .stage{position:relative;height:auto;padding:60px 0}.fan,.ripbtn,.rip .lead{display:none}
+ .hits{position:relative;grid-template-columns:1fr;pointer-events:auto;padding:0 20px}.hits .l>*,.hits .r>*,.pc,.ring{opacity:1;transform:none}
+ .slot{width:44vw;margin:24vw auto}.ring text{font-size:30px}.hits .ring{width:202%;transform:translate(-50%,-50%)}
+ #rp{transition:opacity .3s}#rp.away{opacity:0;pointer-events:none}
+ .chs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.c{flex:0 0 62%;scroll-snap-align:start}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fgrid{grid-template-columns:1fr 1fr}
+ /* 12/10 mobile pass */
+ .burger{display:grid}
+ .hero .ctl{left:20px;right:auto;bottom:16px}.hero .dots{margin-right:4px}
+ .scrub{gap:14px}.scrub .ct{min-width:0;font-size:12px}
+ .crew .rail,.chs{margin-inline:calc(-1*var(--pad));padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
+ .fgrid a[href^="mailto"]{overflow-wrap:anywhere;letter-spacing:.02em}
+ html.hcard .sheet .hrail,.sheet .hrail{grid-auto-columns:42%}html.hcard .sheet .hrail .hit .m,.sheet .hrail .hit .m{max-height:none}
+ .nycbox{padding:8px 12px;border-width:2px}.nycbox b{font-size:12px}.nycbox span{font-size:9px;margin-top:4px}
+}
+.burger{display:none;width:44px;height:44px;margin-left:-6px;place-content:center;gap:6px;border:0;background:none;cursor:pointer;color:#fff}
+.burger i{display:block;width:22px;height:2px;border-radius:2px;background:currentColor;transition:transform .3s var(--ease)}
+body.mopen .burger i:first-child{transform:translateY(4px) rotate(45deg)}body.mopen .burger i:last-child{transform:translateY(-4px) rotate(-45deg)}
+#mnav{position:fixed;inset:76px 0 0;z-index:49;background:#0A0A0Cf7;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s;overflow:auto}
+body.mopen #mnav{opacity:1;visibility:visible;transition:opacity .3s}
+#mnav .mi{padding:28px var(--pad) 40px;display:flex;flex-direction:column}
+#mnav .mi>a{display:flex;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid #ffffff14;font:900 26px/1 var(--f-d);letter-spacing:.04em;text-transform:uppercase;transform:translateY(10px);opacity:0;transition:transform .4s var(--ease),opacity .4s}
+body.mopen #mnav .mi>a{transform:none;opacity:1}
+#mnav .mi>a:nth-child(2){transition-delay:.04s}#mnav .mi>a:nth-child(3){transition-delay:.08s}#mnav .mi>a:nth-child(4){transition-delay:.12s}#mnav .mi>a:nth-child(5){transition-delay:.16s}
+#mnav .mf{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px 22px;font:600 13px var(--f-b);letter-spacing:.12em;text-transform:uppercase}
+#mnav .mf span{flex-basis:100%;font:900 14px var(--f-d);color:var(--lime);letter-spacing:.08em}
+@media (min-width:761px) and (min-height:501px),(min-width:761px) and (pointer:fine){#mnav{display:none}}body.mopen #rp,body.mopen #eggs{visibility:hidden}/* 12/10 hero Title Case: no forced capitals in the hero copy */html:not(.htc) .hero .over{text-transform:uppercase;letter-spacing:.14em}@media (max-width:760px),(pointer:coarse) and (max-height:500px){html:not(.htc) .hero .over{font-size:10px;letter-spacing:.1em;line-height:1.5}}@media (pointer:coarse) and (max-height:500px) and (min-width:561px){html body .hero .cnt{max-width:72%;bottom:19%}html body .hero h1.d{font-size:clamp(22px,3.4vw,30px)}}html.htc .hero h1.d,html.htc .hero .over,html.htc .hero .cta .btn{text-transform:none}html.htc .hero .over{letter-spacing:.12em;word-spacing:.15em}@media (max-width:760px),(pointer:coarse) and (max-height:500px){html.htc .hero .over{font-size:11px;letter-spacing:.08em;line-height:1.5}}html.htc .hero .cta .btn{letter-spacing:.06em}#heroCnt.swap>*:not(.cta){animation:up .8s both var(--ease)}#heroCnt.swap>*:nth-child(2){animation-delay:.08s}#heroCnt.swap>*:nth-child(3){animation-delay:.16s}/* 12/10 v2 phones: nothing holds the page. Who We Are scrolls straight through (photos swipe sideways); channel cards fit on one screen */@media (max-width:760px),(pointer:coarse) and (max-height:500px){html:not(.mpin) .who{height:auto!important}html:not(.mpin) .who .pin{position:relative;height:auto;padding:64px 0 56px var(--pad);align-content:start}html:not(.mpin) .who .win{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:20px 0 30px;margin:-20px 0 -30px}html:not(.mpin) .who .win::-webkit-scrollbar{display:none}html:not(.mpin) .who .track{transform:none!important;will-change:auto}html:not(.mpin) .who .mc{width:min(64vw,300px);scroll-snap-align:start}html:not(.mpin) .who p{display:block}.c .im{aspect-ratio:4/5}.clist{aspect-ratio:4/5}.c h3{margin:14px 0 6px;font-size:15px}.c p{font-size:13px;margin:0 0 10px;min-height:2.9em}.crewrow{margin-bottom:8px}.c{flex-basis:84%}.pf{flex-wrap:nowrap;gap:5px}.pf a{font-size:10.5px;padding:11px 9px}.pf a i{margin-left:3px}.chs{overscroll-behavior-x:contain}.rip .stage{padding:48px 0 36px}.hits{gap:6px}.hits .tg{margin:16px 0 22px}.hits .l p{margin-bottom:22px}.slot{margin:22vw auto 20vw}.hits .r{padding-left:0}.hits .r dd{margin:4px 0 16px}.hits .r dd:last-child{margin-bottom:0}}@media (pointer:coarse) and (max-height:500px) and (min-width:561px){html:not(.mpin) .who .pin{padding:76px 0 40px var(--pad)}html:not(.mpin) .who .mc{width:min(26vw,210px)}}/* 12/10 phones: finger-size tap areas, nothing under 10px */@media (max-width:760px),(pointer:coarse) and (max-height:500px){.pf{gap:8px}.pf a{font-size:11px;padding:11px 14px}.crewrow{padding:8px 0;margin:-8px 0 12px;cursor:pointer}.fgrid a{padding:11px 0;margin-bottom:0}.fgrid h4{margin-bottom:8px}.legal{font-size:11px}.legal nav{gap:0 24px}.legal nav a{padding:12px 0}.disc{font-size:11px;line-height:1.6}.egg::after{content:'';position:absolute;inset:-5px}.ltile i{font-size:9px}.ltile b{font-size:9px;padding:3px 5px 2px}.nycbox span{font-size:10px}}/* 12/10 phone on its side: short and wide, so the phone layout is re-proportioned to fit 390px of height */@media (pointer:coarse) and (max-height:500px) and (min-width:561px){.hero{min-height:0;height:100svh}.hero .cnt{bottom:21%;right:auto;max-width:64%}.hero h1{font-size:clamp(24px,4vw,36px)}.hero p.sub{margin:10px 0 14px;font-size:13px}.hero .cta .btn{height:42px}.size .stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding:86px var(--pad) 30px;gap:24px}.size .globe{width:min(100%,calc(100svh - 110px))}.who .pin{grid-template-columns:minmax(0,40%) minmax(0,1fr);align-content:normal;align-items:center;gap:28px;padding:76px 0 0 var(--pad)}.who h2{font-size:clamp(20px,3.2vw,28px)}.who .btn{height:42px}.who .hprog{margin-top:14px}.who .win{padding:16px 0 24px;margin:-16px 0 -24px}.who .mc{width:calc((100svh - 150px)*439/674)}.who figcaption{font-size:12px;margin-top:8px}.who .play{width:52px;height:52px;margin:-26px}.crew .rail{grid-auto-columns:27%}.c{flex-basis:36%}.slot{width:min(40vw,44svh);margin:min(22vw,24svh) auto}#modal .sheet .hrail,html.hcard #modal .sheet .hrail{grid-auto-columns:calc((100svh - 170px)*.714)}.fgrid{grid-template-columns:1.3fr repeat(3,auto)}.fgrid>div:last-child{grid-column:auto}#mnav .mi>a{font-size:20px;padding:11px 0}}@media (max-width:760px),(pointer:coarse) and (max-height:500px){#modal .sheet .hrail,html.hcard #modal .sheet .hrail{grid-auto-columns:44%}#modal .sheet .hrail .hit .m,html.hcard #modal .sheet .hrail .hit .m{max-height:none}#modal .sheet{max-height:calc(100svh - 24px);overflow:auto}}@media (max-width:760px),(pointer:coarse) and (max-height:500px){.burger{display:grid}.links{gap:12px}.fgrid>div:last-child{grid-column:1/-1}}
+@media (hover:hover){.sheet .tp{display:none}}@media (hover:none){.sheet .hv{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.card,.c,.hit,.hits .l>*,.hits .r>*{opacity:1;transform:none}.hero svg.border rect{stroke-dashoffset:0}}
+/* INTRO — pack rip (C4) */
+body.intro{overflow:hidden}
+body.intro #rp{visibility:hidden}
+body.intro nav.top *,body.intro .hero *{animation-play-state:paused!important}
+/* boss note 12/9: pack rip sits over the hero, crew photo faded back behind it. ?intro=solid = previous solid backdrop */
+#intro{position:fixed;inset:0;z-index:200;--ibg:radial-gradient(60% 55% at 50% 50%,#0a2a55b3 0%,#0A0A0Cc7 75%);-webkit-backdrop-filter:blur(3px) saturate(.85);backdrop-filter:blur(3px) saturate(.85);transition:backdrop-filter .9s,-webkit-backdrop-filter .9s;display:grid;place-items:center;overflow:hidden;cursor:pointer}
+html.isolid #intro{--ibg:radial-gradient(60% 55% at 50% 50%,#0a2a55 0%,#0A0A0C 70%);-webkit-backdrop-filter:none;backdrop-filter:none}
+#intro::before{content:"";position:absolute;inset:0;background:var(--ibg);transition:opacity .9s}
+/* 12/9: hero copy starts coming in while the pack is still ripping (from the pull), backdrop eases back so it reads */
+#intro.pulled::before{opacity:.3}#intro.pulled{-webkit-backdrop-filter:none;backdrop-filter:none}
+body.intro.heroin nav.top *,body.intro.heroin .hero *{animation-play-state:running!important}
+#intro.out{visibility:hidden}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+#intro .stage{position:relative;width:clamp(220px,22vw,330px);aspect-ratio:330/480;animation:packIn .7s both cubic-bezier(.2,.9,.25,1.2)}
+@keyframes packIn{from{transform:translateY(60px) scale(.85) rotate(-6deg);opacity:0}}
+#intro.shake .stage{animation:shake .45s}
+@keyframes shake{20%{transform:rotate(-2deg) translateX(-4px)}40%{transform:rotate(2deg) translateX(4px)}60%{transform:rotate(-1.5deg)}80%{transform:rotate(1deg)}}
+.pk{position:absolute;inset:0;--j:polygon(0 1.4%,4% 0,8% 1.4%,12% 0,16% 1.4%,20% 0,24% 1.4%,28% 0,32% 1.4%,36% 0,40% 1.4%,44% 0,48% 1.4%,52% 0,56% 1.4%,60% 0,64% 1.4%,68% 0,72% 1.4%,76% 0,80% 1.4%,84% 0,88% 1.4%,92% 0,96% 1.4%,100% 0,100% 98.6%,96% 100%,92% 98.6%,88% 100%,84% 98.6%,80% 100%,76% 98.6%,72% 100%,68% 98.6%,64% 100%,60% 98.6%,56% 100%,52% 98.6%,48% 100%,44% 98.6%,40% 100%,36% 98.6%,32% 100%,28% 98.6%,24% 100%,20% 98.6%,16% 100%,12% 98.6%,8% 100%,4% 98.6%,0 100%)}
+.foil{position:absolute;inset:0;clip-path:var(--j);background:linear-gradient(160deg,#04112a 0%,#0757c9 38%,#02c6f0 55%,#0757c9 70%,#04112a 100%);box-shadow:inset 0 0 0 2px #ffffff22}
+.foil::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff0d 0 2px,transparent 2px 9px)}
+.foil::after{content:"";position:absolute;inset:-20%;background:linear-gradient(105deg,transparent 40%,#ffffffaa 50%,transparent 60%);transform:translateX(-80%);animation:sheen 1.6s .5s ease-in-out}
+@keyframes sheen{to{transform:translateX(80%)}}
+.pk .face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14%;padding-top:16%}
+.pk .face svg{width:46%;height:auto;filter:drop-shadow(0 6px 20px #0008)}
+.pk .face .logo-top,.pk .face .logo-bot{fill:#fff}
+.pk .face b{font:900 clamp(10px,.9vw,14px)/1 var(--f-d);letter-spacing:.3em;color:#fff;opacity:.9}
+.pk .face i{position:absolute;top:7%;font:400 clamp(11px,1vw,15px)/1 var(--f-n);letter-spacing:.3em;color:var(--lime);font-style:normal}
+/* split: flap = top 22%, body = rest */
+.flap{clip-path:polygon(0 0,100% 0,100% 22%,0 22%);transition:transform .75s cubic-bezier(.3,0,.2,1),opacity .75s}
+.body{clip-path:polygon(0 22%,100% 22%,100% 100%,0 100%);transition:transform .8s cubic-bezier(.6,0,.4,1),opacity .8s}
+#intro.torn .flap{transform:translate(38%,-120%) rotate(28deg);opacity:0}
+#intro.drop .body{transform:translateY(70%) rotate(4deg);opacity:0}
+.perf{position:absolute;left:0;right:0;top:22%;height:0;border-top:2px dashed #ffffff55}
+.tear{position:absolute;left:0;top:calc(22% - 2px);height:4px;width:0;background:var(--lime);box-shadow:0 0 14px var(--lime),0 0 30px var(--lime);border-radius:4px}
+#intro.tearing .tear{width:100%;transition:width .55s cubic-bezier(.5,0,.3,1)}
+#intro.torn .tear,#intro.torn .perf{opacity:0;transition:opacity .2s}
+.tear::after{content:"";position:absolute;right:-6px;top:-6px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 18px 6px var(--lime)}
+/* the card inside */
+.pull{position:absolute;left:9%;right:9%;top:16%;bottom:8%;border-radius:14px;padding:7px;transition:transform .9s cubic-bezier(.2,.8,.2,1);z-index:-1}
+.pull::before{content:"";position:absolute;inset:0;border-radius:inherit;background:conic-gradient(from 200deg,#02F0F8,#0182FD,#B5FF00,#02F0F8,#0182FD,#02F0F8);z-index:-1}.pull>div{width:100%;height:100%;border-radius:9px;background:#0A0A0C;display:grid;place-items:center;overflow:hidden;position:relative}
+.pull>div::after{content:"";position:absolute;inset:-30%;background:linear-gradient(115deg,transparent 35%,#ffffff55 50%,transparent 65%);transform:translateX(-90%)}
+.pull svg{width:62%;height:auto}
+#intro.pulled .pull{transform:translateY(-62%)}
+#intro.pulled .pull>div::after{animation:sheen .9s .5s}
+/* 12/9 v2: card stays solid and lands on the logo; overlay clears around it instead of fading the card */
+#intro.land .pull{transition:transform .75s cubic-bezier(.5,0,.15,1);transform:var(--land);opacity:1}#intro.land .pull::before{opacity:0;transition:opacity .4s .1s}#intro.land .pull>div{background-color:transparent;transition:background-color .4s .1s}#intro.land .pull>div::after{opacity:0}html.logowait nav.top .ltab svg{opacity:0}/* 12/9 v4: card frame melts away in flight; only its logo lands, sized and centred on the nav logo, then hands over pixel for pixel */
+#intro.land{pointer-events:none;-webkit-backdrop-filter:none;backdrop-filter:none;transition:backdrop-filter .45s,-webkit-backdrop-filter .45s}#intro.land::before{opacity:0;transition:opacity .45s}#intro.land .skip,#intro.land .hint{opacity:0;transition:opacity .2s}
+#intro .skip{position:absolute;right:28px;bottom:24px;font:600 11px/1 var(--f-b);letter-spacing:.2em;color:#ffffff88;background:none;border:0;cursor:pointer}
+#intro .hint{position:absolute;bottom:9%;left:0;right:0;text-align:center;font:400 18px/1 var(--f-n);letter-spacing:.4em;color:#ffffff66}
+#rp{position:fixed;right:18px;bottom:20px;z-index:60;height:34px;padding:0 16px;border-radius:99px;border:1.5px solid #ffffff55;background:#0A0A0Ccc;color:#fff;font:600 11px/1 var(--f-b);letter-spacing:.14em;cursor:pointer}
+@media (prefers-reduced-motion:reduce){#intro{display:none}}
+@media (max-width:900px),(pointer:coarse) and (max-height:500px){.stats{padding:40px var(--pad)}.stat{padding-inline:8px;gap:6px}.stat .n{font-size:clamp(30px,9vw,56px)}.stat .l{font-size:11px;letter-spacing:.08em}}
+@media (max-width:600px){.stats{padding:48px var(--pad) 16px;grid-template-columns:minmax(0,1fr)}.stat{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:18px 0;text-align:left}.stat+.stat{border-left:0;border-top:1px solid rgba(255,255,255,.12)}.stat .n{font-size:clamp(34px,11vw,46px)}.stat .l{font-size:12px;letter-spacing:.1em;text-align:right}}
+@media (prefers-reduced-motion:reduce){.stats .stat{opacity:1;translate:none;transition:none}}
+@media(min-width:1000px){.crew .lead{white-space:nowrap}}
+/* 12/9: Meet the Crew fits one screen on desktop. Type, spacing and card width scale with viewport height */
+@media (min-width:901px) and (min-height:501px),(min-width:901px) and (pointer:fine){.crew{padding:calc(76px + 2.5vh) 0 3vh}.crew h2{font-size:clamp(40px,min(6.2vw,8vh),134px)}
+.crew .lead{margin:10px 0 clamp(18px,3vh,60px)}.crew .bar{margin-bottom:clamp(14px,2.2vh,28px)}
+.crew .rail{grid-auto-columns:min(calc((100% - 4*clamp(12px,1.5vw,34px))/5),calc((100svh - var(--crewfix,430px))*.62))}}
+@media (min-width:901px) and (min-height:501px) and (max-height:760px),(min-width:901px) and (pointer:fine) and (max-height:760px){.crew{padding:84px 0 6px}.crew .lead{margin-bottom:14px}}
+@media (min-width:901px) and (min-height:501px) and (max-width:1400px),(min-width:901px) and (pointer:fine) and (max-width:1400px){.crew .tab{height:40px;padding:0 15px;font-size:11px}.crew .bar .btn{height:40px;padding:0 20px;font-size:11px}.crew .tabs{gap:8px}}
+
+html.hcard .hit .m{background:#111114;aspect-ratio:5/7}html.hcard .sheet .hrail{grid-auto-columns:min(calc((100% - 4*clamp(12px,1.5vw,34px))/5),calc((100vh - 620px - max(0px,(100vh - 900px)*.6))*.714))}html.hcard .sheet .hrail .hit .m{max-height:calc(100vh - 620px - max(0px,(100vh - 900px)*.6))}
+/* 12/9: captions one line so every tile lines up and the slider stays on screen */.sheet .hrail{align-items:start}.sheet .hit h4,.sheet .hit p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html.hcard .hit .m img{object-fit:cover}html.hcard .hit[data-k=leclerc] .m img,html.hcard .hit[data-k=sga] .m img{object-fit:contain}
+
+
+/* 12/9 v2: some glows are phrase eggs (hobby slang) with a screen shake */
+.slam{position:fixed;left:50%;top:50%;z-index:161;pointer-events:none;font:900 clamp(64px,13vw,220px)/.9 var(--f-d);letter-spacing:-.01em;white-space:nowrap;background:linear-gradient(100deg,#02F0F8,#0182FD 45%,#B5FF00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 30px #02F0F888) drop-shadow(0 10px 30px #000a);animation:slam 1.6s cubic-bezier(.2,.9,.25,1) forwards}
+@keyframes slam{0%{transform:translate(-50%,-50%) scale(3) rotate(-8deg);opacity:0}14%{transform:translate(-50%,-50%) scale(.92) rotate(-4deg);opacity:1}22%{transform:translate(-50%,-50%) scale(1.04) rotate(-4deg)}70%{transform:translate(-50%,-50%) scale(1) rotate(-4deg);opacity:1}100%{transform:translate(-50%,-60%) scale(1.05) rotate(-4deg);opacity:0}}
+.flash{position:fixed;inset:0;z-index:159;pointer-events:none;background:radial-gradient(circle at var(--x) var(--y),#02F0F855,transparent 60%);animation:flash .7s ease-out forwards}
+@keyframes flash{from{opacity:1}to{opacity:0}}
+body.quake #page,body.quake nav.top{animation:quake .55s cubic-bezier(.36,.07,.19,.97)}body.bigquake #page,body.bigquake nav.top{animation:bigquake .85s cubic-bezier(.36,.07,.19,.97)}@keyframes bigquake{8%,92%{transform:translate(-4px,2px)}16%,84%{transform:translate(10px,-6px) rotate(.6deg)}24%,44%,64%{transform:translate(-16px,8px) rotate(-.9deg) scale(1.01)}34%,54%,74%{transform:translate(16px,-8px) rotate(.9deg) scale(1.01)}}.slam.nuke{font-size:clamp(90px,19vw,320px);filter:drop-shadow(0 0 40px #02F0F8) drop-shadow(0 0 90px #B5FF0088) drop-shadow(0 14px 30px #000b)}.nukeflash{position:fixed;inset:0;z-index:158;pointer-events:none;background:radial-gradient(circle at 50% 50%,#ffffff 0,#02F0F8cc 18%,#0182FD55 45%,transparent 75%);animation:nukef .9s ease-out forwards}@keyframes nukef{0%{opacity:0}8%{opacity:.95}100%{opacity:0}}.nring{position:fixed;left:50%;top:50%;width:40px;height:40px;margin:-20px;border-radius:50%;border:4px solid #B5FF00;z-index:159;pointer-events:none;animation:ringx .9s cubic-bezier(.1,.7,.3,1) forwards}@keyframes ringx{to{transform:scale(60);opacity:0;border-width:1px}}
+@keyframes quake{10%,90%{transform:translate(-2px,1px)}20%,80%{transform:translate(5px,-3px)}30%,50%,70%{transform:translate(-9px,4px) rotate(-.4deg)}40%,60%{transform:translate(9px,-4px) rotate(.4deg)}}
+/* 12/9 EASTER EGGS (concept): small blue glows appear at random while scrolling; click one to reveal a hidden pull. ?eggs=off disables. Cards and names come from the Biggest Hits list; no prize or reward is implied */
+#eggs{position:fixed;inset:0;z-index:150;pointer-events:none}
+.egg{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;border:0;padding:0;background:none;cursor:pointer;pointer-events:auto;opacity:0;transform:scale(.3);transition:opacity .5s,transform .5s cubic-bezier(.2,.9,.25,1.4)}
+.egg.in{opacity:1;transform:scale(1)}.egg.gone{opacity:0;transform:scale(.2);transition:opacity .6s,transform .6s}
+.egg i{position:absolute;inset:13px;border-radius:50%;background:radial-gradient(circle,#fff 0 18%,#02F0F8 40%,#0182FD 70%,transparent 72%);box-shadow:0 0 8px 2px #02F0F8aa,0 0 20px 6px #0182FD55;animation:eggp 1.6s ease-in-out infinite}
+.egg:hover i,.egg:focus-visible i{box-shadow:0 0 12px 4px #02F0F8cc,0 0 28px 10px #0182FD77}
+.egg:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:50%}
+@keyframes eggp{0%,100%{transform:scale(.85);opacity:.85}50%{transform:scale(1.12);opacity:1}}
+.spark{position:fixed;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:151;animation:spk .8s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes spk{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+#eggpop{position:fixed;inset:0;z-index:160;display:grid;place-items:center;background:#0A0A0Ceb;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+#eggpop.on{opacity:1;visibility:visible;transition:opacity .35s}#eggpop .ex{position:absolute;top:22px;right:22px;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff33;background:#ffffff0d;color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}#eggpop .ex:hover,#eggpop .ex:focus-visible{background:#02F0F822;border-color:var(--cyan);transform:rotate(90deg);outline:none}#eggpop>div{display:flex;flex-direction:column;align-items:center;max-width:92vw}
+#eggpop .ec{position:relative;width:min(260px,58vw);aspect-ratio:5/7;border-radius:14px;overflow:hidden;background:#111114;box-shadow:0 0 0 2px #02F0F8,0 0 60px #02F0F866,0 30px 60px #000c;transform:translate(var(--fx,0),var(--fy,0)) scale(.1) rotate(-14deg);transition:transform .8s cubic-bezier(.2,.9,.25,1.15)}
+#eggpop.on .ec{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}#eggpop.on .ec.live{transition:transform .12s ease-out}/* 12/9: holographic foil on hover. Rainbow sheen and glare follow the pointer, card tilts */#eggpop .holo,#eggpop .glare{position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .35s}#eggpop .holo{background:repeating-linear-gradient(115deg,#ff4ecd 0%,#ffe14e 6%,#4effa1 12%,#4ee6ff 18%,#8a6cff 24%,#ff4ecd 30%);background-size:300% 300%;background-position:var(--hx,50%) var(--hy,50%);mix-blend-mode:color-dodge;filter:saturate(1.3) contrast(1.1)}#eggpop .glare{background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),#ffffffcc 0,#ffffff44 18%,transparent 48%);mix-blend-mode:overlay}#eggpop .ec.live .holo{opacity:.26}#eggpop .ec.live .glare{opacity:.8}#eggpop .ec{cursor:grab}
+#eggpop .ec img{width:100%;height:100%;object-fit:cover}
+#eggpop .ec::after{content:"";position:absolute;inset:-30%;background:linear-gradient(115deg,transparent 35%,#ffffff66 48%,#02F0F855 52%,transparent 65%);transform:translateX(-90%)}
+#eggpop.on .ec::after{transition:transform 1.1s .55s;transform:translateX(90%)}
+#eggpop .et{margin-top:22px;text-align:center;color:#fff;opacity:0;transform:translateY(10px);transition:opacity .4s .5s,transform .4s .5s}
+#eggpop.on .et{opacity:1;transform:none}
+#eggpop .et small{display:block;font:700 11px var(--f-b);letter-spacing:.24em;color:var(--lime);margin-bottom:8px}
+#eggpop .et b{display:block;font:400 34px/1 var(--f-n);letter-spacing:.02em;text-transform:uppercase}
+#eggpop .et span{display:block;font:400 14px var(--f-b);color:#ffffffaa;margin-top:6px}
+#eggpop .et em{display:block;font:600 11px var(--f-b);font-style:normal;letter-spacing:.2em;color:#ffffff66;margin-top:16px}
+</style>
+</head>
+<body>
+<div id="intro" aria-hidden="true"><script>if(/[?&]intro=solid/.test(location.search))document.documentElement.classList.add('isolid');if(/[?&]hero=lift/.test(location.search))document.documentElement.classList.add('hlift');if(/[?&]crew=photo/.test(location.search))document.documentElement.classList.add('crewphoto')</script>
+ <div class="stage">
+  <div class="pull"><div>        <svg class="logo-svg" viewBox="0 0 59.2376 65.4703" width="59" height="65" aria-hidden="true">
+        <defs><linearGradient id="nav-logo-grad" x1="59.2376" y1="54.2668" x2="0.953375" y2="54.2668" gradientUnits="userSpaceOnUse"><stop stop-color="#02F0F8"/><stop offset="1" stop-color="#0182FD"/></linearGradient></defs>
+        <path class="logo-top" d="M41.3567 0L58.286 17.667V22.4059H40.8516V14.6747C40.8516 13.5619 39.9467 12.6594 38.8311 12.6594H20.6664C19.5803 12.6594 18.6999 13.5374 18.6999 14.6208V22.2883L0.00170455 7.50232V0H41.3567Z" fill="url(#nav-logo-grad)"/>
+        <path class="logo-bot" d="M18.3876 43.0632V50.7943C18.3877 51.9071 19.2925 52.8098 20.4081 52.8098H38.5728C39.6591 52.8098 40.5394 51.9316 40.5394 50.8481V43.1805L59.2376 57.9666V65.4703H17.8825L0.953377 47.8018V43.0632H18.3876Z" fill="url(#nav-logo-grad)"/>
+        <g class="logo-word">
+        <path d="M1.9701 37.8765C1.6109 37.8765 1.28357 37.7872 0.985665 37.6074C0.687758 37.4289 0.449923 37.1903 0.269709 36.8931C0.0907203 36.596 0 36.2696 0 35.9113V35.1335H1.86958V35.8256C1.86958 35.8734 1.88551 35.9124 1.91861 35.9455C1.95171 35.9786 1.99217 35.9945 2.03876 35.9945H8.14522C8.1918 35.9945 8.23225 35.9786 8.26537 35.9455C8.29846 35.9124 8.3144 35.8722 8.3144 35.8256V33.8899C8.3144 33.8433 8.29723 33.8054 8.26537 33.7774C8.23225 33.7493 8.1918 33.7345 8.14522 33.7345H1.9701C1.6109 33.7345 1.28357 33.6453 0.985665 33.4655C0.687758 33.287 0.449923 33.0484 0.269709 32.7512C0.0907203 32.4541 0 32.1226 0 31.7546V29.6635C0 29.3052 0.0894943 28.9788 0.269709 28.6816C0.448698 28.3845 0.687758 28.147 0.985665 27.9674C1.28357 27.7887 1.6109 27.6983 1.9701 27.6983H8.23225C8.59146 27.6983 8.91879 27.7875 9.21671 27.9674C9.51461 28.1458 9.75243 28.3845 9.93265 28.6816C10.1116 28.9788 10.2024 29.3052 10.2024 29.6635V30.4413H8.31807V29.7492C8.31807 29.7025 8.30091 29.6623 8.26903 29.6293C8.23594 29.5962 8.19549 29.5803 8.14888 29.5803H2.04121C1.9934 29.5803 1.95417 29.5974 1.92107 29.6293C1.88796 29.6623 1.87203 29.7025 1.87203 29.7492V31.6849C1.87203 31.7327 1.88796 31.7693 1.92107 31.7974C1.95417 31.8255 1.99462 31.8402 2.04121 31.8402H8.23225C8.59146 31.8402 8.91879 31.9295 9.21671 32.1093C9.51461 32.2878 9.75243 32.5264 9.93265 32.8236C10.1116 33.1207 10.2024 33.4521 10.2024 33.8202V35.9113C10.2024 36.2696 10.1129 36.596 9.93265 36.8931C9.75367 37.1903 9.51461 37.4277 9.21671 37.6074C8.91879 37.786 8.59146 37.8765 8.23225 37.8765H1.9701Z" fill="white"/>
+        <path d="M15.9951 37.8763L12.283 27.7017H14.2665L16.7319 34.4144L19.1973 27.7017H21.0252L23.4906 34.4144L25.9412 27.7017H27.9383L24.2261 37.8763H22.7526L20.1033 30.6686L17.4687 37.8763H15.9951Z" fill="white"/>
+        <path d="M30.3614 37.8763V27.7017H32.2174V37.8763H30.3614Z" fill="white"/>
+        <path d="M36.7935 37.8765C36.4343 37.8765 36.1069 37.7872 35.809 37.6074C35.5112 37.4289 35.2732 37.1903 35.0931 36.8931C34.914 36.596 34.8233 36.2696 34.8233 35.9113V35.1335H36.6929V35.8256C36.6929 35.8734 36.7088 35.9124 36.7419 35.9455C36.775 35.9786 36.8154 35.9945 36.8621 35.9945H42.9685C43.0151 35.9945 43.0556 35.9786 43.0886 35.9455C43.1219 35.9124 43.1379 35.8722 43.1379 35.8256V33.8899C43.1379 33.8433 43.1205 33.8054 43.0886 33.7774C43.0556 33.7493 43.0151 33.7345 42.9685 33.7345H36.7924C36.4331 33.7345 36.1057 33.6453 35.8079 33.4655C35.51 33.287 35.2721 33.0484 35.092 32.7512C34.9128 32.4541 34.8222 32.1226 34.8222 31.7546V29.6635C34.8222 29.3052 34.9116 28.9788 35.092 28.6816C35.2709 28.3845 35.51 28.147 35.8079 27.9674C36.1057 27.7887 36.4331 27.6983 36.7924 27.6983H43.0544C43.4136 27.6983 43.741 27.7875 44.0389 27.9674C44.3367 28.1458 44.5747 28.3845 44.7548 28.6816C44.9337 28.9788 45.0246 29.3052 45.0246 29.6635V30.4413H43.1403V29.7492C43.1403 29.7025 43.1231 29.6623 43.0912 29.6293C43.0582 29.5962 43.0177 29.5803 42.9711 29.5803H36.8647C36.8169 29.5803 36.7776 29.5974 36.7445 29.6293C36.7112 29.6623 36.6953 29.7025 36.6953 29.7492V31.6849C36.6953 31.7327 36.7112 31.7693 36.7445 31.7974C36.7776 31.8255 36.8181 31.8402 36.8647 31.8402H43.0556C43.4148 31.8402 43.7422 31.9295 44.0401 32.1093C44.3379 32.2878 44.5759 32.5264 44.756 32.8236C44.9351 33.1207 45.0258 33.4521 45.0258 33.8202V35.9113C45.0258 36.2696 44.9363 36.596 44.756 36.8931C44.577 37.1903 44.3379 37.4277 44.0401 37.6074C43.7422 37.786 43.4148 37.8765 43.0556 37.8765H36.7935Z" fill="white"/>
+        <path d="M47.8585 37.8763V27.7017H49.7281V31.8425H56.4157V27.7017H58.2853V37.8763H56.4157V33.7356H49.7281V37.8763H47.8585Z" fill="white"/>
+        </g>
+      </svg>
+</div></div>
+  <div class="pk body"><div class="foil"></div><div class="face"><i>LIVE BREAKS · NYC</i>        <svg class="logo-svg" viewBox="0 0 59.2376 65.4703" width="59" height="65" aria-hidden="true">
+        <defs><linearGradient id="nav-logo-grad" x1="59.2376" y1="54.2668" x2="0.953375" y2="54.2668" gradientUnits="userSpaceOnUse"><stop stop-color="#02F0F8"/><stop offset="1" stop-color="#0182FD"/></linearGradient></defs>
+        <path class="logo-top" d="M41.3567 0L58.286 17.667V22.4059H40.8516V14.6747C40.8516 13.5619 39.9467 12.6594 38.8311 12.6594H20.6664C19.5803 12.6594 18.6999 13.5374 18.6999 14.6208V22.2883L0.00170455 7.50232V0H41.3567Z" fill="url(#nav-logo-grad)"/>
+        <path class="logo-bot" d="M18.3876 43.0632V50.7943C18.3877 51.9071 19.2925 52.8098 20.4081 52.8098H38.5728C39.6591 52.8098 40.5394 51.9316 40.5394 50.8481V43.1805L59.2376 57.9666V65.4703H17.8825L0.953377 47.8018V43.0632H18.3876Z" fill="url(#nav-logo-grad)"/>
+        <g class="logo-word">
+        <path d="M1.9701 37.8765C1.6109 37.8765 1.28357 37.7872 0.985665 37.6074C0.687758 37.4289 0.449923 37.1903 0.269709 36.8931C0.0907203 36.596 0 36.2696 0 35.9113V35.1335H1.86958V35.8256C1.86958 35.8734 1.88551 35.9124 1.91861 35.9455C1.95171 35.9786 1.99217 35.9945 2.03876 35.9945H8.14522C8.1918 35.9945 8.23225 35.9786 8.26537 35.9455C8.29846 35.9124 8.3144 35.8722 8.3144 35.8256V33.8899C8.3144 33.8433 8.29723 33.8054 8.26537 33.7774C8.23225 33.7493 8.1918 33.7345 8.14522 33.7345H1.9701C1.6109 33.7345 1.28357 33.6453 0.985665 33.4655C0.687758 33.287 0.449923 33.0484 0.269709 32.7512C0.0907203 32.4541 0 32.1226 0 31.7546V29.6635C0 29.3052 0.0894943 28.9788 0.269709 28.6816C0.448698 28.3845 0.687758 28.147 0.985665 27.9674C1.28357 27.7887 1.6109 27.6983 1.9701 27.6983H8.23225C8.59146 27.6983 8.91879 27.7875 9.21671 27.9674C9.51461 28.1458 9.75243 28.3845 9.93265 28.6816C10.1116 28.9788 10.2024 29.3052 10.2024 29.6635V30.4413H8.31807V29.7492C8.31807 29.7025 8.30091 29.6623 8.26903 29.6293C8.23594 29.5962 8.19549 29.5803 8.14888 29.5803H2.04121C1.9934 29.5803 1.95417 29.5974 1.92107 29.6293C1.88796 29.6623 1.87203 29.7025 1.87203 29.7492V31.6849C1.87203 31.7327 1.88796 31.7693 1.92107 31.7974C1.95417 31.8255 1.99462 31.8402 2.04121 31.8402H8.23225C8.59146 31.8402 8.91879 31.9295 9.21671 32.1093C9.51461 32.2878 9.75243 32.5264 9.93265 32.8236C10.1116 33.1207 10.2024 33.4521 10.2024 33.8202V35.9113C10.2024 36.2696 10.1129 36.596 9.93265 36.8931C9.75367 37.1903 9.51461 37.4277 9.21671 37.6074C8.91879 37.786 8.59146 37.8765 8.23225 37.8765H1.9701Z" fill="white"/>
+        <path d="M15.9951 37.8763L12.283 27.7017H14.2665L16.7319 34.4144L19.1973 27.7017H21.0252L23.4906 34.4144L25.9412 27.7017H27.9383L24.2261 37.8763H22.7526L20.1033 30.6686L17.4687 37.8763H15.9951Z" fill="white"/>
+        <path d="M30.3614 37.8763V27.7017H32.2174V37.8763H30.3614Z" fill="white"/>
+        <path d="M36.7935 37.8765C36.4343 37.8765 36.1069 37.7872 35.809 37.6074C35.5112 37.4289 35.2732 37.1903 35.0931 36.8931C34.914 36.596 34.8233 36.2696 34.8233 35.9113V35.1335H36.6929V35.8256C36.6929 35.8734 36.7088 35.9124 36.7419 35.9455C36.775 35.9786 36.8154 35.9945 36.8621 35.9945H42.9685C43.0151 35.9945 43.0556 35.9786 43.0886 35.9455C43.1219 35.9124 43.1379 35.8722 43.1379 35.8256V33.8899C43.1379 33.8433 43.1205 33.8054 43.0886 33.7774C43.0556 33.7493 43.0151 33.7345 42.9685 33.7345H36.7924C36.4331 33.7345 36.1057 33.6453 35.8079 33.4655C35.51 33.287 35.2721 33.0484 35.092 32.7512C34.9128 32.4541 34.8222 32.1226 34.8222 31.7546V29.6635C34.8222 29.3052 34.9116 28.9788 35.092 28.6816C35.2709 28.3845 35.51 28.147 35.8079 27.9674C36.1057 27.7887 36.4331 27.6983 36.7924 27.6983H43.0544C43.4136 27.6983 43.741 27.7875 44.0389 27.9674C44.3367 28.1458 44.5747 28.3845 44.7548 28.6816C44.9337 28.9788 45.0246 29.3052 45.0246 29.6635V30.4413H43.1403V29.7492C43.1403 29.7025 43.1231 29.6623 43.0912 29.6293C43.0582 29.5962 43.0177 29.5803 42.9711 29.5803H36.8647C36.8169 29.5803 36.7776 29.5974 36.7445 29.6293C36.7112 29.6623 36.6953 29.7025 36.6953 29.7492V31.6849C36.6953 31.7327 36.7112 31.7693 36.7445 31.7974C36.7776 31.8255 36.8181 31.8402 36.8647 31.8402H43.0556C43.4148 31.8402 43.7422 31.9295 44.0401 32.1093C44.3379 32.2878 44.5759 32.5264 44.756 32.8236C44.9351 33.1207 45.0258 33.4521 45.0258 33.8202V35.9113C45.0258 36.2696 44.9363 36.596 44.756 36.8931C44.577 37.1903 44.3379 37.4277 44.0401 37.6074C43.7422 37.786 43.4148 37.8765 43.0556 37.8765H36.7935Z" fill="white"/>
+        <path d="M47.8585 37.8763V27.7017H49.7281V31.8425H56.4157V27.7017H58.2853V37.8763H56.4157V33.7356H49.7281V37.8763H47.8585Z" fill="white"/>
+        </g>
+      </svg>
+<b>BREAK THE SEAL</b></div></div>
+  <div class="pk flap"><div class="foil"></div><div class="face"><i>LIVE BREAKS · NYC</i>        <svg class="logo-svg" viewBox="0 0 59.2376 65.4703" width="59" height="65" aria-hidden="true">
+        <defs><linearGradient id="nav-logo-grad" x1="59.2376" y1="54.2668" x2="0.953375" y2="54.2668" gradientUnits="userSpaceOnUse"><stop stop-color="#02F0F8"/><stop offset="1" stop-color="#0182FD"/></linearGradient></defs>
+        <path class="logo-top" d="M41.3567 0L58.286 17.667V22.4059H40.8516V14.6747C40.8516 13.5619 39.9467 12.6594 38.8311 12.6594H20.6664C19.5803 12.6594 18.6999 13.5374 18.6999 14.6208V22.2883L0.00170455 7.50232V0H41.3567Z" fill="url(#nav-logo-grad)"/>
+        <path class="logo-bot" d="M18.3876 43.0632V50.7943C18.3877 51.9071 19.2925 52.8098 20.4081 52.8098H38.5728C39.6591 52.8098 40.5394 51.9316 40.5394 50.8481V43.1805L59.2376 57.9666V65.4703H17.8825L0.953377 47.8018V43.0632H18.3876Z" fill="url(#nav-logo-grad)"/>
+        <g class="logo-word">
+        <path d="M1.9701 37.8765C1.6109 37.8765 1.28357 37.7872 0.985665 37.6074C0.687758 37.4289 0.449923 37.1903 0.269709 36.8931C0.0907203 36.596 0 36.2696 0 35.9113V35.1335H1.86958V35.8256C1.86958 35.8734 1.88551 35.9124 1.91861 35.9455C1.95171 35.9786 1.99217 35.9945 2.03876 35.9945H8.14522C8.1918 35.9945 8.23225 35.9786 8.26537 35.9455C8.29846 35.9124 8.3144 35.8722 8.3144 35.8256V33.8899C8.3144 33.8433 8.29723 33.8054 8.26537 33.7774C8.23225 33.7493 8.1918 33.7345 8.14522 33.7345H1.9701C1.6109 33.7345 1.28357 33.6453 0.985665 33.4655C0.687758 33.287 0.449923 33.0484 0.269709 32.7512C0.0907203 32.4541 0 32.1226 0 31.7546V29.6635C0 29.3052 0.0894943 28.9788 0.269709 28.6816C0.448698 28.3845 0.687758 28.147 0.985665 27.9674C1.28357 27.7887 1.6109 27.6983 1.9701 27.6983H8.23225C8.59146 27.6983 8.91879 27.7875 9.21671 27.9674C9.51461 28.1458 9.75243 28.3845 9.93265 28.6816C10.1116 28.9788 10.2024 29.3052 10.2024 29.6635V30.4413H8.31807V29.7492C8.31807 29.7025 8.30091 29.6623 8.26903 29.6293C8.23594 29.5962 8.19549 29.5803 8.14888 29.5803H2.04121C1.9934 29.5803 1.95417 29.5974 1.92107 29.6293C1.88796 29.6623 1.87203 29.7025 1.87203 29.7492V31.6849C1.87203 31.7327 1.88796 31.7693 1.92107 31.7974C1.95417 31.8255 1.99462 31.8402 2.04121 31.8402H8.23225C8.59146 31.8402 8.91879 31.9295 9.21671 32.1093C9.51461 32.2878 9.75243 32.5264 9.93265 32.8236C10.1116 33.1207 10.2024 33.4521 10.2024 33.8202V35.9113C10.2024 36.2696 10.1129 36.596 9.93265 36.8931C9.75367 37.1903 9.51461 37.4277 9.21671 37.6074C8.91879 37.786 8.59146 37.8765 8.23225 37.8765H1.9701Z" fill="white"/>
+        <path d="M15.9951 37.8763L12.283 27.7017H14.2665L16.7319 34.4144L19.1973 27.7017H21.0252L23.4906 34.4144L25.9412 27.7017H27.9383L24.2261 37.8763H22.7526L20.1033 30.6686L17.4687 37.8763H15.9951Z" fill="white"/>
+        <path d="M30.3614 37.8763V27.7017H32.2174V37.8763H30.3614Z" fill="white"/>
+        <path d="M36.7935 37.8765C36.4343 37.8765 36.1069 37.7872 35.809 37.6074C35.5112 37.4289 35.2732 37.1903 35.0931 36.8931C34.914 36.596 34.8233 36.2696 34.8233 35.9113V35.1335H36.6929V35.8256C36.6929 35.8734 36.7088 35.9124 36.7419 35.9455C36.775 35.9786 36.8154 35.9945 36.8621 35.9945H42.9685C43.0151 35.9945 43.0556 35.9786 43.0886 35.9455C43.1219 35.9124 43.1379 35.8722 43.1379 35.8256V33.8899C43.1379 33.8433 43.1205 33.8054 43.0886 33.7774C43.0556 33.7493 43.0151 33.7345 42.9685 33.7345H36.7924C36.4331 33.7345 36.1057 33.6453 35.8079 33.4655C35.51 33.287 35.2721 33.0484 35.092 32.7512C34.9128 32.4541 34.8222 32.1226 34.8222 31.7546V29.6635C34.8222 29.3052 34.9116 28.9788 35.092 28.6816C35.2709 28.3845 35.51 28.147 35.8079 27.9674C36.1057 27.7887 36.4331 27.6983 36.7924 27.6983H43.0544C43.4136 27.6983 43.741 27.7875 44.0389 27.9674C44.3367 28.1458 44.5747 28.3845 44.7548 28.6816C44.9337 28.9788 45.0246 29.3052 45.0246 29.6635V30.4413H43.1403V29.7492C43.1403 29.7025 43.1231 29.6623 43.0912 29.6293C43.0582 29.5962 43.0177 29.5803 42.9711 29.5803H36.8647C36.8169 29.5803 36.7776 29.5974 36.7445 29.6293C36.7112 29.6623 36.6953 29.7025 36.6953 29.7492V31.6849C36.6953 31.7327 36.7112 31.7693 36.7445 31.7974C36.7776 31.8255 36.8181 31.8402 36.8647 31.8402H43.0556C43.4148 31.8402 43.7422 31.9295 44.0401 32.1093C44.3379 32.2878 44.5759 32.5264 44.756 32.8236C44.9351 33.1207 45.0258 33.4521 45.0258 33.8202V35.9113C45.0258 36.2696 44.9363 36.596 44.756 36.8931C44.577 37.1903 44.3379 37.4277 44.0401 37.6074C43.7422 37.786 43.4148 37.8765 43.0556 37.8765H36.7935Z" fill="white"/>
+        <path d="M47.8585 37.8763V27.7017H49.7281V31.8425H56.4157V27.7017H58.2853V37.8763H56.4157V33.7356H49.7281V37.8763H47.8585Z" fill="white"/>
+        </g>
+      </svg>
+<b>BREAK THE SEAL</b></div></div>
+  <div class="perf"></div><div class="tear"></div>
+ </div>
+ <div class="hint">TAP TO RIP</div>
+ <button class="skip" type="button">SKIP ›</button>
+</div>
+<div class="tag" style="position:fixed;left:24px;top:96px;z-index:60;max-width:300px">Nav · Watch / About / Community / Learn / Help / Watch Live go to their own pages (to come) — here they show “page to come”.</div>
+<div class="tag" style="position:fixed;left:24px;bottom:20px;z-index:60;max-width:360px">Intro (from C4) · Pack rip → the S card pulls out and lands in the nav logo tab. Our idea (HatchMark), not client-asked; inspired by the premium-barbershop.ca loader. Plays every load here; on the live site, once per visit. Copy on pack (“Break the Seal”, “Live Breaks · NYC”) reuses existing site lines.</div>
+<nav class="top" aria-label="Main">
+  <a class="ltab" href="#top" aria-label="Swish Breaks home">        <svg class="logo-svg" viewBox="0 0 59.2376 65.4703" width="59" height="65" aria-hidden="true">
+        <defs><linearGradient id="nav-logo-grad" x1="59.2376" y1="54.2668" x2="0.953375" y2="54.2668" gradientUnits="userSpaceOnUse"><stop stop-color="#02F0F8"/><stop offset="1" stop-color="#0182FD"/></linearGradient></defs>
+        <path class="logo-top" d="M41.3567 0L58.286 17.667V22.4059H40.8516V14.6747C40.8516 13.5619 39.9467 12.6594 38.8311 12.6594H20.6664C19.5803 12.6594 18.6999 13.5374 18.6999 14.6208V22.2883L0.00170455 7.50232V0H41.3567Z" fill="url(#nav-logo-grad)"/>
+        <path class="logo-bot" d="M18.3876 43.0632V50.7943C18.3877 51.9071 19.2925 52.8098 20.4081 52.8098H38.5728C39.6591 52.8098 40.5394 51.9316 40.5394 50.8481V43.1805L59.2376 57.9666V65.4703H17.8825L0.953377 47.8018V43.0632H18.3876Z" fill="url(#nav-logo-grad)"/>
+        <g class="logo-word">
+        <path d="M1.9701 37.8765C1.6109 37.8765 1.28357 37.7872 0.985665 37.6074C0.687758 37.4289 0.449923 37.1903 0.269709 36.8931C0.0907203 36.596 0 36.2696 0 35.9113V35.1335H1.86958V35.8256C1.86958 35.8734 1.88551 35.9124 1.91861 35.9455C1.95171 35.9786 1.99217 35.9945 2.03876 35.9945H8.14522C8.1918 35.9945 8.23225 35.9786 8.26537 35.9455C8.29846 35.9124 8.3144 35.8722 8.3144 35.8256V33.8899C8.3144 33.8433 8.29723 33.8054 8.26537 33.7774C8.23225 33.7493 8.1918 33.7345 8.14522 33.7345H1.9701C1.6109 33.7345 1.28357 33.6453 0.985665 33.4655C0.687758 33.287 0.449923 33.0484 0.269709 32.7512C0.0907203 32.4541 0 32.1226 0 31.7546V29.6635C0 29.3052 0.0894943 28.9788 0.269709 28.6816C0.448698 28.3845 0.687758 28.147 0.985665 27.9674C1.28357 27.7887 1.6109 27.6983 1.9701 27.6983H8.23225C8.59146 27.6983 8.91879 27.7875 9.21671 27.9674C9.51461 28.1458 9.75243 28.3845 9.93265 28.6816C10.1116 28.9788 10.2024 29.3052 10.2024 29.6635V30.4413H8.31807V29.7492C8.31807 29.7025 8.30091 29.6623 8.26903 29.6293C8.23594 29.5962 8.19549 29.5803 8.14888 29.5803H2.04121C1.9934 29.5803 1.95417 29.5974 1.92107 29.6293C1.88796 29.6623 1.87203 29.7025 1.87203 29.7492V31.6849C1.87203 31.7327 1.88796 31.7693 1.92107 31.7974C1.95417 31.8255 1.99462 31.8402 2.04121 31.8402H8.23225C8.59146 31.8402 8.91879 31.9295 9.21671 32.1093C9.51461 32.2878 9.75243 32.5264 9.93265 32.8236C10.1116 33.1207 10.2024 33.4521 10.2024 33.8202V35.9113C10.2024 36.2696 10.1129 36.596 9.93265 36.8931C9.75367 37.1903 9.51461 37.4277 9.21671 37.6074C8.91879 37.786 8.59146 37.8765 8.23225 37.8765H1.9701Z" fill="white"/>
+        <path d="M15.9951 37.8763L12.283 27.7017H14.2665L16.7319 34.4144L19.1973 27.7017H21.0252L23.4906 34.4144L25.9412 27.7017H27.9383L24.2261 37.8763H22.7526L20.1033 30.6686L17.4687 37.8763H15.9951Z" fill="white"/>
+        <path d="M30.3614 37.8763V27.7017H32.2174V37.8763H30.3614Z" fill="white"/>
+        <path d="M36.7935 37.8765C36.4343 37.8765 36.1069 37.7872 35.809 37.6074C35.5112 37.4289 35.2732 37.1903 35.0931 36.8931C34.914 36.596 34.8233 36.2696 34.8233 35.9113V35.1335H36.6929V35.8256C36.6929 35.8734 36.7088 35.9124 36.7419 35.9455C36.775 35.9786 36.8154 35.9945 36.8621 35.9945H42.9685C43.0151 35.9945 43.0556 35.9786 43.0886 35.9455C43.1219 35.9124 43.1379 35.8722 43.1379 35.8256V33.8899C43.1379 33.8433 43.1205 33.8054 43.0886 33.7774C43.0556 33.7493 43.0151 33.7345 42.9685 33.7345H36.7924C36.4331 33.7345 36.1057 33.6453 35.8079 33.4655C35.51 33.287 35.2721 33.0484 35.092 32.7512C34.9128 32.4541 34.8222 32.1226 34.8222 31.7546V29.6635C34.8222 29.3052 34.9116 28.9788 35.092 28.6816C35.2709 28.3845 35.51 28.147 35.8079 27.9674C36.1057 27.7887 36.4331 27.6983 36.7924 27.6983H43.0544C43.4136 27.6983 43.741 27.7875 44.0389 27.9674C44.3367 28.1458 44.5747 28.3845 44.7548 28.6816C44.9337 28.9788 45.0246 29.3052 45.0246 29.6635V30.4413H43.1403V29.7492C43.1403 29.7025 43.1231 29.6623 43.0912 29.6293C43.0582 29.5962 43.0177 29.5803 42.9711 29.5803H36.8647C36.8169 29.5803 36.7776 29.5974 36.7445 29.6293C36.7112 29.6623 36.6953 29.7025 36.6953 29.7492V31.6849C36.6953 31.7327 36.7112 31.7693 36.7445 31.7974C36.7776 31.8255 36.8181 31.8402 36.8647 31.8402H43.0556C43.4148 31.8402 43.7422 31.9295 44.0401 32.1093C44.3379 32.2878 44.5759 32.5264 44.756 32.8236C44.9351 33.1207 45.0258 33.4521 45.0258 33.8202V35.9113C45.0258 36.2696 44.9363 36.596 44.756 36.8931C44.577 37.1903 44.3379 37.4277 44.0401 37.6074C43.7422 37.786 43.4148 37.8765 43.0556 37.8765H36.7935Z" fill="white"/>
+        <path d="M47.8585 37.8763V27.7017H49.7281V31.8425H56.4157V27.7017H58.2853V37.8763H56.4157V33.7356H49.7281V37.8763H47.8585Z" fill="white"/>
+        </g>
+      </svg>
+</a>
+  <div class="links">
+    <a href="#" data-soon>Watch <span class="badge" aria-label="6 channels">6</span></a>
+    <a href="#" data-soon class="hide-md">About <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    <a href="#" data-soon>Swish Community <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    <a href="#" data-soon class="hide-md">Learn <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    <a href="#" data-soon class="hide-md">Help <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    <a class="pill" href="#" data-soon><span class="dot"></span>WATCH LIVE</a>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
+  </div>
+</nav>
+<div id="mnav" aria-hidden="true"><div class="mi">
+  <a href="#" data-soon>Watch <span class="badge">6</span></a><a href="#" data-soon>About</a><a href="#" data-soon>Swish Community</a><a href="#" data-soon>Learn</a><a href="#" data-soon>Help</a>
+  <div class="mf"><span>Follow</span><a href="#" data-soon>Whatnot ↗</a><a href="#" data-soon>TikTok ↗</a><a href="#" data-soon>Fanatics Live ↗</a></div>
+</div></div>
+<div id="page">
+
+<!-- 1 · HERO -->
+<header class="hero" id="top">
+  <div class="par" id="heroPar">
+    <div class="slides" id="slides">
+      <div class="slide on"><div class="ph lift" style="background-image:url(assets/hero/slide1.jpg);background-position:50% 100%"></div></div>
+      <div class="slide"><div class="ph" style="background-image:url(assets/hero/slide2.jpg)"></div></div>
+      <div class="slide"><div class="ph" style="background-image:url(assets/hero/slide3.jpg)"></div></div>
+    </div>
+  </div>
+  <div class="sh"></div><div class="wash"></div>
+  <svg class="border" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="bgrad" x1="0" x2="1"><stop stop-color="#0182FD"/><stop offset="1" stop-color="#02F0F8"/></linearGradient></defs><rect x="0" y="0" width="100%" height="100%" rx="18" pathLength="1"/></svg>
+  <div class="kick" aria-hidden="true">BREAK THE SEAL <i></i> BREAK IT LIVE</div>
+  <div class="cnt" id="heroCnt">
+    <p class="over">THOUSANDS OF COLLECTORS. ONE ROOM.</p>
+    <h1 class="d"><span>COME FOR THE HITS.</span><span>STAY FOR THE FAM.</span></h1>
+    <p class="sub">New collector or grail hunter, there’s a seat for you.<br>Catch us live on Whatnot, Fanatics Live and TikTok.</p>
+    <div class="cta" id="heroCta"></div>
+  </div>
+  <div class="ctl"><div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
+    <button class="arw" id="prev" aria-label="Previous slide"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    <button class="arw" id="next" aria-label="Next slide"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+  <div class="tag" style="left:var(--pad);top:120px">Hero · 3 slides (Figma 216:639). Slide 1 = Group photo 2 (National, Chicago). Slides 2–3 = client picks 12/9 (ELVIN · Miracle Day). 12/10: client copy per slide (eyebrow, headline, subhead, buttons), Title Case. ?hero=v1 = old copy.</div>
+</header>
+
+<!-- 1b · STATS -->
+<section class="stats" id="stats" aria-label="Swish by the numbers">
+  <div class="stat"><div class="n" data-v="2.9" data-s="M+">2.9M+</div><div class="l">Orders shipped</div></div>
+  <div class="stat" style="--d:.1s"><div class="n" data-v="825" data-s="K+">825K+</div><div class="l">Followers</div></div>
+  <div class="stat" style="--d:.2s"><div class="n" data-v="55" data-s="+">55+</div><div class="l">On-air personalities</div></div>
+</section>
+
+<!-- 1c · GLOBE (pinned) -->
+<section class="size" id="size">
+  <div class="stage">
+    <div class="globe" id="globe">
+      <svg id="gsvg" viewBox="-300 -300 600 600" aria-hidden="true">
+        <defs>
+          <radialGradient id="gglow"><stop offset=".62" stop-color="#0182FD" stop-opacity=".55"/><stop offset="1" stop-color="#0182FD" stop-opacity="0"/></radialGradient>
+          <radialGradient id="gfill" cx=".55" cy=".62" r=".75"><stop offset="0" stop-color="#0b3b8c"/><stop offset=".55" stop-color="#061a3f"/><stop offset="1" stop-color="#02060f"/></radialGradient>
+          <linearGradient id="agrad" x1="0" x2="1"><stop stop-color="#0182FD"/><stop offset="1" stop-color="#02F0F8"/></linearGradient>
+        </defs>
+        <circle class="glow" r="300"/>
+        <circle class="sphere" r="240"/>
+        <g id="grat"></g><g id="arcs"></g><g id="cities"></g>
+        <circle class="pulse" id="p1" r="8"/><circle class="pulse" id="p2" r="8"/><circle class="pulse" id="p3" r="8"/>
+        <circle class="nyc" id="nyc" r="9"/>
+      </svg>
+      <div class="nycbox" id="nycbox"><b>NEW YORK CITY</b><span>SWISH HQ</span></div>
+    </div>
+    <div class="txt">
+      <h2 class="d rv">Worldwide fans.<br><span class="cy">New York home.</span></h2>
+      <p class="rv d1">Collectors tune in from everywhere. Every break, every hit and every order runs through one room in New York.</p>
+    </div>
+  </div>
+  <div class="tag" style="left:var(--pad);top:40vh">Globe · pinned: globe turns as you scroll, arcs draw in to NYC, HQ label lands. ⚠ City names are ILLUSTRATIVE (ours, not client-sourced) — Swish to confirm where buyers are.</div>
+</section>
+
+<!-- 2 · WHO -->
+<section class="who" id="who">
+  <div class="pin">
+    <div class="intro">
+      <div class="eye rv"><b>WHO WE ARE</b></div>
+      <h2 class="d rv">Started with binders.<br><span class="cy">Built for the hobby.</span></h2>
+      <p class="rv d1">Two brothers, a stack of binders, and a debate over who had the better collection. That energy still runs through everything we do. Welcome to Swish.</p>
+      <a class="btn rv d2" href="#">Read our story</a>
+      <div class="hprog" aria-hidden="true"><b id="whoBar"></b></div>
+    </div>
+    <div class="win" id="whoWin">
+      <div class="track" id="whoTrack">
+        <figure class="mc"><div class="mm vid" id="whoVid"><video src="assets/who-reel.mp4" poster="assets/who-reel.jpg" autoplay muted loop playsinline></video><button class="play" id="whoPlay" aria-label="Play with sound"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z" fill="#fff"/></svg></button></div><figcaption>Swish Live</figcaption></figure>
+        <figure class="mc"><div class="mm"><img src="assets/brand/nba-store.jpg" alt="NBA Store × Stephen A. Smith × Topps" loading="lazy"></div><figcaption>NBA Store × Stephen A. Smith × Topps</figcaption></figure>
+        <figure class="mc"><div class="mm"><img src="assets/brand/fanatics-hq.jpg" alt="Fanatics HQ private event" loading="lazy"></div><figcaption>Fanatics HQ private event</figcaption></figure>
+        <figure class="mc"><div class="mm"><img src="assets/brand/big-bodega.jpg" alt="Swish vs Big Bodega" loading="lazy"></div><figcaption>Swish vs Big Bodega</figcaption></figure>
+        <figure class="mc"><div class="mm"><img src="assets/brand/release-day.jpg" alt="Release Day" loading="lazy"></div><figcaption>Release Day</figcaption></figure>
+      </div>
+      <div class="tag" style="left:10px;top:10px;max-width:420px">Who · scrolls like hatchmarkstudio.com services: section pins, scrolling down slides the reel + brand moments left. Brand moments: photo picks are ours from the Swish Photography Dropbox (folders: NBA Store x Stephan A Smith x Topps, Fanatics HQ Private Event, Swish vs Big Bodega Photos, Release Day Photos - Finals). Client to confirm picks, captions and any partner sign-off.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2b · CREW -->
+<section class="crew" id="crew">
+  <div class="band" id="band"></div>
+  <div class="in-wrap">
+    <h2 class="d rv">Meet the crew</h2>
+    <p class="lead rv d1">Pull up and say what’s up. The people behind every stream, every rip, every single day.</p>
+    <div class="bar"><div class="tabs" role="tablist" aria-label="Channel" id="tabs"></div><label class="chsel"><span class="sr">Channel</span><select id="chsel"></select></label><a class="btn" href="#">Meet the full crew</a></div>
+    <div class="rail" id="rail" role="tabpanel"></div>
+    <div class="scrub"><button class="arw" id="cprev" aria-label="Previous crew"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><div class="trk"><b id="cbar"></b></div><span class="ct" id="cct"></span><button class="arw" id="cnext" aria-label="Next crew"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+  </div>
+  <div class="tag" style="right:var(--pad);top:60px">Crew · rosters + handles from client STREAMER INFO sheet (12/02). SwishBreaks = 18 (confirmed with Cael 12/9); the sheet only names 17, so card 18 is “Name needed” — sheet also lists a “Jordan” with no channel: confirm if that’s #18. S logo shows on hover only (Figma 219:1864: top half behind the cut-out, bottom half in front). Wax tab = sheet’s “Swish Hits” trio — confirm. Headshots: “needed” where none on file.</div>
+</section>
+
+<!-- 3 · BIG HITS (pinned) -->
+<section class="rip" id="rip">
+  <div class="stage">
+    <div class="fan" id="fan">
+      <div class="fc"><div class="fi"><div class="fa"><img src="assets/hits/fan1.jpg" alt=""></div></div></div>
+      <div class="fc"><div class="fi"><div class="fa"><img src="assets/hits/fan3.jpg" alt=""></div></div></div>
+      <!-- 12/9: centre card starts as a Swish card back and flips to the Anthony Edwards hit (was fan2 Brunson) -->
+      <div class="fc" id="fcm"><div class="fi" id="fcmi"><div class="fa"><img class="pullimg" src="assets/imgAELogomanCard.jpg" alt=""></div><div class="fa bk"><video muted loop playsinline preload="none" aria-hidden="true"></video></div></div></div>
+    </div>
+    <button class="ripbtn" id="ripbtn"><span class="dot"></span>RIP A NEW PACK</button>
+    <div class="hits" id="hits">
+      <div class="l"><div class="eye"><b>BIG HITS</b></div><h2 class="d">Big<br>hits</h2><div class="tg">STRAIGHT OFF THE STREAM.</div><p>Big hits get noticed. Browse the rare cards our streamers have pulled recently.</p><button class="btn" id="openHits" aria-haspopup="dialog">Check out biggest hits</button></div>
+      <div class="slot" id="slot" role="button" tabindex="0" aria-label="Flip between the card and the rip video">
+        <div class="ring"><svg viewBox="0 0 600 600" aria-hidden="true"><defs><path id="circ" d="M300,300 m-262,0 a262,262 0 1,1 524,0 a262,262 0 1,1 -524,0"/></defs><text><textPath href="#circ">SWISH BREAKS · BIG HITS · SWISH BREAKS · BIG HITS · SWISH BREAKS · BIG HITS ·</textPath></text></svg></div>
+        <div class="pc" id="pc"><div class="pci"><div class="face front"><img class="pullimg" src="assets/imgAELogomanCard.jpg" alt="Panini Eminence Logoman Patch Auto, Anthony Edwards, 1/1"></div><div class="face back"><video muted loop playsinline preload="none" aria-hidden="true"></video></div></div><span class="wr"><i></i><em>WATCH THE RIP</em></span><span class="tap">TAP TO SEE THE CARD</span></div>
+      </div>
+      <div class="r"><dl><dt>SET</dt><dd id="pullset">Panini Eminence Logoman Patch Auto</dd><dt>PLAYER</dt><dd>Anthony Edwards</dd><dt>SERIAL</dt><dd>1/1</dd></dl></div>
+    </div>
+  </div>
+  <div class="tag" style="left:var(--pad);top:30px">Big Hits · pinned: pack fans out, middle card flips into the slot and becomes the hit. Hover the card → shimmer + tilt. “Check out biggest hits” opens the pop-up. ⚠ Card text = Option B. Swish’s own graphic calls their AE hit “Eminence Logoman Patch Auto 1/1” — confirm which card.</div>
+</section>
+
+<!-- 4 · CHANNELS -->
+<section class="ch" id="ch">
+  <div class="hd">
+    <div><div class="eye rv"><b>CHANNELS</b></div><h2 class="d rv">A channel for<br><span class="cy">every collector.</span></h2></div>
+    <div class="side rv d1"><b>20 HOURS A DAY. 7 DAYS A WEEK.</b><span>A community for every collector. Dozens of streamers, always live.</span><a class="btn blue" href="#">See all channels</a></div>
+  </div>
+  <div class="chs" id="chs"></div>
+  <div class="scrub chscrub"><button class="arw" id="chprev" aria-label="Previous channel"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><div class="trk"><b id="chbar"></b></div><span class="ct" id="chct"></span><button class="arw" id="chnext" aria-label="Next channel"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+  <div class="tag" style="right:var(--pad);top:40px">Channels · hover = clip plays (Breaks + Bats have clips; others zoom the still). ⚠ Rips still has TikTok caption burned in; Wax still is a Fanatics replay frame with the auction bar — need clean exports. One-liners are drafts.</div>
+</section>
+
+<!-- 5 · FOOTER -->
+<footer id="footer">
+  <div class="join rv"><div><h2 class="d">Join the<br>community.</h2><p>Big hits, new drops and the next live break. Straight to your inbox.</p></div><form id="join"><input type="email" placeholder="Your email" aria-label="Email" required><button class="btn blue" type="submit">Sign me up</button></form></div>
+  <div class="fgrid">
+    <div><img src="assets/ftLogo.svg" alt="Swish Breaks"><p class="tagl">Live breaking, all day, every day.<br>A new era for the hobby.</p></div>
+    <div><h4>Explore</h4><a href="#ch">Watch</a><a href="#who">About</a><a href="#crew">Swish Community</a><a href="#">Learn</a><a href="#">Help</a></div>
+    <div><h4>Follow</h4><a href="#">Whatnot →</a><a href="#">TikTok →</a><a href="#">Fanatics Live →</a><a href="#">Instagram →</a><a href="#">Snapchat →</a></div>
+    <div><h4>Contact</h4><a href="mailto:help@swishbreaks.com">Support · help@swishbreaks.com</a></div>
+  </div>
+  <div class="legal"><span>© 2026 Swish Breaks</span><nav aria-label="Legal"><a href="#">Terms of Service</a><a href="#">Privacy Policy</a><a href="#">Your Privacy Choices</a><a href="#">SMS Terms</a><a href="#">Giveaway Rules</a><a href="#">Accessibility</a></nav></div>
+  <p class="disc">Swish Breaks is an independent company and is not affiliated with, sponsored by or endorsed by any sports league, team, player, card manufacturer, The Pokémon Company, Whatnot, Fanatics Live or TikTok. All trademarks belong to their respective owners.</p>
+</footer>
+</div>
+
+<!-- BIG HITS POP-UP -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" aria-hidden="true">
+  <div class="bd" data-close></div>
+  <div class="sheet" id="sheet">
+    <div class="hd">
+      <div><div class="eye"><b>BIG HITS</b></div><h2 class="d" id="mTitle">Biggest hits</h2><div class="tg">STRAIGHT OFF THE STREAM.</div><p>Real pulls from real breaks. <span class="hv">Hover</span><span class="tp">Tap</span> a card to watch the rip.</p></div>
+      <div class="meta"><b>22 HITS</b><button class="x" data-close aria-label="Close">×</button></div>
+    </div>
+    <div class="rail hrail" id="grid"></div>
+    <div class="scrub"><button class="arw" id="hprev" aria-label="Previous hits"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><div class="trk"><b id="hbar"></b></div><span class="ct" id="hct"></span><button class="arw" id="hnext" aria-label="Next hits"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+    <p class="more">10 OF 22 SHOWN HERE · THE REST LAND IN THE FULL GALLERY</p>
+  </div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="sgrad" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#02F0F8"/><stop offset="1" stop-color="#0182FD"/></linearGradient></defs></svg>
+<div id="soon" role="status" aria-live="polite"></div><button id="rp" type="button">↺ RIP AGAIN</button><script>/* mobile: Rip again only while the hero is on screen, so it never sits on sliders */addEventListener('scroll',()=>document.getElementById('rp').classList.toggle('away',PHONE()&&scrollY>60),{passive:true})</script>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const desk=()=>!PHONE();
+
+// nav
+const nav=$('nav.top');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60),{passive:true});
+// notes
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.2});
+$$('.rv').forEach(el=>io.observe(el));
+
+/* ---------- HERO SLIDER (Figma 216:639: same copy, CTAs per slide) ---------- */
+/* 12/10 client copy, one set per slide, Title Case (subheads sentence case). ?hero=v1 = previous copy (same on every slide) */
+const HV1=/[?&]hero=v1/.test(location.search);
+const HCOPY=[
+ ['50+ Streamers. Thousands of Collectors.',['Where the','Collectors Go.'],'From a small New Jersey town to the largest collecting community in NYC. Live on Whatnot, Fanatics Live and TikTok.'],
+ ['This Is What the Hobby Feels Like.',['Entertainment.','Community. Trust.'],'The best personalities, some of the biggest pulls, and thousands of collectors in on every hit.'],
+ ['Founded 2020. Collecting Since 2006.',['Every Collection','Starts with a Feeling.'],'We bring people together through entertainment and a shared love of collecting, on every stream and with every pull.']];
+const CTAS=HV1?[[['Join the Fam','#ch'],['Meet the Crew','#crew']],[['Read our Story','#who'],['Meet the Crew','#crew']],[['Check out biggest hits','#hits'],['Watch Live','#ch']]]
+ :[[['Our Story','#who'],['Meet the Team','#crew']],[['Meet the Breakers','#crew'],['Watch Live','#ch']],[['Our Story','#who'],['Meet the Team','#crew']]];
+/* 12/10: hero copy is ALL CAPS (client). ?case=title keeps the Title Case option. */if(!HV1&&/[?&]case=title/.test(location.search))document.documentElement.classList.add('htc');
+/* 12/10: all-caps headlines are wide, so the headline shrinks (never grows) until its longest word fits the column; no word is ever cut off by the screen edge */function fitH1(){const h=document.querySelector('#heroCnt h1');if(!h)return;h.style.fontSize='';for(let k=0;k<4;k++){const L=h.getBoundingClientRect().left,W=h.clientWidth;let m=h.scrollWidth;h.querySelectorAll('span').forEach(x=>{const r=document.createRange();r.selectNodeContents(x);m=Math.max(m,r.getBoundingClientRect().right-L)});if(m<=W+1)break;h.style.fontSize=(parseFloat(getComputedStyle(h).fontSize)*W/m*.99).toFixed(2)+'px'}}addEventListener('resize',()=>fitH1());document.fonts&&document.fonts.ready.then(()=>fitH1());
+function renderCopy(){if(HV1)return;const [o,h,sub]=HCOPY[si],c=$('#heroCnt');c.querySelector('.over').textContent=o;c.querySelector('h1').innerHTML=h.map(x=>`<span>${esc(x)}</span>`).join('');c.querySelector('.sub').textContent=sub;fitH1();
+ c.classList.remove('swap');void c.offsetWidth;c.classList.add('swap');}
+let si=0,st=null;const slides=$$('.slide'),dots=$$('#dots i');
+function renderCta(){$('#heroCta').innerHTML=CTAS[si].map(([t,h])=>`<a class="btn" href="${h}"${h==='#hits'?' data-open-hits':''}>${esc(t)}</a>`).join('');}
+function go(n){const was=si;si=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('on',i===si));dots.forEach((d,i)=>d.classList.toggle('on',i===si));if(si!==was)renderCopy();renderCta();restart();}
+function restart(){clearInterval(st);if(!reduce)st=setInterval(()=>go(si+1),7000);}
+addEventListener('introdone',()=>{go(0);restart();});
+$('#prev').onclick=()=>go(si-1);$('#next').onclick=()=>go(si+1);
+$('.hero').addEventListener('mouseenter',()=>clearInterval(st));$('.hero').addEventListener('mouseleave',restart);
+renderCopy();$('#heroCnt').classList.remove('swap');renderCta();restart();
+
+/* ---------- STATS count-up: numbers sit at 0 until the intro is over AND the row is well into view ---------- */
+const fmt=(n,x)=>x.toFixed(n.dataset.v.includes('.')?1:0)+n.dataset.s;
+if(!reduce)$$('#stats .n').forEach(n=>n.textContent=fmt(n,0));
+const sIO=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;sIO.disconnect();$('#stats').classList.add('in');if(reduce)return;
+ setTimeout(()=>$$('#stats .n').forEach((n,i)=>{const tv=parseFloat(n.dataset.v),t0=performance.now()+i*100;
+  const step=t=>{const k=clamp((t-t0)/1800),e=1-Math.pow(1-k,3);n.textContent=fmt(n,tv*e);if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);}),250);},{threshold:.6,rootMargin:'0px 0px -18% 0px'});
+const watchStats=()=>sIO.observe($('#stats'));
+if(document.getElementById('intro')&&!reduce)addEventListener('introdone',()=>setTimeout(watchStats,400),{once:true});else watchStats();
+
+/* ---------- GLOBE (orthographic, scroll-driven) ---------- */
+// City names are illustrative placeholders (not client-sourced) — see notes.
+const CITIES=[['Los Angeles',34.05,-118.24],['Seattle',47.61,-122.33],['Dallas',32.78,-96.8],['Chicago',41.88,-87.63,'end',-4],['Toronto',43.65,-79.38,'middle',-12],['Miami',25.76,-80.19],['Mexico City',19.43,-99.13],['Bogotá',4.71,-74.07],['São Paulo',-23.55,-46.63],['London',51.51,-0.13],['Madrid',40.42,-3.7]];
+const NYC=[40.71,-74.01];const R=240,D=Math.PI/180;
+let lon0=-40,lat0=24;
+function rot(lat,lon){const l=lat*D,g=(lon-lon0)*D,p=lat0*D;
+ return [Math.cos(l)*Math.sin(g), Math.cos(p)*Math.sin(l)-Math.sin(p)*Math.cos(l)*Math.cos(g), Math.sin(p)*Math.sin(l)+Math.cos(p)*Math.cos(l)*Math.cos(g)];}
+const proj=(v,r=R)=>[v[0]*r,-v[1]*r,v[2]];
+function toVec(lat,lon){const l=lat*D,g=lon*D;return [Math.cos(l)*Math.cos(g),Math.cos(l)*Math.sin(g),Math.sin(l)];}
+function fromVec(v){return [Math.asin(clamp(v[2],-1,1))/D,Math.atan2(v[1],v[0])/D];}
+function slerp(a,b,t){const d=Math.acos(clamp(a[0]*b[0]+a[1]*b[1]+a[2]*b[2],-1,1));if(d<1e-6)return a;const s=Math.sin(d),k1=Math.sin((1-t)*d)/s,k2=Math.sin(t*d)/s;return [a[0]*k1+b[0]*k2,a[1]*k1+b[1]*k2,a[2]*k1+b[2]*k2];}
+const grat=$('#grat'),arcsG=$('#arcs'),citiesG=$('#cities'),gEl=$('#globe');
+const NS='http://www.w3.org/2000/svg';
+const gPaths=[];for(let lon=-180;lon<180;lon+=20){const p=document.createElementNS(NS,'path');p.setAttribute('class','grat');grat.appendChild(p);gPaths.push(['m',lon]);}
+for(let lat=-60;lat<=60;lat+=20){const p=document.createElementNS(NS,'path');p.setAttribute('class','grat');grat.appendChild(p);gPaths.push(['p',lat]);}
+const aPaths=CITIES.map(()=>{const p=document.createElementNS(NS,'path');p.setAttribute('class','arc');arcsG.appendChild(p);return p;});
+const cEls=CITIES.map(([n])=>{const g=document.createElementNS(NS,'g');g.setAttribute('class','city');g.innerHTML=`<circle r="3.4"/><text>${esc(n)}</text>`;citiesG.appendChild(g);return g;});
+function line(pts){let d='',pen=false;for(const [x,y,z] of pts){if(z>0){d+=(pen?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);pen=true;}else pen=false;}return d;}
+function drawGlobe(p){ // p 0..1
+ lon0=-30-p*48; // turn toward NYC
+ grat.childNodes.forEach((el,i)=>{const [k,v]=gPaths[i];const pts=[];
+  if(k==='m')for(let la=-80;la<=80;la+=5)pts.push(proj(rot(la,v)));else for(let lo=-180;lo<=180;lo+=5)pts.push(proj(rot(v,lo)));
+  el.setAttribute('d',line(pts));});
+ const nv=toVec(...NYC);const [nx,ny,nz]=proj(rot(...NYC));
+ ['#nyc','#p1','#p2','#p3'].forEach(s=>{const c=$(s);c.setAttribute('cx',nx);c.setAttribute('cy',ny);c.style.display=nz>0?'':'none';});
+ CITIES.forEach(([n,la,lo],i)=>{const [x,y,z]=proj(rot(la,lo));const g=cEls[i];g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`);g.style.opacity=z>0.05?1:0;
+  const t=g.querySelector('text');const right=x>nx,an=CITIES[i][3],oy=CITIES[i][4];t.setAttribute('x',an==='middle'?0:right&&!an?8:-8);t.setAttribute('y',oy??-8);t.setAttribute('text-anchor',an||(right?'start':'end'));
+  const k=clamp((p-0.08-i*0.035)/0.35);const cv=toVec(la,lo);const N=36,pts=[];
+  for(let j=0;j<=Math.round(N*k);j++){const tt=j/N;const v=slerp(cv,nv,tt);const [a,b]=fromVec(v);const lift=1+0.22*Math.sin(Math.PI*tt)*Math.min(1,Math.acos(clamp(cv[0]*nv[0]+cv[1]*nv[1]+cv[2]*nv[2],-1,1))*1.4);const r=rot(a,b);pts.push([r[0]*R*lift,-r[1]*R*lift,r[2]+(lift-1)*1.6]);}
+  aPaths[i].setAttribute('d',k>0?line(pts):'');});
+ const landed=p>0.62;gEl.classList.toggle('landed',landed);
+ const box=$('#nycbox'),sc=gEl.clientWidth/600*1.24;{const X=gEl.clientWidth/2+nx*sc,bw=box.offsetWidth;let L=X+28;if(L+bw>gEl.clientWidth+8){L=Math.max(0,gEl.clientWidth-bw);box.dataset.under=1;}else delete box.dataset.under;box.style.left=L+'px';}/* 12/10: on a phone the label sits under NYC, right-aligned, instead of running off screen */box.style.top=(gEl.clientWidth/2+ny*sc+(box.dataset.under?26:10))+'px';
+}
+
+/* ---------- WHO: play with sound ---------- */
+/* ---------- WHO: pinned horizontal scroll (like hatchmarkstudio.com services) ---------- */
+{const sec=$('#who'),win=$('#whoWin'),tr=$('#whoTrack'),bar=$('#whoBar');let dist=0;
+ const FREE=()=>PHONE()&&!document.documentElement.classList.contains('mpin');
+ const size=()=>{if(FREE()){sec.style.height='';tr.style.transform='';move();return;}dist=Math.max(0,tr.scrollWidth-win.clientWidth);sec.style.height=(innerHeight+dist+innerHeight*.35)+'px';move();};
+ const move=()=>{if(FREE()){const m=win.scrollWidth-win.clientWidth;bar.style.transform=`scaleX(${Math.max(.04,m>0?win.scrollLeft/m:1)})`;return;}const r=sec.getBoundingClientRect(),run=sec.offsetHeight-innerHeight,k=clamp(-r.top/Math.max(1,run));
+  tr.style.transform=`translate3d(${-k*dist}px,0,0)`;bar.style.transform=`scaleX(${Math.max(.04,k)})`;};
+ addEventListener('scroll',()=>requestAnimationFrame(move),{passive:true});addEventListener('resize',size);addEventListener('load',size);size();win.addEventListener('scroll',()=>requestAnimationFrame(move),{passive:true});
+ // reel plays only while it's on screen
+ const v=$('#whoVid video');new IntersectionObserver(es=>{es[0].isIntersecting?v.play().catch(()=>{}):v.pause();}).observe($('#whoVid'));}
+$('#whoPlay').onclick=()=>{const v=$('#whoVid video');v.muted=!v.muted;v.currentTime=0;v.play();$('#whoPlay').style.opacity=v.muted?1:0;};
+
+/* ---------- CREW (client STREAMER INFO sheet 12/02) ---------- */
+// [name, handle, platform, headshot] — handle '' = not on sheet. Headshots: Dropbox /Swish Breaks/Photography/NEW HEADSHOTS 2026 (T-Rose: /Website/Headshots), face-cropped 12/9
+const W='Whatnot',T='TikTok',F='Fanatics Live';
+const R2={
+ 'SWISH BREAKS':[['Smalls','@stephiesmalls',W,'smalls.webp'],['Coop','@swish_coop',W,'coop.webp'],['Lese','@swishlese',W,'lese.webp'],['Zuck','@swish_zucky',W,'zuck.webp'],['Splat','@swishsplat',W,'splat.webp'],['Chef','@swish_chef',W,'chef.jpg'],['Rosey','@swishrosey',W,'rosey.jpg'],['Moose','@_mooseeee_',F,'moose.jpg'],['Jayo','@swish.jayo',F],['Fife','@swishfife',F,'fife.jpg'],['Donzy','@Swish_Donzy',F,'donzy.jpg'],['Deuce','@swish.deuce',F,'deuce.jpg'],['Mads','@Swish_mads',F,'mads.jpg'],['Lasky','@swishlasky',T,'lasky.jpg'],['Cowboy','@Swish.Cowboy',T,'cowboy.jpg'],['Trix','@swish.trix',T,'trix.jpg'],['Jay','',T],['Name needed','','']],
+ 'SWISH BATS':[['BT','@swish_bt',F,'bt.jpg'],['JB','@jb_swishbreaks',F,'jb.jpg'],['Glen','@swish_glen',F,'glen.jpg'],['Slice','@swish_slice',F,'slice.jpg'],['Squintz','@swish_squintz',F],['Zeus','@swish_zeus',F,'zeus.jpg']],
+ 'SWISH WAX':[['Big Country','@Swish_BigCountry',W,'big-country.jpg'],['Witz','@swish_witz',W,'witz.jpg'],['Vandy','@swish.vandy',W,'vandy.jpg']],
+ 'SWISH RIPS':[['Natedawg','@swish_natedawg',T,'nate-dawg.jpg'],['Clover','@swish.clover',T,'clover.jpg'],['Joey','@swish.joey',T,'joey.jpg']],
+ 'SWISH SMASH':[['Mr. C','@swishmrc',W,'mr-c.jpg'],['RC','@swish.rc',W,'rc.jpg']],
+ 'SWISH POKE':[['Vin','',W,'vin.jpg'],['Amaan','@swishamaan',W,'amaan.jpg'],['Will','@swish_willy',W],['T-Rose','@troseswish',T,'t-rose.jpg'],['Saint','@swish_saint',T],['Mikey','',T,'mikey.jpg'],['ChiChi','',T,'chichi.jpg']]};
+// S = Figma 219:1866/1869 exactly: white, top half behind the cut-out, bottom half in front. Raw sheet photos have no cut-out, so only the lower half shows on hover (the top half would cover faces)
+const S_TOP='<svg class="s st" viewBox="0 0 247 95" aria-hidden="true"><path d="M 0 0 L 0 31.81 L 79.24 94.5 L 79.24 61.99 C 79.24 57.4 82.97 53.68 87.57 53.68 L 164.55 53.68 C 169.28 53.68 173.11 57.5 173.11 62.22 L 173.11 95 L 246.99 95 L 246.99 74.91 L 175.26 0 Z"/></svg>',S_BOT='<svg class="s sb" viewBox="0 0 247 95" aria-hidden="true"><path d="M 246.99 94.99 L 246.99 63.18 L 167.75 0.5 L 167.75 33 C 167.75 37.6 164.02 41.32 159.42 41.32 L 82.44 41.32 C 77.72 41.32 73.88 37.49 73.88 32.77 L 73.88 0 L 0 0 L 0 20.09 L 71.74 95 Z"/></svg>';
+// bios: client STREAMER INFO sheet (Google Drive, snapshot 12/9 in data/). Bio text verbatim; '???' and blank fields left off.
+const BIOS={"SLICE":{"home":"Newton, NJ","favs":["New York football Giants","New York Yankees","THE Ohio State University","Lawerence Taylor"],"pull":"Michael Strahan Gem shield","bio":"I’m Slice — the guy at Swish who will confidently tell you the Giants are winning the Super Bowl every year. Known as the most delusional Giants fan in the office and the first-ever Swish hot dog eating champion, I bring the same energy to every Swish Bats stream. You can find me on Fanatics almost every night talking sports, ripping cards, and defending my takes. Newton, NJ raised, St. John Fisher alum, and forever a Giants, Yankees, and Lawrence Taylor fan."},"BT":{"home":"Long Island, NY","favs":["Mets","Islanders","Giants","Knicks"],"pull":"1/1 Shohei Ohtani autographed bat knob","bio":"I’m BT, bringing good vibes to your mornings and afternoons on Swish Bats. A Long Island native and Baruch College grad, I’ve been part of Swish Breaks for over a year and have ripped across every channel before finding my home in baseball. Whether we’re talking MLB, chasing prospects, or debating the game, I’m here to keep the streams fun and the energy high."},"SQUINTZ":{"home":"Long Island, NY","favs":["Yankees","NY Giants","Knicks","NY Rangers"],"bio":"What's Up! I'm Squintz! I've been with Swish Breaks since April 2026, working directly for the Fanatics Swish Bats (Baseball) channel. Over the last 6 months, I've been able to watch this company continue to grow into one of the biggest in the industry. I live and breathe baseball so when I found out about “Bats” I had to jump aboard. You can catch me 5 days a week on fanatics live chasing the biggest cards, ripping the latest new product and keeping up with everything baseball. Originally a Long Island NY native, High Point U alum, and DIEHARD Yankees fan."},"ZEUS":{"home":"Long Island, NY","favs":["Yankees","Derek Jeter","Aaron Judge","Cam Schlittler"],"bio":"I’m Zeus — the guy bringing big baseball energy to Fanatics Live every night. Whether we’re talking MLB, chasing monsters, or debating the game, I’m here for it all. I’m a Long Island native, Swish OG of over three years, and a diehard Yankees fan who still believes number two is the greatest to ever do it. Former soccer player, current card chaser, and the self-proclaimed Shaq of the hobby — just with a different nickname."},"JB":{"home":"Eastchester, NY","favs":["Yankees","Giants","Aaron judge","Derek Jeter"],"bio":"I’m JB — a former college baseball player who traded the diamond for the breaker table. After spending years behind the plate and at first base, I brought that same competitive energy to Swish Breaks, where I’ve been part of the team for nearly two years. Known for a laid-back vibe, elite music taste, and keeping the chat entertained, I’m here to rip packs, chase big hits, and have a good time. When I’m not streaming, you’ll probably find me on the golf course chasing the perfect round."},"GLEN":{"home":"Mahwah, NJ","favs":["Yankees","Chiefs","Knicks","White sox"]},"CHEF":{"home":"Marlboro, NJ","favs":["Knicks","Giants","Mets","Chelsea FC"],"bio":"Hey-o! I’m Chef — the guy at Swish who’s probably saying “next ones up!” before the last card even hits the table. I’ve been collecting since I was a kid and streaming for three years, but my real specialty is bringing the good vibes. I’m a Marlboro, NJ native, Rutgers grad, and the friend who’s always riding for his people. When I’m not ripping, I’m playing padel, pickleball, basketball, or golf and looking for my next competition."},"LESE":{"home":"Egg Harbor Township, NJ","favs":["Eagles","Sixers","Phillies","Flyers"],"pull":"WEMBY MANGA","bio":"I’m Lese — known for being the funniest (and maybe most handsome) guy alive. Before Swish Breaks, I was signaling plays on the sidelines of Rutgers football, and now I’m calling the action on Whatnot. I’ve been with Swish for nearly two years, bringing the energy to the night streams and reminding everyone that “Jesus Loves Me.” I’m a determined competitor, former football guy, and huge Eagles fan always chasing the next big moment."},"ZUCK":{"home":"Rye Brooke, NY","favs":["Yankees","Knicks","Cowboys","Maryland Terrapins"],"pull":"LeBron/Kyrie Flawless Dual Logoman from 2024-2025 flawless","bio":"What’s up, I’m Zuck! I’ve been with Swish Breaks since 2022, joining the team when we were still a small operation running out of a basement. Watching this company grow from less than 10 people into what it is today has been an incredible ride. You can catch me on Whatnot bringing energy, talking sports, and chasing the biggest moments in the hobby. I’m a Rye Brook, NY native, Maryland alum, Yankees diehard, and always ready for the next unforgettable stream."},"SPLAT":{"home":"Pleasantville, NY","favs":["Celtics","Cowboys","Yankees","Rajon Rondo"],"pull":"Caitlin Clark 1/1 Green Kaboon","bio":"I’m Splatt, one of the OG streamers at Swish Breaks. I’ve been part of the Swish family for over three years and in the hobby for eight, bringing the same passion for cards, sports, and competition every stream. I’m a Yankees, Cowboys, and Celtics fan (and no, I’m not a front runner… I swear). I’m always chasing big hits, talking sports, and reminding Lese that I’m better than him at every sport."},"SMALLS":{"home":"Brookfield, CT","favs":["New York giants","bandwagon knicks","yankees","university of arizona or kevin durant"],"bio":"Hey, I’m Smalls! I’m a University of Arizona alum who originally came from a medical background, but my love for sports ultimately won out, leading me into sports media, content creation, sports betting, and eventually the hobby. When I’m not breaking on Whatnot, you can usually find me yapping on my podcast, sweating a bet, or emotionally investing way too much in the New York Giants. I love the community we’ve built at Swish and getting to share the excitement of pulling something special. Expect plenty of sports banter, lots of laughs, and a little chaos in my streams. Bear Down!"},"COOP":{"home":"Birmingham, MI","favs":["Pistons","Lions","Hoosiers","Tigers/Red Wings"],"bio":"What's going on, I'm Coop! I recently joined Swish this summer full-time after being an intern last year and it has been amazing to say the least! Getting to be apart of the greatest company in the greatest hobby has been a blast and I can't wait to keep growing! I am a diehard everything Detroit sports fan and anything Indiana University as I am a recent graduate from there! Catch me on Whatnot talking sports, having a great time, and pulling the best cards!"},"ROSEY":{"home":"Harrison, NY","favs":["Syracuse","Knicks","Yankees","Jets"],"bio":"What’s up, I’m Rosey! I’ve been collecting and investing in sports cards since I was 9 years old, and what started as a childhood hobby has turned into a lifelong passion. Watching the hobby evolve from 2016 to where it is today has been incredible, and being part of that growth makes it even better. You can catch me on Whatnot talking sports, ripping packs, and chasing some of the biggest cards in the hobby. I’m a Harrison, NY native, Syracuse alum, and die-hard Cuse, Yankees, Knicks, and Jets fan. Whether it’s sports, cards, or just hanging out with the community, I’m always bringing the energy and looking forward to the next big pull!"},"DEUCE":{"home":"New Jersey","favs":["Real Madrid","Celtics","Red sox","Patriots"],"pull":"LeBron kaboom","bio":"What’s up, I’m Deuce! You can find me on SwishBreaks at night talking ball with the chat, and chasing those nuclear hits. I love becoming part of such a tight-knit community. My first ever pack of cards ended with a LeBron Kaboom, so I’ve been chasing that feeling ever since. Outside of cards, I’m in the gym, watching movies, or diving into worlds with deep lore like Dune and Lord of the Rings. I’m all about good vibes and making everyone feel welcome."},"DONZY":{"home":"Yorktown Heights, NY","favs":["Knicks","Jalen Brunson","Jets","Yankees"],"pull":"1/1 Caitlin Clark Gold Vinyl","bio":"What’s up, I’m Donzy (aka Donzin/Zini)! I’m a professional yapper from Yorktown Heights, NY who somehow turned talking about cards into a career. I’ve been bringing the energy to Swish Breaks for over a year, whether I’m ripping big cards, blasting classic rock, or debating sports with the chat. I’m a Knicks die-hard, a Jets sufferer for life, and always looking for the next monster pull. Come hang out — the vibes are always on."},"MADS":{"favs":["Knicks","Jets","Mets","Stephen Curry"],"bio":"I’m Madison “Mads” Alamia, and entertaining people has been part of my life since I was 12. Before Swish Breaks, I competed on MTV’s America’s Best Dance Crew, toured the country performing and teaching dance, and built a love for being in front of a crowd. Now I bring that same energy to Fanatics Live every morning and afternoon. I’m a basketball and football fanatic, Stephen Curry fan, Jets supporter, and always ready to laugh, talk sports, and chase the next big hit."},"FIFE":{"home":"Dallas, PA","favs":["Carolina Panthers","Philadelphia 76ers","Philadelphia Phillies","Philadelphia Flyers"],"pull":"Topps Chrome Lebron Geometric White Auto /2","bio":"Known for bringing nonstop energy, being heard from other streams, and being the biggest Bryce Young believer alive, I’m Fife. I made the jump from Red Bull to Swish Breaks and haven’t looked back. Whether I’m ripping NFL, talking hoops, or chasing insane cards, I’m here for the moments that make the hobby special. My favorite pull so far? A Topps Chrome LeBron Geometric White Auto /2. Let’s find the next big one."},"JAYO":{"home":"Newington, CT","favs":["Cleveland Cavaliers","Pittsburgh Steelers","UConn Huskies (ALL SPORTS)","Minnesota Timberwolves"],"bio":"Yo! I’m Jayo! I’ve been with Swish Breaks since July 2026, working in sports media and live sports card entertainment. Catch me on Fanatics Live weekly, bringing good vibes, hot takes, and ripping fire cards! I love connecting with collectors, creating memorable moments, and bringing the energy on stream. I’m a Central Connecticut State University alum, LeBron will always be my GOAT, and I’m fired up to keep growing in the sports world and bringing the vibes every time I’m live!"},"MOOSE":{"home":"Staten Island, NY","favs":["Giants","Knicks"],"bio":"What’s up, I’m Swish Moose! I’ve been holding it down bringing high-end wax, big energy, and plenty of chaos every night. I’m a Staten Island guy, a lifelong Giants, Knicks, and Yankees fan, and someone who believes the hobby is all about the moments you share along the way. Whether it’s ripping insane products or hanging with the Swish Hits family, I’m here for one thing — having a blast and chasing the next monster hit."},"BIGCOUNTRY":{"home":"Staten Island, NY","favs":["Notre Dame fighting Irish","Carolina Panthers","New York Yankees","New York Knicks"],"pull":"Cooper Flagg True red /5","bio":"I’m Big Country — the guy who believes in opening history and collecting moments. We don’t just open packs, we open history. Whether it’s ripping cards, talking football, or debating the greatest players of all time, I’m here for the moments that make the hobby fun. I’m a Notre Dame football fanatic, a Luke Kuechly guy for life, and someone who still talks about witnessing the Miracle at the New Meadowlands like it happened yesterday."},"WITZ":{"home":"Farmingdale NY","favs":["Yankees (MLB)","Jets (NFL)","Knicks (NBA)","Rangers (NHL)"],"pull":"Cooper Flagg Topps Chrome True Red Auto /5","bio":"I’m Witz — known as the most optimistic Jets fan in the world (a title that requires a lot of patience). I joined Swish Breaks after Utica University and have been bringing the energy to Swish since 2025. Morning, afternoon, or night, I’m ready to go — the Swiss Army knife of Swish streams. I’m a Farmingdale, NY native, die-hard New York sports fan, and believer that Swish Hits is always going to the MOON!"},"VANDY":{"home":"RIdgewood, NJ","favs":["Brooklyn nets","New York Giants","Yankees","Arizona (Wildcats)"],"bio":"What’s up, I’m Vandy! Been bringing the energy to Swish Hits whenever I’m live on Fanatics. My stream comes with three guarantees: big cards, good conversations, and hearing “live down below” way more than you probably expected. I’m a Ridgewood, NJ guy, Quinnipiac grad, golf fanatic, Giants fan, and someone who can apparently juggle (but don’t ask me to prove it)."},"LASKY":{"home":"LOS ANGELES, CA","favs":["Chicago Bears","New York Yankees","New York Knicks","Caleb Williams"],"pull":"DRAKE MAYE 1/1 ROOKIE NFL SHIELD","bio":"Hey everyone! I'm Max Lasky. Originally from Los Angeles, California but a diehard New York Yankees and Chicago Bears fan. You can find me over on the Swish Breaks TikTok channel, I love bringing my passionate, energetic, personality to life each and every single night! Whether we're breaking the latest releases, connecting with you the collectors, celebrating a big pull, or bringing the right playlist to the show, each and every night memories will be made. As The Grateful Dead would say, never miss a show!"},"COWBOY":{"home":"New City, NY","favs":["Melvin Gordon","Florida Panthers","LeBron James","Rhea Ripley"],"pull":"Wemby Auto /5","bio":"I’m Swish Cowboy, and I’m here to bring the chaos. Known for being one of the loudest voices on Whatnot, destroying chairs, occasionally jumping into garbage cans, and yelling “CHAT WHAT THE F**K,” I’m all about making every stream unforgettable. I’ve been chasing this dream since I was 13, when I started my first card-breaking YouTube channel, and now I get to do it every day with the Swish community. I’m a University of Delaware grad from Rockland County, NY, a Florida Panthers diehard, and the proud owner of a cat named LeBron. Buckle up — we’re chasing big hits and making memories."},"TRIX":{"home":"Fairfield, NJ","favs":["Carolina Panthers","New York Yankees","New York Knicks","Cam Newton"],"bio":"What's up guys my name is Dom but many of you know me as Trix. I've been streaming at Swish since May of 2026. I have been a huge sports cards collector for over 12 years so being able to work around the hobby I love is something I am beyond grateful for. I am born and raised in Fairfield, NJ and graduated from the University of Delaware in 2024. Some of my most memorable pulls on stream are Cooper Flagg true orange auto /25 from Topps NBA update chrome, Harper/Flagg dual rookie patch auto 1/1 from Topps Inception, and a Victor Wembanyama Alter Ego. I Can't wait to share the next electric moment on stream with you all. I am a huge Carolina Panthers fan and lifelong Yankee/Knicks fan."},"JAY":{"home":"Vernon NJ","favs":["Rockets","Broncos","Yankees","James Harden"],"bio":"What’s up, I’m Jay! I joined the Swish family about six months ago and couldn’t be more excited to be part of the team. You can catch me on TikTok at SwishBreaks, bringing you high-quality streams and chasing nothing but the biggest bangers. I love talking sports, sharing random conversations, and keeping the energy going on stream. I’m a Monmouth and Sussex alum, snowboarder, and diehard Broncos fan. Can’t wait to keep creating amazing and unforgettable streams with y’all!"},"NATEDAWG":{"home":"West Windsor, NJ","favs":["New York giants","New York Yankees","New York Knicks","Chelsea FC"],"bio":"What’s going on everyone, I'm Nate! I’ve been with swish breaks since April of 2026, and getting to pull the coolest cards the hobby has to offer and getting to meet so many of you incredible collectors has been a dream i never thought id be able to live out. You’ll find me on Swish Rips Tiktok flexing my ball knowledge, probably talking really loud, and pulling the hottest cards in the hobby. I'm a Rutgers and Michigan state university alum, and am a diehard Giants, Knicks, Yankees, and Chelsea FC fan. In my spare time I love doing volunteer work with animals and finding cool museums and historical spots to look around!"},"CLOVER":{"home":"Dublin, Ireland","favs":["New York Knicks","Manchester United","New York Giants","Whoever LeBron James plays for"],"bio":"What's up, I'm Clover! I’ve been with Swish since 2026, joining a team that was already thriving and doing my best to live up to the high standards set by the OGs of the company. You can catch me on Swish Rips TikTok bringing good vibes, talking all things sports and chasing the biggest and best cards in the industry! Knicks, Manchester United & Josh Allen diehard, trying to leave my mark on the greatest hobby in the world!"},"JOEY":{"home":"Long Island, NY","favs":["Jannik Sinner","Aaron Rodgers","Miami Hurricanes (College)","Joao Fonseca"],"bio":"Whats up, im Joey! I have been with Swish for 2 years. You can find me on swish.rips tiktok chasing the biggest cards in the hobby. I’m a Miami Football, Jets, Red Sox, and all around Tennis diehard."},"VIN":{"home":"Marlboro, New Jersey","favs":["Snorlax","Rayquaza","Pikachu","Gyardos"],"pull":"The biggest card I ever hit is a Treekachu from Ascended Heroes that got a BGS Black Label. Pop 7 and last sold is around 40k. Went to one of our staples in the community and he got the spot for about $12. $12->$40,000!","bio":"Hey, I'm Vin! I am a streamer for PokeSwish on Whatnot. I have been a member of the team since early 2026 and I've been blown away with the amazing community we have! You can catch me at PokeSwish on Whatnot 5 days a week! I am from Marlboro, New Jersey. I am a huge fan of the New York Football Giants. I hope to see you in my streams, and Go Big Blue!"},"WILL":{"home":"Ramsey, NJ","favs":["Tyranitar","Snorlax","Treeko","Lugia"],"bio":"Hey, I’m Will! I joined the Swish Breaks team in 2025, and watching the company grow at such an incredible pace has been an awesome experience. I’ve always had a passion for Pokémon and the hobby, and being able to turn that passion into a career has been a dream come true. You can catch me on Whatnot bringing energy, chasing massive hits, and building relationships within the Pokémon community. I’m an Indiana University alum (Go Hoosiers!), a diehard New York sports fan, and my favorite Pokémon is Snorlax!"},"AMAAN":{"home":"London England","favs":["Psyduck","Swampert","Darkrai","Giratina"],"bio":"Hey, I'm Amaan! Pokémon has been a huge part of my life since I started collecting as a kid, and it's what brought me to Swish Breaks. My favorite card is the Giratina V Alt Art from Lost Origin. Outside the hobby, I'm a huge K-pop fan, love WWE, Pokémon games, and Arsenal. I grew up between London and New York, and my favorite live sports moment was watching Messi and Ronaldo face off in El Clásico."},"RC":{"home":"Staten Island, NY","favs":["RC (Toy Story)","Jeff Hardy","The HULK","Mickey Mouse"],"pull":"Finding Nemo Gold 1/1 out of Topps Pixar Gold","bio":"I’m Swish RC, and if it’s weird, wild, or impossible to predict, I’m probably ripping it. From WWE and UFC to Disney, Marvel, and SpongeBob, I bring the entertainment side of the hobby to life every night on Swish Smash. I’m a Staten Island guy, die-hard Giants fan, and someone who loves seeing people hit cards they never thought they’d own. Outside the hobby, you’ll find me gaming, golfing, or snowboarding — always chasing the next adventure."},"MRC":{"home":"Miami, FL","favs":["Roman Reigns","Woody","Buzz Lightyear","Dory"],"pull":"Mahomes 1/1","bio":"I’m Mr. C, bringing football talk, FSU pride, and some serious late-night energy to Swish Smash. Before joining the hobby, I worked with NFL game statistics at the National Football League and CBS Sports — now I bring that same sports knowledge to the stream while chasing monster hits from sundown to sunup. I’m a Miami native, Florida State alum, coding enthusiast, and lifelong football fan. If you’re up late, bring your best takes and let’s rip."},"BTOMZZ":{"home":"Marlboro, NJ","favs":["Yankees","Knicks","Giants","Ben Rice"],"pull":"Matas Buzelis 1/1 Nebula","bio":"Known for having the best aux in the hobby, I’m Btomzz. I’m a New Jersey native and University of Delaware alum who brings the energy to Swish every stream. Whether I’m breaking cards, talking sports, or setting the soundtrack for the room, I’m here to keep things entertaining. Outside the hobby, I’m into video games, Sons of Anarchy, and repping my Yankees."},"MINTZ":{"home":"Wayne, NJ","favs":["Jets","Knicks","Yankees","Brunson"],"bio":"What’s up, I’m Mintz! I joined the Swish team in October, and it’s been an awesome experience getting to be part of such a great group of people in a growing industry. Catch me on Swish Grails on TikTok, talking sports, bringing the energy, cracking jokes, and getting excited over some awesome cards. I’m a Indiana Hoosier alum, and diehard Jets fan. Always chasing the next big hit and having a good time along the way. Big things ahead!"},"BREEZY":{"home":"Egg Harbor Township , New Jersey","favs":["OKC Thunder","Dallas Cowboys","New York Yankees","Shai Gilgeous-Alexander"],"bio":"What’s good! I’m Bryce or otherwise known as Breezy. I actually started working for swish back in July of 2024 but after about a year I ended up moving back home for a while but now I am back and I couldn’t be more thrilled to be here again. Swish is such an awesome company with so many great people and it’s crazy how much it has grown from the time I first started. You can check me out on our TikTok repack page @swishgrails where I always try and bring the energy and good vibes! Also a little more about me is I am from Egg Harbor Township , New Jersey and I am weirdly one of the biggest thunder fans you will meet. I also am a cowboys and Yankees fan. Yes I am all over the place lol. Hope to see you in one of my streams soon !"},"ZONE":{"home":"Boca Raton, Florida","favs":["Dallas cowboys","New York Rangers","New York Knicks","Ceedee lamb"],"bio":"Hey, I’m Carson, also known as Zone! I graduated from Indiana University and grew up collecting sports cards and watching sports. You can find me breaking live on TikTok with Swish Grails, where I enjoy talking sports, connecting with the chat, and sharing the excitement of pulling big cards. My favorite part of breaking is the relationships I’ve built and the community we continue to grow. Outside of breaking, I’m a diehard Dallas Cowboys fan and a huge Indiana Hoosiers fan."},"TROSE":{"home":"Yonkers","favs":["Pikachu","Mewtwo","Gengar","Umbreon"],"bio":"What's up gang, I'm T Rose! I've been with Swish since March of this year (2026), seeing where the company was then and where it is at today is a huge amount of growth! I'm glad I'm part of the team and pumped for the future. Im a streamer with the SwishPoke team on TikTok. I bring non-stop energy and pull the biggest hits people have ever seen. Although it's a Pokémon stream, you can catch me on there talking about fatherhood, pop culture, and basketball. I'm a former Mercy University hooper and alumni from Yonkers, NY. I'll catch you in the stream! KNICKS IN 5!"},"SAINT":{"home":"Yorktown Heights, NY","favs":["Typhlosion","Shaymin","Gengar","Glaceon"],"bio":"Hey! I’m Saint I joined swish in 2026, I'm an avid Pokemon TCG and physical game collector. I've been collecting Pokemon cards, games, and merchandise since I was 8 years old and I've been a competitor in the tcg for the past couple of years. My favorite pokemon is typhlosion, and the best card in my pc is dragons exalted rayquaza! You can find me on TikTok pulling all of your top chases!"},"MIKEY":{"home":"New Jersey","favs":["Zorua/Zorark","umbreon","reshiram","psyduck"],"bio":"Hey, I’m Mikey! I’m based in New Jersey and spend most of my time in the Pokémon hobby, streaming on the Swish TikTok page. I’ve always been a big sports guy, especially when it comes to the Hurricanes, Dolphins, Knicks, and Yankees. My favorite Pokémon is Zoroark, and I’m always looking to add something new to the collection. Excited to keep growing in the hobby and connecting with more people along the way."},"CHICHI":{"bio":"What’s up, I’m Chichi! Born and raised in the Bronx, NY, so you already know I’m a die-hard Yankees fan. I’ve been part of the Swish team since 2026, and if there’s one thing you can expect from me, it’s ENERGY! I love having a good time, entertaining people, and making sure every stream is a memorable one. Whether we’re opening packs, chasing big hits, I’m always bringing the vibes. You can catch me on TikTok with Swish Poke, where we’re bringing that same energy to the Pokémon community. I’m here to have fun, make some noise, and enjoy every minute of it."}};
+const CHN=k=>k.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+const bkey=n=>n.toUpperCase().replace(/[^A-Z0-9]/g,'');
+function bioPanel(n,h,p){const d=BIOS[bkey(n)];let o=`<div class="bp"><p class="pn">${esc(n).toUpperCase()}</p><p class="ln">${CHN(cur)}${p?' on '+p:''}${h?' · <b>'+esc(h)+'</b>':''}</p>`;
+ if(!d)return o+'<p class="nd">Not on the streamer info sheet yet. Bio, hometown and favorites needed.</p></div>';
+ if(d.home)o+=`<div class="tl"><b>${esc(d.home)}</b><small>Hometown</small></div>`;
+ if(d.favs)o+=`<div class="fv"><span class="lb">${cur==='SWISH POKE'?'Fav Pokémon':'Favorites'}</span>${d.favs.map(f=>`<span class="ch">${esc(f)}</span>`).join('')}</div>`;
+ if(d.pull)o+=`<div class="pl"><span class="lb">Best pull</span><span>${esc(d.pull)}</span></div>`;
+ o+=d.bio?`<p class="tx">${esc(d.bio)}</p>`:'<p class="nd">Bio needed (not on the sheet yet).</p>';
+ return o+'</div>';}
+let cur='SWISH BREAKS',dealt=false;
+$('#tabs').innerHTML=Object.keys(R2).map(k=>`<button class="tab" role="tab" aria-selected="${k===cur}" data-k="${k}">${k}</button>`).join('');
+function well(n,img){if(!img)return `<div class="well"><div class="ph">Headshot needed<br><small style="opacity:.7">${esc(n)}</small></div></div>`;
+ return img.endsWith('.webp')?`<div class="well">${S_TOP}<img src="assets/crew/${img}" alt="${esc(n)}" loading="lazy">${S_BOT}</div>`:`<div class="well raw"><img src="assets/crew/${img}" alt="${esc(n)}" loading="lazy">${S_BOT}</div>`;}
+function renderCrew(){const list=R2[cur];
+ $('#rail').innerHTML=list.map(([n,h,p,img])=>`<article class="card">${well(n,img)}<h3>${esc(n).toUpperCase()}</h3><p class="h">${h?esc(h)+' on '+p+' <i>↗</i>':'<span style="color:var(--lime)">Handle needed</span>'+(p?' · '+p:'')}</p>${bioPanel(n,h,p)}<button class="rb" type="button" aria-expanded="false">Read Bio <i>→</i></button></article>`).join('');
+ $('#rail').scrollLeft=0;updScrub();if(dealt)deal();}
+function deal(){dealt=true;$$('#rail .card').forEach((c,i)=>setTimeout(()=>c.classList.add('in'),reduce?0:110*Math.min(i,6)));}
+function per(){const c=$('#rail .card');if(!c)return 1;const gap=parseFloat(getComputedStyle($('#rail')).columnGap)||0;return Math.max(1,Math.round(($('#rail').clientWidth+gap)/(c.offsetWidth+gap)));}
+function updScrub(){const rail=$('#rail'),n=R2[cur].length,c=rail.querySelector('.card');if(!c)return;const gap=parseFloat(getComputedStyle(rail).columnGap)||0;
+ const first=Math.round(rail.scrollLeft/(c.offsetWidth+gap)),pp=per(),last=Math.min(n,first+pp);
+ const pad=x=>String(x).padStart(2,'0');$('#cct').textContent=last-first>1?`${pad(first+1)}–${pad(last)} / ${pad(n)}`:`${pad(first+1)} / ${pad(n)}`;
+ $('#cbar').style.left=(first/n*100)+'%';$('#cbar').style.width=((last-first)/n*100)+'%';
+ $('#cprev').disabled=first<=0;$('#cnext').disabled=last>=n;}
+$('#rail').addEventListener('scroll',()=>requestAnimationFrame(updScrub),{passive:true});
+const stepRail=d=>{const rail=$('#rail'),c=rail.querySelector('.card'),gap=parseFloat(getComputedStyle(rail).columnGap)||0;rail.scrollBy({left:d*(c.offsetWidth+gap)*per(),behavior:reduce?'auto':'smooth'});};
+$('#cprev').onclick=()=>stepRail(-1);$('#cnext').onclick=()=>stepRail(1);
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;cur=b.dataset.k;$$('.tab').forEach(t=>t.setAttribute('aria-selected',t===b));$('#chsel').value=cur;renderCrew();});
+$('#chsel').innerHTML=Object.keys(R2).map(k=>`<option value="${k}"${k===cur?' selected':''}>${k}</option>`).join('');
+$('#chsel').addEventListener('change',e=>{cur=e.target.value;$$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.k===cur));renderCrew();});
+$('#rail').addEventListener('click',e=>{const b=e.target.closest('.rb');if(!b)return;const c=b.closest('.card'),on=!c.classList.contains('open');
+ $$('#rail .card.open').forEach(x=>{x.classList.remove('open');x.querySelector('.rb').setAttribute('aria-expanded','false');x.querySelector('.rb').firstChild.textContent='Read Bio ';x.querySelector('.rb i').textContent='→';});
+ if(on){c.classList.add('open');b.setAttribute('aria-expanded','true');b.firstChild.textContent='Close ';b.querySelector('i').textContent='×';c.querySelector('.bp').scrollTop=0;}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('#rail .card.open .rb').forEach(b=>b.click());});
+renderCrew();
+const crewIO=new IntersectionObserver(es=>{if(es[0].isIntersecting){deal();crewIO.disconnect();}},{threshold:.3});crewIO.observe($('#rail'));
+
+/* ---------- CHANNELS ---------- */
+const CH=[
+ ['SWISH BREAKS','breaks','The flagship home for all things sports.',[['smalls',''],['zuck',''],['lese','']],'SWISH BREAKS',[W,F,T],'breaks.mp4'],
+ ['SWISH BATS','bats','The dedicated home for all things baseball.',[['bt',''],['jb','']],'SWISH BATS',[F],'bats.mp4'],
+ ['SWISH WAX','wax','The dedicated home for high-end wax.',[['big-country',''],['witz',''],['vandy','']],'SWISH WAX',[F],'wax.mp4'],
+ ['SWISH RIPS','rips','The dedicated home for nonstop rips on TikTok.',[['nate-dawg',''],['clover','']],'SWISH RIPS',[T],'rips.mp4'],
+ ['SWISH SMASH','smash','The dedicated home for all things entertainment.',[['mr-c',''],['rc','']],'SWISH SMASH',[W],'smash.mp4'],
+ ['SWISH POKE','poke','The dedicated home for all things Pokémon.',[['vin',''],['amaan','']],'SWISH POKE',[W,T],'poke.mp4']];/* 12/10: smash.mp4 = clip from @swishsmash, poke.mp4 = clip from @pokeswish (each channel's public Whatnot clips, no chat in frame). wax.mp4 (12/10, placeholder) = first minutes of a public Swish Wax Fanatics Live replay (2026-10-01, Jayden), before any viewer chat appears; checked every second for chat. rips.mp4 (12/10, v2) = client's phone screen recording of a Swish Rips TikTok, zoomed out to show the TikTok UI (Swish Rips avatar, like/comment/save buttons, Swish's own caption) on a blurred fill; starts after the phone notification and is cropped above the viewer comments and below the search bar. */
+$('#chs').innerHTML=CH.map(([n,k,line,faces,rk,pf,vid])=>{const more=R2[rk].length-faces.length;
+ return `<article class="c"${vid?` data-v="assets/ch/${vid}"`:''}><div class="im"><img src="assets/ch/${k}.jpg" alt="${esc(n)} stream still" loading="lazy">${vid?'<video muted loop playsinline preload="none"></video>':''}</div><h3>${n}</h3><p>${line}</p><div class="crewrow">${faces.map(([f])=>`<img src="assets/faces/${f}.jpg" alt="" loading="lazy">`).join('')}${more>0?`<button class="more" type="button" aria-expanded="false" aria-label="Show all ${R2[rk].length} ${esc(n)} streamers">+${more}</button>`:''}<em>THE CREW</em></div><div class="clist" role="dialog" aria-label="${esc(n)} crew"><h5>${esc(n)} · ${R2[rk].length} STREAMERS</h5><ul>${R2[rk].map(([nm,h,p])=>`<li><b${nm==='Name needed'?' class="tbd"':''}>${esc(nm)}</b><span${h?'':' class="tbd"'}>${h?esc(h):'Handle needed'}${p?' · '+p:''}</span></li>`).join('')}</ul></div><div class="pf">${pf.map(x=>`<a href="#">${x}<i>↗</i></a>`).join('')}</div></article>`;}).join('');
+/* mobile channel slider (arrows + bar + counter) */
+{const row=$('#chs'),n=CH.length,pad=x=>String(x).padStart(2,'0');
+ const w=()=>{const c=row.querySelector('.c');return c?c.offsetWidth+(parseFloat(getComputedStyle(row).columnGap)||0):1;};
+ const upd=()=>{const i=Math.min(n-1,Math.round(row.scrollLeft/w()));$('#chct').textContent=`${pad(i+1)} / ${pad(n)}`;
+  $('#chbar').style.left=(i/n*100)+'%';$('#chbar').style.width=(100/n)+'%';$('#chprev').disabled=i<=0;$('#chnext').disabled=i>=n-1;};
+ row.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd);
+ $('#chprev').onclick=()=>row.scrollBy({left:-w(),behavior:reduce?'auto':'smooth'});$('#chnext').onclick=()=>row.scrollBy({left:w(),behavior:reduce?'auto':'smooth'});upd();}
+/* 12/10: channel clips play by themselves while the card is on screen (phones have no hover). ?chv=hover = old hover-to-play */
+{const HOV=/[?&]chv=hover/.test(location.search);
+ const go=(c,v)=>{if(!v.src)v.src=c.dataset.v;v.play().then(()=>c.classList.add('vplay')).catch(()=>{});},stop=(c,v)=>{c.classList.remove('vplay');v.pause();};
+ const vio=HOV?null:new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');e.isIntersecting&&!reduce?go(e.target,v):stop(e.target,v);}),{threshold:.35});
+ $$('#chs .c[data-v]').forEach(c=>{const v=c.querySelector('video');
+  if(HOV){c.addEventListener('mouseenter',()=>go(c,v));c.addEventListener('mouseleave',()=>stop(c,v));}else vio.observe(c);});}
+document.addEventListener('click',e=>{const b=PHONE()?e.target.closest('.crewrow')?.querySelector('.more'):e.target.closest('.crewrow .more');/* 12/10: on phones the whole face row opens the list (28px button alone is too small a target) */$$('.clist.open').forEach(l=>{if(!b||l!==b.closest('.c').querySelector('.clist')){l.classList.remove('open');l.closest('.c').querySelector('.more').setAttribute('aria-expanded','false');}});
+ if(b){const l=b.closest('.c').querySelector('.clist');const on=l.classList.toggle('open');b.setAttribute('aria-expanded',on);}});
+addEventListener('keydown',e=>{if(e.key==='Escape')$$('.clist.open').forEach(l=>{l.classList.remove('open');l.closest('.c').querySelector('.more').setAttribute('aria-expanded','false');});});
+const chIO=new IntersectionObserver(es=>{if(es[0].isIntersecting){$$('#chs .c').forEach((c,i)=>setTimeout(()=>c.classList.add('in'),reduce?0:120*i));chIO.disconnect();}},{threshold:.15});chIO.observe($('#chs'));
+
+/* ---------- BIG HITS POP-UP ---------- */
+// Captions per Swish “Hits of the Year” graphics; Kobe + Leclerc per Dropbox folder names + card. Clips: Dropbox /Photography/Swish_BiggestHits_CardPics.
+const HITS=[['ae','Anthony Edwards','Eminence Logoman Patch Auto 1/1'],['kobe','Kobe Bryant','Prizm Gold'],['elly','Elly De La Cruz','Topps Dynasty Patch Auto RC 1/1'],['clark','Caitlin Clark','Panini Royalty Green Kaboom RC 1/1'],['steph','Stephen Curry','Flawless Star Swatches Patch Auto 1/1'],['wemby','Victor Wembanyama','Flawless Star Swatches Patch RC 1/1'],['flagg','Cooper Flagg','’25 Topps Midnight Rookie Patch Auto 1/1'],['brunson','Jalen Brunson','25–26 Topps Chrome Ultraviolet 1/1 Superfractor'],['leclerc','Charles Leclerc','Topps Dynasty F1 · Ferrari 1/1'],['sga','Dončić · SGA · Trae Young','Flawless Triple Logoman 1/1']];
+/* 12/9: wall shows the card only (cropped from the same stills). ?hits=frame = full Hits of the Year graphics */
+window.SWISH_HITS=HITS;const HCARD=!/[?&]hits=frame/.test(location.search);if(HCARD)document.documentElement.classList.add('hcard');
+$('#grid').innerHTML=HITS.map(([k,n,c],i)=>`<button class="hit" style="transition-delay:${.05*i+.15}s" data-k="${k}" aria-label="${esc(n)} — ${esc(c)}. Play the rip"><div class="m"><img src="assets/hits/${HCARD?'card-':''}${k}.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none"></video><span class="wr"><span class="dot"></span>WATCH THE RIP</span><span class="pg"><b></b></span></div><h4>${esc(n)}</h4><p>${esc(c)}</p></button>`).join('');
+const modal=$('#modal');let lastFocus=null,raf=0;
+function playHit(h){const v=h.querySelector('video');if(!v.src)v.src=`assets/rips/${h.dataset.k}.mp4`;v.currentTime=0;v.play().catch(()=>{});h.classList.add('play');
+ const pg=h.querySelector('.pg b');cancelAnimationFrame(raf);const tick=()=>{if(v.duration)pg.style.transform=`scaleX(${v.currentTime/v.duration})`;if(h.classList.contains('play'))raf=requestAnimationFrame(tick);};tick();}
+function stopHit(h){h.classList.remove('play');h.querySelector('video').pause();}
+const hover=matchMedia('(hover:hover)').matches;
+$$('.hit').forEach(h=>{
+ if(hover){h.addEventListener('mouseenter',()=>playHit(h));h.addEventListener('mouseleave',()=>stopHit(h));h.addEventListener('focus',()=>playHit(h));h.addEventListener('blur',()=>stopHit(h));}
+ h.addEventListener('click',()=>{if(hover)return;const on=h.classList.contains('play');$$('.hit.play').forEach(stopHit);if(!on)playHit(h);});});
+function openHits(e){if(e)e.preventDefault();lastFocus=document.activeElement;modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('lock');setTimeout(()=>modal.querySelector('.x').focus(),50);}
+function closeHits(){$$('.hit.play').forEach(stopHit);modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('lock');if(lastFocus)lastFocus.focus();}
+$('#openHits').onclick=openHits;
+let soonT;document.addEventListener('click',e=>{const a=e.target.closest('[data-soon]');if(!a)return;e.preventDefault();const s=$('#soon');s.textContent=a.textContent.replace(/\d/g,'').trim().toUpperCase()+' · PAGE TO COME';s.classList.add('on');clearTimeout(soonT);soonT=setTimeout(()=>s.classList.remove('on'),1800);});
+(function(){const rail=$('#grid'),n=HITS.length,pad=x=>String(x).padStart(2,'0');
+ const geo=()=>{const c=rail.querySelector('.hit'),gap=parseFloat(getComputedStyle(rail).columnGap)||0;return {s:c.offsetWidth+gap,pp:Math.max(1,Math.round((rail.clientWidth+gap)/(c.offsetWidth+gap)))};};
+ const upd=()=>{const {s,pp}=geo();const first=Math.round(rail.scrollLeft/s),last=Math.min(n,first+pp);$('#hct').textContent=last-first>1?`${pad(first+1)}–${pad(last)} / ${pad(n)}`:`${pad(first+1)} / ${pad(n)}`;$('#hbar').style.left=(first/n*100)+'%';$('#hbar').style.width=((last-first)/n*100)+'%';$('#hprev').disabled=first<=0;$('#hnext').disabled=last>=n;};
+ const step=d=>{const {s,pp}=geo();rail.scrollBy({left:d*s*pp,behavior:reduce?'auto':'smooth'});};
+ $('#hprev').onclick=()=>step(-1);$('#hnext').onclick=()=>step(1);rail.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+ new ResizeObserver(upd).observe(rail);modal.addEventListener('transitionend',upd);
+ modal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1);}if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}});})();
+document.addEventListener('click',e=>{if(e.target.closest('[data-open-hits]'))openHits(e);if(e.target.closest('[data-close]'))closeHits();});
+document.addEventListener('keydown',e=>{if(!modal.classList.contains('open'))return;if(e.key==='Escape')closeHits();
+ if(e.key==='Tab'){const f=[...modal.querySelectorAll('button')];const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}});
+
+/* ---------- pull card tilt ---------- */
+const slot=$('#slot'),pc=$('#pc');
+slot.addEventListener('mousemove',e=>{const r=slot.getBoundingClientRect();pc.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*14+'deg');pc.style.setProperty('--rx',-((e.clientY-r.top)/r.height-.5)*14+'deg');});
+slot.addEventListener('mouseleave',()=>{pc.style.setProperty('--ry','0deg');pc.style.setProperty('--rx','0deg');});
+/* 12/9 v4: rip video lives on the back of the AE card. Flying card's back starts playing once the flip passes edge-on; at landing the slot card (already turned to its video side while hidden) takes over at the same playhead. ae.mp4 = AE Logoman rip, PLACEHOLDER (no Love of the Game rip clip in Dropbox) */
+const fv=$('#fcm video'),pv=pc.querySelector('video');let vState=0;
+function ripVid(go){if(go>0.05&&!fv.src){fv.src=pv.src='assets/rips/ae.mp4';}
+ if(go<=0.885&&showCard)setCard(false,true);
+ pc.classList.toggle('vid',go>0.5&&!showCard);
+ const st=go>0.885?2:go>0.5?1:0;if(st===vState)return;
+ if(st===2){pv.currentTime=fv.currentTime||0;pv.play().catch(()=>{});fv.pause();}
+ else if(st===1){if(vState===2)fv.currentTime=pv.currentTime||0;pv.pause();fv.play().catch(()=>{});}
+ else{fv.pause();pv.pause();fv.currentTime=0;}
+ vState=st;if(st===2&&showCard)pv.pause();}
+let showCard=false;const wrT=pc.querySelector('.wr em'),tapT=pc.querySelector('.tap');
+function setCard(on,silent){showCard=on;if(!silent){pc.classList.add('anim');clearTimeout(setCard.t);setCard.t=setTimeout(()=>pc.classList.remove('anim'),750);}
+ pc.classList.toggle('vid',!on);wrT.textContent=on?'THE CARD':'WATCH THE RIP';tapT.textContent=on?'TAP TO WATCH THE RIP':'TAP TO SEE THE CARD';
+ if(on)pv.pause();else if(vState===2)pv.play().catch(()=>{});}
+function flipLanded(){if(hits.classList.contains('landed'))setCard(!showCard);}
+slot.addEventListener('click',flipLanded);slot.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flipLanded();}});
+// rip a new pack: shuffle the fan
+/* 12/10 mobile menu */
+{const b=$('#burger'),m=$('#mnav');const set=on=>{document.body.classList.toggle('mopen',on);document.body.classList.toggle('lock',on);b.setAttribute('aria-expanded',on);b.setAttribute('aria-label',on?'Close menu':'Open menu');m.setAttribute('aria-hidden',!on);};
+ b.onclick=()=>set(!document.body.classList.contains('mopen'));m.addEventListener('click',e=>{if(e.target===m||e.target.closest('a'))setTimeout(()=>set(false),e.target.closest('a')?250:0);});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('mopen')){set(false);b.focus();}});addEventListener('resize',()=>{if(!PHONE())set(false);});}
+/* 12/10 mobile Big Hits: no pinned rip on phones, so the card flips to its rip video once it is on screen; tap flips card/video */
+function mobHits(){const r=slot.getBoundingClientRect(),inV=r.top<innerHeight*.72&&r.bottom>innerHeight*.2;
+ if(inV&&!hits.classList.contains('landed')){hits.classList.add('on','landed');if(!pv.src)pv.src='assets/rips/ae.mp4';vState=2;setCard(true,true);setTimeout(()=>setCard(false),reduce?0:650);}
+ if(hits.classList.contains('landed')){if(!inV&&!pv.paused)pv.pause();else if(inV&&!showCard&&pv.paused)pv.play().catch(()=>{});}}
+$('#ripbtn').onclick=()=>{const r=$('#rip');const target=r.offsetTop+(r.offsetHeight-innerHeight)*0.75;scrollTo({top:target,behavior:reduce?'auto':'smooth'});};
+
+const page=$('#page');
+function pos(el){const r=el.getBoundingClientRect(),p=page.getBoundingClientRect();return {x:r.left-p.left,y:r.top-p.top,w:r.width,h:r.height};}
+
+/* ---------- SCROLL LOOP ---------- */
+const fcs=$$('.fc'),hits=$('#hits'),fcmi=$('#fcmi');
+function onScroll(){const vh=innerHeight,sy=scrollY;
+ // hero parallax + content lift
+ if(!reduce&&sy<vh*1.2){$('#heroPar').style.transform=`translateY(${sy*0.25}px) scale(${1+clamp(sy/vh)*0.08})`;$('#heroCnt').style.transform=`translateY(${-sy*0.12}px)`;$('#heroCnt').style.opacity=1-clamp(sy/vh*1.4-0.3);}
+ // globe
+ const s=$('#size').getBoundingClientRect();const pg=desk()?clamp(-s.top/(s.height-vh)):clamp((vh-s.top)/(vh*1.4));drawGlobe(reduce?1:pg);
+ if(!reduce&&desk()){const b=$('#crew').getBoundingClientRect();$('#band').style.transform=`translateY(${b.top*-0.15}px) scale(1.15)`;}
+ // big hits
+ if(desk()){const r=$('#rip').getBoundingClientRect();const p=clamp(-r.top/(r.height-vh));
+  const open=clamp(p/0.3),go=clamp((p-0.36)/0.32);
+  const fw=fcs[0].offsetWidth,fh=fcs[0].offsetHeight;
+  $('#ripbtn').style.opacity=1-clamp(go*3);$('#ripbtn').style.pointerEvents=go>0.1?'none':'auto';
+  const sr=slot.getBoundingClientRect();const tx=sr.left+sr.width/2-innerWidth/2,ty=sr.top+sr.height/2-vh/2;
+  fcs.forEach((c,i)=>{const side=[-1,1,0][i];
+   if(c.id==='fcm'){const gm=clamp(go/0.88),sc=1+(sr.width/fw-1)*gm;c.style.transform=`translate(${-fw/2+tx*gm}px,${-fh/2-14*open*(1-gm)+ty*gm}px) scale(${sc})`;/* 12/9: arrives at go .88, then crossfades in place (no ghosting) *//* 12/9: no edge-on flip (front is the AE card now) and a scrubbed crossfade into the slot card, so it lands without a flash */fcmi.style.transform=`rotateY(${180*clamp((go-0.2)/0.6)}deg)`;/* 12/9 v4: scroll-scrubbed flip; the AE card turns over to the rip video while it travels, done by go .8 (before it lands) *//* flip restored 12/9, completes before it lands */c.style.opacity=go>0.9?0:1;c.style.zIndex=3;}/* 12/9 v3: hard swap (both layers aligned to 1px) so nothing ever goes semi-transparent */
+   else{const rot=side*16*open,dx=side*fw*0.62*open;c.style.transform=`translate(${-fw/2+dx+side*innerWidth*0.45*go}px,${-fh/2+vh*0.7*go}px) rotate(${rot+side*35*go}deg)`;c.style.opacity=1-go;}});
+  hits.classList.toggle('on',go>0.99);hits.classList.toggle('landed',go>0.885);ripVid(go);hits.style.setProperty('--land',go>0.885?1:0);hits.style.setProperty('--ringo',clamp((go-0.88)/0.12));/* 12/9 v2: copy mirrors the side cards. As they fall out and rotate away, the copy drops in from above with the opposite tilt, scrubbed by scroll */
+  const ct=clamp((go-0.3)/0.62);[['.l',-1],['.r',1]].forEach(([q,side])=>[...hits.querySelector(q).children].forEach((e,i)=>{const t=clamp(ct*1.35-i*0.09),k=1-t*t*(3-2*t);
+   e.style.opacity=t;e.style.transform=`translate(${-side*40*k}px,${-vh*0.22*k}px) rotate(${-side*10*k}deg)`;}));}
+ else mobHits();
+ }
+let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{onScroll();tick=false;});}},{passive:true});
+$('#join').addEventListener('submit',e=>{e.preventDefault();e.target.querySelector('button').textContent='Prototype ✓';});
+const ro=new ResizeObserver(()=>{onScroll();updScrub();});ro.observe(page);
+addEventListener('load',onScroll);
+onScroll();
+}
+</script>
+<script>
+// INTRO — pack rip
+(function(){const I=document.getElementById('intro');if(!I||matchMedia('(prefers-reduced-motion: reduce)').matches){I&&I.remove();return;}document.documentElement.classList.add('ripintro');
+ const B=document.body;let tm=[],done=false;
+ const at=(ms,f)=>tm.push(setTimeout(f,ms));
+ function restartHero(){document.querySelectorAll('nav.top *,.hero *').forEach(e=>{const a=getComputedStyle(e).animationName;if(a&&a!=='none'){e.style.animation='none';e.offsetWidth;e.style.animation='';}});}
+ function heroIn(){if(!B.classList.contains('heroin')){restartHero();B.classList.add('heroin');}}
+ function finish(){if(done)return;done=true;tm.forEach(clearTimeout);
+  const nl=document.querySelector('nav.top .ltab svg').getBoundingClientRect(),pc=I.querySelector('.pull').getBoundingClientRect(),ps=I.querySelector('.pull svg').getBoundingClientRect();
+  const off=I.classList.contains('pulled')?pc.height*0.62:0,k=nl.width/ps.width,cx=pc.left+pc.width/2,cy=pc.top+pc.height/2,sx=ps.left+ps.width/2,sy=ps.top+ps.height/2;
+  const dx=(nl.left+nl.width/2)-(cx+(sx-cx)*k),dy=(nl.top+nl.height/2)-(cy+(sy-cy)*k);document.documentElement.classList.add('logowait');
+  I.querySelector('.pull').style.setProperty('--land',`translate(${dx}px,${dy-off}px) scale(${k})`);
+  I.classList.add('land','drop');heroIn();B.classList.remove('intro','heroin');dispatchEvent(new Event('introdone'));
+  setTimeout(()=>{I.classList.add('out');document.documentElement.classList.remove('logowait');},780);}
+ function play(){done=false;tm.forEach(clearTimeout);tm=[];scrollTo(0,0);B.classList.remove('heroin');B.classList.add('intro');
+  I.className='';I.style.display='';const st=I.querySelector('.stage');st.style.animation='none';st.offsetWidth;st.style.animation='';
+  at(900,()=>I.classList.add('shake'));at(1150,()=>I.classList.add('tearing'));
+  at(1750,()=>I.classList.add('torn'));at(2050,()=>{I.classList.add('pulled');heroIn();});
+  at(2350,()=>I.classList.add('drop'));at(3300,finish);}
+ I.addEventListener('click',()=>{if(I.classList.contains('torn'))finish();else{tm.forEach(clearTimeout);tm=[];I.classList.add('tearing');at(450,()=>I.classList.add('torn'));at(700,()=>{I.classList.add('pulled','drop');heroIn();});at(1500,finish);}});
+ I.querySelector('.skip').addEventListener('click',e=>{e.stopPropagation();finish();});
+ addEventListener('keydown',e=>{if(B.classList.contains('intro')&&e.key==='Escape')finish();});
+ document.getElementById('rp').onclick=play;play();})();
+</script>
+<script>/* 12/9: Big Hits card now matches its rip video (assets/rips/ae.mp4 = AE Logoman rip). Card photo: Dropbox /Swish Breaks/Photography/Foil 1of1 Photos/Anthony Edwards Logoman.jpg. Set name per Swish's own graphic "Eminence Logoman Patch Auto 1/1"; year not stated in sources, TBC. ?pull=lotg restores the Figma card (Love of the Game), which has no rip video */
+if(/[?&]pull=lotg/.test(location.search)){document.querySelectorAll('.pullimg').forEach(i=>{i.src='assets/imgPullOfTheWeekCard.webp';});const d=document.getElementById('pullset');if(d)d.textContent='2024-25 Panini Eminence Love of the Game Signatures Platinum';const im=document.querySelector('#pc .pullimg');if(im)im.alt='2024-25 Panini Eminence Love of the Game Signatures Platinum, Anthony Edwards, 1/1';}</script>
+<div id="eggs" aria-live="polite"></div><div id="eggpop" role="dialog" aria-modal="true" aria-label="Hidden pull"><button class="ex" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div><div class="ec"><img alt=""><i class="holo"></i><i class="glare"></i></div><div class="et"><small></small><b></b><span></span><em>CLOSE TO KEEP SCROLLING</em></div></div></div>
+<script>
+// EASTER EGGS (concept, 12/9): blue glows spawn at random spots as you scroll; click one to reveal a hidden pull from the Biggest Hits list. ?eggs=off disables
+(function(){if(/[?&]eggs=off/.test(location.search)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const E=document.getElementById('eggs'),P=document.getElementById('eggpop'),H=window.SWISH_HITS||[],B=document.body;
+ let last=scrollY,acc=0,found=0,seen=[],next=900+Math.random()*900;
+ const HERO=document.querySelector('.hero');/* 12/9 v7: no glows while the hero (top of page) is on screen */
+ function spawn(){if(HERO&&HERO.getBoundingClientRect().bottom>80)return;if(B.classList.contains('intro')||P.classList.contains('on')||E.children.length>=2||!H.length)return;
+  const b=document.createElement('button');b.className='egg';b.setAttribute('aria-label','Hidden glow. Click to reveal a hidden pull');b.innerHTML='<i></i>';
+  const spot=findSpot();if(!spot)return;b.style.left=spot[0]+'px';b.style.top=spot[1]+'px';b.dataset.phr=Math.random()<.5?'1':'';
+  E.appendChild(b);requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('in')));
+  const t=setTimeout(()=>{b.classList.add('gone');setTimeout(()=>b.remove(),650);},6500+Math.random()*2500);
+  b.addEventListener('click',e=>{e.stopPropagation();clearTimeout(t);pop(b);});}
+ // keep glows off content: a spot must sit at least 26px clear of any visible text, image, video, button, card or graphic
+ const CONTENT='h1,h2,h3,h4,h5,p,span,dd,dt,a,button,img,video,canvas,svg,dl,li,label,input,.hit,.slot,.fc,.pc,.tag,.chip,[class*=card],[class*=pill]';
+ function rects(){const out=[];document.querySelectorAll('#page,nav.top').forEach(root=>root.querySelectorAll(CONTENT).forEach(e=>{if(e.matches('svg.border'))return;const r=e.getBoundingClientRect();if(r.width<2||r.height<2||r.bottom<0||r.top>innerHeight||r.right<0||r.left>innerWidth)return;const cs=getComputedStyle(e);if(cs.visibility==='hidden'||cs.display==='none')return;if(r.width*r.height>innerWidth*innerHeight*.7&&!e.matches('img,video,canvas'))return;out.push(r);}));return out;}
+ function clear(x,y,R){const m=18;return !R.some(r=>x>r.left-m&&x<r.right+m&&y>r.top-m&&y<r.bottom+m);}
+ function findSpot(){const R=rects(),top=100,bot=innerHeight-70;for(let i=0;i<40;i++){const band=Math.max(22,Math.min(innerWidth*.09,150)),off=18+Math.random()*band,x=Math.random()<.5?off:innerWidth-off,y=top+Math.random()*(bot-top);/* 12/9 v4: outer edges only */if(clear(x,y,R)&&![...E.children].some(o=>Math.hypot(parseFloat(o.style.left)-x,parseFloat(o.style.top)-y)<160))return [x,y];}return null;}
+ let chk=0;addEventListener('scroll',()=>{if(chk||!E.children.length)return;chk=requestAnimationFrame(()=>{chk=0;const R=rects();if(HERO){const h=HERO.getBoundingClientRect();if(h.bottom>0)R.push(h);}[...E.children].forEach(o=>{if(!o.classList.contains('gone')&&!clear(parseFloat(o.style.left),parseFloat(o.style.top),R)){o.classList.add('gone');setTimeout(()=>o.remove(),650);}});});},{passive:true});
+ // phrase eggs. Words only from Swish's own docs: Brand & Tone Guide (Dropbox /Swish Breaks/Provided/Swish Brand _ Tone Doc Final.pdf: "On a big hit: Bang. Nuke. Insane."; Hype words: Bang, Huge, Fire, Bink, Insane, Nuke, Goldmine; Collecting: Holy Grail) and Brand Playbook 2026 (Do: "Send it", "That's heat", "Nuke"). Guide: headlines all caps, exclamation points "possible, but probably not", so periods
+ const PHR=['NUKE.','BANG.','INSANE.','HUGE.','FIRE.','BINK.','GOLDMINE.','SEND IT.','THAT\'S HEAT.','HOLY GRAIL.'];let pi=Math.floor(Math.random()*PHR.length);
+ let clicks=0,lastP='';function slam(x,y){let w;do{w=PHR[Math.floor(Math.random()*PHR.length)];}while(w===lastP);lastP=w;const nuke=w==='NUKE.';const t=document.createElement('div');t.className='slam'+(nuke?' nuke':'');t.textContent=w;if(nuke){B.classList.add('bigquake');setTimeout(()=>B.classList.remove('bigquake'),900);}t.setAttribute('aria-live','polite');document.body.appendChild(t);{const mx=innerWidth*.9;if(t.offsetWidth>mx&&w.includes(' ')){t.style.whiteSpace='normal';t.style.textAlign='center';t.style.width=mx+'px';}const w0=t.scrollWidth;if(w0>mx)t.style.fontSize=(parseFloat(getComputedStyle(t).fontSize)*mx/w0)+'px';}/* fit long phrases: two-word phrases wrap, then shrink if a word is still too wide */
+  const f=document.createElement('div');f.className='flash';f.style.setProperty('--x',x+'px');f.style.setProperty('--y',y+'px');document.body.appendChild(f);
+  B.classList.remove('quake');B.offsetWidth;B.classList.add('quake');setTimeout(()=>B.classList.remove('quake'),600);
+  for(let k=0;k<2;k++)setTimeout(()=>burst(innerWidth/2+(Math.random()-.5)*innerWidth*.5,innerHeight/2+(Math.random()-.5)*200),120+k*120);
+  if(nuke){const nf=document.createElement('div');nf.className='nukeflash';document.body.appendChild(nf);const rg=document.createElement('div');rg.className='nring';document.body.appendChild(rg);for(let k=0;k<4;k++)setTimeout(()=>burst(innerWidth/2+(Math.random()-.5)*innerWidth*.7,innerHeight/2+(Math.random()-.5)*innerHeight*.5),k*90);setTimeout(()=>{nf.remove();rg.remove();},1000);}
+  setTimeout(()=>{t.remove();f.remove();},1700);}
+ function burst(x,y){for(let i=0;i<18;i++){const d=document.createElement('i');d.className='spark';const a=Math.random()*Math.PI*2,r=40+Math.random()*70;
+  d.style.cssText=`left:${x-3}px;top:${y-3}px;background:${i%3?'#02F0F8':'#B5FF00'};--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px`;document.body.appendChild(d);setTimeout(()=>d.remove(),850);}}
+ function pop(b){const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;burst(x,y);b.remove();clicks++;if(b.dataset.phr){slam(x,y);return;}/* 12/9 v6: fully random. Each glow is a card or a phrase at random; NUKE. is one phrase of ten (no repeat twice in a row) */
+  let pool=H.filter(h=>!seen.includes(h[0]));if(!pool.length){seen=[];pool=H;}const [k,n,c]=pool[Math.floor(Math.random()*pool.length)];seen.push(k);found++;
+  const hc=document.documentElement.classList.contains('hcard');P.querySelector('img').src=`assets/hits/${hc?'card-':''}${k}.jpg`;P.querySelector('img').alt=`${n}, ${c}`;
+  P.querySelector('small').textContent=found===1?'YOU FOUND A HIDDEN PULL':`HIDDEN PULL #${found}`;P.querySelector('b').textContent=n;P.querySelector('span').textContent=c;
+  const ec=P.querySelector('.ec');ec.style.setProperty('--fx',(x-innerWidth/2)+'px');ec.style.setProperty('--fy',(y-innerHeight/2)+'px');
+  P.classList.remove('on');P.offsetWidth;setTimeout(()=>{P.classList.add('on');P.querySelector('.ex').focus({preventScroll:true});},120);}
+ // holo hover: pointer position drives tilt, foil and glare
+ {const ec=P.querySelector('.ec'),box=()=>{const w=ec.offsetParent.getBoundingClientRect();return {left:w.left+ec.offsetLeft,top:w.top+ec.offsetTop,width:ec.offsetWidth,height:ec.offsetHeight};};const mv=(cx,cy)=>{const r=box();if(cx<r.left||cx>r.left+r.width||cy<r.top||cy>r.top+r.height){out();return;}px=Math.min(1,Math.max(0,(cx-r.left)/r.width)),py=Math.min(1,Math.max(0,(cy-r.top)/r.height));
+  ec.classList.add('live');ec.style.setProperty('--ry',((px-.5)*24).toFixed(2)+'deg');ec.style.setProperty('--rx',((.5-py)*24).toFixed(2)+'deg');
+  ec.style.setProperty('--hx',(px*100).toFixed(1)+'%');ec.style.setProperty('--hy',(py*100).toFixed(1)+'%');ec.style.setProperty('--gx',(px*100).toFixed(1)+'%');ec.style.setProperty('--gy',(py*100).toFixed(1)+'%');};
+  const out=()=>{ec.classList.remove('live');ec.style.setProperty('--rx','0deg');ec.style.setProperty('--ry','0deg');};
+  P.addEventListener('pointermove',e=>{if(P.classList.contains('on'))mv(e.clientX,e.clientY);});P.addEventListener('pointerleave',out);
+  P.addEventListener('touchmove',e=>{const t=e.touches[0];mv(t.clientX,t.clientY);},{passive:true});P.addEventListener('touchend',out);}
+ // 12/9 v3: X button closes; page scroll is locked while the reveal is open
+ function close(){P.classList.remove('on');}
+ P.querySelector('.ex').addEventListener('click',e=>{e.stopPropagation();close();});P.addEventListener('click',e=>{if(e.target===P)close();});
+ addEventListener('keydown',e=>{if(!P.classList.contains('on'))return;if(e.key==='Escape')close();else if([' ','ArrowDown','ArrowUp','PageDown','PageUp','Home','End'].includes(e.key))e.preventDefault();});
+ const lock=e=>{if(P.classList.contains('on'))e.preventDefault();};addEventListener('wheel',lock,{passive:false});addEventListener('touchmove',lock,{passive:false});
+ addEventListener('scroll',()=>{const d=Math.abs(scrollY-last);last=scrollY;acc+=d;if(acc>next){acc=0;next=1100+Math.random()*1400;if(Math.random()<.7)spawn();}},{passive:true});})();
+</script>
+</body>
+</html>
