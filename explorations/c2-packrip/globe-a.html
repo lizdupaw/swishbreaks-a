@@ -900,8 +900,8 @@ const CH=[
  ['SWISH BATS','bats','The dedicated home for all things baseball.',[['bt',''],['jb','']],'SWISH BATS',[F],'bats.mp4'],
  ['SWISH WAX','wax','The dedicated home for high-end wax.',[['big-country',''],['witz',''],['vandy','']],'SWISH WAX',[F]],
  ['SWISH RIPS','rips','The dedicated home for nonstop rips on TikTok.',[['nate-dawg',''],['clover','']],'SWISH RIPS',[T]],
- ['SWISH SMASH','smash','The dedicated home for all things entertainment.',[['mr-c',''],['rc','']],'SWISH SMASH',[W]],
- ['SWISH POKE','poke','The dedicated home for all things Pokémon.',[['vin',''],['amaan','']],'SWISH POKE',[W,T]]];
+ ['SWISH SMASH','smash','The dedicated home for all things entertainment.',[['mr-c',''],['rc','']],'SWISH SMASH',[W],'smash.mp4'],
+ ['SWISH POKE','poke','The dedicated home for all things Pokémon.',[['vin',''],['amaan','']],'SWISH POKE',[W,T],'poke.mp4']];/* 12/10: smash.mp4 = clip from @swishsmash, poke.mp4 = clip from @pokeswish (each channel's public Whatnot clips, no chat in frame). Wax: only footage found is Fanatics Live replays, which have viewer chat burned in, so still image. Rips: TikTok only, still image. */
 $('#chs').innerHTML=CH.map(([n,k,line,faces,rk,pf,vid])=>{const more=R2[rk].length-faces.length;
  return `<article class="c"${vid?` data-v="assets/ch/${vid}"`:''}><div class="im"><img src="assets/ch/${k}.jpg" alt="${esc(n)} stream still" loading="lazy">${vid?'<video muted loop playsinline preload="none"></video>':''}</div><h3>${n}</h3><p>${line}</p><div class="crewrow">${faces.map(([f])=>`<img src="assets/faces/${f}.jpg" alt="" loading="lazy">`).join('')}${more>0?`<button class="more" type="button" aria-expanded="false" aria-label="Show all ${R2[rk].length} ${esc(n)} streamers">+${more}</button>`:''}<em>THE CREW</em></div><div class="clist" role="dialog" aria-label="${esc(n)} crew"><h5>${esc(n)} · ${R2[rk].length} STREAMERS</h5><ul>${R2[rk].map(([nm,h,p])=>`<li><b${nm==='Name needed'?' class="tbd"':''}>${esc(nm)}</b><span${h?'':' class="tbd"'}>${h?esc(h):'Handle needed'}${p?' · '+p:''}</span></li>`).join('')}</ul></div><div class="pf">${pf.map(x=>`<a href="#">${x}<i>↗</i></a>`).join('')}</div></article>`;}).join('');
 /* mobile channel slider (arrows + bar + counter) */
@@ -911,9 +911,12 @@ $('#chs').innerHTML=CH.map(([n,k,line,faces,rk,pf,vid])=>{const more=R2[rk].leng
   $('#chbar').style.left=(i/n*100)+'%';$('#chbar').style.width=(100/n)+'%';$('#chprev').disabled=i<=0;$('#chnext').disabled=i>=n-1;};
  row.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd);
  $('#chprev').onclick=()=>row.scrollBy({left:-w(),behavior:reduce?'auto':'smooth'});$('#chnext').onclick=()=>row.scrollBy({left:w(),behavior:reduce?'auto':'smooth'});upd();}
-$$('#chs .c[data-v]').forEach(c=>{const v=c.querySelector('video');
- c.addEventListener('mouseenter',()=>{if(!v.src)v.src=c.dataset.v;v.play().then(()=>c.classList.add('vplay')).catch(()=>{});});
- c.addEventListener('mouseleave',()=>{c.classList.remove('vplay');v.pause();});});
+/* 12/10: channel clips play by themselves while the card is on screen (phones have no hover). ?chv=hover = old hover-to-play */
+{const HOV=/[?&]chv=hover/.test(location.search);
+ const go=(c,v)=>{if(!v.src)v.src=c.dataset.v;v.play().then(()=>c.classList.add('vplay')).catch(()=>{});},stop=(c,v)=>{c.classList.remove('vplay');v.pause();};
+ const vio=HOV?null:new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');e.isIntersecting&&!reduce?go(e.target,v):stop(e.target,v);}),{threshold:.35});
+ $$('#chs .c[data-v]').forEach(c=>{const v=c.querySelector('video');
+  if(HOV){c.addEventListener('mouseenter',()=>go(c,v));c.addEventListener('mouseleave',()=>stop(c,v));}else vio.observe(c);});}
 document.addEventListener('click',e=>{const b=PHONE()?e.target.closest('.crewrow')?.querySelector('.more'):e.target.closest('.crewrow .more');/* 12/10: on phones the whole face row opens the list (28px button alone is too small a target) */$$('.clist.open').forEach(l=>{if(!b||l!==b.closest('.c').querySelector('.clist')){l.classList.remove('open');l.closest('.c').querySelector('.more').setAttribute('aria-expanded','false');}});
  if(b){const l=b.closest('.c').querySelector('.clist');const on=l.classList.toggle('open');b.setAttribute('aria-expanded',on);}});
 addEventListener('keydown',e=>{if(e.key==='Escape')$$('.clist.open').forEach(l=>{l.classList.remove('open');l.closest('.c').querySelector('.more').setAttribute('aria-expanded','false');});});
