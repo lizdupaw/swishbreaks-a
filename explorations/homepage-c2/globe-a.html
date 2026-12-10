@@ -371,6 +371,27 @@ html:not(.chold) .c{flex:0 0 calc((100% - 5*clamp(12px,1.35vw,30px))/6);scroll-s
 html:not(.chold) .c.off{display:none}
 .c .pfb{position:absolute;left:10px;bottom:12px;z-index:2;font:700 clamp(9px,.6vw,11px) var(--f-b);letter-spacing:.1em;text-transform:uppercase;background:#0A0A0Ccc;color:#fff;border-radius:99px;padding:5px 9px;pointer-events:none}
 html:not(.chold) .c .im,html:not(.chold) .clist{aspect-ratio:3/4}.c.nocrew .crewrow em{color:#ff8a8a}.c.nocrew .clist{display:none}
+/* flip card (C2 12/10): description moved from under the tile to the back */
+html:not(.chold) .c>p{display:none}
+html:not(.chold) .c h3{margin-bottom:14px}
+.fl{perspective:1400px}
+.fli{position:relative;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.3,1.3,.5,1)}
+.c.flip .fli{transform:rotateY(180deg)}
+.fl .im{backface-visibility:hidden;-webkit-backface-visibility:hidden;cursor:pointer}
+.fl .im:focus-visible,.fl .bk:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.bk{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;overflow:hidden;background:#0E0E10;border:1.5px solid var(--cyan);padding:clamp(14px,1.2vw,24px);display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;text-align:left}
+.bk::before{content:"";position:absolute;inset:-20px;background:var(--bg) center/cover;filter:blur(14px);opacity:.28;z-index:-1}
+.bk::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0E0E1066,#0E0E10ee 60%);z-index:-1}
+.bk{isolation:isolate}
+.bk small{font:700 clamp(9px,.62vw,12px) var(--f-b);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+.bk h4{margin:6px 0 10px;font:900 clamp(15px,1.15vw,26px)/1.05 var(--f-d);letter-spacing:.02em;text-transform:uppercase}
+.bk p{margin:0 0 14px;font-size:clamp(12px,.82vw,16px);font-weight:300;line-height:1.45;opacity:.92;min-height:0}
+.bk .bn{font:700 clamp(10px,.7vw,13px) var(--f-c);letter-spacing:.1em;color:var(--lime)}
+.fh{position:absolute;right:10px;top:10px;z-index:2;display:inline-flex;gap:5px;align-items:center;font:700 clamp(8px,.56vw,10px) var(--f-b);letter-spacing:.12em;background:#0A0A0Ccc;color:#fff;border:1px solid #ffffff44;border-radius:99px;padding:5px 9px;opacity:0;transition:opacity .25s;pointer-events:none}
+.fh i{font-style:normal;color:var(--cyan);font-size:1.2em}
+.fl .im:hover .fh,.fl .im:focus-visible .fh,.bk .fh{opacity:1}
+@media (hover:none),(max-width:760px){.fl .im .fh{opacity:1}}
+@media (prefers-reduced-motion:reduce){.fli{transition:none}}
 /* crew row (C2 12/10) */
 html:not(.chold) .crewrow{align-items:center}
 .cf{position:relative;flex:0 0 auto;width:clamp(30px,2.05vw,46px);height:clamp(30px,2.05vw,46px);border-radius:50%;border:2px solid var(--char);margin-left:-8px;padding:0;background:#2f2f34;color:#fff;cursor:pointer;z-index:1;transition:transform .3s cubic-bezier(.34,1.56,.64,1),border-color .25s;font:600 10px var(--f-b);letter-spacing:.02em}
@@ -731,7 +752,7 @@ body.quake #page,body.quake nav.top{animation:quake .55s cubic-bezier(.36,.07,.1
   <div class="pfbar" id="pfbar" role="group" aria-label="Filter channels by platform"></div>
   <div class="chs" id="chs"></div>
   <div class="scrub chscrub"><button class="arw" id="chprev" aria-label="Previous channel"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><div class="trk"><b id="chbar"></b></div><span class="ct" id="chct"></span><button class="arw" id="chnext" aria-label="Next channel"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
-  <div class="tag" style="right:var(--pad);top:40px">C2 12/10: covers from Dropbox Streamer Groups; clip plays on hover (touch: plays on screen). ⚠ No cover yet for Wax (Fanatics): stream still. Poke (Whatnot) cover = the Poke TikTok cover with the Whatnot logo swapped in (from the Smash cover): placeholder until the real one. Crew: hover face = grows, click face = name + handle, +N = all faces (face crops auto-made from crew headshots). Folder also has Hits (Whatnot) + Grails (TikTok) covers: see ?ch=covers. One tile per channel × platform (9) + platform filter. ⚠ Each channel has ONE clip so far: its platform tiles reuse it until per-platform clips come in; platform buttons have no real URLs yet (href="#"); crew lists are per channel, not per platform. ?ch=channel = old one-card-per-channel. Channels · hover = clip plays (Breaks + Bats have clips; others zoom the still). ⚠ Rips still has TikTok caption burned in; Wax still is a Fanatics replay frame with the auction bar — need clean exports. One-liners are drafts.</div>
+  <div class="tag" style="right:var(--pad);top:40px">C2 12/10: covers from Dropbox Streamer Groups; clip plays on hover (touch: plays on screen). ⚠ No cover yet for Wax (Fanatics): stream still. Poke (Whatnot) cover = the Poke TikTok cover with the Whatnot logo swapped in (from the Smash cover): placeholder until the real one. Click a cover = card flips to the channel description (description removed from under the tile; one-liners are still drafts). Crew: hover face = grows, click face = name + handle, +N = all faces (face crops auto-made from crew headshots). Folder also has Hits (Whatnot) + Grails (TikTok) covers: see ?ch=covers. One tile per channel × platform (9) + platform filter. ⚠ Each channel has ONE clip so far: its platform tiles reuse it until per-platform clips come in; platform buttons have no real URLs yet (href="#"); crew lists are per channel, not per platform. ?ch=channel = old one-card-per-channel. Channels · hover = clip plays (Breaks + Bats have clips; others zoom the still). ⚠ Rips still has TikTok caption burned in; Wax still is a Fanatics replay frame with the auction bar — need clean exports. One-liners are drafts.</div>
 </section>
 
 <!-- 2b · CREW -->
@@ -968,7 +989,7 @@ const crewFx=(n,faces,RS)=>{if(!RS.length)return '<div class="crewrow"><em>CREW 
  const ff=faces.map(([f])=>RS.find(r=>r[3]&&r[3].replace(/\.\w+$/,'')===f)).filter(Boolean),first=ff.length?ff:RS.slice(0,3),rest=RS.filter(r=>!first.includes(r));
  return `<div class="crewrow">${first.map(cfBtn).join('')}${rest.length?`<button class="more" type="button" aria-expanded="false" aria-label="Show all ${RS.length} ${esc(n)} streamers" data-n="+${rest.length}">+${rest.length}</button>`:''}<em>THE CREW</em></div>${rest.length?`<div class="cfx"><div><div class="cfw">${rest.map(cfBtn).join('')}</div></div></div>`:''}`;};
 $('#chs').innerHTML=TILES.map(([n,k,line,faces,rk,pf,vid,one,cov])=>{const RS=rk&&R2[rk]||[],more=RS.length-faces.length;
- return `<article class="c${cov?' cov':''}${RS.length?'':' nocrew'}"${one?` data-pf="${one}"`:''}${vid?` data-v="assets/ch/${vid}"`:''}><div class="im"><img src="assets/ch/${cov?'cover/'+cov+'.webp':k+'.jpg'}" alt="${cov?esc(n)+' crew, live on '+one:esc(n)+' stream still'}" loading="lazy">${one&&!cov?`<span class="pfb">${one}</span>`:''}${vid?'<video muted loop playsinline preload="none"></video>':''}</div><h3>${n}</h3><p>${line}</p>${CHOLD?crewOld(n,faces,RS,more):crewFx(n,faces,RS)}<div class="pf">${one?`<a class="one" href="#" aria-label="Watch ${esc(n)} on ${one}">Watch on ${one}<i>↗</i></a>`:pf.map(x=>`<a href="#">${x}<i>↗</i></a>`).join('')}</div></article>`;}).join('');
+ return `<article class="c${cov?' cov':''}${RS.length?'':' nocrew'}"${one?` data-pf="${one}"`:''}${vid?` data-v="assets/ch/${vid}"`:''}>${CHOLD?'':`<div class="fl"><div class="fli">`}<div class="im"${CHOLD?'':` role="button" tabindex="0" aria-label="About ${esc(n)}${one?' on '+one:''}: flip card"`}><img src="assets/ch/${cov?'cover/'+cov+'.webp':k+'.jpg'}" alt="${cov?esc(n)+' crew, live on '+one:esc(n)+' stream still'}" loading="lazy">${one&&!cov?`<span class="pfb">${one}</span>`:''}${vid?'<video muted loop playsinline preload="none"></video>':''}${CHOLD?'':'<span class="fh" aria-hidden="true">ABOUT <i>↻</i></span>'}</div>${CHOLD?'':`<div class="bk" role="button" tabindex="0" aria-label="Flip ${esc(n)} back" style="--bg:url('assets/ch/${cov?'cover/'+cov+'.webp':k+'.jpg'}')"><small>${one||''}</small><h4>${n}</h4><p>${line}</p><span class="bn">${RS.length?RS.length+' STREAMERS':'CREW NEEDED'}</span><span class="fh">BACK <i>↻</i></span></div></div></div>`}<h3>${n}</h3><p>${line}</p>${CHOLD?crewOld(n,faces,RS,more):crewFx(n,faces,RS)}<div class="pf">${one?`<a class="one" href="#" aria-label="Watch ${esc(n)} on ${one}">Watch on ${one}<i>↗</i></a>`:pf.map(x=>`<a href="#">${x}<i>↗</i></a>`).join('')}</div></article>`;}).join('');
 /* mobile channel slider (arrows + bar + counter) */
 {const row=$('#chs'),pad=x=>String(x).padStart(2,'0');
  const vis=()=>$$('#chs .c').filter(c=>!c.classList.contains('off'));
@@ -988,13 +1009,17 @@ $('#chs').innerHTML=TILES.map(([n,k,line,faces,rk,pf,vid,one,cov])=>{const RS=rk
 }
 /* C2 12/10: clips play on hover (mouse/trackpad). Touch screens have no hover, so there the clip plays while the card is on screen. ?chv=auto = play on screen everywhere (previous behaviour), ?chv=hover = hover even on touch */
 {const HOV=/[?&]chv=hover/.test(location.search)||(!/[?&]chv=auto/.test(location.search)&&matchMedia('(hover:hover) and (pointer:fine)').matches);
- const go=(c,v)=>{if(!v.src)v.src=c.dataset.v;v.play().then(()=>c.classList.add('vplay')).catch(()=>{});},stop=(c,v)=>{c.classList.remove('vplay');v.pause();};
+ const go=(c,v)=>{if(c.classList.contains('flip'))return;if(!v.src)v.src=c.dataset.v;v.play().then(()=>c.classList.add('vplay')).catch(()=>{});},stop=(c,v)=>{c.classList.remove('vplay');v.pause();};
  const vio=HOV?null:new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');e.isIntersecting&&!reduce?go(e.target,v):stop(e.target,v);}),{threshold:.35});
  $$('#chs .c[data-v]').forEach(c=>{const v=c.querySelector('video');
   if(HOV){c.addEventListener('mouseenter',()=>go(c,v));c.addEventListener('mouseleave',()=>stop(c,v));c.addEventListener('focusin',()=>go(c,v));c.addEventListener('focusout',e=>{if(!c.contains(e.relatedTarget))stop(c,v);});}else vio.observe(c);});}
 document.addEventListener('click',e=>{if(!CHOLD)return;const b=PHONE()?e.target.closest('.crewrow')?.querySelector('.more'):e.target.closest('.crewrow .more');/* 12/10: on phones the whole face row opens the list (28px button alone is too small a target) */$$('.clist.open').forEach(l=>{if(!b||l!==b.closest('.c').querySelector('.clist')){l.classList.remove('open');l.closest('.c').querySelector('.more').setAttribute('aria-expanded','false');}});
  if(b){const l=b.closest('.c').querySelector('.clist');const on=l.classList.toggle('open');b.setAttribute('aria-expanded',on);}});
 addEventListener('keydown',e=>{if(e.key==='Escape')$$('.clist.open').forEach(l=>{l.classList.remove('open');l.closest('.c').querySelector('.more').setAttribute('aria-expanded','false');});});
+if(!CHOLD){/* C2 12/10: click the cover = card flips to the channel description */
+ const flip=c=>{const on=c.classList.toggle('flip');const v=c.querySelector('video');if(on&&v){v.pause();c.classList.remove('vplay');}};
+ $('#chs').addEventListener('click',e=>{const t=e.target.closest('.fl .im,.fl .bk');if(t)flip(t.closest('.c'));});
+ $('#chs').addEventListener('keydown',e=>{const t=e.target.closest('.fl .im,.fl .bk');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();flip(t.closest('.c'));const c=t.closest('.c');setTimeout(()=>c.querySelector(c.classList.contains('flip')?'.bk':'.im').focus(),reduce?0:350);}});}
 if(!CHOLD){const shut=(x)=>$$('#chs .cf.on').forEach(f=>{if(f!==x)f.classList.remove('on');});
  document.addEventListener('click',e=>{const f=e.target.closest('#chs .cf'),m=e.target.closest('#chs .crewrow .more');shut(f);
   if(f){const on=f.classList.toggle('on');if(on){const t=f.closest('.c').getBoundingClientRect(),r=f.getBoundingClientRect();f.classList.toggle('r',r.left+r.width/2>t.left+t.width/2);}}
