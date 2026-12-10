@@ -1080,7 +1080,7 @@ let soonT;document.addEventListener('click',e=>{const a=e.target.closest('[data-
  $('#hprev').onclick=()=>step(-1);$('#hnext').onclick=()=>step(1);rail.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
  new ResizeObserver(upd).observe(rail);modal.addEventListener('transitionend',upd);
  modal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1);}if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}});})();
-document.addEventListener('click',e=>{const oh=e.target.closest('[data-open-hits]');if(oh){e.preventDefault();burst(oh,()=>openHits());}if(e.target.closest('[data-close]'))closeHits();});/* 12/10: every way into the hits list gets the explosion, not just the pack */
+document.addEventListener('click',e=>{const oh=e.target.closest('[data-open-hits]');if(oh){e.preventDefault();NUKE_HITS?burst(oh,()=>openHits()):openHits();}if(e.target.closest('[data-close]'))closeHits();});/* 12/10: every way into the hits list gets the explosion, not just the pack */
 document.addEventListener('keydown',e=>{if(!modal.classList.contains('open'))return;if(e.key==='Escape')closeHits();
  if(e.key==='Tab'){const f=[...modal.querySelectorAll('button')];const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}});
 
@@ -1186,7 +1186,8 @@ function burst(el,done){if(NUKE_V1)return nuke(el,done);if(NUKE_OFF||nuking){if(
    g.globalCompositeOperation='source-over';const fa=.82*(1-cl((t-900)/380))*cl((t-860)/40);if(fa>0){const gr=g.createRadialGradient(cx,cy,0,cx,cy,Math.hypot(W,H)*.75);gr.addColorStop(0,`rgba(200,250,255,${fa})`);gr.addColorStop(.35,`rgba(2,240,248,${fa*.85})`);gr.addColorStop(1,`rgba(1,130,253,${fa*.9})`);g.fillStyle=gr;g.fillRect(0,0,W,H);}
    if(!opened&&t>=920){opened=true;el.classList.remove('nk');done();}}
   if(t<1300)requestAnimationFrame(f);else{cv.remove();nuking=false;if(!opened){el.classList.remove('nk');done();}}})(t0);}
-slot.addEventListener('click',()=>burst(slot,openHits));slot.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();burst(slot,openHits);}});
+window.SWISH_BURST=burst;/* 12/10 v3: per Liz the explosion is for finding an easter egg card, not the Big Hits rip. ?nuke=hits puts it back on the pack */const NUKE_HITS=/[?&]nuke=hits/.test(location.search),hitsGo=el=>NUKE_HITS?burst(el,()=>openHits()):openHits();
+slot.addEventListener('click',()=>hitsGo(slot));slot.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hitsGo(slot);}});
 // rip a new pack: shuffle the fan
 /* 12/10 mobile menu */
 {const b=$('#burger'),m=$('#mnav');const set=on=>{document.body.classList.toggle('mopen',on);document.body.classList.toggle('lock',on);b.setAttribute('aria-expanded',on);b.setAttribute('aria-label',on?'Close menu':'Open menu');m.setAttribute('aria-hidden',!on);};
@@ -1312,13 +1313,13 @@ if(/[?&]pull=lotg/.test(location.search)){document.querySelectorAll('.pullimg').
 <div id="eggs" aria-live="polite"></div><div id="eggpop" role="dialog" aria-modal="true" aria-label="Hidden pull"><button class="ex" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div><div class="ec"><img alt=""><i class="holo"></i><i class="glare"></i></div><div class="et"><small></small><b></b><span></span><em>CLOSE TO KEEP SCROLLING</em></div></div></div>
 <script>
 // EASTER EGGS (concept, 12/9): blue glows spawn at random spots as you scroll; click one to reveal a hidden pull from the Biggest Hits list. ?eggs=off disables
-(function(){if(/[?&]eggs=off/.test(location.search)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+(function(){const NOW=/[?&]egg=now/.test(location.search);/* 12/10: ?egg=now = a card glow shows up straight away (for review) */if(/[?&]eggs=off/.test(location.search)||(matchMedia('(prefers-reduced-motion: reduce)').matches&&!NOW))return;
  const E=document.getElementById('eggs'),P=document.getElementById('eggpop'),H=window.SWISH_HITS||[],B=document.body;
  let last=scrollY,acc=0,found=0,seen=[],next=900+Math.random()*900;
  const HERO=document.querySelector('.hero');/* 12/9 v7: no glows while the hero (top of page) is on screen */
- function spawn(){if(HERO&&HERO.getBoundingClientRect().bottom>80)return;if(B.classList.contains('intro')||P.classList.contains('on')||E.children.length>=2||!H.length)return;
+ function spawn(){if(!NOW&&HERO&&HERO.getBoundingClientRect().bottom>80)return;if(B.classList.contains('intro')||P.classList.contains('on')||E.children.length>=2||!H.length)return;
   const b=document.createElement('button');b.className='egg';b.setAttribute('aria-label','Hidden glow. Click to reveal a hidden pull');b.innerHTML='<i></i>';
-  const spot=findSpot();if(!spot)return;b.style.left=spot[0]+'px';b.style.top=spot[1]+'px';b.dataset.phr=Math.random()<.5?'1':'';
+  const spot=findSpot();if(!spot)return;b.style.left=spot[0]+'px';b.style.top=spot[1]+'px';b.dataset.phr=!NOW&&Math.random()<.5?'1':'';
   E.appendChild(b);requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('in')));
   const t=setTimeout(()=>{b.classList.add('gone');setTimeout(()=>b.remove(),650);},6500+Math.random()*2500);
   b.addEventListener('click',e=>{e.stopPropagation();clearTimeout(t);pop(b);});}
@@ -1343,7 +1344,8 @@ if(/[?&]pull=lotg/.test(location.search)){document.querySelectorAll('.pullimg').
   const hc=document.documentElement.classList.contains('hcard');P.querySelector('img').src=`assets/hits/${hc?'card-':''}${k}.jpg`;P.querySelector('img').alt=`${n}, ${c}`;
   P.querySelector('small').textContent=found===1?'YOU FOUND A HIDDEN PULL':`HIDDEN PULL #${found}`;P.querySelector('b').textContent=n;P.querySelector('span').textContent=c;
   const ec=P.querySelector('.ec');ec.style.setProperty('--fx',(x-innerWidth/2)+'px');ec.style.setProperty('--fy',(y-innerHeight/2)+'px');
-  P.classList.remove('on');P.offsetWidth;setTimeout(()=>{P.classList.add('on');P.querySelector('.ex').focus({preventScroll:true});},120);}
+  const show=()=>{P.classList.remove('on');P.offsetWidth;setTimeout(()=>{P.classList.add('on');P.querySelector('.ex').focus({preventScroll:true});},120);};
+  /* 12/10 v3: finding a card = the brand explosion from the glow, then the card flies in */const at={getBoundingClientRect:()=>({left:x-30,top:y-42,width:60,height:84}),classList:{add(){},remove(){}}};if(window.SWISH_BURST&&!/[?&]nuke=off/.test(location.search))window.SWISH_BURST(at,show);else show();}
  // holo hover: pointer position drives tilt, foil and glare
  {const ec=P.querySelector('.ec'),box=()=>{const w=ec.offsetParent.getBoundingClientRect();return {left:w.left+ec.offsetLeft,top:w.top+ec.offsetTop,width:ec.offsetWidth,height:ec.offsetHeight};};const mv=(cx,cy)=>{const r=box();if(cx<r.left||cx>r.left+r.width||cy<r.top||cy>r.top+r.height){out();return;}px=Math.min(1,Math.max(0,(cx-r.left)/r.width)),py=Math.min(1,Math.max(0,(cy-r.top)/r.height));
   ec.classList.add('live');ec.style.setProperty('--ry',((px-.5)*24).toFixed(2)+'deg');ec.style.setProperty('--rx',((.5-py)*24).toFixed(2)+'deg');
@@ -1356,6 +1358,7 @@ if(/[?&]pull=lotg/.test(location.search)){document.querySelectorAll('.pullimg').
  P.querySelector('.ex').addEventListener('click',e=>{e.stopPropagation();close();});P.addEventListener('click',e=>{if(e.target===P)close();});
  addEventListener('keydown',e=>{if(!P.classList.contains('on'))return;if(e.key==='Escape')close();else if([' ','ArrowDown','ArrowUp','PageDown','PageUp','Home','End'].includes(e.key))e.preventDefault();});
  const lock=e=>{if(P.classList.contains('on'))e.preventDefault();};addEventListener('wheel',lock,{passive:false});addEventListener('touchmove',lock,{passive:false});
+ if(NOW){const iv=setInterval(()=>{if(!E.children.length&&!P.classList.contains('on'))spawn();},1200);}
  addEventListener('scroll',()=>{const d=Math.abs(scrollY-last);last=scrollY;acc+=d;if(acc>next){acc=0;next=1100+Math.random()*1400;if(Math.random()<.7)spawn();}},{passive:true});})();
 </script>
 </body>
