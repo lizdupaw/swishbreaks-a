@@ -1186,6 +1186,47 @@ function burst(el,done){if(NUKE_V1)return nuke(el,done);if(NUKE_OFF||nuking){if(
    g.globalCompositeOperation='source-over';const fa=.82*(1-cl((t-900)/380))*cl((t-860)/40);if(fa>0){const gr=g.createRadialGradient(cx,cy,0,cx,cy,Math.hypot(W,H)*.75);gr.addColorStop(0,`rgba(200,250,255,${fa})`);gr.addColorStop(.35,`rgba(2,240,248,${fa*.85})`);gr.addColorStop(1,`rgba(1,130,253,${fa*.9})`);g.fillStyle=gr;g.fillRect(0,0,W,H);}
    if(!opened&&t>=920){opened=true;el.classList.remove('nk');done();}}
   if(t<1300)requestAnimationFrame(f);else{cv.remove();nuking=false;if(!opened){el.classList.remove('nk');done();}}})(t0);}
+/* 12/10 v3 egg explosion, follows the structure of the Nuke Render reference Cael shared (watched in full): energy ball with crackle inside a thick layered flat disc, a dark core sphere a symbol fades into, constant electric crackle, spiky starburst climax, collapse to a point, hold on black, white puff + wispy shockwave ring, then the card appears in the centre with a flare. Brand changes so it is not a copy: the Swish S sits in the core (not a radiation sign), brand cyan to blue, and the reveal is the egg's own hidden pull. ~3.3s */
+function nuke3(o,done){if(nuking){return;}nuking=true;
+ const W=innerWidth,H=innerHeight,cx=o&&o.c?o.c[0]:W/2,cy=o&&o.c?o.c[1]:H/2,D=Math.min(devicePixelRatio||1,2),S=Math.max(.5,Math.min(W,H)/820),fx=o&&o.from?o.from[0]:cx,fy=o&&o.from?o.from[1]:cy;
+ const cv=document.createElement('canvas');cv.className='nuke';cv.width=W*D;cv.height=H*D;document.body.appendChild(cv);const g=cv.getContext('2d');
+ const rnd=(a,b)=>a+Math.random()*(b-a),cl=t=>Math.min(1,Math.max(0,t)),ease=t=>1-Math.pow(1-cl(t),3),ein=t=>Math.pow(cl(t),2.2);
+ const spike=(a,len,w,al)=>{if(len<=0||al<=0)return;g.save();g.translate(cx,cy);g.rotate(a);const gr=g.createLinearGradient(0,0,len,0);gr.addColorStop(0,`rgba(225,252,255,${al})`);gr.addColorStop(.18,`rgba(2,240,248,${al*.85})`);gr.addColorStop(1,'rgba(1,130,253,0)');g.fillStyle=gr;g.beginPath();g.moveTo(0,-w);g.lineTo(len,0);g.lineTo(0,w);g.fill();g.restore();};
+ const glow=(rad,al,x=cx,y=cy)=>{if(rad<=0||al<=0)return;const gr=g.createRadialGradient(x,y,0,x,y,rad);gr.addColorStop(0,`rgba(225,252,255,${al})`);gr.addColorStop(.3,`rgba(2,240,248,${al*.7})`);gr.addColorStop(1,'rgba(1,130,253,0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,rad,0,7);g.fill();};
+ const disc=(rx,t,al)=>{if(rx<=2||al<=0)return;[[1,'2,240,248',.16],[.86,'1,130,253',.30],[.72,'3,210,255',.22],[.58,'1,90,200',.34]].forEach(([k,c,a],i)=>{const r=rx*k,ry=r*.36;g.beginPath();for(let j=0;j<=64;j++){const an=j/64*Math.PI*2,m=1+.05*Math.sin(an*7+t/140+i*1.7)+.035*Math.sin(an*13-t/95+i);const x=cx+Math.cos(an)*r*m,y=cy+Math.sin(an)*ry*m;j?g.lineTo(x,y):g.moveTo(x,y);}g.closePath();
+   const gr=g.createRadialGradient(cx,cy,r*.25,cx,cy,r);gr.addColorStop(0,`rgba(${c},${a*al*.4})`);gr.addColorStop(.8,`rgba(${c},${a*al})`);gr.addColorStop(1,`rgba(2,240,248,${a*al*1.4})`);g.save();g.translate(cx,cy);g.scale(1,1);g.translate(-cx,-cy);g.fillStyle=gr;g.fill();g.restore();});};
+ const crackle=(r0,n,al)=>{if(al<=0)return;g.strokeStyle=`rgba(110,170,255,${al})`;g.lineWidth=1.1*S;for(let i=0;i<n;i++){let a=rnd(0,Math.PI*2),r=r0*rnd(.8,1.15);g.beginPath();g.moveTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r*.8);for(let k=0;k<5;k++){a+=rnd(-.35,.35);r+=rnd(-4,10)*S;g.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r*.8);}g.stroke();}};
+ const sphere=(r,al,sA)=>{if(r<=1)return;g.globalCompositeOperation='source-over';const gr=g.createRadialGradient(cx-r*.3,cy-r*.3,r*.1,cx,cy,r);gr.addColorStop(0,`rgba(20,60,95,${al})`);gr.addColorStop(1,`rgba(3,14,28,${al})`);g.fillStyle=gr;g.beginPath();g.arc(cx,cy,r,0,7);g.fill();g.strokeStyle=`rgba(2,240,248,${al*.9})`;g.lineWidth=2*S;g.stroke();
+  if(sA>0){const k=r*1.25/65.47;g.save();g.translate(cx,cy);g.scale(k,k);g.translate(-29.6,-32.7);g.globalAlpha=sA;g.shadowColor='#02F0F8';g.shadowBlur=14;const lg=g.createLinearGradient(59.2,0,1,0);lg.addColorStop(0,'#02F0F8');lg.addColorStop(1,'#0182FD');g.fillStyle=lg;g.fill(STP);g.fill(SBP);g.restore();}
+  g.globalCompositeOperation='lighter';};
+ const RAYS=[...Array(12)].map(()=>({a:rnd(0,Math.PI*2),l:rnd(.45,1),w:rnd(.8,2.4)}));const ST=[];
+ const WISP=[...Array(220)].map(()=>({a:rnd(0,Math.PI*2),j:rnd(.85,1.15),l:rnd(6,22)}));const PUFF=[...Array(26)].map(()=>({a:rnd(0,Math.PI*2),d:rnd(0,.7),r:rnd(.35,.8)}));
+ const t0=performance.now();let opened=false;
+ (function f(now){const t=now-t0;g.setTransform(D,0,0,D,0,0);g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);
+  /* page goes dark */ g.fillStyle=`rgba(3,6,10,${.88*cl(t/300)*(1-cl((t-2950)/350))})`;g.fillRect(0,0,W,H);
+  g.globalCompositeOperation='lighter';
+  /* 0. the glow streaks to centre */
+  if(t<320){const q=ease(t/300),x=fx+(cx-fx)*q,y=fy+(cy-fy)*q;glow(26*S,.9,x,y);g.strokeStyle='rgba(2,240,248,.6)';g.lineWidth=3*S;g.beginPath();g.moveTo(fx+(cx-fx)*Math.max(0,q-.35),fy+(cy-fy)*Math.max(0,q-.35));g.lineTo(x,y);g.stroke();}
+  const grow=ease((t-250)/1500),climax=ease((t-1900)/450),col=1-ein((t-2400)/160),fl=.82+.18*Math.sin(t/23);
+  if(t>250&&t<2560){const k=col;
+   /* 1. layered flat disc */ disc((90+190*grow+60*climax)*S*k,t,cl((t-450)/500)*(1-.25*climax));
+   /* energy ball + crackle */ glow((22+30*grow+70*climax)*S*k,.95);crackle((30+26*grow)*S*k,4+Math.round(6*grow+8*climax),.75*k);
+   /* 2. dark core sphere, the Swish S fades in */ sphere((20+30*grow)*S*k*(1-.15*climax),k,cl((t-800)/700)*k);
+   glow((10+18*climax)*S*k,.8*(.4+climax));
+   /* 3. flare: vertical longest, then the spiky climax */
+   const L=(70+170*grow+260*climax)*S*k*fl;spike(-Math.PI/2,L*1.35,2.6*S,1);spike(Math.PI/2,L*1.35,2.6*S,1);spike(0,L*.75,2*S,.85);spike(Math.PI,L*.75,2*S,.85);
+   RAYS.forEach(r=>spike(r.a+t/2600,L*(.25+.55*climax)*r.l*(.7+.3*Math.random()),r.w*S*(1+climax),.35+.45*climax));
+   /* stray streaks */ if(Math.random()<.12)ST.push({a:rnd(0,Math.PI*2),r:rnd(140,320)*S,l:rnd(30,70)*S,life:1});}
+  ST.forEach(s=>{if(s.life<=0)return;s.life-=.12;g.strokeStyle=`rgba(120,200,255,${s.life*.8})`;g.lineWidth=1.2*S;const x=cx+Math.cos(s.a)*s.r,y=cy+Math.sin(s.a)*s.r*.9;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(s.a)*s.l,y+Math.sin(s.a)*s.l);g.stroke();});
+  /* 4. collapsed to a point, hold on black */ if(t>=2400&&t<2700)glow(3*S,.9);
+  /* 5. white puff, wispy shockwave ring, flash; the card comes in */
+  if(t>=2700){const q=cl((t-2700)/260);PUFF.forEach(p=>{const R=(40+170*ease(q))*S,x=cx+Math.cos(p.a)*R*p.d,y=cy+Math.sin(p.a)*R*p.d;const gr=g.createRadialGradient(x,y,0,x,y,R*p.r);gr.addColorStop(0,`rgba(235,250,255,${.55*(1-q)})`);gr.addColorStop(1,'rgba(235,250,255,0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,R*p.r,0,7);g.fill();});
+   const w=cl((t-2740)/620),RR=(120+Math.hypot(W,H)*.55*ease(w))*1;g.strokeStyle=`rgba(225,245,255,${.7*(1-w)})`;g.lineWidth=1*S;g.beginPath();WISP.forEach(p=>{const r=RR*p.j,x=cx+Math.cos(p.a)*r,y=cy+Math.sin(p.a)*r;g.moveTo(x,y);g.lineTo(x+Math.cos(p.a+.5)*p.l*S,y+Math.sin(p.a+.5)*p.l*S);});g.stroke();
+   const fa=.5*(1-cl((t-2740)/300))*cl((t-2700)/40);if(fa>0){g.fillStyle=`rgba(190,245,255,${fa})`;g.fillRect(0,0,W,H);}
+   if(!opened&&t>=2760){opened=true;done();}
+   /* lens flare behind the arriving card */ const lf=cl((t-2760)/120)*(1-cl((t-3150)/300));if(lf>0){const lg=g.createLinearGradient(cx-W*.4,cy,cx+W*.4,cy);lg.addColorStop(0,'rgba(2,240,248,0)');lg.addColorStop(.5,`rgba(230,252,255,${.9*lf})`);lg.addColorStop(1,'rgba(2,240,248,0)');g.fillStyle=lg;g.fillRect(cx-W*.4,cy-1.5*S,W*.8,3*S);glow(40*S,.8*lf);spike(-Math.PI/2,140*S*lf,1.6*S,.8*lf);spike(Math.PI/2,140*S*lf,1.6*S,.8*lf);}}
+  if(t<3500)requestAnimationFrame(f);else{cv.remove();nuking=false;if(!opened)done();}})(t0);}
+window.SWISH_NUKE3=nuke3;
 window.SWISH_BURST=burst;/* 12/10 v3: per Liz the explosion is for finding an easter egg card, not the Big Hits rip. ?nuke=hits puts it back on the pack */const NUKE_HITS=/[?&]nuke=hits/.test(location.search),hitsGo=el=>NUKE_HITS?burst(el,()=>openHits()):openHits();
 slot.addEventListener('click',()=>hitsGo(slot));slot.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hitsGo(slot);}});
 // rip a new pack: shuffle the fan
@@ -1345,7 +1386,7 @@ if(/[?&]pull=lotg/.test(location.search)){document.querySelectorAll('.pullimg').
   P.querySelector('small').textContent=found===1?'YOU FOUND A HIDDEN PULL':`HIDDEN PULL #${found}`;P.querySelector('b').textContent=n;P.querySelector('span').textContent=c;
   const ec=P.querySelector('.ec');ec.style.setProperty('--fx',(x-innerWidth/2)+'px');ec.style.setProperty('--fy',(y-innerHeight/2)+'px');
   const show=()=>{P.classList.remove('on');P.offsetWidth;setTimeout(()=>{P.classList.add('on');P.querySelector('.ex').focus({preventScroll:true});},120);};
-  /* 12/10 v3: finding a card = the brand explosion from the glow, then the card flies in */const at={getBoundingClientRect:()=>({left:x-30,top:y-42,width:60,height:84}),classList:{add(){},remove(){}}};if(window.SWISH_BURST&&!/[?&]nuke=off/.test(location.search))window.SWISH_BURST(at,show);else show();}
+  /* 12/10 v3: finding a card = the brand explosion from the glow, then the card flies in */const at={getBoundingClientRect:()=>({left:x-30,top:y-42,width:60,height:84}),classList:{add(){},remove(){}}};const q=location.search;if(/[?&]nuke=off/.test(q))show();else if(/[?&]nuke=v2/.test(q)&&window.SWISH_BURST)window.SWISH_BURST(at,show);else if(window.SWISH_NUKE3){ec.style.setProperty('--fx','0px');ec.style.setProperty('--fy','0px');/* v3 reveal comes out of the centre, like the ref */const er=ec.getBoundingClientRect();/* scale-only transform here, so this centre = where the card lands */window.SWISH_NUKE3({from:[x,y],c:[er.left+er.width/2,er.top+er.height/2]},show);}else show();}
  // holo hover: pointer position drives tilt, foil and glare
  {const ec=P.querySelector('.ec'),box=()=>{const w=ec.offsetParent.getBoundingClientRect();return {left:w.left+ec.offsetLeft,top:w.top+ec.offsetTop,width:ec.offsetWidth,height:ec.offsetHeight};};const mv=(cx,cy)=>{const r=box();if(cx<r.left||cx>r.left+r.width||cy<r.top||cy>r.top+r.height){out();return;}px=Math.min(1,Math.max(0,(cx-r.left)/r.width)),py=Math.min(1,Math.max(0,(cy-r.top)/r.height));
   ec.classList.add('live');ec.style.setProperty('--ry',((px-.5)*24).toFixed(2)+'deg');ec.style.setProperty('--rx',((.5-py)*24).toFixed(2)+'deg');
