@@ -984,6 +984,8 @@ const CHOLD=/[?&]ch=channel/.test(location.search);if(CHOLD)document.documentEle
    ?ch=covers = the folder's 9: adds Swish Grails (TikTok), drops Poke/Whatnot. Grails one-liner and crew not supplied yet. */
 const COVQ=/[?&]ch=covers/.test(location.search);
 const COV={'breaks|Whatnot':'breaks-wn','breaks|Fanatics Live':'breaks-fl','breaks|TikTok':'breaks-tt','bats|Fanatics Live':'bats-fl','rips|TikTok':'rips-tt','smash|Whatnot':'smash-wn','poke|TikTok':'poke-tt','poke|Whatnot':'poke-wn','wax|Whatnot':'hits-wn','grails|TikTok':'grails-tt'};
+/* C2 12/11: new Poke covers (yellow neon) from Dropbox 1080x1920 LIVE ON CHANNEL (Poke_TT_LiveOn, Poke_WN_ChannelLive, 12/11). ?poke=old = previous blue stadium covers */
+if(/[?&]poke=old/.test(location.search)){COV['poke|TikTok']='poke-tt-old';COV['poke|Whatnot']='poke-wn-old';}
 const CHL=COVQ?[...CH.map(r=>r[1]==='poke'?[...r.slice(0,5),[T],r[6]]:r),['SWISH GRAILS','grails','One-liner needed.',[],null,[T],null]]:CH;
 const PFS=[W,T,F],TILES=CHOLD?CH.map(r=>[...r,null,null]):CHL.flatMap(r=>r[5].map(x=>[...r.slice(0,5),[x],r[6],x,COV[r[1]+'|'+x]||null]));
 const crewOld=(n,faces,RS,more)=>`<div class="crewrow">${faces.map(([f])=>`<img src="assets/faces/${f}.jpg" alt="" loading="lazy">`).join('')}${more>0?`<button class="more" type="button" aria-expanded="false" aria-label="Show all ${RS.length} ${esc(n)} streamers">+${more}</button>`:''}<em>${RS.length?'THE CREW':'CREW NEEDED'}</em></div><div class="clist" role="dialog" aria-label="${esc(n)} crew"><h5>${esc(n)} · ${RS.length} STREAMERS</h5><ul>${RS.map(([nm,h,p])=>`<li><b${nm==='Name needed'?' class="tbd"':''}>${esc(nm)}</b><span${h?'':' class="tbd"'}>${h?esc(h):'Handle needed'}${p?' · '+p:''}</span></li>`).join('')}</ul></div>`;
