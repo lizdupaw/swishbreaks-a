@@ -999,8 +999,9 @@ $('#chs').innerHTML=TILES.map(([n,k,line,faces,rk,pf,vid,one,cov])=>{const RA=rk
 {const row=$('#chs'),pad=x=>String(x).padStart(2,'0');
  const vis=()=>$$('#chs .c').filter(c=>!c.classList.contains('off'));
  const w=()=>{const c=vis()[0];return c?c.offsetWidth+(parseFloat(getComputedStyle(row).columnGap)||0):1;};
- const upd=()=>{const n=vis().length||1;if(!CHOLD)$('.chscrub').classList.toggle('ovf',row.scrollWidth>row.clientWidth+2);const i=Math.max(0,Math.min(n-1,Math.round(row.scrollLeft/w())));$('#chct').textContent=`${pad(i+1)} / ${pad(n)}`;
-  $('#chbar').style.left=(i/n*100)+'%';$('#chbar').style.width=(100/n)+'%';$('#chprev').disabled=i<=0;$('#chnext').disabled=i>=n-1;};
+ /* C2 12/11: counter shows the range on screen (e.g. 01–05 / 09), like the crew rail; it used to show only the first tile's number, so it never reached 09 on desktop */
+ const upd=()=>{const n=vis().length||1;if(!CHOLD)$('.chscrub').classList.toggle('ovf',row.scrollWidth>row.clientWidth+2);const pp=Math.max(1,Math.min(n,Math.floor((row.clientWidth+(parseFloat(getComputedStyle(row).columnGap)||0))/w()+.05))),i=Math.max(0,Math.min(n-pp,Math.round(row.scrollLeft/w()))),last=Math.min(n,i+pp);$('#chct').textContent=last-i>1?`${pad(i+1)}–${pad(last)} / ${pad(n)}`:`${pad(i+1)} / ${pad(n)}`;
+  $('#chbar').style.left=(i/n*100)+'%';$('#chbar').style.width=((last-i)/n*100)+'%';$('#chprev').disabled=i<=0;$('#chnext').disabled=last>=n;};
  row.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd);
  $('#chprev').onclick=()=>row.scrollBy({left:-w(),behavior:reduce?'auto':'smooth'});$('#chnext').onclick=()=>row.scrollBy({left:w(),behavior:reduce?'auto':'smooth'});upd();
  /* platform filter */
