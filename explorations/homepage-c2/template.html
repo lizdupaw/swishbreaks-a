@@ -600,6 +600,10 @@ html.islice #intro{-webkit-backdrop-filter:none;backdrop-filter:none}html.islice
 #intro.split .cut{opacity:0;transition:opacity .25s}#intro.split .skip{opacity:0;transition:opacity .2s}#intro.split{pointer-events:none}
 /* 12/15: cut-outs framed like Figma 219:1864 (person fills the card, head near the top, shoulders near the edges). ?heads=old = previous framing */
 html:not(.hold) .well:not(.raw) img{inset:auto;max-width:none;width:122%;height:auto;left:-11%;top:-7%;object-fit:fill}
+/* 12/15 v3 (Liz): split straight across. The S's gap (logo y 22.4-43.1 of 65.5) holds the screen's centre line, so the seam runs flat between the two pieces and they open straight up/down. ?intro=diag = the angled split */
+html:not(.idiag) #intro .sl.a{clip-path:polygon(0 0,100% 0,100% calc(50% + 1px),0 calc(50% + 1px))}html:not(.idiag) #intro .sl.b{clip-path:polygon(0 50%,100% 50%,100% 100%,0 100%)}
+html:not(.idiag) #intro.cutting .sl.a{transform:translateY(-2.2%)}html:not(.idiag) #intro.cutting .sl.b{transform:translateY(2.2%)}
+html:not(.idiag) #intro.split .sl.a{transform:translateY(-55%)}html:not(.idiag) #intro.split .sl.b{transform:translateY(55%)}
 </style>
 </head>
 <body>
@@ -615,7 +619,7 @@ html:not(.hold) .well:not(.raw) img{inset:auto;max-width:none;width:122%;height:
  <button class="skip" type="button">SKIP ›</button>
 </div>
 <div class="tag" style="position:fixed;left:24px;top:96px;z-index:60;max-width:300px">Nav · About / Community / Learn / Help / Watch Live (green count) go to their own pages (to come) — here they show “page to come”.</div>
-<div class="tag" style="position:fixed;left:24px;bottom:20px;z-index:60;max-width:360px">Intro · 12/15 client notes (pack felt like a digital ripping site): the Swish S icon (no wordmark) splits the screen open: it cracks along the gap between its two pieces and each piece carries its half of the screen away (12/15 v2 per Steven: the S itself does the splitting, no separate slash line). Our idea, not client-asked. ?intro=pack = the earlier pack rip, where the S card pulls out and lands in the nav logo tab. Our idea (HatchMark), not client-asked; inspired by the premium-barbershop.ca loader. Plays every load here; on the live site, once per visit. Copy on pack (“Break the Seal”, “Live Breaks · NYC”) reuses existing site lines. Click, SKIP or Esc ends it; no intro with Reduce Motion.</div>
+<div class="tag" style="position:fixed;left:24px;bottom:20px;z-index:60;max-width:360px">Intro · 12/15 client notes (pack felt like a digital ripping site): the Swish S icon (no wordmark) splits the screen open: it cracks along the gap between its two pieces and each piece carries its half of the screen away (12/15 v2 per Steven: the S itself does the splitting, no separate slash line). v3: splits straight across, pieces open straight up and down (?intro=diag = angled split). Our idea, not client-asked. ?intro=pack = the earlier pack rip, where the S card pulls out and lands in the nav logo tab. Our idea (HatchMark), not client-asked; inspired by the premium-barbershop.ca loader. Plays every load here; on the live site, once per visit. Copy on pack (“Break the Seal”, “Live Breaks · NYC”) reuses existing site lines. Click, SKIP or Esc ends it; no intro with Reduce Motion.</div>
 <nav class="top" aria-label="Main">
   <a class="ltab" href="#top" aria-label="Swish Breaks home">LOGO_SVG</a>
   <div class="links">
@@ -1300,7 +1304,7 @@ onScroll();
  const B=document.body;let tm=[],done=false;
  const at=(ms,f)=>tm.push(setTimeout(f,ms));
  /* 12/15: S slice is the default; ?intro=pack = pack rip below */
- if(!/[?&]intro=pack/.test(location.search)){document.documentElement.classList.add('islice');I.querySelectorAll('.stage,.hint').forEach(e=>e.remove());/* removed, not hidden: the logo gradient defs resolve to the first copy in the page */const rp=document.getElementById('rp');rp.textContent='↺ REPLAY INTRO';
+ if(!/[?&]intro=pack/.test(location.search)){document.documentElement.classList.add('islice');if(/[?&]intro=diag/.test(location.search))document.documentElement.classList.add('idiag');I.querySelectorAll('.stage,.hint').forEach(e=>e.remove());/* removed, not hidden: the logo gradient defs resolve to the first copy in the page */const rp=document.getElementById('rp');rp.textContent='↺ REPLAY INTRO';
   const hIn=()=>{if(!B.classList.contains('heroin')){document.querySelectorAll('nav.top *,.hero *').forEach(e=>{const a=getComputedStyle(e).animationName;if(a&&a!=='none'){e.style.animation='none';e.offsetWidth;e.style.animation='';}});B.classList.add('heroin');}};
   const fin=()=>{if(done)return;done=true;tm.forEach(clearTimeout);I.classList.add('cutting','split');hIn();B.classList.remove('intro','heroin');dispatchEvent(new Event('introdone'));setTimeout(()=>I.classList.add('out'),1000);};
   const go=()=>{done=false;tm.forEach(clearTimeout);tm=[];scrollTo(0,0);B.classList.remove('heroin');B.classList.add('intro');I.className='';I.style.display='';
