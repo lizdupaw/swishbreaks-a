@@ -14,7 +14,7 @@ def rep(a, b):
 
 CSS = r"""
 /* ===== GLOBE OPTION B: cities light up + live tiles populate on scroll ===== */
-.size{height:360vh}
+.size{height:260vh}html.glong .size{height:360vh}/* 12/15 Steven: took too long to scroll; 360vh -> 260vh. ?globe=long = old */
 .globe .city text{display:none}
 .globe .city circle{fill:#E6EEF566}
 .live{position:absolute;inset:0;pointer-events:none;z-index:1}/* 12/10: NYC box sits in front of the live tiles */.nycbox{z-index:5}
