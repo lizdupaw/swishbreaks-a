@@ -602,13 +602,16 @@ html.islice #intro{-webkit-backdrop-filter:none;backdrop-filter:none}html.islice
 html:not(.hold) .well:not(.raw) img{inset:auto;max-width:none;width:122%;height:auto;left:-11%;top:-7%;object-fit:fill}
 /* 12/15 v3 (Liz): split straight across. The S's gap (logo y 22.4-43.1 of 65.5) holds the screen's centre line, so the seam runs flat between the two pieces and they open straight up/down. ?intro=diag = the angled split */
 html:not(.idiag):not(.ivert) #intro .sl.a{clip-path:polygon(0 0,100% 0,100% calc(50% + 1px),0 calc(50% + 1px))}html:not(.idiag):not(.ivert) #intro .sl.b{clip-path:polygon(0 50%,100% 50%,100% 100%,0 100%)}
-html:not(.idiag):not(.ivert) #intro.cutting .sl.a{transform:translateY(-2.2%)}html:not(.idiag):not(.ivert) #intro.cutting .sl.b{transform:translateY(2.2%)}
-html:not(.idiag):not(.ivert) #intro.split .sl.a{transform:translateY(-55%)}html:not(.idiag):not(.ivert) #intro.split .sl.b{transform:translateY(55%)}
+html.iflat #intro.cutting .sl.a{transform:translateY(-2.2%)}html.iflat #intro.cutting .sl.b{transform:translateY(2.2%)}
+html.iflat #intro.split .sl.a{transform:translateY(-55%)}html.iflat #intro.split .sl.b{transform:translateY(55%)}
 /* 12/15 v4 (Liz): split left and right. The seam runs straight down the middle, cutting the S in two; each half slides out sideways. ?intro=flat = straight across (v3), ?intro=diag = angled (v2) */
 html:not(.ivert) #intro .sl .xp{display:none}
 html.ivert #intro .sl.a{clip-path:polygon(0 0,calc(50% + 1px) 0,calc(50% + 1px) 100%,0 100%)}html.ivert #intro .sl.b{clip-path:polygon(50% 0,100% 0,100% 100%,50% 100%)}
 html.ivert #intro.cutting .sl.a{transform:translateX(-1.4%)}html.ivert #intro.cutting .sl.b{transform:translateX(1.4%)}
 html.ivert #intro.split .sl.a{transform:translateX(-55%)}html.ivert #intro.split .sl.b{transform:translateX(55%)}
+/* 12/15 v5 (Liz): straight-across seam between the S's two pieces, then the halves slide sideways: top half (top piece) off to the left, bottom half (bottom piece) off to the right. ?intro=flat = halves open up/down, ?intro=vert = cut down the middle, ?intro=diag = angled */
+html.islide #intro.cutting .sl.a{transform:translateX(-2%)}html.islide #intro.cutting .sl.b{transform:translateX(2%)}
+html.islide #intro.split .sl.a{transform:translateX(-102%)}html.islide #intro.split .sl.b{transform:translateX(102%)}
 </style>
 </head>
 <body>
@@ -660,7 +663,7 @@ html.ivert #intro.split .sl.a{transform:translateX(-55%)}html.ivert #intro.split
  <button class="skip" type="button">SKIP ›</button>
 </div>
 <div class="tag" style="position:fixed;left:24px;top:96px;z-index:60;max-width:300px">Nav · About / Community / Learn / Help / Watch Live (green count) go to their own pages (to come) — here they show “page to come”.</div>
-<div class="tag" style="position:fixed;left:24px;bottom:20px;z-index:60;max-width:360px">Intro · 12/15 client notes (pack felt like a digital ripping site): the Swish S icon (no wordmark) splits the screen open: it cracks along the gap between its two pieces and each piece carries its half of the screen away (12/15 v2 per Steven: the S itself does the splitting, no separate slash line). v4: splits left and right down the middle of the S (?intro=flat = straight across, ?intro=diag = angled). Our idea, not client-asked. ?intro=pack = the earlier pack rip, where the S card pulls out and lands in the nav logo tab. Our idea (HatchMark), not client-asked; inspired by the premium-barbershop.ca loader. Plays every load here; on the live site, once per visit. Copy on pack (“Break the Seal”, “Live Breaks · NYC”) reuses existing site lines. Click, SKIP or Esc ends it; no intro with Reduce Motion.</div>
+<div class="tag" style="position:fixed;left:24px;bottom:20px;z-index:60;max-width:360px">Intro · 12/15 client notes (pack felt like a digital ripping site): the Swish S icon (no wordmark) splits the screen open: it cracks along the gap between its two pieces and each piece carries its half of the screen away (12/15 v2 per Steven: the S itself does the splitting, no separate slash line). v5: splits straight across between the S's two pieces, then the top half slides off left and the bottom half off right (?intro=flat = halves open up/down, ?intro=vert = cut down the middle, ?intro=diag = angled). Our idea, not client-asked. ?intro=pack = the earlier pack rip, where the S card pulls out and lands in the nav logo tab. Our idea (HatchMark), not client-asked; inspired by the premium-barbershop.ca loader. Plays every load here; on the live site, once per visit. Copy on pack (“Break the Seal”, “Live Breaks · NYC”) reuses existing site lines. Click, SKIP or Esc ends it; no intro with Reduce Motion.</div>
 <nav class="top" aria-label="Main">
   <a class="ltab" href="#top" aria-label="Swish Breaks home">        <svg class="logo-svg" viewBox="0 0 59.2376 65.4703" width="59" height="65" aria-hidden="true">
         <defs><linearGradient id="nav-logo-grad" x1="59.2376" y1="54.2668" x2="0.953375" y2="54.2668" gradientUnits="userSpaceOnUse"><stop stop-color="#02F0F8"/><stop offset="1" stop-color="#0182FD"/></linearGradient></defs>
@@ -1357,7 +1360,7 @@ onScroll();
  const B=document.body;let tm=[],done=false;
  const at=(ms,f)=>tm.push(setTimeout(f,ms));
  /* 12/15: S slice is the default; ?intro=pack = pack rip below */
- if(!/[?&]intro=pack/.test(location.search)){document.documentElement.classList.add('islice');if(/[?&]intro=diag/.test(location.search))document.documentElement.classList.add('idiag');else if(!/[?&]intro=flat/.test(location.search))document.documentElement.classList.add('ivert');I.querySelectorAll('.stage,.hint').forEach(e=>e.remove());/* removed, not hidden: the logo gradient defs resolve to the first copy in the page */const rp=document.getElementById('rp');rp.textContent='↺ REPLAY INTRO';
+ if(!/[?&]intro=pack/.test(location.search)){document.documentElement.classList.add('islice');if(/[?&]intro=diag/.test(location.search))document.documentElement.classList.add('idiag');else if(/[?&]intro=vert/.test(location.search))document.documentElement.classList.add('ivert');else if(/[?&]intro=flat/.test(location.search))document.documentElement.classList.add('iflat');else document.documentElement.classList.add('islide');I.querySelectorAll('.stage,.hint').forEach(e=>e.remove());/* removed, not hidden: the logo gradient defs resolve to the first copy in the page */const rp=document.getElementById('rp');rp.textContent='↺ REPLAY INTRO';
   const hIn=()=>{if(!B.classList.contains('heroin')){document.querySelectorAll('nav.top *,.hero *').forEach(e=>{const a=getComputedStyle(e).animationName;if(a&&a!=='none'){e.style.animation='none';e.offsetWidth;e.style.animation='';}});B.classList.add('heroin');}};
   const fin=()=>{if(done)return;done=true;tm.forEach(clearTimeout);I.classList.add('cutting','split');hIn();B.classList.remove('intro','heroin');dispatchEvent(new Event('introdone'));setTimeout(()=>I.classList.add('out'),1000);};
   const go=()=>{done=false;tm.forEach(clearTimeout);tm=[];scrollTo(0,0);B.classList.remove('heroin');B.classList.add('intro');I.className='';I.style.display='';
