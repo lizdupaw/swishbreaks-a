@@ -783,7 +783,7 @@ html:not(.chold) .ip .chs{display:grid;overflow:visible;grid-template-columns:re
  .cocd{flex-direction:column;align-items:flex-start}
  .reel figure{flex-basis:62%}
 }
-/* ======== FX layer (12/16 “wow” pass) · default on · ?fx=off = v2.1 without it ======== */
+/* ======== FX layer (12/16 “wow” pass) · rejected 12/16 · ?fx=on ======== */
 /* hero: photo settles in, headline lines rise out of a mask, photo drifts on scroll */
 @keyframes kbz{from{transform:scale(1.22)}to{transform:scale(1.04)}}
 @keyframes lnUp{from{clip-path:inset(-20% -5% 100% -5%);transform:translateY(55%)}to{clip-path:inset(-20% -5% -20% -5%);transform:none}}
@@ -897,7 +897,7 @@ body:not(.tick) #conduct{padding-top:0}
   
 </header>
 <section class="sec" id="steps">
- <div class="tag" style="right:var(--pad);top:30px">C3 12/16 v2 · How to Join on TikTok. Copy from the client doc (one page per platform). The Swish handle is blank in the doc. Tile = the TikTok channel cover. The “The 5 steps” and “Watch Swish Live” button labels are ours. FX pass 12/16 (?fx=off = without it): the step in the middle of the screen lights up.</div>
+ <div class="tag" style="right:var(--pad);top:30px">C3 12/16 v2 · How to Join on TikTok. Copy from the client doc (one page per platform). The Swish handle is blank in the doc. Tile = the TikTok channel cover. The “The 5 steps” and “Watch Swish Live” button labels are ours. FX pass 12/16, rejected, kept as ?fx=on: the step in the middle of the screen lights up.</div>
  <a class="crumb" href="learn.html#join">← Learn</a>
  <div class="jwrap"><div class="c cov in" style="--cc:#04a5fe"><div class="im"><img src="assets/ch/cover/breaks-tt.webp" alt="Swish, live on TikTok"></div></div>
  <ol class="jsteps"><li class="rv"><div class="n">01</div><span>Download TikTok and create an account.</span></li><li class="rv"><div class="n">02</div><span>Follow Swish: @ <span class="need">Handle needed</span></span></li><li class="rv"><div class="n">03</div><span>Turn on notifications so you know when we go live.</span></li><li class="rv"><div class="n">04</div><span>Join the stream, pick your spot and check out.</span></li><li class="rv"><div class="n">05</div><span>Watch your cards get opened live.</span></li></ol></div>
@@ -932,7 +932,7 @@ const nav=$('nav.top');addEventListener('scroll',()=>nav.classList.toggle('solid
  if(touch){new IntersectionObserver(es=>es.forEach(x=>x.intersectionRatio>.6?on():off()),{threshold:[0,.6]}).observe(c)}else{c.addEventListener('mouseenter',on);c.addEventListener('mouseleave',off)}})})();
 /* ======== FX layer · ?fx=off = v2.1 · ?team=cards = headshot cards ======== */
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,PH=()=>matchMedia('(max-width:760px),(pointer:coarse) and (max-height:500px)').matches;
-if(!/[?&]fx=off/.test(location.search))document.body.classList.add('fx');
+if(/[?&]fx=on/.test(location.search))document.body.classList.add('fx');/* 12/16: FX pass rejected (“feels super Claude”), kept as an option */
 if(/[?&]team=cards/.test(location.search))document.body.classList.add('tcards');if(/[?&]ticker=on/.test(location.search))document.body.classList.add('tick');
 const FX=document.body.classList.contains('fx');
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));

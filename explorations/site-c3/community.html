@@ -783,7 +783,7 @@ html:not(.chold) .ip .chs{display:grid;overflow:visible;grid-template-columns:re
  .cocd{flex-direction:column;align-items:flex-start}
  .reel figure{flex-basis:62%}
 }
-/* ======== FX layer (12/16 “wow” pass) · default on · ?fx=off = v2.1 without it ======== */
+/* ======== FX layer (12/16 “wow” pass) · rejected 12/16 · ?fx=on ======== */
 /* hero: photo settles in, headline lines rise out of a mask, photo drifts on scroll */
 @keyframes kbz{from{transform:scale(1.22)}to{transform:scale(1.04)}}
 @keyframes lnUp{from{clip-path:inset(-20% -5% 100% -5%);transform:translateY(55%)}to{clip-path:inset(-20% -5% -20% -5%);transform:none}}
@@ -897,7 +897,7 @@ body:not(.tick) #conduct{padding-top:0}
   
 </header>
 <section class="sec" id="wall">
- <div class="tag" style="right:var(--pad);top:30px">C3 12/16 v2 · Swish Community. Built from the homepage Big Hits (ring, lime button, hit cards: hover plays the rip). Copy from the client doc; the doc has no page headline, so the hero says “Swish Community” (the page name). The 10 hits = the homepage set; who pulled each, breaker and date are not supplied yet. Code of Conduct: heading only in the doc. Swish Reserve body copy: “Need copy here” in the doc. The form sends nothing. Hero = homepage slide 1 (the National), Reserve band = Release Day photo (our picks). FX pass 12/16 (?fx=off = without it): hero photo settles + headline rises, headlines wipe up; ?ticker=on adds an outlined marquee, off by default 12/16 (words = the doc line “Pulled live. Celebrated together.”). Reserve form = compact card (?form=big = full width).</div>
+ <div class="tag" style="right:var(--pad);top:30px">C3 12/16 v2 · Swish Community. Built from the homepage Big Hits (ring, lime button, hit cards: hover plays the rip). Copy from the client doc; the doc has no page headline, so the hero says “Swish Community” (the page name). The 10 hits = the homepage set; who pulled each, breaker and date are not supplied yet. Code of Conduct: heading only in the doc. Swish Reserve body copy: “Need copy here” in the doc. The form sends nothing. Hero = homepage slide 1 (the National), Reserve band = Release Day photo (our picks). FX pass 12/16, rejected, kept as ?fx=on: hero photo settles + headline rises, headlines wipe up; ?ticker=on adds an outlined marquee, off by default 12/16 (words = the doc line “Pulled live. Celebrated together.”). Reserve form = compact card (?form=big = full width).</div>
  <div class="wallhd">
   <div><div class="eye rv"><b>SWISH COMMUNITY</b></div><h2 class="d rv">The Big<br><span class="cy">Hits Wall</span></h2><div class="tg rv d1">Pulled live. Celebrated together.</div><p class="rv d1">The best pulls from our streams, relive the moment.</p><a class="hgo rv d2" href="watch.html"><span>Catch the Next One Live</span><i aria-hidden="true">→</i></a></div>
   <div class="wslot rv d1"><div class="ring"><svg viewBox="0 0 600 600" aria-hidden="true"><defs><path id="circ" d="M300,300 m-262,0 a262,262 0 1,1 524,0 a262,262 0 1,1 -524,0"/></defs><text><textPath href="#circ">SWISH BREAKS · BIG HITS · SWISH BREAKS · BIG HITS · SWISH BREAKS · BIG HITS ·</textPath></text></svg></div><img src="assets/imgAELogomanCard.jpg" alt="Panini Eminence Logoman Patch Auto, Anthony Edwards, 1/1"></div>
@@ -955,7 +955,7 @@ const nav=$('nav.top');addEventListener('scroll',()=>nav.classList.toggle('solid
  if(touch){new IntersectionObserver(es=>es.forEach(x=>x.intersectionRatio>.6?on():off()),{threshold:[0,.6]}).observe(c)}else{c.addEventListener('mouseenter',on);c.addEventListener('mouseleave',off)}})})();
 /* ======== FX layer · ?fx=off = v2.1 · ?team=cards = headshot cards ======== */
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,PH=()=>matchMedia('(max-width:760px),(pointer:coarse) and (max-height:500px)').matches;
-if(!/[?&]fx=off/.test(location.search))document.body.classList.add('fx');
+if(/[?&]fx=on/.test(location.search))document.body.classList.add('fx');/* 12/16: FX pass rejected (“feels super Claude”), kept as an option */
 if(/[?&]team=cards/.test(location.search))document.body.classList.add('tcards');if(/[?&]ticker=on/.test(location.search))document.body.classList.add('tick');
 const FX=document.body.classList.contains('fx');
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));

@@ -783,7 +783,7 @@ html:not(.chold) .ip .chs{display:grid;overflow:visible;grid-template-columns:re
  .cocd{flex-direction:column;align-items:flex-start}
  .reel figure{flex-basis:62%}
 }
-/* ======== FX layer (12/16 “wow” pass) · default on · ?fx=off = v2.1 without it ======== */
+/* ======== FX layer (12/16 “wow” pass) · rejected 12/16 · ?fx=on ======== */
 /* hero: photo settles in, headline lines rise out of a mask, photo drifts on scroll */
 @keyframes kbz{from{transform:scale(1.22)}to{transform:scale(1.04)}}
 @keyframes lnUp{from{clip-path:inset(-20% -5% 100% -5%);transform:translateY(55%)}to{clip-path:inset(-20% -5% -20% -5%);transform:none}}
@@ -903,7 +903,7 @@ body:not(.tick) #conduct{padding-top:0}
 </section>
 <div class="mq" aria-hidden="true"><div class="mqt"><span><em>Built by Collectors</em><i></i></span><span><em>For Collectors</em><i></i></span><span><em>Built by Collectors</em><i></i></span><span><em>For Collectors</em><i></i></span></div></div>
 <section class="sec" id="story">
- <div class="tag" style="right:var(--pad);top:30px">C3 12/16 v2 · About. Copy from the client doc. Our Story headline is blank in the doc, so the letter’s own first line leads for now. Stats = the homepage numbers. Photos: hero = Meet the Crew band photo; reel = the homepage Who We Are brand moments (our picks, client to confirm). Kicker “Since 2020 · New York” comes from the letter. Blank in the doc: Kranz + Aberman titles, Brett’s last name, team headshots, roles link, partner/press contacts, press kit. FX pass 12/16 (?fx=off = without it): hero photo settles + headline rises, headlines wipe up; ?ticker=on adds an outlined marquee, off by default 12/16 (words = the hero headline), letter lights up as you scroll, photo reel pins and slides sideways, team shown as a name roster until headshots arrive (?team=cards = headshot cards).</div>
+ <div class="tag" style="right:var(--pad);top:30px">C3 12/16 v2 · About. Copy from the client doc. Our Story headline is blank in the doc, so the letter’s own first line leads for now. Stats = the homepage numbers. Photos: hero = Meet the Crew band photo; reel = the homepage Who We Are brand moments (our picks, client to confirm). Kicker “Since 2020 · New York” comes from the letter. Blank in the doc: Kranz + Aberman titles, Brett’s last name, team headshots, roles link, partner/press contacts, press kit. FX pass 12/16, rejected, kept as ?fx=on: hero photo settles + headline rises, headlines wipe up; ?ticker=on adds an outlined marquee, off by default 12/16 (words = the hero headline), letter lights up as you scroll, photo reel pins and slides sideways, team shown as a name roster until headshots arrive (?team=cards = headshot cards).</div>
  <div class="story">
   <div class="l"><div class="eye rv"><b>OUR STORY</b></div><h2 class="d rv">Every collection<br><span class="cy">starts with a feeling.</span></h2><p class="rv d1" style="margin-top:22px"><span class="need">Headline needed</span></p></div>
   <div class="letter rv">
@@ -963,7 +963,7 @@ const nav=$('nav.top');addEventListener('scroll',()=>nav.classList.toggle('solid
  if(touch){new IntersectionObserver(es=>es.forEach(x=>x.intersectionRatio>.6?on():off()),{threshold:[0,.6]}).observe(c)}else{c.addEventListener('mouseenter',on);c.addEventListener('mouseleave',off)}})})();
 /* ======== FX layer · ?fx=off = v2.1 · ?team=cards = headshot cards ======== */
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,PH=()=>matchMedia('(max-width:760px),(pointer:coarse) and (max-height:500px)').matches;
-if(!/[?&]fx=off/.test(location.search))document.body.classList.add('fx');
+if(/[?&]fx=on/.test(location.search))document.body.classList.add('fx');/* 12/16: FX pass rejected (“feels super Claude”), kept as an option */
 if(/[?&]team=cards/.test(location.search))document.body.classList.add('tcards');if(/[?&]ticker=on/.test(location.search))document.body.classList.add('tick');
 const FX=document.body.classList.contains('fx');
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
