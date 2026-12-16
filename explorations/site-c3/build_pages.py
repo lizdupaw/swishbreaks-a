@@ -439,7 +439,7 @@ if(FX){const li=$$('.jsteps li');if(li.length){const f=()=>{let b=null,bd=1e9;li
 </script>'''
 
 HDCSS = r'''
-/* 12/16 Liz: "repeating headers from the home page feel dated". Liz picked C (mixed) 12/16 = DEFAULT; ?hd=old = homepage-style headers; ?hd=a broadcast, ?hd=b editorial. Footer left as is (shared with the homepage). */
+/* 12/16 Liz: "repeating headers from the home page feel dated". Tried C as default 12/16, Liz reverted: default = original homepage-style headers. Options kept: ?hd=a broadcast, ?hd=b editorial, ?hd=c mixed. Footer left as is (shared with the homepage). */
 :is(.hda,.hdb,.hdc) .eye b::before,:is(.hda,.hdb,.hdc) .eye b::after{background:none;width:auto;height:auto}
 .hda .eye b{background:var(--lime);color:#0A0A0C;padding:6px 10px 5px;border-radius:2px;font:700 13px/1 var(--f-c);letter-spacing:.16em}
 .hda .eye b::before,.hda .eye b::after{display:none}
@@ -465,7 +465,7 @@ def page(slug, title, body, extra_js='', cls=''):
 <style>{css}{PCSS}{HDCSS}</style>
 </head>
 <body class="ip ip-{slug} {cls}">
-<script>{{const m=location.search.match(/[?&]hd=([abc]|old)/),v=m?m[1]:'c';if(v!=='old')document.body.classList.add('hd'+v)}}</script>
+<script>{{const m=location.search.match(/[?&]hd=([abc]|old)/),v=m?m[1]:'old';if(v!=='old')document.body.classList.add('hd'+v)}}</script>
 {nav(slug)}
 <div id="page">
 {body}
