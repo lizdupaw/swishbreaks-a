@@ -737,7 +737,30 @@ FEED = ''.join((lambda n, k, pf, cov, vid, names, nm, what, live: f'''<article c
 ROOM = ''.join((lambda n, k, pf, cov, vid, names, nm, what, live: f'<button class="scr" type="button" style="--cc:{CC[k]}" data-i="{i}"><span class="im">{media(cov, vid, n, pf)}</span><b>{e(n)}</b><em>{pf}</em></button>')(*ccdata(c)) for i, c in enumerate(CARDS))
 ROOMI = ''.join((lambda n, k, pf, cov, vid, names, nm, what, live: f'<div class="ri" data-i="{i}" style="--cc:{CC[k]}" hidden>{info(n, pf, names, nm, what, live, k)}</div>')(*ccdata(c)) for i, c in enumerate(CARDS))
 SPREAD = ''.join((lambda n, k, pf, cov, vid, names, nm, what, live: f'''<button class="kc" type="button" style="--cc:{CC[k]};--i:{i}" data-i="{i}"><span class="kin"><span class="kf"><span class="im">{media(cov, vid, n, pf)}</span></span><span class="kb">{info(n, pf, names, nm, what, live, k).replace('<a class="hgo"', '<span class="hgo"').replace('</a>', '</span>')}</span></span></button>''')(*ccdata(c)) for i, c in enumerate(CARDS))
+DFEED = ''.join((lambda n, k, pf, cov, vid, names, nm, what, live: f'''<article class="fs ds" style="--cc:{CC[k]}"><div class="fbg" style="background-image:url(assets/ch/cover/{cov}.webp)"></div>
+<div class="fl"><div class="fn">{i + 1:02d} <i>/ {NCH:02d}</i></div>{info(n, pf, names, nm, what, live, k)}</div>
+<div class="fph c cov in" style="--cc:{CC[k]}"><div class="im">{media(cov, vid, n, pf)}</div></div></article>''')(*ccdata(c)) for i, c in enumerate(CARDS))
+DRAIL = ''.join((lambda n, k, pf, cov, vid, names, nm, what, live: f'<button class="dr" type="button" style="--cc:{CC[k]}" data-i="{i}"><span class="im">{media(cov, vid, n, pf)}</span><span class="dn"><b><s>{e(n.split()[0])}</s> {e(" ".join(n.split()[1:]))}</b><em>{pf}</em></span></button>')(*ccdata(c)) for i, c in enumerate(CARDS))
 CCCSS = r"""<style>
+/* D · feed + channel guide (A + B) */
+.dwrap{position:relative;background:var(--ink);--rw:clamp(220px,17vw,320px)}
+.dfeed{position:relative;height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}.dfeed::-webkit-scrollbar{display:none}.dfeed{transition:opacity .18s}.dfeed.jmp{opacity:0}
+.ds{grid-template-columns:minmax(0,1fr) auto;padding-right:calc(var(--rw) + var(--pad)*2)}
+.ds .fl h3{margin:12px 0 22px}.ds .fl .crewrow{margin-bottom:12px}.ds .fl dl{margin:0 0 22px;max-width:480px}.ds .fn{margin-bottom:14px}
+.drail{position:absolute;top:0;bottom:0;right:var(--pad);width:var(--rw);display:flex;flex-direction:column;justify-content:center;gap:clamp(4px,.7vh,10px);padding:84px 0 30px;z-index:6;scrollbar-width:none}.drail::-webkit-scrollbar{display:none}
+.drh{font:700 11px var(--f-c);letter-spacing:.16em;text-transform:uppercase;opacity:.6;margin:0 0 6px 4px}
+.dr{display:flex;align-items:center;gap:14px;padding:4px;border:0;border-radius:10px;background:none;color:#fff;cursor:pointer;text-align:left;opacity:.55;transition:opacity .3s,background .3s}
+.dr:hover{opacity:.9}.dr.on{opacity:1;background:#ffffff12;box-shadow:inset 3px 0 0 var(--cc)}
+.dr .im{flex:0 0 auto;height:min(6.6vh,72px);aspect-ratio:3/4;border-radius:6px;box-shadow:0 0 0 1px #ffffff26}
+.dr.on .im{box-shadow:0 0 0 2px var(--cc),0 0 24px -4px var(--cc)}
+.dr .im video{inset:0;left:0;top:0;width:100%;height:100%;border-radius:0}.dr .im img{object-position:50% 30%}
+.dn{display:grid;gap:5px;min-width:0}.dn b{font:900 clamp(12px,.95vw,18px)/1 var(--f-d);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dn s{text-decoration:none}.dn em{font:700 10px var(--f-c);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--cc)}
+@media (max-width:760px),(pointer:coarse) and (max-height:500px){
+ .ds{grid-template-columns:1fr;padding:190px var(--pad) 24px;gap:12px}.ds .fph{height:38vh}.ds .fl .crewrow,.ds .fl .names,.ds .fl dl{display:none}.ds .fl h3{font-size:28px;margin:4px 0 12px}
+ .drail{top:70px;bottom:auto;left:0;right:0;width:auto;flex-direction:row;justify-content:flex-start;overflow-x:auto;padding:10px var(--pad) 14px;gap:10px;background:linear-gradient(#0A0A0C,#0A0A0Cdd 80%,#0A0A0C00)}
+ .drh{display:none}.dr{flex:0 0 66px;flex-direction:column;align-items:flex-start;gap:6px;padding:0;background:none!important;box-shadow:none!important}
+ .dr .im{height:auto;width:66px;aspect-ratio:1}.dn{width:66px;gap:3px}.dn b{font-size:11px;white-space:normal;overflow:visible}.dn s{display:block;font-size:7.5px;letter-spacing:.08em;opacity:.75;margin-bottom:2px}.dn em{font-size:8px;letter-spacing:.06em;line-height:1.2;white-space:normal}
+}
 .cch{padding:140px var(--pad) 40px}.cch h1{font-size:clamp(34px,4vw,80px)}.cch p{max-width:680px;font-weight:300;opacity:.85;font-size:var(--bl)}
 .cct{display:flex;align-items:baseline;gap:18px;padding:80px var(--pad) 26px;border-top:1px solid #ffffff1f}.cct b{font:900 clamp(22px,2.2vw,44px)/1 var(--f-d);text-transform:uppercase}.cct span{font:700 12px var(--f-c);letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}.cct p{margin:0 0 0 auto;max-width:520px;font-weight:300;opacity:.8;font-size:var(--bt)}
 .plat{font:700 clamp(11px,.8vw,14px) var(--f-c);letter-spacing:.12em;text-transform:uppercase}
@@ -794,19 +817,25 @@ dd{margin:0 0 14px;font-size:var(--bt);font-weight:300;line-height:1.5;opacity:.
 }
 </style>"""
 concepts = f'''{CCCSS}
-<section class="cch"><div class="eye"><b>REVIEW · WATCH CHANNELS</b></div><h1 class="d">Three new<br><span class="cy">directions.</span></h1><p>Quick working mockups with the real covers, clips and crew, to compare before we build one into the Watch page. Copy is the doc’s; nothing here is final styling.</p></section>
+<section class="cch"><div class="eye"><b>REVIEW · WATCH CHANNELS</b></div><h1 class="d">Channel<br><span class="cy">directions.</span></h1><p>Quick working mockups with the real covers, clips and crew, to compare before we build one into the Watch page. Copy is the doc’s; nothing here is final styling.</p></section>
+<div class="cct"><span>D · NEW</span><b>Feed + channel guide</b><p>A + B together: A’s full-screen feed, with B’s playing screens as a guide down the side. Every channel’s name and platform is always showing; scroll to go one by one, or click any channel to jump to it. On phones the guide becomes a strip across the top.</p></div>
+<div class="dwrap"><div class="dfeed" id="dfeed">{DFEED}</div><nav class="drail" id="drail" aria-label="Channels"><div class="drh">All {NCH} channels</div>{DRAIL}</nav></div>
 <div class="cct"><span>A</span><b>Vertical feed</b><p>Scroll inside the box: each channel fills the screen like a TikTok or Whatnot feed and snaps one at a time.</p></div>
 <div class="fwrap"><div class="feed" id="feed">{FEED}</div><div class="fdots" id="fdots">{"<b></b>" * len(CARDS)}</div><div class="fhint">Scroll for the next channel ↓</div></div>
 <div class="cct"><span>B</span><b>Control room</b><p>Every channel’s screen plays at once. Hover (tap on phones) to bring one up; the rest dim. 9 channels share 7 clips (Swish Breaks is on all 3 platforms), so some screens repeat.</p></div>
 <section class="room"><div class="scrs" id="scrs">{ROOM}</div><div class="rpanel">{ROOMI}</div></section>
-<div class="cct"><span>C</span><b>Card spread</b><p>The 10 covers fanned like a hand of cards. Click one: it lifts and flips to its back with the crew, what they break and the Watch button. Click again to put it back.</p></div>
+<div class="cct"><span>C</span><b>Card spread</b><p>The 9 covers fanned like a hand of cards. Click one: it lifts and flips to its back with the crew, what they break and the Watch button. Click again to put it back.</p></div>
 <section class="spread" id="spread"><div class="khint">Pick a card</div>{SPREAD}</section>'''
 concepts_js = r"""<script>
 const lazyPlay=(v,on)=>{if(!v)return;if(on){if(!v.src)v.src=v.dataset.src;v.play().then(()=>v.classList.add('pl')).catch(()=>{})}else{v.pause()}};
-/* A */(()=>{const f=$('#feed'),sl=$$('.fs'),d=$$('#fdots b');const io=new IntersectionObserver(es=>es.forEach(x=>{const i=sl.indexOf(x.target),on=x.intersectionRatio>.6;x.target.classList.toggle('vis',on);lazyPlay(x.target.querySelector('video'),on);if(on)d.forEach((b,j)=>b.classList.toggle('on',j===i))}),{root:f,threshold:[0,.6]});sl.forEach(s=>io.observe(s))})();
+/* A */(()=>{const f=$('#feed'),sl=$$('#feed .fs'),d=$$('#fdots b');const io=new IntersectionObserver(es=>es.forEach(x=>{const i=sl.indexOf(x.target),on=x.intersectionRatio>.6;x.target.classList.toggle('vis',on);lazyPlay(x.target.querySelector('video'),on);if(on)d.forEach((b,j)=>b.classList.toggle('on',j===i))}),{root:f,threshold:[0,.6]});sl.forEach(s=>io.observe(s))})();
 /* B */(()=>{const w=$('#scrs'),sc=$$('.scr'),ri=$$('.ri');const go=i=>{w.classList.add('has');sc.forEach((s,j)=>s.classList.toggle('on',j===i));ri.forEach((r,j)=>r.hidden=j!==i)};
  new IntersectionObserver(es=>sc.forEach(s=>lazyPlay(s.querySelector('video'),es[0].isIntersecting))).observe(w);
  sc.forEach((s,i)=>{s.addEventListener('mouseenter',()=>go(i));s.onclick=()=>go(i)});go(0)})();
+/* D */(()=>{const f=$('#dfeed'),sl=$$('#dfeed .fs'),rs=$$('.dr'),rail=$('#drail');let cur=0;
+ const io=new IntersectionObserver(es=>es.forEach(x=>{const i=sl.indexOf(x.target),on=x.intersectionRatio>.6;x.target.classList.toggle('vis',on);lazyPlay(x.target.querySelector('.fph video'),on);if(on){cur=i;rs.forEach((r,j)=>r.classList.toggle('on',j===i));const r=rs[i];if(rail.scrollWidth>rail.clientWidth+2)rail.scrollTo({left:r.offsetLeft-rail.clientWidth/2+r.offsetWidth/2,behavior:'smooth'})}}),{root:f,threshold:[0,.6]});sl.forEach(s=>io.observe(s));
+ rs.forEach((r,i)=>r.onclick=()=>{if(Math.abs(i-cur)<2){f.scrollTo({top:sl[i].offsetTop,behavior:'smooth'});return}f.classList.add('jmp');setTimeout(()=>{f.scrollTop=sl[i].offsetTop;f.classList.remove('jmp')},190)});
+ new IntersectionObserver(es=>rs.forEach(r=>lazyPlay(r.querySelector('video'),es[0].isIntersecting))).observe(f)})();
 /* C */(()=>{const sp=$('#spread'),ks=$$('.kc');ks.forEach(k=>k.onclick=e=>{if(e.target.closest('.hgo'))return;const on=!k.classList.contains('on');ks.forEach(x=>{x.classList.remove('on');lazyPlay(x.querySelector('video'),false)});k.classList.toggle('on',on);sp.classList.toggle('has',on)})})();
 </script>"""
 PAGES_EXTRA = {'channels-concepts.html': page('watch', 'Channels concepts (review)', concepts, concepts_js)}
