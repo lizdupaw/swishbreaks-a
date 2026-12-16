@@ -181,8 +181,20 @@ html:not(.chold) .ip .chs{display:grid;overflow:visible;grid-template-columns:re
 /* ?type=big: the v2 sizes before 12/16 v2.1 */
 .ip.tbig{--bt:clamp(16px,1.15vw,21px);--bl:clamp(15px,1.15vw,20px)}.ip.tbig .hero p.sub{font-size:clamp(15px,1.15vw,22px)}
 .ip.tbig .story .letter{line-height:1.75;max-width:760px}.ip.tbig .jsteps span{font:900 clamp(17px,1.6vw,32px)/1.15 var(--f-d);text-transform:uppercase}.ip.tbig .jsteps .n{font-size:clamp(40px,4vw,88px)}
+/* Reserve form: compact (default) · ?form=big restores the full-width version */
+.ip:not(.fbig) #reserve .bwrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,110px);align-items:center}
+.ip:not(.fbig) #reserve h2.big{font-size:clamp(36px,4.2vw,88px)}
+.ip:not(.fbig) #reserve p.lead{margin-bottom:0}
+.ip:not(.fbig) .rform{max-width:620px;width:100%;justify-self:end;gap:12px;margin:0;padding:clamp(22px,2vw,34px);border-radius:18px;background:#0A0A0Cb3;border:1px solid #ffffff1f;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.ip:not(.fbig) .rform label{gap:6px;font-size:11px}
+.ip:not(.fbig) .rform label.w2{grid-column:auto}
+.ip:not(.fbig) .rform input,.ip:not(.fbig) .rform select{height:44px;padding:0 18px;font-size:14px}
+.ip:not(.fbig) .rform .sel::after{right:18px;width:7px;height:7px;margin-top:-5px}
+.ip:not(.fbig) .rform .go{margin-top:6px;gap:10px 18px}
+.ip:not(.fbig) .rform .go small{font-size:13px}
 /* phones: same breakpoint as the homepage */
 @media (max-width:760px),(pointer:coarse) and (max-height:500px){
+.ip:not(.fbig) #reserve .bwrap{grid-template-columns:1fr}.ip:not(.fbig) .rform{justify-self:stretch}.ip:not(.fbig) .rform label.w2{grid-column:1/-1}
  .ip .hero{height:78svh;min-height:520px}.ip .hero h1{font-size:clamp(21px,7.4vw,30px)}.ip-join .hero h1{font-size:clamp(19px,6.4vw,26px)}.ip .crew h2{font-size:clamp(22px,6.6vw,34px)}.ip .hero .ptab{display:none}
  .sec .hd,.wallhd,.story,.jwrap{grid-template-columns:1fr}.sec .side{padding-top:20px}
  .story .l,.jwrap .c{position:relative;top:0}.jwrap .c{max-width:62%}
@@ -201,7 +213,7 @@ html:not(.chold) .ip .chs{display:grid;overflow:visible;grid-template-columns:re
 JS = r'''<script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 if(/[?&]pages=v1/.test(location.search)&&!/-v1\.html/.test(location.pathname))location.replace(location.pathname.replace(/([^/]*?)(\.html)?$/,(m,a)=>(a||'index')+'-v1.html'));
-if(/[?&]type=big/.test(location.search))document.body.classList.add('tbig');
+if(/[?&]type=big/.test(location.search))document.body.classList.add('tbig');if(/[?&]form=big/.test(location.search))document.body.classList.add('fbig');
 const nav=$('nav.top');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60),{passive:true});nav.classList.toggle('solid',scrollY>60);
 (()=>{const b=$('#burger'),m=$('#mnav');if(!b)return;const set=on=>{document.body.classList.toggle('mopen',on);document.body.classList.toggle('lock',on);b.setAttribute('aria-expanded',on);m.setAttribute('aria-hidden',!on)};b.onclick=()=>set(!document.body.classList.contains('mopen'));m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})})();
 (()=>{const s=$('#soon');let t;document.addEventListener('click',e=>{const a=e.target.closest('[data-soon]');if(!a)return;e.preventDefault();s.textContent=(a.dataset.soon||'Page to come')+' · prototype';s.classList.add('on');clearTimeout(t);t=setTimeout(()=>s.classList.remove('on'),1800)})})();
@@ -377,15 +389,15 @@ community = f'''{hero('assets/hero/slide1.jpg', 'Pulled live. Celebrated togethe
  <div class="wall">{''.join(hit(h) for h in HITS)}</div>
 </section>
 <section class="sec" id="conduct" style="padding-top:0"><div class="cocd rv"><h2 class="d">Code of<br><span class="cy">Conduct.</span></h2><div>{NEED()}</div></div></section>
-{band('assets/brand/release-day.jpg', f"""<div class="eye rv"><b>SWISH COMMUNITY</b></div><h2 class="d big rv">Swish<br><span class="cy">Reserve.</span></h2><div class="tg rv d1">By invitation only.</div><p class="lead rv d1">{NEED()}</p>
+{band('assets/brand/release-day.jpg', f"""<div class="rtx"><div class="eye rv"><b>SWISH COMMUNITY</b></div><h2 class="d big rv">Swish<br><span class="cy">Reserve.</span></h2><div class="tg rv d1">By invitation only.</div><p class="lead rv d1">{NEED()}</p></div>
 <form class="rform rv d2" id="rform">
 <label>Name<input name="name" autocomplete="name" required></label>
 <label>Email<input name="email" type="email" autocomplete="email" required></label>
 <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
 <label>Platform<span class="sel"><select name="platform"><option>Whatnot</option><option>Fanatics Live</option><option>TikTok</option></select></span></label>
 <label class="w">Whatnot, Fanatics Live or TikTok username<input name="user" required></label>
-<label class="w">What you collect<input name="collect"></label>
-<label class="w">Who referred you (optional)<input name="ref"></label>
+<label class="w w2">What you collect<input name="collect"></label>
+<label class="w w2">Who referred you (optional)<input name="ref"></label>
 <div class="go"><button class="hgo" type="submit"><span>Request an Introduction</span><i aria-hidden="true">→</i></button><small>We'll be in touch if it's a fit.</small></div></form>""", 'center 25%', 'reserve')}'''
 community_js = '''<script>$('#rform').addEventListener('submit',e=>{e.preventDefault();const s=$('#soon');s.textContent='Request sent · prototype (nothing is submitted)';s.classList.add('on');setTimeout(()=>s.classList.remove('on'),2200)});</script>'''
 
