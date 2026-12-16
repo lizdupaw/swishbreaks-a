@@ -982,10 +982,52 @@ body:not(.tick) #conduct{padding-top:0}
 .hdc .eye b::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime)}.hdc .eye b::after{display:none}
 .hdc .d:not(#footer .d){font-family:var(--f-b);font-weight:600;text-transform:none;letter-spacing:-.035em;line-height:1}
 .hdc .d:not(#footer .d) .cy,.hdc .hero h1.d span+span{display:inline-block;font-family:var(--f-d);font-stretch:50%;font-weight:900;text-transform:uppercase;letter-spacing:0;font-size:1.22em;line-height:.9}
+
+/* HERO OPTIONS for review (12/16, Liz: inner heroes should not repeat the homepage hero). Default unchanged.
+   ?hero=a split panel . ?hero=b short editorial banner . ?hero=c angled slice. Same copy, layout only. */
+.hra .hero svg.border,.hrb .hero svg.border,.hrc .hero svg.border,.hra .hero .kick,.hrb .hero .kick,.hrc .hero .kick,.hra .hero .wash,.hrc .hero .wash{display:none}
+.hra .hero h1 span:last-child,.hrb .hero h1 span:last-child,.hrc .hero h1 span:last-child{padding-left:0}
+.hra .hero h1 span:last-child::before,.hrb .hero h1 span:last-child::before,.hrc .hero h1 span:last-child::before{display:none}
+.hra .hero .par,.hrc .hero .par{transform:none!important}
+/* A split panel */
+.hra .hero{height:74vh;min-height:560px;background:var(--ink)}
+.hra .hero .par{inset:100px var(--pad) 48px 54%;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px #ffffff14,0 30px 90px -30px #0182fd80;animation:hrIn 1.2s cubic-bezier(.16,.8,.2,1) both}
+.hra .hero .sh{display:none}
+.hra .hero h1{font-size:clamp(30px,3.6vw,80px)}.ip-join.hra .hero h1{font-size:clamp(28px,3vw,64px)}.hra .hero .cnt{right:50%;bottom:auto;top:50%;transform:translateY(-36%)!important;opacity:1!important}
+.hra .hero::after{content:"";position:absolute;left:var(--pad);right:var(--pad);bottom:0;height:1px;background:linear-gradient(90deg,var(--blue),var(--cyan) 40%,#ffffff10)}
+@keyframes hrIn{from{clip-path:inset(0 0 0 100% round 22px)}to{clip-path:inset(0 0 0 0 round 22px)}}
+/* B short editorial banner */
+.hrb .hero{height:58vh;min-height:460px}
+.hrb .hero .ph{filter:saturate(.55) brightness(.8)}
+.hrb .hero .sh{background:linear-gradient(180deg,#0A0A0C99 0%,#0A0A0C40 35%,#0A0A0Cd9 78%,var(--ink) 100%)}
+.hrb .hero .wash{background:linear-gradient(90deg,#0182fd33,#0182fd00 60%);mix-blend-mode:normal}
+.hrb .hero .cnt{bottom:12%;display:grid;grid-template-columns:auto 1fr;column-gap:6vw;align-items:end}
+.hrb .hero .cnt .over{grid-column:1/-1}
+.hrb .hero .cnt h1{grid-row:2;grid-column:1}
+.hrb .hero .cnt p.sub{grid-row:2;grid-column:2;margin:0;max-width:440px;align-self:end;padding-left:24px;border-left:2px solid var(--blue)}
+.hrb .hero .cnt .cta{grid-column:1/-1;margin-top:28px}
+/* C angled slice */
+.hrc .hero{height:76vh;min-height:580px;background:var(--ink)}
+.hrc .hero .par{left:48%;clip-path:polygon(24% 0,100% 0,100% 100%,0 100%);animation:hrSl 1.3s cubic-bezier(.16,.8,.2,1) both}
+.hrc .hero .sh{left:48%;background:linear-gradient(90deg,#0A0A0C 0%,#0A0A0C00 40%);clip-path:polygon(24% 0,100% 0,100% 100%,0 100%)}
+.hrc .hero::after{content:"";position:absolute;top:0;bottom:0;left:48%;right:0;background:linear-gradient(180deg,var(--blue),var(--cyan));clip-path:polygon(24% 0,calc(24% + 7px) 0,7px 100%,0 100%);animation:hrSl 1.3s .1s cubic-bezier(.16,.8,.2,1) both}
+.hrc .hero .cnt{right:54%;bottom:13%}.hrc .hero h1{font-size:clamp(30px,3.3vw,72px)}.ip-join.hrc .hero h1{font-size:clamp(28px,2.8vw,60px)}
+@keyframes hrSl{from{transform:translateX(12%);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:760px){
+ .hra .hero,.hrc .hero{height:auto;min-height:0;padding:84px var(--pad) 36px;display:flex;flex-direction:column}
+ .hra .hero .par,.hrc .hero .par{position:relative;inset:auto;left:auto;height:34svh;order:-1;margin-bottom:26px}
+ .hrc .hero .par{clip-path:polygon(0 0,100% 0,100% 82%,0 100%);margin:0 calc(var(--pad)*-1) 22px}
+ .hrc .hero .sh,.hrc .hero::after{display:none}
+ .hra .hero .cnt,.hrc .hero .cnt{position:relative;left:auto;right:auto;top:auto;bottom:auto;max-width:none;transform:none!important}
+ .hrb .hero{height:62svh;min-height:420px}
+ .hrb .hero .cnt{display:block}
+ .hrb .hero .cnt p.sub{margin:14px 0 0;padding-left:14px}
+}
+@media (prefers-reduced-motion:reduce){.hra .hero .par,.hrc .hero .par,.hrc .hero::after{animation:none}}
 </style>
 </head>
 <body class="ip ip-watch ">
-<script>{const m=location.search.match(/[?&]hd=([abc]|old)/),v=m?m[1]:'old';if(v!=='old')document.body.classList.add('hd'+v)}</script>
+<script>{const m=location.search.match(/[?&]hd=([abc]|old)/),v=m?m[1]:'old';if(v!=='old')document.body.classList.add('hd'+v);const h=location.search.match(/[?&]hero=([abc])/);if(h)document.body.classList.add('hr'+h[1])}</script>
 <nav class="top" aria-label="Main">
   <a class="ltab" href="index.html" aria-label="Swish Breaks home">        <svg class="logo-svg" viewBox="0 0 59.2376 65.4703" width="59" height="65" aria-hidden="true">
         <defs><linearGradient id="nav-logo-grad" x1="59.2376" y1="54.2668" x2="0.953375" y2="54.2668" gradientUnits="userSpaceOnUse"><stop stop-color="#02F0F8"/><stop offset="1" stop-color="#0182FD"/></linearGradient></defs>
