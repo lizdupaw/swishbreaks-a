@@ -578,6 +578,30 @@ DFEED = ''.join((lambda n, k, pf, cov, vid, names, nm, what, live: f'''<article 
 <div class="fl"><div class="fn">{i + 1:02d} <i>/ {NCH:02d}</i></div>{info(n, pf, names, nm, what, live, k)}</div>
 <div class="fph c cov in" style="--cc:{CC[k]}"><div class="im">{media(cov, vid, n, pf)}</div></div></article>''')(*ccdata(c)) for i, c in enumerate(CARDS))
 DRAIL = ''.join((lambda n, k, pf, cov, vid, names, nm, what, live: f'<button class="dr" type="button" style="--cc:{CC[k]}" data-i="{i}" data-pf="{PFK[pf]}"><span class="im">{media(cov, vid, n, pf)}</span><span class="dn"><b><s>{e(n.split()[0])}</s> {e(" ".join(n.split()[1:]))}</b><em>{pf}</em></span></button>')(*ccdata(c)) for i, c in enumerate(CARDS))
+SPREAD = ''.join((lambda n, k, pf, cov, vid, names, nm, what, live: f'''<button class="kc" type="button" style="--cc:{CC[k]};--i:{i}" data-i="{i}"><span class="kin"><span class="kf"><span class="im">{media(cov, vid, n, pf)}</span></span><span class="kb">{info(n, pf, names, nm, what, live, k).replace('<a class="hgo"', '<span class="hgo"').replace('</a>', '</span>')}</span></span></button>''')(*ccdata(c)) for i, c in enumerate(CARDS))
+SCSS = r'''.spread .plat{font:700 clamp(11px,.8vw,14px) var(--f-c);letter-spacing:.12em;text-transform:uppercase}
+.spread .names{font:700 clamp(12px,.8vw,15px)/1.35 var(--f-c);letter-spacing:.05em;text-transform:uppercase;opacity:.8;margin:0 0 18px}.spread .names i{font-style:normal;color:var(--lime)}
+.spread dl{margin:0}.spread dd{margin:0 0 14px;font-weight:300;line-height:1.5;opacity:.9}
+.spread .im{position:relative;display:block;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#000}
+.spread .im img,.spread .im video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* C · card spread */
+.spread{position:relative;height:min(86vh,860px);overflow:clip;background:radial-gradient(50% 60% at 50% 100%,#0182FD33,#0000 70%),var(--ink)}
+.kc{container-type:inline-size;position:absolute;left:50%;bottom:9%;width:clamp(150px,12vw,230px);aspect-ratio:9/16;margin-left:calc(clamp(150px,12vw,230px)/-2);padding:0;border:0;background:none;color:#fff;cursor:pointer;transform-origin:50% 160%;transform:rotate(calc((var(--i) - 4)*7deg));transition:transform .7s var(--ease),z-index 0s;perspective:1400px;z-index:1}
+.kc:hover{z-index:4;transform:rotate(calc((var(--i) - 4)*7deg)) translateY(-40px)}
+.kin{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s var(--ease)}
+.kf,.kb{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px}
+.kf .im{height:100%;box-shadow:0 0 0 1px #ffffff26,0 20px 40px #000a}
+.kb{transform:rotateY(180deg);background:linear-gradient(160deg,#1a1a20,#0c0c0f);box-shadow:0 0 0 2px var(--cc),0 0 60px -10px var(--cc);padding:9cqw 8cqw;text-align:left;overflow:hidden;display:flex;flex-direction:column}
+.kb .plat{font-size:4.6cqw}.kb h3{font:900 10cqw/1 var(--f-d);text-transform:uppercase;margin:3cqw 0 5cqw}.kb .crewrow{margin-bottom:3cqw}.kb .crewrow img,.kb .crewrow span{width:11cqw;height:11cqw;margin-left:-3cqw;font-size:4cqw}.kb .names{font-size:4.6cqw;margin-bottom:5cqw}.kb dl{margin:0 0 4cqw}.kb .dt{font-size:4.2cqw}.kb dd{font-size:4.8cqw;margin-bottom:4cqw}.kb dd:last-of-type{display:none}.kb dt:last-of-type{display:none}.kb .need{font-size:3.8cqw;padding:1.2cqw 3cqw;letter-spacing:.08em}.kb .hgo{height:15cqw;padding:0 6cqw;gap:3cqw;font-size:4.4cqw;margin-top:auto;align-self:flex-start}
+.spread.has .kc:not(.on){opacity:.25}
+.kc.on{z-index:5;transform-origin:50% 50%;transform:translateY(-15vh) scale(1.6)}
+.kc.on .kin{transform:rotateY(180deg)}
+.khint{position:absolute;left:50%;top:40px;transform:translateX(-50%);font:700 11px var(--f-c);letter-spacing:.16em;text-transform:uppercase;opacity:.7;white-space:nowrap}
+.wsp{height:min(62vh,620px)}.wsp .kc.on{transform:translateY(-6vh) scale(1.45)}.wsp .khint{top:10px}.ip .wcta{padding-bottom:clamp(20px,2vw,40px)}html.nospread .wsp{display:none}
+@media (max-width:760px),(pointer:coarse) and (max-height:500px){
+ .kc{width:28vw;margin-left:-14vw;transform-origin:50% 180%;transform:rotate(calc((var(--i) - 4)*6deg))}.kc.on{transform:translateY(-18vh) scale(2)} .wsp .kc.on{transform:translateY(-8vh) scale(1.9)}
+}
+'''
 DCSS = r'''.dwrap .plat{font:700 clamp(11px,.8vw,14px) var(--f-c);letter-spacing:.12em;text-transform:uppercase}
 .dwrap .names{font:700 clamp(12px,.8vw,15px)/1.35 var(--f-c);letter-spacing:.05em;text-transform:uppercase;opacity:.8;margin:0 0 18px}.dwrap .names i{font-style:normal;color:var(--lime)}
 .dwrap dl{margin:0}.dwrap dd{margin:0 0 14px;font-size:var(--bt);font-weight:300;line-height:1.5;opacity:.9}
@@ -594,8 +618,15 @@ DCSS = r'''.dwrap .plat{font:700 clamp(11px,.8vw,14px) var(--f-c);letter-spacing
 .dwrap .fl{transition:opacity .6s,transform .8s var(--ease)}.dwrap .fs:not(.vis) .fl{opacity:0;transform:translateX(-30px)}
 .dwrap .fs[hidden],.dwrap .dr[hidden]{display:none}
 /* Watch page: the feed runs edge to edge inside the channels section */
-#channels .dwrap{margin:0 calc(var(--pad)*-1)}
-body:not(.fdw) .fdw-only{display:none}.fdw .lbv-only{display:none}html body.fdw .chs.gridv{display:none!important}
+#channels .dwrap{margin:0 calc(var(--pad)*-1)}.fdw #channels .dwrap{margin:0}
+body:not(.fdw) .fdw-only{display:none}
+/* 12/16 Liz: no grey band between hero and feed: heading + filter live at the top of the guide */
+.fdw #channels{padding:0;background:var(--ink)}.fdw #channels>.hd,.fdw #channels>.lbbar{display:none}
+#channels .drail{justify-content:safe center;overflow-y:auto}
+#channels .drh{font:inherit;letter-spacing:normal;text-transform:none;opacity:1;margin:0 0 14px 4px}
+#channels .drh h2{font:900 clamp(20px,1.65vw,34px)/.95 var(--f-d);text-transform:uppercase;margin:10px 0 16px}
+#channels .dpf{flex-wrap:wrap;gap:6px;margin:0;overflow:visible}#channels .dpf .pft{height:32px;padding:0 12px;font-size:10px;gap:6px}
+#channels .dr .im{height:min(5.4vh,60px)}#channels .drail{gap:clamp(3px,.5vh,8px)}.fdw .lbv-only{display:none}html body.fdw .chs.gridv{display:none!important}
 /* D · feed + channel guide (A + B) */
 .dwrap{position:relative;background:var(--ink);--rw:clamp(220px,17vw,320px)}
 .dfeed{position:relative;height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}.dfeed::-webkit-scrollbar{display:none}.dfeed{transition:opacity .18s}.dfeed.jmp{opacity:0}
@@ -610,6 +641,7 @@ body:not(.fdw) .fdw-only{display:none}.fdw .lbv-only{display:none}html body.fdw 
 .dr .im video{inset:0;left:0;top:0;width:100%;height:100%;border-radius:0}.dr .im img{object-position:50% 30%}
 .dn{display:grid;gap:5px;min-width:0}.dn b{font:900 clamp(12px,.95vw,18px)/1 var(--f-d);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dn s{text-decoration:none}.dn em{font:700 10px var(--f-c);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--cc)}
 @media (max-width:760px),(pointer:coarse) and (max-height:500px){
+ .fdw #channels>.lbbar{display:block;margin:0;padding:14px var(--pad) 2px}#channels .drh{display:none}
  .dwrap .ds{grid-template-columns:1fr;padding:190px var(--pad) 24px;gap:12px}.dwrap .ds .fph{height:38vh;order:-1;justify-self:center}.dwrap .fn{font-size:34px}.dwrap .ds .fl .crewrow,.dwrap .ds .fl .names,.dwrap .ds .fl dl{display:none}.dwrap .ds .fl h3{font-size:28px;margin:4px 0 12px}
  .drail{top:70px;bottom:auto;left:0;right:0;width:auto;flex-direction:row;justify-content:flex-start;overflow-x:auto;padding:10px var(--pad) 14px;gap:10px;background:linear-gradient(#0A0A0C,#0A0A0Cdd 80%,#0A0A0C00)}
  .drh{display:none}.dr{flex:0 0 66px;flex-direction:column;align-items:flex-start;gap:6px;padding:0;background:none!important;box-shadow:none!important}
@@ -621,18 +653,19 @@ watch = f'''{hero('assets/hero/slide3.jpg', 'Watch', 'Watch Swish', 'Live.',
  '<a class="btn" href="#channels">See the channels</a><a class="btn" href="learn.html#breaks-101">Breaks 101</a>', ('WHATNOT · FANATICS', 'TIKTOK'), 'center 40%')}
 <style>{DCSS}</style>
 <section class="ch sec" id="channels">
- {tag('C3 12/16 v2 · Watch. Built from the homepage channel tiles (same cover, hover clip and frame colour). Copy from the client doc “Page Copy”. Doc titles the Breaks Fanatics card “Swish Poke” (typo, shown as Swish Breaks). Blank in the doc: Breaks Fanatics “What we break”. * = headshot needed (Will, Squintz, Jayo, Jordan, Jay, Saint). Hero photo = homepage slide 3 (our pick, from the Swish photos already on the site). Section title “9 channels. 3 platforms.” and hero button labels are ours. 9 CHANNELS 12/16 (per Liz): matches the homepage’s 9 tiles; the doc also has a Swish Grails TikTok card (crew Breezy, Zone, Mintz, BtOmZz), left out until Swish confirms which 9. ?pages=v1 = first pass. FX pass 12/16, rejected, kept as ?fx=on: hero photo settles + headline rises, headlines wipe up; ?ticker=on adds an outlined marquee, off by default 12/16 (words = the channel names). CHANNEL BOARD 12/16 (?watch=grid = the tile grid): hover or tap a channel to put it on the stage; nothing on it needs updating beyond the doc copy. ?board=sched = schedule version (set aside 12/16: hours would need keeping up). In that version “On now” / “Back …” is worked out from each channel’s “Usually live” hours in the doc against New York time. It is not a live feed from Whatnot, Fanatics or TikTok; a true live status needs the platforms’ data or Swish’s stream schedule. The line “Based on each channel’s usual hours, New York time.” and the “On now / Back / until” labels are ours. ?t=20:30 sets the clock for review. Stage clips are the homepage clips (270px wide), so they look soft at this size: higher-res clips needed. WATCH v4 12/16 (Liz picked D, A + B, from the concepts page): DEFAULT = full-screen channel feed with a guide of playing screens, every channel name and platform always showing; scroll or click a channel; platform filter works on both. ?watch=board = the previous board (with ?board=sched / ?stage=plain); ?watch=grid = tile grid. Guide label “Channels” is ours. Earlier review: channel directions to compare, <a href="channels-concepts.html" style="color:var(--lime);text-decoration:underline">open the mockups</a>. 12/16 v3 (?stage=plain = without): the board takes the selected channel’s colour and a blurred copy of its cover, with a channel-switch flash. Closing CTA = homepage ring around the Swish Live reel (?cta=band = photo band); ring words repeat the doc’s “Breaks 101” and “What’s a break?”.', 'right:var(--pad);top:30px')}
+ {tag('C3 12/16 v2 · Watch. Built from the homepage channel tiles (same cover, hover clip and frame colour). Copy from the client doc “Page Copy”. Doc titles the Breaks Fanatics card “Swish Poke” (typo, shown as Swish Breaks). Blank in the doc: Breaks Fanatics “What we break”. * = headshot needed (Will, Squintz, Jayo, Jordan, Jay, Saint). Hero photo = homepage slide 3 (our pick, from the Swish photos already on the site). Section title “9 channels. 3 platforms.” and hero button labels are ours. 9 CHANNELS 12/16 (per Liz): matches the homepage’s 9 tiles; the doc also has a Swish Grails TikTok card (crew Breezy, Zone, Mintz, BtOmZz), left out until Swish confirms which 9. ?pages=v1 = first pass. FX pass 12/16, rejected, kept as ?fx=on: hero photo settles + headline rises, headlines wipe up; ?ticker=on adds an outlined marquee, off by default 12/16 (words = the channel names). CHANNEL BOARD 12/16 (?watch=grid = the tile grid): hover or tap a channel to put it on the stage; nothing on it needs updating beyond the doc copy. ?board=sched = schedule version (set aside 12/16: hours would need keeping up). In that version “On now” / “Back …” is worked out from each channel’s “Usually live” hours in the doc against New York time. It is not a live feed from Whatnot, Fanatics or TikTok; a true live status needs the platforms’ data or Swish’s stream schedule. The line “Based on each channel’s usual hours, New York time.” and the “On now / Back / until” labels are ours. ?t=20:30 sets the clock for review. Stage clips are the homepage clips (270px wide), so they look soft at this size: higher-res clips needed. WATCH v4 12/16 (Liz picked D, A + B, from the concepts page): DEFAULT = full-screen channel feed with a guide of playing screens, every channel name and platform always showing; scroll or click a channel; platform filter works on both. ?watch=board = the previous board (with ?board=sched / ?stage=plain); ?watch=grid = tile grid. No grey band 12/16: the “9 channels. 3 platforms.” heading and platform filter sit at the top of the guide (phone: filter row above the feed). CARD SPREAD 12/16 (Liz): the concepts page’s card spread sits under the closing CTA; click a card to flip it; “Pick a card” is ours; ?spread=off = without. Earlier review: channel directions to compare, <a href="channels-concepts.html" style="color:var(--lime);text-decoration:underline">open the mockups</a>. 12/16 v3 (?stage=plain = without): the board takes the selected channel’s colour and a blurred copy of its cover, with a channel-switch flash. Closing CTA = homepage ring around the Swish Live reel (?cta=band = photo band); ring words repeat the doc’s “Breaks 101” and “What’s a break?”.', 'right:var(--pad);top:30px')}
  <div class="hd"><div><div class="eye rv"><b>CHANNELS</b></div><h2 class="d rv">{NCH} channels.<br><span class="cy">3 platforms.</span></h2></div>
  <div class="side rv d1"><b>55+ breakers</b><span>Across Whatnot, Fanatics Live and TikTok.</span></div></div>
  <div class="lbbar"><div class="pfbar" role="group" aria-label="Filter channels by platform">{PFB}</div><div class="nyc lbv-only">New York <b id="nyt">&nbsp;</b></div></div>
  {BOARD}
- <div class="fdw-only"><div class="dwrap"><div class="dfeed" id="dfeed">{DFEED}</div><nav class="drail" id="drail" aria-label="Channels"><div class="drh">Channels</div>{DRAIL}</nav></div></div>
+ <div class="fdw-only"><div class="dwrap"><div class="dfeed" id="dfeed">{DFEED}</div><nav class="drail" id="drail" aria-label="Channels"><div class="drh"><div class="eye"><b>CHANNELS</b></div><h2 class="d">{NCH} channels.<br><span class="cy">3 platforms.</span></h2><div class="pfbar dpf" role="group" aria-label="Filter channels by platform">{PFB}</div></div>{DRAIL}</nav></div></div>
  <div class="chs gridv" id="chs">{''.join(tile(c) for c in CARDS)}</div>
 </section>
 {mq(['Swish Breaks', 'Swish Hits', 'Swish Poke', 'Swish Smash', 'Swish Bats', 'Swish Rips'])}
 <div class="ctab-w">{band('assets/imgCrewPhoto.webp', '''<div class="eye rv"><b>BREAKS 101</b></div><h2 class="d big rv">What’s a<br><span class="cy">break?</span></h2><p class="lead rv d1">Learn how a break works before you jump in.</p><div class="row rv d2"><a class="hgo" href="learn.html#breaks-101"><span>Breaks 101</span><i aria-hidden="true">→</i></a></div>''', 'center 30%')}</div>
 <section class="wcta"><div><div class="eye rv"><b>BREAKS 101</b></div><h2 class="d rv">What’s a<br><span class="cy">break?</span></h2><p class="rv d1">Learn how a break works before you jump in.</p><a class="hgo rv d2" href="learn.html#breaks-101"><span>Breaks 101</span><i aria-hidden="true">→</i></a></div>
-<div class="wring rv d1">{ring('BREAKS 101 · WHAT’S A BREAK? · BREAKS 101 · WHAT’S A BREAK? · ')}<video src="assets/who-reel.mp4" poster="assets/who-reel.jpg" muted loop playsinline autoplay preload="none"></video></div></section>'''
+<div class="wring rv d1">{ring('BREAKS 101 · WHAT’S A BREAK? · BREAKS 101 · WHAT’S A BREAK? · ')}<video src="assets/who-reel.mp4" poster="assets/who-reel.jpg" muted loop playsinline autoplay preload="none"></video></div></section>
+<style>{SCSS}</style><section class="spread wsp" id="spread"><div class="khint">Pick a card</div>{SPREAD}</section>'''
 watch_js = r'''<script>
 const GRID=/[?&]watch=grid/.test(location.search),SCHED=/[?&]board=sched/.test(location.search),BOARDM=!GRID&&(SCHED||/[?&]watch=board/.test(location.search)),FEED=!GRID&&!BOARDM;if(SCHED)document.body.classList.add('bsched');document.body.classList.add(GRID?'gridw':BOARDM?'lbv':'fdw');if(/[?&]stage=plain/.test(location.search))document.body.classList.add('splain');document.body.classList.add(/[?&]cta=band/.test(location.search)?'ctab':'ctab-w');
 /* live board: New York time decides which channels are usually on (?t=HH:MM fakes the clock for review) */
@@ -654,6 +687,9 @@ if(FEED)(()=>{const f=$('#dfeed'),sl=$$('#dfeed .fs'),rs=$$('.dr'),rail=$('#drai
  const io=new IntersectionObserver(es=>es.forEach(x=>{const i=sl.indexOf(x.target),on=x.intersectionRatio>.6;x.target.classList.toggle('vis',on);lazyPlay(x.target.querySelector('.fph video'),on);if(on){cur=i;rs.forEach((r,j)=>r.classList.toggle('on',j===i));const r=rs[i];if(rail.scrollWidth>rail.clientWidth+2)rail.scrollTo({left:r.offsetLeft-rail.clientWidth/2+r.offsetWidth/2,behavior:'smooth'})}}),{root:f,threshold:[0,.6]});sl.forEach(s=>io.observe(s));
  rs.forEach((r,i)=>r.onclick=()=>{if(Math.abs(i-cur)<2){f.scrollTo({top:sl[i].offsetTop,behavior:'smooth'});return}f.classList.add('jmp');setTimeout(()=>{f.scrollTop=sl[i].offsetTop;f.classList.remove('jmp')},190)});
  new IntersectionObserver(es=>rs.forEach(r=>lazyPlay(r.querySelector('video'),es[0].isIntersecting))).observe(f)})();
+/* card spread under the CTA (12/16, ?spread=off = without) */
+if(/[?&]spread=off/.test(location.search))document.documentElement.classList.add('nospread');
+(()=>{const sp=$('#spread');if(!sp)return;const ks=$$('.kc');ks.forEach(k=>k.onclick=e=>{if(e.target.closest('.hgo'))return;const on=!k.classList.contains('on');ks.forEach(x=>x.classList.remove('on'));k.classList.toggle('on',on);sp.classList.toggle('has',on)})})();
 if(BOARDM){if(SCHED){tick();setInterval(tick,30000);addEventListener('resize',tick)}else pick(0)}
 </script>'''
 
@@ -786,7 +822,6 @@ def join(k, n, cov, cc):
 # ---------------- CHANNELS CONCEPTS (12/16 review page, not linked) ----------------
 ROOM = ''.join((lambda n, k, pf, cov, vid, names, nm, what, live: f'<button class="scr" type="button" style="--cc:{CC[k]}" data-i="{i}"><span class="im">{media(cov, vid, n, pf)}</span><b>{e(n)}</b><em>{pf}</em></button>')(*ccdata(c)) for i, c in enumerate(CARDS))
 ROOMI = ''.join((lambda n, k, pf, cov, vid, names, nm, what, live: f'<div class="ri" data-i="{i}" style="--cc:{CC[k]}" hidden>{info(n, pf, names, nm, what, live, k)}</div>')(*ccdata(c)) for i, c in enumerate(CARDS))
-SPREAD = ''.join((lambda n, k, pf, cov, vid, names, nm, what, live: f'''<button class="kc" type="button" style="--cc:{CC[k]};--i:{i}" data-i="{i}"><span class="kin"><span class="kf"><span class="im">{media(cov, vid, n, pf)}</span></span><span class="kb">{info(n, pf, names, nm, what, live, k).replace('<a class="hgo"', '<span class="hgo"').replace('</a>', '</span>')}</span></span></button>''')(*ccdata(c)) for i, c in enumerate(CARDS))
 CCCSS = r"""<style>
 """+DCSS+r"""
 .cch{padding:140px var(--pad) 40px}.cch h1{font-size:clamp(34px,4vw,80px)}.cch p{max-width:680px;font-weight:300;opacity:.85;font-size:var(--bl)}

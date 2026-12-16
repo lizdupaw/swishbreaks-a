@@ -1016,8 +1016,15 @@ body:not(.tick) #conduct{padding-top:0}
 .dwrap .fl{transition:opacity .6s,transform .8s var(--ease)}.dwrap .fs:not(.vis) .fl{opacity:0;transform:translateX(-30px)}
 .dwrap .fs[hidden],.dwrap .dr[hidden]{display:none}
 /* Watch page: the feed runs edge to edge inside the channels section */
-#channels .dwrap{margin:0 calc(var(--pad)*-1)}
-body:not(.fdw) .fdw-only{display:none}.fdw .lbv-only{display:none}html body.fdw .chs.gridv{display:none!important}
+#channels .dwrap{margin:0 calc(var(--pad)*-1)}.fdw #channels .dwrap{margin:0}
+body:not(.fdw) .fdw-only{display:none}
+/* 12/16 Liz: no grey band between hero and feed: heading + filter live at the top of the guide */
+.fdw #channels{padding:0;background:var(--ink)}.fdw #channels>.hd,.fdw #channels>.lbbar{display:none}
+#channels .drail{justify-content:safe center;overflow-y:auto}
+#channels .drh{font:inherit;letter-spacing:normal;text-transform:none;opacity:1;margin:0 0 14px 4px}
+#channels .drh h2{font:900 clamp(20px,1.65vw,34px)/.95 var(--f-d);text-transform:uppercase;margin:10px 0 16px}
+#channels .dpf{flex-wrap:wrap;gap:6px;margin:0;overflow:visible}#channels .dpf .pft{height:32px;padding:0 12px;font-size:10px;gap:6px}
+#channels .dr .im{height:min(5.4vh,60px)}#channels .drail{gap:clamp(3px,.5vh,8px)}.fdw .lbv-only{display:none}html body.fdw .chs.gridv{display:none!important}
 /* D · feed + channel guide (A + B) */
 .dwrap{position:relative;background:var(--ink);--rw:clamp(220px,17vw,320px)}
 .dfeed{position:relative;height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}.dfeed::-webkit-scrollbar{display:none}.dfeed{transition:opacity .18s}.dfeed.jmp{opacity:0}
@@ -1032,6 +1039,7 @@ body:not(.fdw) .fdw-only{display:none}.fdw .lbv-only{display:none}html body.fdw 
 .dr .im video{inset:0;left:0;top:0;width:100%;height:100%;border-radius:0}.dr .im img{object-position:50% 30%}
 .dn{display:grid;gap:5px;min-width:0}.dn b{font:900 clamp(12px,.95vw,18px)/1 var(--f-d);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dn s{text-decoration:none}.dn em{font:700 10px var(--f-c);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--cc)}
 @media (max-width:760px),(pointer:coarse) and (max-height:500px){
+ .fdw #channels>.lbbar{display:block;margin:0;padding:14px var(--pad) 2px}#channels .drh{display:none}
  .dwrap .ds{grid-template-columns:1fr;padding:190px var(--pad) 24px;gap:12px}.dwrap .ds .fph{height:38vh;order:-1;justify-self:center}.dwrap .fn{font-size:34px}.dwrap .ds .fl .crewrow,.dwrap .ds .fl .names,.dwrap .ds .fl dl{display:none}.dwrap .ds .fl h3{font-size:28px;margin:4px 0 12px}
  .drail{top:70px;bottom:auto;left:0;right:0;width:auto;flex-direction:row;justify-content:flex-start;overflow-x:auto;padding:10px var(--pad) 14px;gap:10px;background:linear-gradient(#0A0A0C,#0A0A0Cdd 80%,#0A0A0C00)}
  .drh{display:none}.dr{flex:0 0 66px;flex-direction:column;align-items:flex-start;gap:6px;padding:0;background:none!important;box-shadow:none!important}
