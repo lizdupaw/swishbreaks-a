@@ -774,7 +774,7 @@ body:not(.splain) .lr{transition:background .25s,padding .3s cubic-bezier(.16,.8
 body:not(.splain):not(.bsched) .lr[aria-pressed=true]{padding-left:22px}
 /* Watch closing CTA: homepage ring around the Swish Live reel (?cta=band = photo band) */
 .wcta{position:relative;overflow:clip;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(40px,6vw,120px);padding:clamp(100px,10vw,190px) var(--pad);background:radial-gradient(55% 75% at 78% 50%,#0182FD3d,#0182FD00 70%),var(--ink)}
-.wcta h2{font-size:clamp(48px,6.4vw,140px);line-height:.92;margin-top:18px}
+.wcta>div:first-child{container-type:inline-size;justify-self:stretch}.wcta h2{font-size:clamp(28px,min(4.6vw,11.5cqw),104px);line-height:.92;margin-top:18px;white-space:nowrap}
 .wcta p{max-width:520px;font-size:var(--bl);font-weight:300;opacity:.9;margin:24px 0 34px}
 .wring{position:relative;width:clamp(220px,21vw,400px);aspect-ratio:1;margin-right:clamp(20px,6vw,130px)}
 .wring video,.wring img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;box-shadow:0 0 0 3px var(--blue),0 0 90px #0182FD77}
@@ -783,7 +783,7 @@ body:not(.splain):not(.bsched) .lr[aria-pressed=true]{padding-left:22px}
 .wcta .hgo{height:64px;padding:0 30px 0 34px;font-size:14px}
 .ctab .wcta,.ctab-w .pband{display:none}
 @media (max-width:760px),(pointer:coarse) and (max-height:500px){
- .wcta{grid-template-columns:1fr;justify-items:start;padding:80px var(--pad) 90px}.wring{order:-1;justify-self:center;width:52vw;margin:40px 0 30px}.wcta h2{font-size:clamp(40px,12vw,60px)}
+ .wcta{grid-template-columns:1fr;justify-items:start;padding:80px var(--pad) 90px}.wring{order:-1;justify-self:center;width:52vw;margin:40px 0 30px}.wcta h2{font-size:clamp(28px,min(8.6vw,11.5cqw),60px)}
  body:not(.splain) .sp{grid-template-columns:38vw minmax(0,1fr)}body:not(.splain) .sp h3{font-size:clamp(22px,6.6vw,32px)}
  body:not(.splain) .amb{top:330px}}
 /* ---- ABOUT ---- */
