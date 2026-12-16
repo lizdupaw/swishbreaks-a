@@ -438,6 +438,21 @@ if(FX&&!RM){
 if(FX){const li=$$('.jsteps li');if(li.length){const f=()=>{let b=null,bd=1e9;li.forEach(l=>{const r=l.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-innerHeight*.5);if(d<bd){bd=d;b=l}});li.forEach(l=>l.classList.toggle('act',l===b))};addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});f()}}
 </script>'''
 
+HDCSS = r'''
+/* 12/16 Liz: "repeating headers from the home page feel dated". Header options for review, default unchanged: ?hd=a broadcast, ?hd=b editorial, ?hd=c mixed. Footer left as is. */
+:is(.hda,.hdb,.hdc) .eye b::before,:is(.hda,.hdb,.hdc) .eye b::after{background:none;width:auto;height:auto}
+.hda .eye b{background:var(--lime);color:#0A0A0C;padding:6px 10px 5px;border-radius:2px;font:700 13px/1 var(--f-c);letter-spacing:.16em}
+.hda .eye b::before,.hda .eye b::after{display:none}
+.hda .d:not(#footer .d){font-stretch:50%;font-weight:900;letter-spacing:0;line-height:.88}
+.hdb .eye b{color:#ffffffa6;font:600 13px var(--f-c);letter-spacing:.2em;gap:14px}
+.hdb .eye b::before{content:"";display:block;width:32px;height:1px;background:currentColor}.hdb .eye b::after{display:none}
+.hdb .d:not(#footer .d){font-family:var(--f-b);font-weight:600;text-transform:none;letter-spacing:-.04em;line-height:1.02}
+.hdb .d:not(#footer .d) .cy,.hdb .hero h1 span+span{color:#ffffff6b}
+.hdc .eye b{color:#fff;font:700 13px var(--f-c);letter-spacing:.2em;gap:10px}
+.hdc .eye b::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime)}.hdc .eye b::after{display:none}
+.hdc .d:not(#footer .d){font-family:var(--f-b);font-weight:600;text-transform:none;letter-spacing:-.035em;line-height:1}
+.hdc .d:not(#footer .d) .cy,.hdc .hero h1.d span+span{display:inline-block;font-family:var(--f-d);font-stretch:50%;font-weight:900;text-transform:uppercase;letter-spacing:0;font-size:1.22em;line-height:.9}
+'''
 def page(slug, title, body, extra_js='', cls=''):
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -447,9 +462,10 @@ def page(slug, title, body, extra_js='', cls=''):
 <title>{e(title)} · Swish Breaks Site C3</title>{icons}
 <meta name="robots" content="noindex,nofollow">
 {fonts}
-<style>{css}{PCSS}</style>
+<style>{css}{PCSS}{HDCSS}</style>
 </head>
 <body class="ip ip-{slug} {cls}">
+<script>{{const m=location.search.match(/[?&]hd=([abc])/);if(m)document.body.classList.add('hd'+m[1])}}</script>
 {nav(slug)}
 <div id="page">
 {body}

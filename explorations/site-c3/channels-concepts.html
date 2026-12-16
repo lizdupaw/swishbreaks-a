@@ -968,9 +968,24 @@ body:not(.tick) #conduct{padding-top:0}
  .sk .n{font-size:clamp(84px,26vw,130px)}
 }
 @media (prefers-reduced-motion:reduce){.fx .letter .w{opacity:1}.fx .jsteps li{opacity:1}.fx .hs .pin{position:relative;height:auto}.fx .hs .win{overflow-x:auto}.sk{position:relative;top:auto}}
+
+/* 12/16 Liz: "repeating headers from the home page feel dated". Header options for review, default unchanged: ?hd=a broadcast, ?hd=b editorial, ?hd=c mixed. Footer left as is. */
+:is(.hda,.hdb,.hdc) .eye b::before,:is(.hda,.hdb,.hdc) .eye b::after{background:none;width:auto;height:auto}
+.hda .eye b{background:var(--lime);color:#0A0A0C;padding:6px 10px 5px;border-radius:2px;font:700 13px/1 var(--f-c);letter-spacing:.16em}
+.hda .eye b::before,.hda .eye b::after{display:none}
+.hda .d:not(#footer .d){font-stretch:50%;font-weight:900;letter-spacing:0;line-height:.88}
+.hdb .eye b{color:#ffffffa6;font:600 13px var(--f-c);letter-spacing:.2em;gap:14px}
+.hdb .eye b::before{content:"";display:block;width:32px;height:1px;background:currentColor}.hdb .eye b::after{display:none}
+.hdb .d:not(#footer .d){font-family:var(--f-b);font-weight:600;text-transform:none;letter-spacing:-.04em;line-height:1.02}
+.hdb .d:not(#footer .d) .cy,.hdb .hero h1 span+span{color:#ffffff6b}
+.hdc .eye b{color:#fff;font:700 13px var(--f-c);letter-spacing:.2em;gap:10px}
+.hdc .eye b::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime)}.hdc .eye b::after{display:none}
+.hdc .d:not(#footer .d){font-family:var(--f-b);font-weight:600;text-transform:none;letter-spacing:-.035em;line-height:1}
+.hdc .d:not(#footer .d) .cy,.hdc .hero h1.d span+span{display:inline-block;font-family:var(--f-d);font-stretch:50%;font-weight:900;text-transform:uppercase;letter-spacing:0;font-size:1.22em;line-height:.9}
 </style>
 </head>
 <body class="ip ip-watch ">
+<script>{const m=location.search.match(/[?&]hd=([abc])/);if(m)document.body.classList.add('hd'+m[1])}</script>
 <nav class="top" aria-label="Main">
   <a class="ltab" href="index.html" aria-label="Swish Breaks home">        <svg class="logo-svg" viewBox="0 0 59.2376 65.4703" width="59" height="65" aria-hidden="true">
         <defs><linearGradient id="nav-logo-grad" x1="59.2376" y1="54.2668" x2="0.953375" y2="54.2668" gradientUnits="userSpaceOnUse"><stop stop-color="#02F0F8"/><stop offset="1" stop-color="#0182FD"/></linearGradient></defs>
