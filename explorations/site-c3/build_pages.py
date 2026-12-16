@@ -35,114 +35,179 @@ def nav(cur):
   <div class="mf"><span>Follow</span><a href="#" data-soon>Whatnot ↗</a><a href="#" data-soon>TikTok ↗</a><a href="#" data-soon>Fanatics Live ↗</a></div>
 </div></div>'''
 
+# ---------------------------------------------------------------------------------------------
+# 12/16 v2 (Liz: "these dont feel designed like the home page at all"): every block below reuses the
+# homepage's own components and classes: framed photo hero (.hero), stats bar (.stats), Who We Are
+# framed photos (.mm), channel tiles (.chs/.c/.pft), crew cards (.card/.well), hit cards (.hit/.by),
+# Big Hits ring (.ring) + lime CTA (.hgo), Meet the Crew photo band with the blue fade (.crew .band).
+# v1 (first pass) is kept: build_pages_v1.py -> watch-v1.html etc., or ?pages=v1 on any page.
+# ---------------------------------------------------------------------------------------------
 PCSS = r'''
-/* ---------- C3 inner pages ---------- */
+/* ---------- C3 inner pages (v2: homepage components) ---------- */
 body.ip{clip-path:none!important;transform:none!important;opacity:1!important}
-.ip main{padding:calc(76px + clamp(48px,7vw,120px)) var(--pad) clamp(60px,8vw,140px)}
-.ip .phd{max-width:1100px;margin-bottom:clamp(36px,4.5vw,80px)}
-.ip .phd h1{font:900 clamp(28px,8.2vw,128px)/.95 var(--f-d);text-transform:uppercase;margin:0}
-.ip .phd p{font-size:clamp(16px,1.25vw,22px);font-weight:300;opacity:.85;max-width:780px;margin:22px 0 0}
-.ip section{margin-top:clamp(70px,9vw,160px)}
-.ip section:first-of-type{margin-top:0}
-.ip h2.d{font-size:clamp(26px,6.4vw,84px);line-height:.98}
-@media (min-width:761px){.ip h2.d{font-size:clamp(34px,4.6vw,84px)}}
-.ip h3{font:900 clamp(20px,1.6vw,28px)/1.05 var(--f-d);text-transform:uppercase;margin:0 0 12px}
-.ip .lede{font-size:clamp(16px,1.15vw,20px);font-weight:300;opacity:.85;max-width:760px;margin:18px 0 0}
-.need{display:inline-block;padding:2px 10px;border:1px dashed var(--lime);border-radius:99px;color:var(--lime);font:600 11px/1.6 var(--f-b);letter-spacing:.1em;text-transform:uppercase;vertical-align:middle}
-.ip .row{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
-.ip .sub{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 clamp(30px,3vw,50px);position:sticky;top:76px;z-index:5;padding:12px 0;background:var(--char)}
-.ip .sub a{padding:9px 18px;border:1px solid #ffffff2e;border-radius:99px;font:600 12px var(--f-b);letter-spacing:.1em;text-transform:uppercase}
-.ip .sub a:hover,.ip .sub a.on{border-color:var(--cyan);color:var(--cyan)}
-nav.top a[aria-current="page"]:not(.pill){color:var(--cyan)}
-/* Watch */
-.wf{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
-.wf button{height:44px;padding:0 22px;border-radius:99px;border:1.5px solid #ffffff40;background:none;cursor:pointer;font:600 12px var(--f-b);letter-spacing:.12em;text-transform:uppercase;color:#fff}
-.wf button[aria-pressed="true"]{background:#fff;color:var(--ink);border-color:#fff}
-.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,470px),1fr));gap:clamp(18px,1.8vw,34px)}
-.wc{display:grid;grid-template-columns:min(40%,250px) 1fr;gap:clamp(16px,2vw,30px);padding:clamp(14px,1.4vw,22px);border-radius:16px;background:var(--card);border:1px solid #ffffff12;transition:border-color .3s,box-shadow .3s}
-.wc:hover{border-color:color-mix(in srgb,var(--cc) 60%,transparent);box-shadow:0 0 40px -12px var(--cc)}
-.wc[hidden]{display:none}
-.wc .wim{position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:#000;align-self:start}
-.wc .wim img,.wc .wim video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.wc .wim video{left:3.4%;top:2.1%;width:93.2%;height:95.8%;border-radius:4px;opacity:0;transition:opacity .4s}
-.wc.vplay .wim video{opacity:1}
-.wc .wbd{display:flex;flex-direction:column;gap:14px;padding-top:4px}
-.wc .plat{font:700 11px var(--f-b);letter-spacing:.16em;text-transform:uppercase;color:var(--cc)}
-.wc h3{margin:0}
-.wc dl{margin:0;display:grid;gap:12px}
-.wc dt{font:700 10.5px var(--f-b);letter-spacing:.16em;text-transform:uppercase;opacity:.55;margin-bottom:4px}
-.wc dd{margin:0;font-size:14px;line-height:1.45}
-.wc .faces{display:flex;flex-wrap:wrap;gap:6px 4px}
-.wc .chip{display:flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;border-radius:99px;background:#ffffff10;font:600 12px var(--f-b)}
-.wc .chip img,.wc .chip b{width:26px;height:26px;border-radius:50%;object-fit:cover;flex:none}
-.wc .chip b{display:grid;place-items:center;background:#ffffff1f;font:700 10px var(--f-b)}
-.wc .btn{height:46px;padding:0 22px;margin-top:auto;align-self:flex-start;font-size:11.5px}
-@media (max-width:520px){.wc{grid-template-columns:1fr}.wc .wim{width:52%;max-width:200px}}
-.cta-band{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:clamp(28px,3.4vw,56px);border-radius:20px;background:linear-gradient(120deg,#0a2a55,#0A0A0C 70%);border:1px solid #0182FD55}
-.cta-band p{margin:8px 0 0;opacity:.85;font-weight:300}
-/* About */
-.letter{max-width:820px;font-size:clamp(17px,1.2vw,21px);line-height:1.7;font-weight:300}
-.letter h3{font-family:var(--f-b);font-style:italic;text-transform:none;font-weight:600;font-size:clamp(22px,1.8vw,30px);margin:46px 0 14px;color:var(--cyan)}
-.letter h3:first-child{margin-top:0}
-.letter .sig{margin-top:34px;font-weight:500}
-.ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:16px;margin-top:30px}
-.ppl .p{display:flex;align-items:center;gap:14px;padding:16px;border-radius:14px;background:var(--card);border:1px solid #ffffff12}
-.ppl .av{width:54px;height:54px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#0182FD,#02F0F8);color:var(--ink);font:900 16px var(--f-d)}
-.ppl b{display:block;font-weight:600}
-.ppl span{font-size:13px;opacity:.7}
-.ppl h4{grid-column:1/-1;margin:14px 0 0;font:700 12px var(--f-b);letter-spacing:.18em;text-transform:uppercase;color:var(--lime)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2vw,40px)}
-@media (max-width:900px){.two{grid-template-columns:1fr}}
-.panel{padding:clamp(28px,3vw,52px);border-radius:20px;background:var(--card);border:1px solid #ffffff12}
-.panel p{opacity:.85;font-weight:300}
-/* Community */
-.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:clamp(16px,1.6vw,28px);margin-top:36px}
-.hc{border-radius:14px;overflow:hidden;background:var(--card);border:1px solid #ffffff12;transition:transform .4s var(--ease),border-color .3s}
-.hc:hover{transform:translateY(-6px);border-color:var(--cyan)}
-.hc .hm{position:relative;aspect-ratio:4/5;background:#000}
-.hc .hm img,.hc .hm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hc .hm video{opacity:0;transition:opacity .35s}
-.hc.vplay .hm video{opacity:1}
-.hc .t{padding:16px 18px 20px;display:grid;gap:6px}
-.hc .t b{font:900 16px/1.1 var(--f-d);text-transform:uppercase}
-.hc .t i{font-style:normal;font-size:13px;opacity:.75}
-.hc .t small{font-size:12px;opacity:.85;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px;max-width:860px}
-.form label{display:grid;gap:6px;font:600 11px var(--f-b);letter-spacing:.14em;text-transform:uppercase;opacity:.85}
-.form label.w{grid-column:1/-1}
-.form input,.form select{height:52px;padding:0 18px;border-radius:12px;border:1px solid #ffffff2e;background:#0A0A0C;color:#fff;font:400 15px var(--f-b);letter-spacing:0;text-transform:none}
-.form input:focus,.form select:focus{outline:2px solid var(--cyan);outline-offset:1px}
-.form .fine{grid-column:1/-1;font-size:13px;opacity:.7;margin:0}
-@media (max-width:640px){.form{grid-template-columns:1fr}}
-/* Learn */
-.steps{counter-reset:s;display:grid;gap:14px;margin:28px 0 0;padding:0;list-style:none;max-width:860px}
-.steps li{counter-increment:s;display:flex;gap:18px;align-items:flex-start;padding:20px 22px;border-radius:14px;background:var(--card);border:1px solid #ffffff12;font-size:clamp(15px,1.1vw,19px)}
-.steps li::before{content:counter(s);flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#0182FD,#02F0F8);color:var(--ink);font:900 17px var(--f-d)}
-.fmts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px;margin-top:26px}
-.fmts div{padding:24px;border-radius:14px;background:var(--card);border:1px solid #ffffff12}
-.fmts b{display:block;font:900 18px/1.05 var(--f-d);text-transform:uppercase;color:var(--cyan);margin-bottom:10px}
-.fmts p{margin:0;opacity:.85;font-weight:300;font-size:15px}
-.joins{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;margin-top:28px}
-.joins a{display:flex;flex-direction:column;gap:10px;padding:26px;border-radius:16px;background:var(--card);border:1px solid #ffffff12;transition:border-color .3s,transform .4s var(--ease)}
-.joins a:hover{border-color:var(--cyan);transform:translateY(-4px)}
-.joins b{font:900 22px/1 var(--f-d);text-transform:uppercase}
-.joins span{font:600 12px var(--f-b);letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
-.crumb{font:600 12px var(--f-b);letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-bottom:18px;display:inline-block}
-.crumb:hover{opacity:1;color:var(--cyan)}
+.need{display:inline-block;padding:3px 11px;border:1px dashed var(--lime);border-radius:99px;color:var(--lime);font:600 11px/1.5 var(--f-b);letter-spacing:.1em;text-transform:uppercase;vertical-align:middle;font-style:normal}
+/* page hero = the homepage hero, one photo, shorter */
+.ip .hero{height:82vh;min-height:600px}
+.ip .hero .cnt{bottom:15%}
+.ip .hero h1{font-size:clamp(34px,4.6vw,100px)}
+.ip .hero h1 span{white-space:normal}
+.ip .hero h1 span:last-child{color:var(--cyan)}
+.ip .hero .slide .ph{background-position:center 35%}
+.ip .hero .cta .btn{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.ip .hero .cta .btn.lime{background:var(--lime);border-color:var(--lime);box-shadow:none;color:var(--ink)}
+.ip .hero .cta .btn.lime:hover{color:#fff}
+.ip .hero .ptab{position:absolute;right:var(--pad);bottom:15%;display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;max-width:44%;animation:fade 1s 1.2s both}
+/* generic section, head like the Channels head (title left, cyan line + copy + button right) */
+.sec{position:relative;overflow-x:clip;padding:clamp(70px,7vw,130px) var(--pad);background:var(--char)}
+.sec.ink{background:var(--ink)}
+.sec .hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26vw);column-gap:4vw;align-items:start;margin-bottom:clamp(40px,4.5vw,90px)}
+.sec .hd h2{font-size:clamp(28px,3.21vw,72px)}
+.sec .side{padding-top:2.95vw}
+.sec .side b{display:block;font:700 clamp(16px,1.16vw,26px) var(--f-c);color:var(--cyan);letter-spacing:.04em;text-transform:uppercase}
+.sec .side span,.sec .side p{display:block;opacity:.85;font-weight:300;font-size:clamp(14px,.98vw,20px);line-height:1.5;margin:8px 0 clamp(18px,1.6vw,30px)}
+.tg{font:700 clamp(18px,1.5vw,30px) var(--f-c);color:var(--cyan);letter-spacing:.03em;text-transform:uppercase;margin:18px 0 0}
+.dt{display:flex;align-items:center;gap:12px;color:var(--cyan);font:700 clamp(12px,.85vw,15px) var(--f-c);letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px}.dt::after{content:"";width:28px;height:2px;background:var(--cyan)}
+/* lime CTA = homepage "See all big hits" */
+.hgo{display:inline-flex;align-items:center;gap:14px;height:56px;padding:0 26px 0 30px;border-radius:999px;border:2px solid var(--lime);background:var(--lime);color:var(--ink);font:600 13px var(--f-b);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s}
+.hgo i{font-style:normal;font-size:18px;transition:transform .3s var(--ease)}.hgo:hover,.hgo:focus-visible{background:transparent;color:var(--lime)}.hgo:hover i{transform:translateX(5px)}
+/* photo band = Meet the Crew band (photo, dark fade left, Swish blue at the bottom) */
+.pband{position:relative;overflow:hidden;background:var(--ink)}
+.pband .band{position:absolute;inset:0;background:center 30%/cover}
+.pband .band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0A0A0Cee 0%,#0A0A0C99 55%,#0A0A0C66 100%),linear-gradient(180deg,#0A0A0C88 0%,#0A0A0C99 45%,#0182FDcc 88%,#0182FD 100%)}
+.pband .bwrap{position:relative;padding:clamp(80px,8vw,150px) var(--pad)}
+.pband h2.big{font-size:clamp(40px,5.6vw,120px);line-height:.95}
+.pband p.lead{max-width:640px;font-size:clamp(15px,1.15vw,20px);font-weight:300;opacity:.92;margin:22px 0 34px}
+.pband .row{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px}
+/* framed photo = Who We Are .mm */
+.fm{position:relative;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 30px 80px #0008}
+.fm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.fm:hover img{transform:scale(1.04)}
+.fm::after{content:"";position:absolute;inset:16px;border:3px solid var(--blue);border-radius:14px;mix-blend-mode:hard-light;pointer-events:none}
+.fcap{margin-top:18px;font:700 clamp(15px,1.2vw,24px)/1.15 var(--f-c);letter-spacing:.04em;text-transform:uppercase}
+/* reveal for homepage components */
+.ip .hit{opacity:0;transform:translateY(30px)}.ip .hit.in{opacity:1;transform:none}
+.ip .card{cursor:default}
+/* ---- WATCH: channel tiles ---- */
+html:not(.chold) .ip .chs{display:grid;overflow:visible;grid-template-columns:repeat(5,minmax(0,1fr));row-gap:clamp(40px,4vw,80px)}
+.ip .c[hidden]{display:none}
+.ip .c .plat{font:700 clamp(11px,.75vw,14px) var(--f-c);letter-spacing:.1em;color:var(--cc,var(--cyan));text-transform:uppercase;margin:18px 0 -12px}
+.ip .c h3{white-space:normal}
+.ip .crewrow{margin-bottom:10px;flex-wrap:wrap;row-gap:6px}
+.ip .crewrow span{font:700 10px var(--f-b);color:#fff;background:#2f2f34}
+.ip .c .names{font:700 clamp(12px,.8vw,15px)/1.35 var(--f-c);letter-spacing:.05em;text-transform:uppercase;opacity:.8;margin:0 0 18px}
+.ip .c .names i{font-style:normal;color:var(--lime)}
+.ip .c dl{margin:0 0 14px}.ip .c dd{margin:0 0 16px;font-size:clamp(12px,.78vw,14px);font-weight:300;line-height:1.45;opacity:.9}
+/* ---- ABOUT ---- */
+.ip .stats{padding-top:clamp(60px,5vw,96px)}
+.story{display:grid;grid-template-columns:minmax(0,clamp(300px,31vw,640px)) minmax(0,1fr);gap:clamp(30px,5vw,120px);align-items:start}
+.story .l{position:sticky;top:120px}
+.story h2{font-size:clamp(26px,2.5vw,58px);line-height:1.02}
+.story .letter{font-size:clamp(16px,1.15vw,21px);line-height:1.75;font-weight:300;max-width:760px}
+.story .letter p{margin:0 0 1.2em;opacity:.92}
+.story .letter .tg{margin:2em 0 .8em}
+.story .sig{font:400 clamp(30px,2.4vw,48px)/1.05 var(--f-n);margin-top:1.4em;letter-spacing:.01em}
+.story .sig small{display:block;font:600 12px var(--f-b);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-top:8px}
+.reel{display:flex;gap:clamp(16px,1.6vw,34px);overflow-x:auto;scrollbar-width:none;margin-top:clamp(60px,6vw,110px);padding-bottom:10px;scroll-snap-type:x mandatory}.reel::-webkit-scrollbar{display:none}
+.reel figure{margin:0;flex:0 0 clamp(220px,22vw,420px);scroll-snap-align:start}.reel .fm{aspect-ratio:439/674}
+.pgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.5vw,34px)}
+.pgrid .card .h{white-space:normal;line-height:1.4;min-height:2.8em}
+.pgrid .well .ph{font-size:12px}
+.pgrid .well .ph b{display:block;font:400 clamp(44px,4vw,80px)/1 var(--f-n);color:#ffffff22;letter-spacing:.02em;margin-bottom:4px}
+.crew .bar .tabs{margin:0}
+.ip .crew h2{font-size:clamp(28px,5.4vw,118px)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,1.6vw,34px)}
+.ppan{position:relative;min-height:clamp(440px,36vw,640px);border-radius:24px;overflow:hidden;display:flex;align-items:flex-end;box-shadow:0 30px 80px #0008}
+.ppan>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.ppan:hover>img{transform:scale(1.04)}
+.ppan::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0A0A0C40 0%,#0A0A0Cd0 42%,#0A0A0C 78%)}
+.ppan::after{content:"";position:absolute;inset:16px;border:3px solid var(--blue);border-radius:14px;mix-blend-mode:hard-light;pointer-events:none}
+.ppan::before{z-index:1}.ppan::after{z-index:3}
+.ppan .pwrap{position:relative;z-index:2;padding:clamp(34px,3.4vw,64px)}
+.ppan h2{font-size:clamp(28px,2.8vw,60px);line-height:1}
+.ppan p{font-weight:300;opacity:.9;max-width:520px;margin:18px 0 28px;font-size:clamp(14px,1vw,18px)}
+.ppan .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.ppan small{display:block;margin-top:20px;font:700 13px var(--f-c);letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+/* ---- COMMUNITY ---- */
+.wallhd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;align-items:center;margin-bottom:clamp(50px,5vw,100px)}
+.wallhd h2{font-size:clamp(46px,5.3vw,112px);line-height:.95}
+.wallhd p{font-weight:300;max-width:420px;color:#ffffffe6;margin:18px 0 30px}
+.wslot{position:relative;width:clamp(180px,16vw,300px);aspect-ratio:5/7;margin:clamp(70px,7vw,130px) auto}
+.wslot .ring{opacity:1;width:190%;left:50%;top:50%;transform:translate(-50%,-50%)!important}.wslot .ring text{font-size:26px}
+.wslot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:12px;box-shadow:0 0 0 2px #ffffff22,0 30px 60px #000a}
+.ip .wall{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(30px,2.6vw,50px) clamp(14px,1.4vw,28px)}
+.ip .wall .hit{cursor:default}
+.cocd{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;border-top:1px solid #ffffff22;border-bottom:1px solid #ffffff22;padding:clamp(40px,4vw,70px) 0}
+.cocd h2{font-size:clamp(30px,2.9vw,62px);line-height:1}
+.rform{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:900px;margin-top:10px}
+.rform label{display:grid;gap:8px;font:700 12px var(--f-c);letter-spacing:.12em;text-transform:uppercase}
+.rform label.w{grid-column:1/-1}
+.rform input,.rform select{height:60px;width:100%;border-radius:99px;border:1px solid #ffffff55;background:#141418cc;color:#fff;padding:0 26px;font:15px var(--f-b);appearance:none;-webkit-appearance:none}
+.rform input:focus,.rform select:focus{outline:none;border-color:var(--cyan)}
+.rform .sel{position:relative}.rform .sel::after{content:"";position:absolute;right:26px;top:50%;width:8px;height:8px;margin-top:-6px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+.rform .go{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:14px}
+.rform .go small{font-size:14px;opacity:.85;font-weight:300}
+/* ---- LEARN ---- */
+.fmts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.fmts>div{padding:0 clamp(16px,2vw,40px)}
+.fmts>div+div{border-left:1px solid #ffffff1f}
+.fmts>div:first-child{padding-left:0}
+.fmts .n,.jsteps .n{font:700 clamp(44px,4.6vw,104px)/1 var(--f-b);letter-spacing:-.03em;color:#fff}
+.fmts .n{-webkit-text-stroke:1.5px var(--cyan);color:transparent}
+.fmts h3{font:900 clamp(15px,1.2vw,24px)/1.1 var(--f-d);text-transform:uppercase;margin:22px 0 12px}
+.fmts p{margin:0;font-weight:300;opacity:.88;font-size:clamp(14px,.98vw,18px)}
+.after{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(30px,5vw,110px);align-items:center;margin-top:clamp(70px,7vw,130px);padding-top:clamp(50px,5vw,90px);border-top:1px solid #ffffff1f}
+.after .stat{padding:0;justify-items:start;text-align:left}.after .stat .n{font-size:clamp(70px,7vw,140px)}.after .stat .l{font-size:clamp(12px,.85vw,16px)}
+.after h3{font:900 clamp(22px,2vw,40px)/1 var(--f-d);text-transform:uppercase;margin:0 0 16px}
+.after p{margin:0;font-weight:300;font-size:clamp(15px,1.1vw,20px);opacity:.9;max-width:640px}
+.after a{color:var(--cyan);text-decoration:underline;text-underline-offset:4px}
+.jtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,34px)}
+.jtiles .c{display:block}
+.jtiles .c .im{aspect-ratio:4/5}
+.jtiles .c h3{font-size:clamp(18px,1.6vw,34px);margin-top:22px}
+.jlink{display:inline-flex;gap:6px;font-weight:600;font-size:clamp(12px,.85vw,15px);letter-spacing:.04em}.jlink i{font-style:normal;color:var(--cyan);transition:transform .25s}.c:hover .jlink i{transform:translateX(4px)}
+/* join pages */
+.ip-join .hero h1{font-size:clamp(30px,3.7vw,84px)}
+.jwrap{display:grid;grid-template-columns:minmax(0,clamp(240px,24vw,460px)) minmax(0,1fr);gap:clamp(30px,6vw,140px);align-items:start}
+.jwrap .c{position:sticky;top:120px}
+.jsteps{list-style:none;margin:0;padding:0;counter-reset:s}
+.jsteps li{display:grid;grid-template-columns:clamp(70px,7vw,150px) minmax(0,1fr);align-items:center;gap:20px;padding:clamp(22px,2.2vw,40px) 0;border-bottom:1px solid #ffffff1f}
+.jsteps li:first-child{border-top:1px solid #ffffff1f}
+.jsteps .n{font-size:clamp(40px,4vw,88px);-webkit-text-stroke:1.5px var(--cyan);color:transparent}
+.jsteps span{font:900 clamp(17px,1.6vw,32px)/1.15 var(--f-d);text-transform:uppercase}
+.crumb{display:inline-flex;gap:8px;font:600 12px var(--f-b);letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-bottom:clamp(30px,3vw,50px)}.crumb:hover{opacity:1;color:var(--cyan)}
+/* phones: same breakpoint as the homepage */
+@media (max-width:760px),(pointer:coarse) and (max-height:500px){
+ .ip .hero{height:78svh;min-height:520px}.ip .hero h1{font-size:clamp(21px,7.4vw,30px)}.ip-join .hero h1{font-size:clamp(19px,6.4vw,26px)}.ip .crew h2{font-size:clamp(22px,6.6vw,34px)}.ip .hero .ptab{display:none}
+ .sec .hd,.wallhd,.story,.jwrap{grid-template-columns:1fr}.sec .side{padding-top:20px}
+ .story .l,.jwrap .c{position:relative;top:0}.jwrap .c{max-width:62%}
+ html:not(.chold) .ip .chs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;margin-inline:0;padding-inline:0;column-gap:14px}.ip .c{flex:none}
+ .pgrid,.ip .wall{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .two,.jtiles{grid-template-columns:1fr}.jtiles .c .im{aspect-ratio:16/10}
+ .fmts{grid-template-columns:1fr 1fr;row-gap:40px}.fmts>div{padding:0 14px}.fmts>div:nth-child(odd){padding-left:0;border-left:0}
+ .after{grid-template-columns:1fr}
+ .rform{grid-template-columns:1fr}
+ .wslot{width:34vw;margin:90px auto 100px}.wslot .ring{width:200%}.ip .hero h1+.cta{margin-top:22px}
+ .cocd{flex-direction:column;align-items:flex-start}
+ .reel figure{flex-basis:62%}
+}
 '''
 
 JS = r'''<script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-window.PHONE=window.PHONE||(()=>innerWidth<=760);
+if(/[?&]pages=v1/.test(location.search)&&!/-v1\.html/.test(location.pathname))location.replace(location.pathname.replace(/([^/]*?)(\.html)?$/,(m,a)=>(a||'index')+'-v1.html'));
+const nav=$('nav.top');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60),{passive:true});nav.classList.toggle('solid',scrollY>60);
 (()=>{const b=$('#burger'),m=$('#mnav');if(!b)return;const set=on=>{document.body.classList.toggle('mopen',on);document.body.classList.toggle('lock',on);b.setAttribute('aria-expanded',on);m.setAttribute('aria-hidden',!on)};b.onclick=()=>set(!document.body.classList.contains('mopen'));m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})})();
 (()=>{const s=$('#soon');let t;document.addEventListener('click',e=>{const a=e.target.closest('[data-soon]');if(!a)return;e.preventDefault();s.textContent=(a.dataset.soon||'Page to come')+' · prototype';s.classList.add('on');clearTimeout(t);t=setTimeout(()=>s.classList.remove('on'),1800)})})();
-(()=>{const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});$$('.rv').forEach(el=>io.observe(el))})();
-/* hover (touch: on screen) plays the clip */
-(()=>{const touch=matchMedia('(hover:none)').matches;$$('[data-v]').forEach(c=>{const v=c.querySelector('video');if(!v)return;const on=()=>{if(!v.src)v.src=c.dataset.v;v.play().then(()=>c.classList.add('vplay')).catch(()=>{})},off=()=>{c.classList.remove('vplay');v.pause()};
+/* reveal: same classes the homepage reveals */
+(()=>{const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});$$('.rv,.c,.card,.hit,.stats').forEach(el=>io.observe(el))})();
+/* stats count up, as on the homepage */
+(()=>{const st=$('.stats');if(!st)return;new IntersectionObserver((es,o)=>es.forEach(x=>{if(!x.isIntersecting)return;o.disconnect();$$('.stat .n[data-v]').forEach(n=>{const v=+n.dataset.v,s=n.dataset.s||'',dec=String(v).includes('.')?1:0,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);n.textContent=(v*e).toFixed(dec)+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}),{threshold:.4}).observe(st)})();
+/* hover (touch: on screen) plays the clip: channel tiles use .vplay, hit cards use .play (homepage classes) */
+(()=>{const touch=matchMedia('(hover:none)').matches;$$('[data-v]').forEach(c=>{const v=c.querySelector('video');if(!v)return;const cls=c.classList.contains('hit')?'play':'vplay';const on=()=>{if(!v.src)v.src=c.dataset.v;v.play().then(()=>c.classList.add(cls)).catch(()=>{})},off=()=>{c.classList.remove(cls);v.pause()};
  if(touch){new IntersectionObserver(es=>es.forEach(x=>x.intersectionRatio>.6?on():off()),{threshold:[0,.6]}).observe(c)}else{c.addEventListener('mouseenter',on);c.addEventListener('mouseleave',off)}})})();
 </script>'''
 
-def page(slug, title, body, extra_js=''):
+def page(slug, title, body, extra_js='', cls=''):
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -153,25 +218,37 @@ def page(slug, title, body, extra_js=''):
 {fonts}
 <style>{css}{PCSS}</style>
 </head>
-<body class="ip ip-{slug}">
+<body class="ip ip-{slug} {cls}">
 {nav(slug)}
 <div id="page">
-<main>
 {body}
-</main>
 {footer}
 </div>
 <div id="soon" role="status" aria-live="polite"></div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="sgrad" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#02F0F8"/><stop offset="1" stop-color="#0182FD"/></linearGradient></defs></svg>
 {JS}{extra_js}
 </body>
 </html>'''
 
 def tag(txt, pos='right:var(--pad);top:110px'):
-    return f'<div class="tag" style="position:absolute;{pos};max-width:380px">{txt}</div>'
+    return f'<div class="tag" style="{pos}">{txt}</div>'
+
+def hero(img, over, l1, l2, sub='', cta='', kick=('', ''), pos='center 35%', extra=''):
+    k = f'<div class="kick" aria-hidden="true">{kick[0]} <i></i> {kick[1]}</div>' if kick[0] else ''
+    return f'''<header class="hero" id="top">
+  <div class="par"><div class="slides"><div class="slide on"><div class="ph" style="background-image:url({img});background-position:{pos}"></div></div></div></div>
+  <div class="sh"></div><div class="wash"></div>
+  <svg class="border" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="bgrad" x1="0" x2="1"><stop stop-color="#0182FD"/><stop offset="1" stop-color="#02F0F8"/></linearGradient></defs><rect x="0" y="0" width="100%" height="100%" rx="18" pathLength="1"/></svg>
+  {k}
+  <div class="cnt"><p class="over">{over}</p><h1 class="d"><span>{l1}</span><span>{l2}</span></h1>{f'<p class="sub">{sub}</p>' if sub else ''}{f'<div class="cta">{cta}</div>' if cta else ''}</div>
+  {extra}
+</header>'''
+
+def band(img, inner, pos='center 30%', sid=''):
+    return f'<section class="pband"{f" id={chr(34)}{sid}{chr(34)}" if sid else ""}><div class="band" style="background-image:url({img});background-position:{pos}"></div><div class="bwrap">{inner}</div></section>'
+
+RING = '<div class="ring"><svg viewBox="0 0 600 600" aria-hidden="true"><defs><path id="circ" d="M300,300 m-262,0 a262,262 0 1,1 524,0 a262,262 0 1,1 -524,0"/></defs><text><textPath href="#circ">SWISH BREAKS · BIG HITS · SWISH BREAKS · BIG HITS · SWISH BREAKS · BIG HITS ·</textPath></text></svg></div>'
 
 # ---------------- WATCH ----------------
-# name -> face file (assets/faces3). None = no headshot yet (initials).
 FACE = {'Zuck': 'zuck', 'Lese': 'lese', 'Splatt': 'splat', 'Chef': 'chef', 'Smalls': 'smalls', 'Rosey': 'rosey', 'Coop': 'coop',
         'Country': 'big-country', 'Witz': 'witz', 'Vandy': 'vandy', 'Will': None, 'Amaan': 'amaan', 'Vin': 'vin', 'Mr.C': 'mr-c', 'RC': 'rc',
         'Zeus': 'zeus', 'Slice': 'slice', 'BT': 'bt', 'JB': 'jb', 'Kenny': 'kenny', 'Squintz': None, 'Fife': 'fife', 'Donzy': 'donzy',
@@ -180,7 +257,6 @@ FACE = {'Zuck': 'zuck', 'Lese': 'lese', 'Splatt': 'splat', 'Chef': 'chef', 'Smal
         'Mintz': 'mintz', 'BtOmZz': 'btomz', 'T-rose': 't-rose', 'Saint': None, 'Mikey': 'mikey', 'ChiChi': 'chichi'}
 CC = {'breaks': '#04a5fe', 'hits': '#df7d00', 'poke': '#fbed00', 'smash': '#f84602', 'bats': '#57fc05', 'rips': '#5d34f3', 'grails': '#e4eac8'}
 WN, FL, TT = 'Whatnot', 'Fanatics Live', 'TikTok'
-# [channel name, key, platform, cover, clip, breakers, what we break, usually live]  (all copy verbatim from the doc)
 CARDS = [
  ['Swish Breaks', 'breaks', WN, 'breaks-wn', 'breaks.mp4', 'Zuck, Lese, Splatt, Chef, Smalls, Rosey, Coop', 'Sports - team breaks, player breaks.', '11am ET - 2am ET'],
  ['Swish Hits', 'hits', WN, 'hits-wn', 'hits.mp4', 'Country, Witz, Vandy', 'Condensed player breaks and team breaks of every new release to hit the market, Basketball, Football, College Football, Baseball, Tennis, and so much more!', '10 AM ET - 1:00 AM ET.'],
@@ -193,28 +269,35 @@ CARDS = [
  ['Swish Grails', 'grails', TT, 'grails-tt', None, 'Breezy, Zone, Mintz, BtOmZz', None, '10 AM ET - 3:30 AM ET.'],
  ['Swish Poke', 'poke', TT, 'poke-tt', 'poke.mp4', 'T-rose, Saint, Mikey, ChiChi', '250-spot character breaks featuring sets like 151, Prismatic Evolutions, Ascended Heores, 30th Anniversary + more', '10 AM ET - 3:30 AM ET.'],
 ]
-def chip(n):
+PFK = {WN: 'wn', FL: 'fl', TT: 'tt'}
+def ini(n): return re.sub('[^A-Za-z]', '', n)[:2].upper()
+def face(n):
     f = FACE.get(n)
-    inner = f'<img src="assets/faces3/{f}.jpg" alt="" loading="lazy">' if f else f'<b aria-hidden="true">{e(re.sub("[^A-Za-z]", "", n)[:2].upper())}</b>'
-    return f'<span class="chip" title="{"" if f else "Headshot needed"}">{inner}{e(n)}</span>'
-def wcard(c):
+    return f'<img src="assets/faces3/{f}.jpg" alt="" title="{e(n)}" loading="lazy">' if f else f'<span title="{e(n)}: headshot needed">{ini(n)}</span>'
+def tile(c):
     n, k, pf, cov, vid, br, what, live = c
     names = [x.strip() for x in br.split(',')]
-    pfk = {'Whatnot': 'wn', 'Fanatics Live': 'fl', 'TikTok': 'tt'}[pf]
-    return f'''<article class="wc rv" data-pf="{pfk}" style="--cc:{CC[k]}"{f' data-v="assets/ch/{vid}"' if vid else ''}>
-  <div class="wim"><img src="assets/ch/cover/{cov}.webp" alt="{e(n)} crew, live on {pf}" loading="lazy">{'<video muted loop playsinline preload="none"></video>' if vid else ''}</div>
-  <div class="wbd"><div><div class="plat">{pf}</div><h3>{e(n)}</h3></div>
-  <dl><div><dt>Breakers</dt><dd class="faces">{''.join(chip(x) for x in names)}</dd></div>
-  <div><dt>What we break</dt><dd>{e(what) if what else NEED()}</dd></div>
-  <div><dt>Usually live</dt><dd>{e(live)}</dd></div></dl>
-  <a class="btn" href="#" data-soon="Opens {e(n)} on {pf}">Watch on {pf}</a></div>
-</article>'''
-watch = f'''{tag('C3 12/16 · Watch. All copy from the client doc “Page Copy: Watch, About, Community, Learn”. Doc has the Breaks Fanatics card titled “Swish Poke” (typo, shown as Swish Breaks). Blank in the doc: Breaks Fanatics + Grails “What we break”. No headshot yet: Will, Squintz, Jayo, Jordan, Jay, Saint (initials). Kenny, Breezy, Zone, Mintz, BtOmZz: from the 12/15 Headshots folder. Grails has no hover clip.')}
-<div class="phd"><div class="eye rv"><b>WATCH</b></div><h1 class="rv">Watch Swish <span class="cy">Live</span></h1><p class="rv d1">55+ breakers across Whatnot, Fanatics Live and TikTok.<br>There’s a stream for every type of collector.</p></div>
-<div class="wf rv" role="group" aria-label="Filter by platform"><button type="button" aria-pressed="true" data-f="all">All</button><button type="button" aria-pressed="false" data-f="wn">Whatnot</button><button type="button" aria-pressed="false" data-f="fl">Fanatics Live</button><button type="button" aria-pressed="false" data-f="tt">TikTok</button></div>
-<div class="wgrid" id="wgrid">{''.join(wcard(c) for c in CARDS)}</div>
-<section><div class="cta-band rv"><div><h2 class="d">What’s a break?</h2><p>Learn how a break works before you jump in.</p></div><a class="btn blue" href="learn.html#breaks-101">Breaks 101</a></div></section>'''
-watch_js = '''<script>$$('.wf button').forEach(b=>b.onclick=()=>{$$('.wf button').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;$$('.wc').forEach(c=>c.hidden=f!=='all'&&c.dataset.pf!==f)});</script>'''
+    nm = ' · '.join(e(x) if FACE.get(x) else f'{e(x)}<i>*</i>' for x in names)
+    return f'''<article class="c cov" style="--cc:{CC[k]}" data-pf="{PFK[pf]}"{f' data-v="assets/ch/{vid}"' if vid else ''}>
+<div class="im"><img src="assets/ch/cover/{cov}.webp" alt="{e(n)} crew, live on {pf}" loading="lazy">{'<video muted loop playsinline preload="none"></video>' if vid else ''}</div>
+<div class="plat">{pf}</div><h3>{e(n)}</h3>
+<div class="crewrow">{''.join(face(x) for x in names)}</div><p class="names">{nm}</p>
+<dl><dt class="dt">What we break</dt><dd>{e(what) if what else NEED()}</dd><dt class="dt">Usually live</dt><dd>{e(live)}</dd></dl>
+<div class="pf"><a class="one" href="#" data-soon="Opens {e(n)} on {pf}">Watch on {pf}<i>↗</i></a></div></article>'''
+PFB = ''.join(f'<button class="pft" type="button" aria-pressed="{str(i == 0).lower()}" data-f="{k}">{n} <em>{c}</em></button>'
+              for i, (k, n, c) in enumerate([('all', 'ALL', 10), ('wn', 'WHATNOT', 4), ('fl', 'FANATICS LIVE', 2), ('tt', 'TIKTOK', 4)]))
+watch = f'''{hero('assets/hero/slide3.jpg', 'Watch', 'Watch Swish', 'Live.',
+ '55+ breakers across Whatnot, Fanatics Live and TikTok.<br>There’s a stream for every type of collector.',
+ '<a class="btn" href="#channels">See the channels</a><a class="btn" href="learn.html#breaks-101">Breaks 101</a>', ('WHATNOT · FANATICS', 'TIKTOK'), 'center 40%')}
+<section class="ch sec" id="channels">
+ {tag('C3 12/16 v2 · Watch. Built from the homepage channel tiles (same cover, hover clip and frame colour). Copy from the client doc “Page Copy”. Doc titles the Breaks Fanatics card “Swish Poke” (typo, shown as Swish Breaks). Blank in the doc: Breaks Fanatics + Grails “What we break”. * = headshot needed (Will, Squintz, Jayo, Jordan, Jay, Saint). Grails: no clip yet. Hero photo = homepage slide 3 (our pick, from the Swish photos already on the site). Section title “10 channels. 3 platforms.” and hero button labels are ours (counted from the doc). ?pages=v1 = first pass.', 'right:var(--pad);top:30px')}
+ <div class="hd"><div><div class="eye rv"><b>CHANNELS</b></div><h2 class="d rv">10 channels.<br><span class="cy">3 platforms.</span></h2></div>
+ <div class="side rv d1"><b>55+ breakers</b><span>Across Whatnot, Fanatics Live and TikTok.</span></div></div>
+ <div class="pfbar" role="group" aria-label="Filter channels by platform">{PFB}</div>
+ <div class="chs" id="chs">{''.join(tile(c) for c in CARDS)}</div>
+</section>
+{band('assets/imgCrewPhoto.webp', '''<div class="eye rv"><b>BREAKS 101</b></div><h2 class="d big rv">What’s a<br><span class="cy">break?</span></h2><p class="lead rv d1">Learn how a break works before you jump in.</p><div class="row rv d2"><a class="hgo" href="learn.html#breaks-101"><span>Breaks 101</span><i aria-hidden="true">→</i></a></div>''', 'center 30%')}'''
+watch_js = '''<script>$$('.pft').forEach(b=>b.onclick=()=>{$$('.pft').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;$$('#chs .c').forEach(c=>{c.hidden=f!=='all'&&c.dataset.pf!==f;if(!c.hidden)c.classList.add('in')})});</script>'''
 
 # ---------------- ABOUT ----------------
 LEAD = [('Andrew Rimland', 'CEO'), ('Jesse Rimland', 'Co-Founder'), ('Steve Flisler', 'COO'), ('Jacob Edri', 'Chief Product Officer'),
@@ -222,25 +305,49 @@ LEAD = [('Andrew Rimland', 'CEO'), ('Jesse Rimland', 'Co-Founder'), ('Steve Flis
         ('Cael Hamel', 'Head of Content and Community')]
 MGMT = [('Will Sanchez', 'Lead Software Engineer'), ('Simran Juneja', 'Lead Data & Analytics Engineer'), ('Nick Famularo', 'Sr Manager Fulfillment Operations'),
         ('Madi Dean', 'Lead Customer Success Manager'), ('James Holland', 'Broadcast Production Manager')]
-def person(n, t):
-    ini = ''.join(w[0] for w in n.split()[:2]).upper()
-    return f'<div class="p rv"><span class="av" aria-hidden="true">{ini}</span><div><b>{e(n)}</b><span>{e(t) if t else NEED("Title needed")}</span></div></div>'
-about = f'''{tag('C3 12/16 · About. Copy from the client doc. Blank in the doc: the Our Story headline (the letter’s two italic lines are used as its headings), titles for Jared Kranz and Rob Aberman, Brett’s last name, the Open Roles link, the press kit. Initials stand in for photos.')}
-<div class="phd"><div class="eye rv"><b>ABOUT</b></div><h1 class="rv">Built by Collectors.<br><span class="cy">For Collectors.</span></h1></div>
-<section id="story"><div class="eye rv"><b>OUR STORY</b></div><p class="rv" style="margin:0 0 30px">{NEED('Headline needed')}</p>
-<div class="letter rv"><h3>Every collection starts with a feeling.</h3>
-<p>For our co-founders, brothers Drew and Jesse Rimland, that feeling began in 2006. They were two kids with binders full of trading cards, spending afternoons sorting through pages, trading with friends, and debating who had the better collection. Jesse was all Kobe. Drew was all LeBron. Those binders held more than cards. They held memories, friendships, and a love for the game that never faded.</p>
-<p>In 2020, Drew and Jesse turned that childhood passion into Swish. What began in a small town in New Jersey has grown into the largest collecting community in New York City. Through it all, our purpose has stayed the same: to share the joy of collecting with as many people as possible.</p>
-<h3>A place for every collector</h3>
-<p>Collecting has always been about more than what’s on the card. It’s the player who made you fall in love with the game. It’s the memory of opening packs with a parent, a sibling, or a best friend. It’s the conversations, the stories, and the people you meet along the way.</p>
-<p>That’s what Swish is built around. Our streams are a place to gather, learn about the players and products you love, and connect with people who share your passion. Whether you’ve been collecting your whole life or you’re just getting started, you belong here.</p>
-<p class="sig">See you on stream,<br>Andrew, CEO and Co-founder</p></div></section>
-<section id="team"><div class="eye rv"><b>THE TEAM</b></div><h2 class="d rv">Leadership and<br><span class="cy">management.</span></h2>
-<div class="ppl"><h4>Leadership</h4>{''.join(person(*p) for p in LEAD)}<h4>Management</h4>{''.join(person(*p) for p in MGMT)}</div></section>
-<section class="two">
-<div class="panel rv" id="careers"><div class="eye"><b>CAREERS</b></div><h2 class="d">Join the Team</h2><p>We're building the best team in collecting: breakers, content, operations and more. If you love the hobby and want to help bring collectors together, we want to hear from you.</p><div class="row"><a class="btn blue" href="#" data-soon="Open roles link needed">See Open Roles</a></div></div>
-<div class="panel rv d1" id="press"><h2 class="d">Partners &amp; Press</h2><p>Some of our favorite moments started with a simple conversation. Have a partnership idea or a story to tell? Reach out.</p><div class="row"><a class="btn blue" href="#" data-soon="Partner contact needed">Partner With Us</a><a class="btn" href="#" data-soon="Press contact needed">Press Inquiries</a></div><p style="margin-top:22px">Press kit (logos, founder photos, fast facts): {NEED('Needed')}</p></div>
+def pcard(n, t):
+    i = ''.join(w[0] for w in n.split()[:2]).upper()
+    return f'<article class="card"><div class="well"><div class="ph"><div><b>{i}</b>Headshot needed</div></div></div><h3>{e(n).upper()}</h3><p class="h">{e(t) if t else NEED("Title needed")}</p></article>'
+REEL = [('assets/brand/nba-store.jpg', 'NBA Store × Stephen A. Smith × Topps'), ('assets/brand/fanatics-hq.jpg', 'Fanatics HQ private event'),
+        ('assets/brand/big-bodega.jpg', 'Swish vs Big Bodega'), ('assets/brand/release-day.jpg', 'Release Day')]
+about = f'''{hero('assets/imgCrewPhoto.webp', 'About Swish', 'Built by Collectors.', 'For Collectors.', '',
+ '<a class="btn" href="#story">Our story</a><a class="btn" href="#careers">See Open Roles</a>', ('SINCE 2020', 'NEW YORK'), 'center 30%')}
+<section class="stats" aria-label="Swish by the numbers">
+  <div class="stat"><div class="n" data-v="2.9" data-s="M+">2.9M+</div><div class="l">Orders shipped</div></div>
+  <div class="stat" style="--d:.1s"><div class="n" data-v="825" data-s="K+">825K+</div><div class="l">Followers</div></div>
+  <div class="stat" style="--d:.2s"><div class="n" data-v="55" data-s="+">55+</div><div class="l">On-air personalities</div></div>
+</section>
+<section class="sec" id="story">
+ {tag('C3 12/16 v2 · About. Copy from the client doc. Our Story headline is blank in the doc, so the letter’s own first line leads for now. Stats = the homepage numbers. Photos: hero = Meet the Crew band photo; reel = the homepage Who We Are brand moments (our picks, client to confirm). Kicker “Since 2020 · New York” comes from the letter. Blank in the doc: Kranz + Aberman titles, Brett’s last name, team headshots, roles link, partner/press contacts, press kit.', 'right:var(--pad);top:30px')}
+ <div class="story">
+  <div class="l"><div class="eye rv"><b>OUR STORY</b></div><h2 class="d rv">Every collection<br><span class="cy">starts with a feeling.</span></h2><p class="rv d1" style="margin-top:22px">{NEED('Headline needed')}</p></div>
+  <div class="letter rv">
+   <p>For our co-founders, brothers Drew and Jesse Rimland, that feeling began in 2006. They were two kids with binders full of trading cards, spending afternoons sorting through pages, trading with friends, and debating who had the better collection. Jesse was all Kobe. Drew was all LeBron. Those binders held more than cards. They held memories, friendships, and a love for the game that never faded.</p>
+   <p>In 2020, Drew and Jesse turned that childhood passion into Swish. What began in a small town in New Jersey has grown into the largest collecting community in New York City. Through it all, our purpose has stayed the same: to share the joy of collecting with as many people as possible.</p>
+   <div class="tg">A place for every collector</div>
+   <p>Collecting has always been about more than what’s on the card. It’s the player who made you fall in love with the game. It’s the memory of opening packs with a parent, a sibling, or a best friend. It’s the conversations, the stories, and the people you meet along the way.</p>
+   <p>That’s what Swish is built around. Our streams are a place to gather, learn about the players and products you love, and connect with people who share your passion. Whether you’ve been collecting your whole life or you’re just getting started, you belong here.</p>
+   <div class="sig">See you on stream,<br>Andrew<small>CEO and Co-founder</small></div>
+  </div>
+ </div>
+ <div class="reel">{''.join(f'<figure class="rv"><div class="fm"><img src="{s}" alt="{e(c)}" loading="lazy"></div><figcaption class="fcap">{e(c)}</figcaption></figure>' for s, c in REEL)}</div>
+</section>
+<section class="crew" id="team">
+  <div class="band" style="background-image:url(assets/hero/slide2.jpg)"></div>
+  <div class="in-wrap">
+    <h2 class="d rv">Leadership and management</h2>
+    <div class="bar"><div class="tabs" role="tablist" aria-label="Team"><button class="tab" role="tab" aria-selected="true" data-t="lead">LEADERSHIP</button><button class="tab" role="tab" aria-selected="false" data-t="mgmt">MANAGEMENT</button></div></div>
+    <div class="pgrid" data-g="lead">{''.join(pcard(*p) for p in LEAD)}</div>
+    <div class="pgrid" data-g="mgmt" hidden>{''.join(pcard(*p) for p in MGMT)}</div>
+  </div>
+</section>
+<section class="sec">
+ <div class="two">
+  <div class="ppan rv" id="careers"><img src="assets/hero/slide1.jpg" alt="" loading="lazy" style="object-position:50% 60%"><div class="pwrap"><div class="eye"><b>CAREERS</b></div><h2 class="d">Join<br><span class="cy">the team.</span></h2><p>We're building the best team in collecting: breakers, content, operations and more. If you love the hobby and want to help bring collectors together, we want to hear from you.</p><div class="row"><a class="hgo" href="#" data-soon="Open roles link needed"><span>See Open Roles</span><i aria-hidden="true">→</i></a></div></div></div>
+  <div class="ppan rv d1" id="press"><img src="assets/brand/nba-store.jpg" alt="" loading="lazy" style="object-position:50% 30%"><div class="pwrap"><div class="eye"><b>PARTNERS &amp; PRESS</b></div><h2 class="d">Partners<br><span class="cy">&amp; press.</span></h2><p>Some of our favorite moments started with a simple conversation. Have a partnership idea or a story to tell? Reach out.</p><div class="row"><a class="btn blue" href="#" data-soon="Partner contact needed">Partner With Us</a><a class="btn" href="#" data-soon="Press contact needed">Press Inquiries</a></div><small>Press kit (logos, founder photos, fast facts) {NEED('Needed')}</small></div></div>
+ </div>
 </section>'''
+about_js = '''<script>$$('.crew .tab').forEach(b=>b.onclick=()=>{$$('.crew .tab').forEach(x=>x.setAttribute('aria-selected',x===b));$$('.pgrid').forEach(g=>{g.hidden=g.dataset.g!==b.dataset.t;g.querySelectorAll('.card').forEach(c=>c.classList.add('in'))})});</script>'''
 
 # ---------------- COMMUNITY ----------------
 HITS = [('ae', 'Anthony Edwards', 'Eminence Logoman Patch Auto 1/1'), ('kobe', 'Kobe Bryant', 'Prizm Gold'), ('elly', 'Elly De La Cruz', 'Topps Dynasty Patch Auto RC 1/1'),
@@ -248,58 +355,71 @@ HITS = [('ae', 'Anthony Edwards', 'Eminence Logoman Patch Auto 1/1'), ('kobe', '
         ('wemby', 'Victor Wembanyama', 'Flawless Star Swatches Patch RC 1/1'), ('flagg', 'Cooper Flagg', '’25 Topps Midnight Rookie Patch Auto 1/1'),
         ('brunson', 'Jalen Brunson', '25–26 Topps Chrome Ultraviolet 1/1 Superfractor'), ('leclerc', 'Charles Leclerc', 'Topps Dynasty F1 · Ferrari 1/1'),
         ('sga', 'Dončić · SGA · Trae Young', 'Flawless Triple Logoman 1/1')]
-def hcard(h):
+def hit(h):
     k, n, s = h
-    return f'''<article class="hc rv" data-v="assets/rips/{k}.mp4"><div class="hm"><img src="assets/hits/card-{k}.jpg" alt="{e(n)}, {e(s)}" loading="lazy"><video muted loop playsinline preload="none"></video></div>
-<div class="t"><b>{e(n)}</b><i>{e(s)}</i><small>Pulled by {NEED('@streamer')} · Breaker {NEED('Needed')} · {NEED('Date')}</small></div></article>'''
-community = f'''{tag('C3 12/16 · Swish Community. Copy from the client doc. Big Hits Wall uses the 10 hits already on the homepage (Dropbox card photos + rip clips); who pulled each, breaker and date are not supplied yet. Code of Conduct: heading only in the doc. Swish Reserve body copy: doc says “Need copy here”. The form does not send anywhere.')}
-<div class="phd"><div class="eye rv"><b>SWISH COMMUNITY</b></div><h1 class="rv">Swish<br><span class="cy">Community</span></h1></div>
-<nav class="sub" aria-label="On this page"><a href="#wall">Big Hits Wall</a><a href="#conduct">Code of Conduct</a><a href="#reserve">Swish Reserve</a></nav>
-<section id="wall"><h2 class="d rv">The Big Hits Wall</h2><p class="lede rv d1"><b style="font-weight:600">Pulled live. Celebrated together.</b><br>The best pulls from our streams, relive the moment.</p>
-<div class="wall">{''.join(hcard(h) for h in HITS)}</div>
-<div class="row rv"><a class="btn blue" href="watch.html">Catch the Next One Live</a></div></section>
-<section id="conduct"><div class="panel rv"><h2 class="d">Code of Conduct</h2><p style="margin-top:18px">{NEED()}</p></div></section>
-<section id="reserve"><h2 class="d rv">Swish Reserve</h2><p class="lede rv d1"><b style="font-weight:600">By invitation only.</b></p><p class="rv d1">{NEED()}</p>
-<form class="form rv" id="rform">
+    return f'''<article class="hit" data-v="assets/rips/{k}.mp4"><div class="m"><img src="assets/hits/card-{k}.jpg" alt="{e(n)}, {e(s)}" loading="lazy"><video muted loop playsinline preload="none"></video><span class="wr"><span class="dot"></span>WATCH THE RIP</span></div>
+<h4>{e(n)}</h4><p>{e(s)}</p><div class="by"><span><em>PULLED BY</em><u>@streamer needed</u></span><span><em>BREAKER</em><u>Needed</u></span><span><em>DATE</em><u>Needed</u></span></div></article>'''
+community = f'''{hero('assets/hero/slide1.jpg', 'Pulled live. Celebrated together.', 'Swish', 'Community.', '',
+ '<a class="btn" href="#wall">The Big Hits Wall</a><a class="btn" href="#reserve">Swish Reserve</a>', ('BIG HITS WALL', 'SWISH RESERVE'), 'center 55%')}
+<section class="sec" id="wall">
+ {tag('C3 12/16 v2 · Swish Community. Built from the homepage Big Hits (ring, lime button, hit cards: hover plays the rip). Copy from the client doc; the doc has no page headline, so the hero says “Swish Community” (the page name). The 10 hits = the homepage set; who pulled each, breaker and date are not supplied yet. Code of Conduct: heading only in the doc. Swish Reserve body copy: “Need copy here” in the doc. The form sends nothing. Hero = homepage slide 1 (the National), Reserve band = Release Day photo (our picks).', 'right:var(--pad);top:30px')}
+ <div class="wallhd">
+  <div><div class="eye rv"><b>SWISH COMMUNITY</b></div><h2 class="d rv">The Big<br><span class="cy">Hits Wall</span></h2><div class="tg rv d1">Pulled live. Celebrated together.</div><p class="rv d1">The best pulls from our streams, relive the moment.</p><a class="hgo rv d2" href="watch.html"><span>Catch the Next One Live</span><i aria-hidden="true">→</i></a></div>
+  <div class="wslot rv d1">{RING}<img src="assets/imgAELogomanCard.jpg" alt="Panini Eminence Logoman Patch Auto, Anthony Edwards, 1/1"></div>
+ </div>
+ <div class="wall">{''.join(hit(h) for h in HITS)}</div>
+</section>
+<section class="sec" id="conduct" style="padding-top:0"><div class="cocd rv"><h2 class="d">Code of<br><span class="cy">Conduct.</span></h2><div>{NEED()}</div></div></section>
+{band('assets/brand/release-day.jpg', f"""<div class="eye rv"><b>SWISH COMMUNITY</b></div><h2 class="d big rv">Swish<br><span class="cy">Reserve.</span></h2><div class="tg rv d1">By invitation only.</div><p class="lead rv d1">{NEED()}</p>
+<form class="rform rv d2" id="rform">
 <label>Name<input name="name" autocomplete="name" required></label>
 <label>Email<input name="email" type="email" autocomplete="email" required></label>
 <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
-<label>Platform<select name="platform"><option>Whatnot</option><option>Fanatics Live</option><option>TikTok</option></select></label>
-<label class="w">Username on that platform<input name="user" required></label>
+<label>Platform<span class="sel"><select name="platform"><option>Whatnot</option><option>Fanatics Live</option><option>TikTok</option></select></span></label>
+<label class="w">Whatnot, Fanatics Live or TikTok username<input name="user" required></label>
 <label class="w">What you collect<input name="collect"></label>
 <label class="w">Who referred you (optional)<input name="ref"></label>
-<div class="row" style="grid-column:1/-1;margin-top:8px"><button class="btn blue" type="submit">Request an Introduction</button></div>
-<p class="fine">We'll be in touch if it's a fit.</p></form></section>'''
+<div class="go"><button class="hgo" type="submit"><span>Request an Introduction</span><i aria-hidden="true">→</i></button><small>We'll be in touch if it's a fit.</small></div></form>""", 'center 25%', 'reserve')}'''
 community_js = '''<script>$('#rform').addEventListener('submit',e=>{e.preventDefault();const s=$('#soon');s.textContent='Request sent · prototype (nothing is submitted)';s.classList.add('on');setTimeout(()=>s.classList.remove('on'),2200)});</script>'''
 
 # ---------------- LEARN ----------------
-PLAT = [('whatnot', 'Whatnot'), ('fanatics', 'Fanatics Live'), ('tiktok', 'TikTok')]
-learn = f'''{tag('C3 12/16 · Learn. Copy from the client doc. Team Sheets: no sheets supplied yet. How to Join: one page per platform (doc), Swish handle left blank in the doc.')}
-<div class="phd"><div class="eye rv"><b>LEARN</b></div><h1 class="rv">Breaks,<br><span class="cy">Explained</span></h1><p class="rv d1">New to breaks or new to Swish? Start here.</p></div>
-<nav class="sub" aria-label="On this page"><a href="#breaks-101">Breaks 101</a><a href="#team-sheets">Team Sheets</a><a href="#join">How to Join a Break</a></nav>
-<section id="breaks-101"><div class="eye rv"><b>BREAKS 101</b></div><h2 class="d rv">What Is a<br><span class="cy">Card Break?</span></h2>
-<p class="lede rv d1">A break is when a breaker opens a sealed product live on stream, and every card goes to whoever owns the matching spot: a team, a player or a random slot.</p>
-<h3 class="rv" style="margin-top:56px">Break Formats</h3>
-<div class="fmts"><div class="rv"><b>Team breaks</b><p>Buy a team and get every card of that team pulled in the break.</p></div><div class="rv d1"><b>Player breaks</b><p>Buy a player and get every card of that player.</p></div><div class="rv d2"><b>Random team breaks</b><p>Teams are assigned at random once every spot is filled.</p></div><div class="rv d3"><b>Pokémon breaks</b><p>Buy a character or type and get every card of that character or type pulled in the break.</p></div></div>
-<h3 class="rv" style="margin-top:56px">After the Hit</h3><p class="lede rv" style="margin-top:0">Your cards ship within 3-5 business days. When base cards don't ship, we donate them.<br>Questions about an order? Head to <a href="#" data-soon style="color:var(--cyan)">Help</a>.</p></section>
-<section id="team-sheets"><div class="panel rv"><div class="eye"><b>TEAM SHEETS</b></div><h2 class="d">Team Sheets</h2><p>Know what's in play before you grab a spot. Each team sheet shows the key cards for every team in the product we're breaking.</p><p>{NEED('Team sheets needed')}</p></div></section>
-<section id="join"><div class="eye rv"><b>HOW TO JOIN</b></div><h2 class="d rv">How to Join<br><span class="cy">a Swish Break</span></h2>
-<div class="joins">{''.join(f'<a class="rv" href="join-{k}.html"><span>Step by step</span><b>{n}</b><span style="color:#fff;opacity:.7">How to join on {n} →</span></a>' for k, n in PLAT)}</div></section>'''
+PLAT = [('whatnot', 'Whatnot', 'breaks-wn', '#04a5fe'), ('fanatics', 'Fanatics Live', 'bats-fl', '#57fc05'), ('tiktok', 'TikTok', 'breaks-tt', '#04a5fe')]
+FMTS = [('Team breaks', 'Buy a team and get every card of that team pulled in the break.'), ('Player breaks', 'Buy a player and get every card of that player.'),
+        ('Random team breaks', 'Teams are assigned at random once every spot is filled.'), ('Pokémon breaks', 'Buy a character or type and get every card of that character or type pulled in the break.')]
+learn = f'''{hero('assets/hero/slide2.jpg', 'New to breaks or new to Swish? Start here.', 'Breaks,', 'Explained.', '',
+ '<a class="btn" href="#breaks-101">Breaks 101</a><a class="btn" href="#join">How to join</a>', ('BREAKS 101', 'HOW TO JOIN'), 'center 30%')}
+<section class="sec" id="breaks-101">
+ {tag('C3 12/16 v2 · Learn. Copy from the client doc. Format numbers, the “3–5” stat and the platform tiles are layout (homepage stats + channel tiles), not new copy. Team sheets: none supplied yet. Hero = homepage slide 2 (our pick). Platform tiles reuse the channel covers.', 'right:var(--pad);top:30px')}
+ <div class="hd"><div><div class="eye rv"><b>BREAKS 101</b></div><h2 class="d rv">What is a<br><span class="cy">card break?</span></h2></div>
+ <div class="side rv d1"><p>A break is when a breaker opens a sealed product live on stream, and every card goes to whoever owns the matching spot: a team, a player or a random slot.</p></div></div>
+ <div class="eye rv"><b>BREAK FORMATS</b></div>
+ <div class="fmts" style="margin-top:30px">{''.join(f'<div class="rv d{i}"><div class="n">0{i+1}</div><h3>{e(a)}</h3><p>{e(b)}</p></div>' for i, (a, b) in enumerate(FMTS))}</div>
+ <div class="after rv"><div class="stat"><div class="n">3–5</div><div class="l">Business days to ship</div></div>
+  <div><div class="eye"><b>AFTER THE HIT</b></div><p>Your cards ship within 3-5 business days. When base cards don't ship, we donate them.<br>Questions about an order? Head to <a href="#" data-soon>Help</a>.</p></div></div>
+</section>
+{band('assets/brand/fanatics-hq.jpg', f"""<div class="eye rv"><b>TEAM SHEETS</b></div><h2 class="d big rv">Team<br><span class="cy">sheets.</span></h2><p class="lead rv d1">Know what's in play before you grab a spot. Each team sheet shows the key cards for every team in the product we're breaking.</p><div class="row rv d2">{NEED('Team sheets needed')}</div>""", 'center 40%', 'team-sheets')}
+<section class="sec" id="join">
+ <div class="hd"><div><div class="eye rv"><b>HOW TO JOIN</b></div><h2 class="d rv">How to join<br><span class="cy">a Swish break.</span></h2></div></div>
+ <div class="jtiles">{''.join(f'<a class="c cov" style="--cc:{cc}" href="join-{k}.html"><div class="im"><img src="assets/ch/cover/{cov}.webp" alt="" loading="lazy"></div><h3>{n}</h3><span class="jlink">How to join a Swish break on {n} <i>→</i></span></a>' for k, n, cov, cc in PLAT)}</div>
+</section>'''
 
-def join(k, n):
-    steps = [f'Download {n} and create an account.', None, 'Turn on notifications so you know when we go live.',
+def join(k, n, cov, cc):
+    steps = [e(f'Download {n} and create an account.'), f'Follow Swish: @ {NEED("Handle needed")}', 'Turn on notifications so you know when we go live.',
              'Join the stream, pick your spot and check out.', 'Watch your cards get opened live.']
-    li = ''.join(f'<li class="rv">{e(s)}</li>' if s else f'<li class="rv"><span>Follow Swish: @{NEED("Handle needed")}</span></li>' for s in steps)
-    return f'''{tag(f'C3 12/16 · How to Join on {n}. Copy from the client doc (one page per platform). The Swish handle is blank in the doc.')}
-<a class="crumb" href="learn.html#join">← Learn</a>
-<div class="phd"><div class="eye rv"><b>HOW TO JOIN</b></div><h1 class="rv">How to Join a Swish Break on <span class="cy">{n}</span></h1></div>
-<ol class="steps">{li}</ol>
-<section><div class="cta-band rv"><div><h2 class="d">First break?</h2><p>Say hi in chat and let us know. We’ll answer your questions.</p></div><a class="btn blue" href="watch.html">Watch Swish Live</a></div></section>'''
+    return f'''{hero('assets/hero/slide3.jpg', 'How to join', 'How to join a Swish break', f'on {n}.', '',
+ '<a class="btn" href="#steps">The 5 steps</a>', ('', ''), 'center 40%')}
+<section class="sec" id="steps">
+ {tag(f'C3 12/16 v2 · How to Join on {n}. Copy from the client doc (one page per platform). The Swish handle is blank in the doc. Tile = the {n} channel cover. The “The 5 steps” and “Watch Swish Live” button labels are ours.', 'right:var(--pad);top:30px')}
+ <a class="crumb" href="learn.html#join">← Learn</a>
+ <div class="jwrap"><div class="c cov in" style="--cc:{cc}"><div class="im"><img src="assets/ch/cover/{cov}.webp" alt="Swish, live on {n}"></div></div>
+ <ol class="jsteps">{''.join(f'<li class="rv"><div class="n">0{i+1}</div><span>{s}</span></li>' for i, s in enumerate(steps))}</ol></div>
+</section>
+{band('assets/who-reel.jpg', '''<div class="eye rv"><b>HOW TO JOIN</b></div><h2 class="d big rv">First<br><span class="cy">break?</span></h2><p class="lead rv d1">Say hi in chat and let us know. We’ll answer your questions.</p><div class="row rv d2"><a class="hgo" href="watch.html"><span>Watch Swish Live</span><i aria-hidden="true">→</i></a></div>''')}'''
 
-PAGES = {'watch.html': page('watch', 'Watch', watch, watch_js), 'about.html': page('about', 'About', about),
+PAGES = {'watch.html': page('watch', 'Watch', watch, watch_js), 'about.html': page('about', 'About', about, about_js),
          'community.html': page('community', 'Swish Community', community, community_js), 'learn.html': page('learn', 'Learn', learn)}
-for k, n in PLAT:
-    PAGES[f'join-{k}.html'] = page('learn', f'How to Join on {n}', join(k, n))
+for k, n, cov, cc in PLAT:
+    PAGES[f'join-{k}.html'] = page('learn', f'How to Join on {n}', join(k, n, cov, cc), cls='ip-join')
 for f, h in PAGES.items():
     open(f, 'w').write(h)
 print('pages:', ', '.join(PAGES))
