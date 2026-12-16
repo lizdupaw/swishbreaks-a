@@ -558,15 +558,75 @@ BOARD = (f'<div class="lbv-only"><div class="amb" aria-hidden="true"><i></i><i><
          f'<p class="lbnote">Based on each channel’s usual hours, New York time.</p></div>')
 PFB = ''.join(f'<button class="pft" type="button" aria-pressed="{str(i == 0).lower()}" data-f="{k}">{n} <em>{c}</em></button>'
               for i, (k, n, c) in enumerate([('all', 'ALL', NCH)] + [(PFK[p], p.upper(), sum(c[2] == p for c in CARDS)) for p in (WN, FL, TT)]))
+def ccdata(c):
+    n, k, pf, cov, vid, br, what, live = c
+    names = [x.strip() for x in br.split(',')]
+    nm = ' · '.join(e(x) if FACE.get(x) else f'{e(x)}<i>*</i>' for x in names)
+    return n, k, pf, cov, vid, names, nm, what, live
+def media(cov, vid, n, pf, auto=False):
+    v = f'<video muted loop playsinline preload="none" data-src="assets/ch/{vid}"></video>' if vid else ''
+    return f'<img src="assets/ch/cover/{cov}.webp" alt="{e(n)} crew, live on {pf}" loading="lazy">{v}'
+def info(n, pf, names, nm, what, live, k):
+    return (f'<div class="plat" style="color:{CC[k]}">{pf}</div><h3>{e(n)}</h3><div class="crewrow">{"".join(face(x) for x in names)}</div>'
+            f'<p class="names">{nm}</p><dl><dt class="dt">What we break</dt><dd>{e(what) if what else NEED()}</dd><dt class="dt">Usually live</dt><dd>{e(live)}</dd></dl>'
+            f'<a class="hgo" href="#" data-soon="Opens {e(n)} on {pf}"><span>Watch on {pf}</span><i aria-hidden="true">↗</i></a>')
+FEED = ''.join((lambda n, k, pf, cov, vid, names, nm, what, live: f'''<article class="fs" style="--cc:{CC[k]}"><div class="fbg" style="background-image:url(assets/ch/cover/{cov}.webp)"></div>
+<div class="fl"><div class="fn">{i + 1:02d} <i>/ {NCH:02d}</i></div><div class="plat" style="color:{CC[k]}">{pf}</div><h3>{e(n)}</h3><a class="hgo" href="#" data-soon="Opens {e(n)} on {pf}"><span>Watch on {pf}</span><i aria-hidden="true">↗</i></a></div>
+<div class="fph c cov in" style="--cc:{CC[k]}"><div class="im">{media(cov, vid, n, pf)}</div></div>
+<div class="fr"><div class="crewrow">{"".join(face(x) for x in names)}</div><p class="names">{nm}</p><dl><dt class="dt">What we break</dt><dd>{e(what) if what else NEED()}</dd><dt class="dt">Usually live</dt><dd>{e(live)}</dd></dl></div></article>''')(*ccdata(c)) for i, c in enumerate(CARDS))
+DFEED = ''.join((lambda n, k, pf, cov, vid, names, nm, what, live: f'''<article class="fs ds" data-pf="{PFK[pf]}" style="--cc:{CC[k]}"><div class="fbg" style="background-image:url(assets/ch/cover/{cov}.webp)"></div>
+<div class="fl"><div class="fn">{i + 1:02d} <i>/ {NCH:02d}</i></div>{info(n, pf, names, nm, what, live, k)}</div>
+<div class="fph c cov in" style="--cc:{CC[k]}"><div class="im">{media(cov, vid, n, pf)}</div></div></article>''')(*ccdata(c)) for i, c in enumerate(CARDS))
+DRAIL = ''.join((lambda n, k, pf, cov, vid, names, nm, what, live: f'<button class="dr" type="button" style="--cc:{CC[k]}" data-i="{i}" data-pf="{PFK[pf]}"><span class="im">{media(cov, vid, n, pf)}</span><span class="dn"><b><s>{e(n.split()[0])}</s> {e(" ".join(n.split()[1:]))}</b><em>{pf}</em></span></button>')(*ccdata(c)) for i, c in enumerate(CARDS))
+DCSS = r'''.dwrap .plat{font:700 clamp(11px,.8vw,14px) var(--f-c);letter-spacing:.12em;text-transform:uppercase}
+.dwrap .names{font:700 clamp(12px,.8vw,15px)/1.35 var(--f-c);letter-spacing:.05em;text-transform:uppercase;opacity:.8;margin:0 0 18px}.dwrap .names i{font-style:normal;color:var(--lime)}
+.dwrap dl{margin:0}.dwrap dd{margin:0 0 14px;font-size:var(--bt);font-weight:300;line-height:1.5;opacity:.9}
+.dwrap .im{position:relative;display:block;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#000}
+.dwrap .im img,.dwrap .im video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dwrap .im video{inset:auto;left:3.4%;top:2.1%;width:93.2%;height:95.8%;border-radius:4px;opacity:0;transition:opacity .4s}.dwrap .im video.pl{opacity:1}
+.dwrap .fs{position:relative;height:100vh;scroll-snap-align:start;display:grid;align-items:center;gap:clamp(30px,4vw,90px);padding:80px var(--pad) 40px;overflow:hidden;isolation:isolate}
+.dwrap .fbg{position:absolute;inset:-10%;z-index:-2;background:center/cover;filter:blur(70px) saturate(1.5);opacity:.5}
+.dwrap .fs::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 70% at 50% 50%,#0000,#0A0A0Ccc)}
+.dwrap .fph{height:min(74vh,760px);aspect-ratio:9/16;margin:0}.dwrap .fph .im{height:100%;box-shadow:0 0 0 2px var(--cc),0 0 100px -10px var(--cc),0 40px 90px #000c;transition:transform .8s var(--ease)}
+.dwrap .fs:not(.vis) .fph .im{transform:scale(.92)}
+.dwrap .fn{font:700 clamp(40px,4.4vw,96px)/1 var(--f-b);letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.5px var(--cc)}.dwrap .fn i{font-style:normal;font-size:.35em;-webkit-text-stroke:0;color:#ffffff80;letter-spacing:.06em}
+.dwrap .fl h3{font:900 clamp(34px,3.8vw,84px)/.92 var(--f-d);text-transform:uppercase}
+.dwrap .fl{transition:opacity .6s,transform .8s var(--ease)}.dwrap .fs:not(.vis) .fl{opacity:0;transform:translateX(-30px)}
+.dwrap .fs[hidden],.dwrap .dr[hidden]{display:none}
+/* Watch page: the feed runs edge to edge inside the channels section */
+#channels .dwrap{margin:0 calc(var(--pad)*-1)}
+body:not(.fdw) .fdw-only{display:none}.fdw .lbv-only{display:none}html body.fdw .chs.gridv{display:none!important}
+/* D · feed + channel guide (A + B) */
+.dwrap{position:relative;background:var(--ink);--rw:clamp(220px,17vw,320px)}
+.dfeed{position:relative;height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}.dfeed::-webkit-scrollbar{display:none}.dfeed{transition:opacity .18s}.dfeed.jmp{opacity:0}
+.dwrap .ds{grid-template-columns:minmax(0,1fr) auto;padding-right:calc(var(--rw) + var(--pad)*2)}
+.dwrap .ds .fl h3{margin:12px 0 22px}.dwrap .ds .fl .crewrow{margin-bottom:12px}.dwrap .ds .fl dl{margin:0 0 22px;max-width:480px}.dwrap .ds .fn{margin-bottom:14px}
+.drail{position:absolute;top:0;bottom:0;right:var(--pad);width:var(--rw);display:flex;flex-direction:column;justify-content:center;gap:clamp(4px,.7vh,10px);padding:84px 0 30px;z-index:6;scrollbar-width:none}.drail::-webkit-scrollbar{display:none}
+.drh{font:700 11px var(--f-c);letter-spacing:.16em;text-transform:uppercase;opacity:.6;margin:0 0 6px 4px}
+.dr{display:flex;align-items:center;gap:14px;padding:4px;border:0;border-radius:10px;background:none;color:#fff;cursor:pointer;text-align:left;opacity:.55;transition:opacity .3s,background .3s}
+.dr:hover{opacity:.9}.dr.on{opacity:1;background:#ffffff12;box-shadow:inset 3px 0 0 var(--cc)}
+.dr .im{flex:0 0 auto;height:min(6.6vh,72px);aspect-ratio:3/4;border-radius:6px;box-shadow:0 0 0 1px #ffffff26}
+.dr.on .im{box-shadow:0 0 0 2px var(--cc),0 0 24px -4px var(--cc)}
+.dr .im video{inset:0;left:0;top:0;width:100%;height:100%;border-radius:0}.dr .im img{object-position:50% 30%}
+.dn{display:grid;gap:5px;min-width:0}.dn b{font:900 clamp(12px,.95vw,18px)/1 var(--f-d);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dn s{text-decoration:none}.dn em{font:700 10px var(--f-c);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--cc)}
+@media (max-width:760px),(pointer:coarse) and (max-height:500px){
+ .dwrap .ds{grid-template-columns:1fr;padding:190px var(--pad) 24px;gap:12px}.dwrap .ds .fph{height:38vh;order:-1;justify-self:center}.dwrap .fn{font-size:34px}.dwrap .ds .fl .crewrow,.dwrap .ds .fl .names,.dwrap .ds .fl dl{display:none}.dwrap .ds .fl h3{font-size:28px;margin:4px 0 12px}
+ .drail{top:70px;bottom:auto;left:0;right:0;width:auto;flex-direction:row;justify-content:flex-start;overflow-x:auto;padding:10px var(--pad) 14px;gap:10px;background:linear-gradient(#0A0A0C,#0A0A0Cdd 80%,#0A0A0C00)}
+ .drh{display:none}.dr{flex:0 0 66px;flex-direction:column;align-items:flex-start;gap:6px;padding:0;background:none!important;box-shadow:none!important}
+ .dr .im{height:auto;width:66px;aspect-ratio:1}.dn{width:66px;gap:3px}.dn b{font-size:11px;white-space:normal;overflow:visible}.dn s{display:block;font-size:7.5px;letter-spacing:.08em;opacity:.75;margin-bottom:2px}.dn em{font-size:8px;letter-spacing:.06em;line-height:1.2;white-space:normal}
+}
+'''
 watch = f'''{hero('assets/hero/slide3.jpg', 'Watch', 'Watch Swish', 'Live.',
  '55+ breakers across Whatnot, Fanatics Live and TikTok.<br>There’s a stream for every type of collector.',
  '<a class="btn" href="#channels">See the channels</a><a class="btn" href="learn.html#breaks-101">Breaks 101</a>', ('WHATNOT · FANATICS', 'TIKTOK'), 'center 40%')}
+<style>{DCSS}</style>
 <section class="ch sec" id="channels">
- {tag('C3 12/16 v2 · Watch. Built from the homepage channel tiles (same cover, hover clip and frame colour). Copy from the client doc “Page Copy”. Doc titles the Breaks Fanatics card “Swish Poke” (typo, shown as Swish Breaks). Blank in the doc: Breaks Fanatics “What we break”. * = headshot needed (Will, Squintz, Jayo, Jordan, Jay, Saint). Hero photo = homepage slide 3 (our pick, from the Swish photos already on the site). Section title “9 channels. 3 platforms.” and hero button labels are ours. 9 CHANNELS 12/16 (per Liz): matches the homepage’s 9 tiles; the doc also has a Swish Grails TikTok card (crew Breezy, Zone, Mintz, BtOmZz), left out until Swish confirms which 9. ?pages=v1 = first pass. FX pass 12/16, rejected, kept as ?fx=on: hero photo settles + headline rises, headlines wipe up; ?ticker=on adds an outlined marquee, off by default 12/16 (words = the channel names). CHANNEL BOARD 12/16 (?watch=grid = the tile grid): hover or tap a channel to put it on the stage; nothing on it needs updating beyond the doc copy. ?board=sched = schedule version (set aside 12/16: hours would need keeping up). In that version “On now” / “Back …” is worked out from each channel’s “Usually live” hours in the doc against New York time. It is not a live feed from Whatnot, Fanatics or TikTok; a true live status needs the platforms’ data or Swish’s stream schedule. The line “Based on each channel’s usual hours, New York time.” and the “On now / Back / until” labels are ours. ?t=20:30 sets the clock for review. Stage clips are the homepage clips (270px wide), so they look soft at this size: higher-res clips needed. REVIEW 12/16: three new channel directions to compare, <a href="channels-concepts.html" style="color:var(--lime);text-decoration:underline">open the mockups</a>. 12/16 v3 (?stage=plain = without): the board takes the selected channel’s colour and a blurred copy of its cover, with a channel-switch flash. Closing CTA = homepage ring around the Swish Live reel (?cta=band = photo band); ring words repeat the doc’s “Breaks 101” and “What’s a break?”.', 'right:var(--pad);top:30px')}
+ {tag('C3 12/16 v2 · Watch. Built from the homepage channel tiles (same cover, hover clip and frame colour). Copy from the client doc “Page Copy”. Doc titles the Breaks Fanatics card “Swish Poke” (typo, shown as Swish Breaks). Blank in the doc: Breaks Fanatics “What we break”. * = headshot needed (Will, Squintz, Jayo, Jordan, Jay, Saint). Hero photo = homepage slide 3 (our pick, from the Swish photos already on the site). Section title “9 channels. 3 platforms.” and hero button labels are ours. 9 CHANNELS 12/16 (per Liz): matches the homepage’s 9 tiles; the doc also has a Swish Grails TikTok card (crew Breezy, Zone, Mintz, BtOmZz), left out until Swish confirms which 9. ?pages=v1 = first pass. FX pass 12/16, rejected, kept as ?fx=on: hero photo settles + headline rises, headlines wipe up; ?ticker=on adds an outlined marquee, off by default 12/16 (words = the channel names). CHANNEL BOARD 12/16 (?watch=grid = the tile grid): hover or tap a channel to put it on the stage; nothing on it needs updating beyond the doc copy. ?board=sched = schedule version (set aside 12/16: hours would need keeping up). In that version “On now” / “Back …” is worked out from each channel’s “Usually live” hours in the doc against New York time. It is not a live feed from Whatnot, Fanatics or TikTok; a true live status needs the platforms’ data or Swish’s stream schedule. The line “Based on each channel’s usual hours, New York time.” and the “On now / Back / until” labels are ours. ?t=20:30 sets the clock for review. Stage clips are the homepage clips (270px wide), so they look soft at this size: higher-res clips needed. WATCH v4 12/16 (Liz picked D, A + B, from the concepts page): DEFAULT = full-screen channel feed with a guide of playing screens, every channel name and platform always showing; scroll or click a channel; platform filter works on both. ?watch=board = the previous board (with ?board=sched / ?stage=plain); ?watch=grid = tile grid. Guide label “Channels” is ours. Earlier review: channel directions to compare, <a href="channels-concepts.html" style="color:var(--lime);text-decoration:underline">open the mockups</a>. 12/16 v3 (?stage=plain = without): the board takes the selected channel’s colour and a blurred copy of its cover, with a channel-switch flash. Closing CTA = homepage ring around the Swish Live reel (?cta=band = photo band); ring words repeat the doc’s “Breaks 101” and “What’s a break?”.', 'right:var(--pad);top:30px')}
  <div class="hd"><div><div class="eye rv"><b>CHANNELS</b></div><h2 class="d rv">{NCH} channels.<br><span class="cy">3 platforms.</span></h2></div>
  <div class="side rv d1"><b>55+ breakers</b><span>Across Whatnot, Fanatics Live and TikTok.</span></div></div>
  <div class="lbbar"><div class="pfbar" role="group" aria-label="Filter channels by platform">{PFB}</div><div class="nyc lbv-only">New York <b id="nyt">&nbsp;</b></div></div>
  {BOARD}
+ <div class="fdw-only"><div class="dwrap"><div class="dfeed" id="dfeed">{DFEED}</div><nav class="drail" id="drail" aria-label="Channels"><div class="drh">Channels</div>{DRAIL}</nav></div></div>
  <div class="chs gridv" id="chs">{''.join(tile(c) for c in CARDS)}</div>
 </section>
 {mq(['Swish Breaks', 'Swish Hits', 'Swish Poke', 'Swish Smash', 'Swish Bats', 'Swish Rips'])}
@@ -574,7 +634,7 @@ watch = f'''{hero('assets/hero/slide3.jpg', 'Watch', 'Watch Swish', 'Live.',
 <section class="wcta"><div><div class="eye rv"><b>BREAKS 101</b></div><h2 class="d rv">What’s a<br><span class="cy">break?</span></h2><p class="rv d1">Learn how a break works before you jump in.</p><a class="hgo rv d2" href="learn.html#breaks-101"><span>Breaks 101</span><i aria-hidden="true">→</i></a></div>
 <div class="wring rv d1">{ring('BREAKS 101 · WHAT’S A BREAK? · BREAKS 101 · WHAT’S A BREAK? · ')}<video src="assets/who-reel.mp4" poster="assets/who-reel.jpg" muted loop playsinline autoplay preload="none"></video></div></section>'''
 watch_js = r'''<script>
-const GRID=/[?&]watch=grid/.test(location.search),SCHED=/[?&]board=sched/.test(location.search);if(SCHED)document.body.classList.add('bsched');document.body.classList.add(GRID?'gridw':'lbv');if(/[?&]stage=plain/.test(location.search))document.body.classList.add('splain');document.body.classList.add(/[?&]cta=band/.test(location.search)?'ctab':'ctab-w');
+const GRID=/[?&]watch=grid/.test(location.search),SCHED=/[?&]board=sched/.test(location.search),BOARDM=!GRID&&(SCHED||/[?&]watch=board/.test(location.search)),FEED=!GRID&&!BOARDM;if(SCHED)document.body.classList.add('bsched');document.body.classList.add(GRID?'gridw':BOARDM?'lbv':'fdw');if(/[?&]stage=plain/.test(location.search))document.body.classList.add('splain');document.body.classList.add(/[?&]cta=band/.test(location.search)?'ctab':'ctab-w');
 /* live board: New York time decides which channels are usually on (?t=HH:MM fakes the clock for review) */
 const NYNOW=()=>{const q=location.search.match(/[?&]t=(\d{1,2}):(\d\d)/);if(q)return +q[1]*60+ +q[2];const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());return +p.find(x=>x.type==='hour').value*60+ +p.find(x=>x.type==='minute').value};
 const fmt=m=>{m=((m%1440)+1440)%1440;const h=Math.floor(m/60),mi=m%60;return (h%12||12)+(mi?':'+String(mi).padStart(2,'0'):'')+(h<12?' AM':' PM')};
@@ -587,8 +647,14 @@ function tick(){const n=NYNOW();$('#nyt').textContent=fmt(n);
  const l=$('.nowl'),tk=$('.lr:not([hidden]) .tk');if(tk){const k=((n<480?n+1440:n)-480)/1200;l.hidden=k<0||k>1;const sr=$('.sched').getBoundingClientRect(),tr=tk.getBoundingClientRect();l.style.left=(tr.left-sr.left+k*tr.width)+'px'}
  if(!picked){const vis=rows.filter(r=>!r.hidden),on=vis.find(r=>r.classList.contains('on'));const nx=on||vis.slice().sort((a,b)=>st(a).wait-st(b).wait)[0];if(nx)pick(+nx.dataset.i)}}
 rows.forEach(r=>{r.onclick=()=>{picked=true;pick(+r.dataset.i,true)};if(!SCHED&&matchMedia('(hover:hover)').matches)r.addEventListener('mouseenter',()=>{picked=true;pick(+r.dataset.i)})});
-$$('.pft').forEach(b=>b.onclick=()=>{$$('.pft').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;$$('#chs .c').forEach(c=>{c.hidden=f!=='all'&&c.dataset.pf!==f;if(!c.hidden)c.classList.add('in')});rows.forEach(r=>r.hidden=f!=='all'&&r.dataset.pf!==f);if(rows[sel]&&rows[sel].hidden){picked=false;sel=-1}if(SCHED)tick();else if(sel<0){const v=rows.find(r=>!r.hidden);if(v)pick(+v.dataset.i)}});
-if(!GRID){if(SCHED){tick();setInterval(tick,30000);addEventListener('resize',tick)}else pick(0)}
+$$('.pft').forEach(b=>b.onclick=()=>{$$('.pft').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;$$('#chs .c').forEach(c=>{c.hidden=f!=='all'&&c.dataset.pf!==f;if(!c.hidden)c.classList.add('in')});rows.forEach(r=>r.hidden=f!=='all'&&r.dataset.pf!==f);if(FEED){const hd=x=>x.hidden=f!=='all'&&x.dataset.pf!==f;$$('#dfeed .fs').forEach(hd);$$('.dr').forEach(hd);const fv=$('#dfeed .fs:not([hidden])');if(fv)$('#dfeed').scrollTop=fv.offsetTop}if(rows[sel]&&rows[sel].hidden){picked=false;sel=-1}if(SCHED)tick();else if(sel<0){const v=rows.find(r=>!r.hidden);if(v)pick(+v.dataset.i)}});
+/* channel feed + guide (default 12/16) */
+const lazyPlay=(v,on)=>{if(!v)return;if(on){if(!v.src)v.src=v.dataset.src;v.play().then(()=>v.classList.add('pl')).catch(()=>{})}else{v.pause()}};
+if(FEED)(()=>{const f=$('#dfeed'),sl=$$('#dfeed .fs'),rs=$$('.dr'),rail=$('#drail');let cur=0;
+ const io=new IntersectionObserver(es=>es.forEach(x=>{const i=sl.indexOf(x.target),on=x.intersectionRatio>.6;x.target.classList.toggle('vis',on);lazyPlay(x.target.querySelector('.fph video'),on);if(on){cur=i;rs.forEach((r,j)=>r.classList.toggle('on',j===i));const r=rs[i];if(rail.scrollWidth>rail.clientWidth+2)rail.scrollTo({left:r.offsetLeft-rail.clientWidth/2+r.offsetWidth/2,behavior:'smooth'})}}),{root:f,threshold:[0,.6]});sl.forEach(s=>io.observe(s));
+ rs.forEach((r,i)=>r.onclick=()=>{if(Math.abs(i-cur)<2){f.scrollTo({top:sl[i].offsetTop,behavior:'smooth'});return}f.classList.add('jmp');setTimeout(()=>{f.scrollTop=sl[i].offsetTop;f.classList.remove('jmp')},190)});
+ new IntersectionObserver(es=>rs.forEach(r=>lazyPlay(r.querySelector('video'),es[0].isIntersecting))).observe(f)})();
+if(BOARDM){if(SCHED){tick();setInterval(tick,30000);addEventListener('resize',tick)}else pick(0)}
 </script>'''
 
 # ---------------- ABOUT ----------------
@@ -718,49 +784,11 @@ def join(k, n, cov, cc):
 
 
 # ---------------- CHANNELS CONCEPTS (12/16 review page, not linked) ----------------
-def ccdata(c):
-    n, k, pf, cov, vid, br, what, live = c
-    names = [x.strip() for x in br.split(',')]
-    nm = ' · '.join(e(x) if FACE.get(x) else f'{e(x)}<i>*</i>' for x in names)
-    return n, k, pf, cov, vid, names, nm, what, live
-def media(cov, vid, n, pf, auto=False):
-    v = f'<video muted loop playsinline preload="none" data-src="assets/ch/{vid}"></video>' if vid else ''
-    return f'<img src="assets/ch/cover/{cov}.webp" alt="{e(n)} crew, live on {pf}" loading="lazy">{v}'
-def info(n, pf, names, nm, what, live, k):
-    return (f'<div class="plat" style="color:{CC[k]}">{pf}</div><h3>{e(n)}</h3><div class="crewrow">{"".join(face(x) for x in names)}</div>'
-            f'<p class="names">{nm}</p><dl><dt class="dt">What we break</dt><dd>{e(what) if what else NEED()}</dd><dt class="dt">Usually live</dt><dd>{e(live)}</dd></dl>'
-            f'<a class="hgo" href="#" data-soon="Opens {e(n)} on {pf}"><span>Watch on {pf}</span><i aria-hidden="true">↗</i></a>')
-FEED = ''.join((lambda n, k, pf, cov, vid, names, nm, what, live: f'''<article class="fs" style="--cc:{CC[k]}"><div class="fbg" style="background-image:url(assets/ch/cover/{cov}.webp)"></div>
-<div class="fl"><div class="fn">{i + 1:02d} <i>/ {NCH:02d}</i></div><div class="plat" style="color:{CC[k]}">{pf}</div><h3>{e(n)}</h3><a class="hgo" href="#" data-soon="Opens {e(n)} on {pf}"><span>Watch on {pf}</span><i aria-hidden="true">↗</i></a></div>
-<div class="fph c cov in" style="--cc:{CC[k]}"><div class="im">{media(cov, vid, n, pf)}</div></div>
-<div class="fr"><div class="crewrow">{"".join(face(x) for x in names)}</div><p class="names">{nm}</p><dl><dt class="dt">What we break</dt><dd>{e(what) if what else NEED()}</dd><dt class="dt">Usually live</dt><dd>{e(live)}</dd></dl></div></article>''')(*ccdata(c)) for i, c in enumerate(CARDS))
 ROOM = ''.join((lambda n, k, pf, cov, vid, names, nm, what, live: f'<button class="scr" type="button" style="--cc:{CC[k]}" data-i="{i}"><span class="im">{media(cov, vid, n, pf)}</span><b>{e(n)}</b><em>{pf}</em></button>')(*ccdata(c)) for i, c in enumerate(CARDS))
 ROOMI = ''.join((lambda n, k, pf, cov, vid, names, nm, what, live: f'<div class="ri" data-i="{i}" style="--cc:{CC[k]}" hidden>{info(n, pf, names, nm, what, live, k)}</div>')(*ccdata(c)) for i, c in enumerate(CARDS))
 SPREAD = ''.join((lambda n, k, pf, cov, vid, names, nm, what, live: f'''<button class="kc" type="button" style="--cc:{CC[k]};--i:{i}" data-i="{i}"><span class="kin"><span class="kf"><span class="im">{media(cov, vid, n, pf)}</span></span><span class="kb">{info(n, pf, names, nm, what, live, k).replace('<a class="hgo"', '<span class="hgo"').replace('</a>', '</span>')}</span></span></button>''')(*ccdata(c)) for i, c in enumerate(CARDS))
-DFEED = ''.join((lambda n, k, pf, cov, vid, names, nm, what, live: f'''<article class="fs ds" style="--cc:{CC[k]}"><div class="fbg" style="background-image:url(assets/ch/cover/{cov}.webp)"></div>
-<div class="fl"><div class="fn">{i + 1:02d} <i>/ {NCH:02d}</i></div>{info(n, pf, names, nm, what, live, k)}</div>
-<div class="fph c cov in" style="--cc:{CC[k]}"><div class="im">{media(cov, vid, n, pf)}</div></div></article>''')(*ccdata(c)) for i, c in enumerate(CARDS))
-DRAIL = ''.join((lambda n, k, pf, cov, vid, names, nm, what, live: f'<button class="dr" type="button" style="--cc:{CC[k]}" data-i="{i}"><span class="im">{media(cov, vid, n, pf)}</span><span class="dn"><b><s>{e(n.split()[0])}</s> {e(" ".join(n.split()[1:]))}</b><em>{pf}</em></span></button>')(*ccdata(c)) for i, c in enumerate(CARDS))
 CCCSS = r"""<style>
-/* D · feed + channel guide (A + B) */
-.dwrap{position:relative;background:var(--ink);--rw:clamp(220px,17vw,320px)}
-.dfeed{position:relative;height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}.dfeed::-webkit-scrollbar{display:none}.dfeed{transition:opacity .18s}.dfeed.jmp{opacity:0}
-.ds{grid-template-columns:minmax(0,1fr) auto;padding-right:calc(var(--rw) + var(--pad)*2)}
-.ds .fl h3{margin:12px 0 22px}.ds .fl .crewrow{margin-bottom:12px}.ds .fl dl{margin:0 0 22px;max-width:480px}.ds .fn{margin-bottom:14px}
-.drail{position:absolute;top:0;bottom:0;right:var(--pad);width:var(--rw);display:flex;flex-direction:column;justify-content:center;gap:clamp(4px,.7vh,10px);padding:84px 0 30px;z-index:6;scrollbar-width:none}.drail::-webkit-scrollbar{display:none}
-.drh{font:700 11px var(--f-c);letter-spacing:.16em;text-transform:uppercase;opacity:.6;margin:0 0 6px 4px}
-.dr{display:flex;align-items:center;gap:14px;padding:4px;border:0;border-radius:10px;background:none;color:#fff;cursor:pointer;text-align:left;opacity:.55;transition:opacity .3s,background .3s}
-.dr:hover{opacity:.9}.dr.on{opacity:1;background:#ffffff12;box-shadow:inset 3px 0 0 var(--cc)}
-.dr .im{flex:0 0 auto;height:min(6.6vh,72px);aspect-ratio:3/4;border-radius:6px;box-shadow:0 0 0 1px #ffffff26}
-.dr.on .im{box-shadow:0 0 0 2px var(--cc),0 0 24px -4px var(--cc)}
-.dr .im video{inset:0;left:0;top:0;width:100%;height:100%;border-radius:0}.dr .im img{object-position:50% 30%}
-.dn{display:grid;gap:5px;min-width:0}.dn b{font:900 clamp(12px,.95vw,18px)/1 var(--f-d);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dn s{text-decoration:none}.dn em{font:700 10px var(--f-c);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--cc)}
-@media (max-width:760px),(pointer:coarse) and (max-height:500px){
- .ds{grid-template-columns:1fr;padding:190px var(--pad) 24px;gap:12px}.ds .fph{height:38vh}.ds .fl .crewrow,.ds .fl .names,.ds .fl dl{display:none}.ds .fl h3{font-size:28px;margin:4px 0 12px}
- .drail{top:70px;bottom:auto;left:0;right:0;width:auto;flex-direction:row;justify-content:flex-start;overflow-x:auto;padding:10px var(--pad) 14px;gap:10px;background:linear-gradient(#0A0A0C,#0A0A0Cdd 80%,#0A0A0C00)}
- .drh{display:none}.dr{flex:0 0 66px;flex-direction:column;align-items:flex-start;gap:6px;padding:0;background:none!important;box-shadow:none!important}
- .dr .im{height:auto;width:66px;aspect-ratio:1}.dn{width:66px;gap:3px}.dn b{font-size:11px;white-space:normal;overflow:visible}.dn s{display:block;font-size:7.5px;letter-spacing:.08em;opacity:.75;margin-bottom:2px}.dn em{font-size:8px;letter-spacing:.06em;line-height:1.2;white-space:normal}
-}
+"""+DCSS+r"""
 .cch{padding:140px var(--pad) 40px}.cch h1{font-size:clamp(34px,4vw,80px)}.cch p{max-width:680px;font-weight:300;opacity:.85;font-size:var(--bl)}
 .cct{display:flex;align-items:baseline;gap:18px;padding:80px var(--pad) 26px;border-top:1px solid #ffffff1f}.cct b{font:900 clamp(22px,2.2vw,44px)/1 var(--f-d);text-transform:uppercase}.cct span{font:700 12px var(--f-c);letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}.cct p{margin:0 0 0 auto;max-width:520px;font-weight:300;opacity:.8;font-size:var(--bt)}
 .plat{font:700 clamp(11px,.8vw,14px) var(--f-c);letter-spacing:.12em;text-transform:uppercase}
@@ -819,7 +847,7 @@ dd{margin:0 0 14px;font-size:var(--bt);font-weight:300;line-height:1.5;opacity:.
 concepts = f'''{CCCSS}
 <section class="cch"><div class="eye"><b>REVIEW · WATCH CHANNELS</b></div><h1 class="d">Channel<br><span class="cy">directions.</span></h1><p>Quick working mockups with the real covers, clips and crew, to compare before we build one into the Watch page. Copy is the doc’s; nothing here is final styling.</p></section>
 <div class="cct"><span>D · NEW</span><b>Feed + channel guide</b><p>A + B together: A’s full-screen feed, with B’s playing screens as a guide down the side. Every channel’s name and platform is always showing; scroll to go one by one, or click any channel to jump to it. On phones the guide becomes a strip across the top.</p></div>
-<div class="dwrap"><div class="dfeed" id="dfeed">{DFEED}</div><nav class="drail" id="drail" aria-label="Channels"><div class="drh">All {NCH} channels</div>{DRAIL}</nav></div>
+<div class="dwrap"><div class="dfeed" id="dfeed">{DFEED}</div><nav class="drail" id="drail" aria-label="Channels"><div class="drh">Channels</div>{DRAIL}</nav></div>
 <div class="cct"><span>A</span><b>Vertical feed</b><p>Scroll inside the box: each channel fills the screen like a TikTok or Whatnot feed and snaps one at a time.</p></div>
 <div class="fwrap"><div class="feed" id="feed">{FEED}</div><div class="fdots" id="fdots">{"<b></b>" * len(CARDS)}</div><div class="fhint">Scroll for the next channel ↓</div></div>
 <div class="cct"><span>B</span><b>Control room</b><p>Every channel’s screen plays at once. Hover (tap on phones) to bring one up; the rest dim. 9 channels share 7 clips (Swish Breaks is on all 3 platforms), so some screens repeat.</p></div>
