@@ -453,6 +453,64 @@ HDCSS = r'''
 .hdc .d:not(#footer .d){font-family:var(--f-b);font-weight:600;text-transform:none;letter-spacing:-.035em;line-height:1}
 .hdc .d:not(#footer .d) .cy,.hdc .hero h1.d span+span{display:inline-block;font-family:var(--f-d);font-stretch:50%;font-weight:900;text-transform:uppercase;letter-spacing:0;font-size:1.22em;line-height:.9}
 '''
+HXCSS = r'''
+/* HERO OPTIONS round 2 (12/16, Liz: "more cool but not abstract"). Real Swish material only. Default unchanged.
+   ?hero=d stream wall (real channel clips) . ?hero=e the pull (real hit cards from the homepage) . ?hero=f card wall */
+body:not(.hrd) .hxd,body:not(.hre) .hxe,body:not(.hrf) .hxf{display:none!important}
+.hrd .hero,.hre .hero,.hrf .hero{background:var(--ink)}
+.hrd .hero .par,.hre .hero .par,.hrf .hero .par,.hrd .hero .wash,.hre .hero .wash,.hrf .hero .wash,.hrd .hero svg.border,.hre .hero svg.border,.hrf .hero svg.border,.hrd .hero .kick,.hre .hero .kick,.hrf .hero .kick,.hrd .hero .sh,.hre .hero .sh{display:none}
+.hrd .hero h1 span:last-child,.hre .hero h1 span:last-child,.hrf .hero h1 span:last-child{padding-left:0}
+.hrd .hero h1 span:last-child::before,.hre .hero h1 span:last-child::before,.hrf .hero h1 span:last-child::before{display:none}
+.hrd .hero h1,.hre .hero h1{font-size:clamp(30px,3.2vw,72px)}.ip-join.hrd .hero h1,.ip-join.hre .hero h1{font-size:clamp(28px,3vw,64px)}
+.hrd .hero .cnt,.hre .hero .cnt{right:58%;bottom:auto;top:52%;transform:translateY(-40%)!important;opacity:1!important}
+/* D stream wall */
+.hrd .hero{height:86vh;min-height:620px}
+.hxd{position:absolute;top:96px;bottom:5%;right:calc(var(--pad) - 1vw);width:48%}.hrd .hero .cnt,.hre .hero .cnt{z-index:5}
+.hxd::before{content:"";position:absolute;inset:10% 0 0 10%;background:radial-gradient(closest-side,#0182fd55,#0182fd00);filter:blur(20px)}
+.hxd .row{position:absolute;inset:0}
+.hxd figure{position:absolute;left:50%;top:50%;margin:0;aspect-ratio:9/16;height:var(--h);z-index:var(--z);border-radius:16px;overflow:hidden;background:#111;box-shadow:0 0 0 1px #ffffff1f,0 24px 60px -20px #000;transform:translate(-50%,-50%) translateX(calc(var(--o)*7.2vw)) translateY(var(--y)) rotate(calc(var(--o)*6deg));animation:hxUp 1.1s calc(var(--i)*.12s + .2s) cubic-bezier(.16,.8,.2,1) both,hxBob 7s calc(var(--i)*-1.3s) ease-in-out infinite}
+.hxd figure.big{box-shadow:0 0 0 2px var(--blue),0 0 60px #0182fd88}
+.hxd video,.hxd img{width:100%;height:100%;object-fit:cover;display:block}
+.hxd figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 10px 10px;background:linear-gradient(#0000,#000c);font:900 clamp(9px,.62vw,12px)/1.25 var(--f-d);letter-spacing:.06em;text-transform:uppercase}
+.hxd figcaption em{display:block;font:600 clamp(8px,.5vw,10px) var(--f-b);letter-spacing:.14em;color:var(--cyan);font-style:normal;margin-top:3px}
+@keyframes hxUp{from{opacity:0;translate:0 60px}to{opacity:1;translate:0 0}}
+@keyframes hxBob{0%,100%{margin-top:0}50%{margin-top:-14px}}
+/* E the pull */
+.hre .hero{height:86vh;min-height:620px}
+.hxe{position:absolute;top:96px;bottom:4%;right:var(--pad);width:46%;perspective:1400px}
+.hxe::before{content:"";position:absolute;inset:0;background:radial-gradient(closest-side,#0182fd66,#0182fd00 70%)}
+.hxe .hxstk{position:absolute;left:50%;top:47%;height:82%;aspect-ratio:640/891;translate:-50% -50%}
+.hxe .hxbk{position:absolute;inset:0;border-radius:12px;background-size:cover;filter:brightness(.45);box-shadow:0 30px 60px -20px #000}
+.hxe .hxbk.l{transform:rotate(-11deg) translate(-26%,4%)}.hxe .hxbk.r{transform:rotate(10deg) translate(26%,5%)}
+.hxe .card{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;animation:hxIn 1.2s .2s cubic-bezier(.16,.8,.2,1) both}
+.hxe .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:12px;opacity:0;transform:translateX(-6%) rotateY(-28deg) scale(.94);transition:transform .7s cubic-bezier(.5,0,.2,1),opacity .5s;box-shadow:0 0 0 1px #ffffff26,0 40px 90px -20px #000,0 0 80px #0182fd55}
+.hxe .card img.on{opacity:1;transform:none;transition:transform .8s .15s cubic-bezier(.2,.8,.3,1),opacity .5s .15s}
+.hxe .foil{position:absolute;inset:0;border-radius:12px;pointer-events:none;background:radial-gradient(circle at var(--mx,30%) var(--my,20%),#ffffffaa,#ffffff00 38%),linear-gradient(115deg,#0000 30%,#02f0f840 45%,#c4f50040 52%,#0182fd40 60%,#0000 75%);background-size:100% 100%,240% 240%;background-position:0 0,var(--mx,30%) var(--my,20%);mix-blend-mode:overlay;transform:translateZ(1px)}
+.hxe .lbl{position:absolute;left:0;right:0;top:calc(100% + 64px);text-align:center;font:900 clamp(10px,.75vw,14px)/1.3 var(--f-d);letter-spacing:.08em;text-transform:uppercase}
+.hxe .lbl em{display:block;font:600 clamp(9px,.62vw,12px) var(--f-b);letter-spacing:.12em;color:var(--cyan);font-style:normal;margin-top:4px}
+@keyframes hxIn{from{opacity:0;transform:translateY(80px) rotateX(30deg) rotateY(-25deg)}}
+/* F card wall */
+.hrf .hero{height:86vh;min-height:620px;overflow:hidden}
+.hxf{position:absolute;inset:-20% -10% -20% 28%;transform:rotate(-9deg);display:flex;gap:18px;justify-content:flex-end}
+.hxf .col{flex:0 0 auto;width:clamp(120px,10.5vw,200px);display:flex;flex-direction:column;gap:18px;animation:hxCol var(--d) linear infinite;animation-direction:var(--dir)}
+.hxf img{width:100%;aspect-ratio:640/891;object-fit:cover;border-radius:10px;display:block;box-shadow:0 0 0 1px #ffffff1a}
+@keyframes hxCol{to{transform:translateY(-50%)}}
+.hrf .hero .sh{display:block;z-index:1;background:linear-gradient(90deg,var(--ink) 0%,var(--ink) 30%,#0A0A0Cd0 48%,#0A0A0C30 75%,#0A0A0C80 100%),linear-gradient(0deg,var(--ink),#0A0A0C00 30%)}
+.hrf .hero .cnt{z-index:2;right:45%}
+.hrf .hero h1{font-size:clamp(30px,4vw,88px)}
+@media (max-width:760px){
+ .hrd .hero,.hre .hero{height:auto;min-height:0;padding:84px var(--pad) 40px;display:flex;flex-direction:column}
+ .hrd .hero .cnt,.hre .hero .cnt{position:relative;left:auto;right:auto;top:auto;bottom:auto;transform:none!important}
+ .hxd,.hxe{position:relative;top:auto;bottom:auto;right:auto;width:auto;order:-1;margin:0 calc(var(--pad)*-1) 26px}
+ .hxd{height:40svh}.hxd figure{transform:translate(-50%,-50%) translateX(calc(var(--o)*21vw)) translateY(var(--y)) rotate(calc(var(--o)*6deg))}
+ .hxe{height:44svh;margin-bottom:56px}
+ .hrf .hero{height:80svh}.hxf{inset:-30% -30% -30% -10%;opacity:.55}
+ .hrf .hero .cnt{right:var(--pad)}
+}
+@media (prefers-reduced-motion:reduce){.hxd figure,.hxf .col,.hxe .card{animation:none}}
+'''
+HXM = '<div class="hx hxd" aria-hidden="true"><div class="row"><figure style="--i:0;--o:-2;--z:1;--h:56%;--y:6%"><video muted loop playsinline preload="none" poster="assets/ch/breaks.jpg" data-src="assets/ch/breaks.mp4"></video><figcaption>Swish Breaks<em>Whatnot</em></figcaption></figure><figure style="--i:1;--o:-1;--z:2;--h:70%;--y:2%"><video muted loop playsinline preload="none" poster="assets/ch/poke.jpg" data-src="assets/ch/poke.mp4"></video><figcaption>Swish Poke<em>Whatnot</em></figcaption></figure><figure style="--i:2;--o:0;--z:3;--h:88%;--y:0%" class=big><video muted loop playsinline preload="none" poster="assets/ch/smash.jpg" data-src="assets/ch/smash.mp4"></video><figcaption>Swish Smash<em>Whatnot</em></figcaption></figure><figure style="--i:3;--o:1;--z:2;--h:70%;--y:2%"><video muted loop playsinline preload="none" poster="assets/ch/bats.jpg" data-src="assets/ch/bats.mp4"></video><figcaption>Swish Bats<em>Fanatics Live</em></figcaption></figure><figure style="--i:4;--o:2;--z:1;--h:56%;--y:6%"><video muted loop playsinline preload="none" poster="assets/ch/rips.jpg" data-src="assets/ch/rips.mp4"></video><figcaption>Swish Rips<em>TikTok</em></figcaption></figure></div></div><div class="hx hxe" aria-hidden="true"><div class="hxstk"><div class="hxbk l" style="background-image:url(assets/cards/giannis.jpg)"></div><div class="hxbk r" style="background-image:url(assets/cards/haliburton.jpg)"></div><div class="card"><img src="assets/cards/curry.jpg" alt="" data-l="Stephen Curry" class=on><img src="assets/cards/giannis.jpg" alt="" data-l="Giannis Antetokounmpo"><img src="assets/cards/bronny.jpg" alt="" data-l="Bronny James"><img src="assets/cards/kareem.jpg" alt="" data-l="Kareem Abdul-Jabbar"><img src="assets/cards/cade.jpg" alt="" data-l="Cade Cunningham"><img src="assets/cards/haliburton.jpg" alt="" data-l="Tyrese Haliburton"><img src="assets/cards/reaves.jpg" alt="" data-l="Austin Reaves"><i class="foil"></i></div><div class="lbl">Stephen Curry</div></div></div><div class="hx hxf" aria-hidden="true"><div class="col" style="--d:38s;--dir:reverse"><img src="assets/cards/curry.jpg" alt="" loading="lazy"><img src="assets/cards/giannis.jpg" alt="" loading="lazy"><img src="assets/cards/bronny.jpg" alt="" loading="lazy"><img src="assets/cards/kareem.jpg" alt="" loading="lazy"><img src="assets/cards/cade.jpg" alt="" loading="lazy"><img src="assets/cards/curry.jpg" alt="" loading="lazy"><img src="assets/cards/giannis.jpg" alt="" loading="lazy"><img src="assets/cards/bronny.jpg" alt="" loading="lazy"><img src="assets/cards/kareem.jpg" alt="" loading="lazy"><img src="assets/cards/cade.jpg" alt="" loading="lazy"></div><div class="col" style="--d:45s;--dir:normal"><img src="assets/cards/kareem.jpg" alt="" loading="lazy"><img src="assets/cards/cade.jpg" alt="" loading="lazy"><img src="assets/cards/haliburton.jpg" alt="" loading="lazy"><img src="assets/cards/reaves.jpg" alt="" loading="lazy"><img src="assets/hits/card-kobe.jpg" alt="" loading="lazy"><img src="assets/cards/kareem.jpg" alt="" loading="lazy"><img src="assets/cards/cade.jpg" alt="" loading="lazy"><img src="assets/cards/haliburton.jpg" alt="" loading="lazy"><img src="assets/cards/reaves.jpg" alt="" loading="lazy"><img src="assets/hits/card-kobe.jpg" alt="" loading="lazy"></div><div class="col" style="--d:52s;--dir:reverse"><img src="assets/cards/reaves.jpg" alt="" loading="lazy"><img src="assets/hits/card-kobe.jpg" alt="" loading="lazy"><img src="assets/hits/card-wemby.jpg" alt="" loading="lazy"><img src="assets/hits/card-flagg.jpg" alt="" loading="lazy"><img src="assets/hits/card-sga.jpg" alt="" loading="lazy"><img src="assets/cards/reaves.jpg" alt="" loading="lazy"><img src="assets/hits/card-kobe.jpg" alt="" loading="lazy"><img src="assets/hits/card-wemby.jpg" alt="" loading="lazy"><img src="assets/hits/card-flagg.jpg" alt="" loading="lazy"><img src="assets/hits/card-sga.jpg" alt="" loading="lazy"></div><div class="col" style="--d:59s;--dir:normal"><img src="assets/hits/card-flagg.jpg" alt="" loading="lazy"><img src="assets/hits/card-sga.jpg" alt="" loading="lazy"><img src="assets/hits/card-steph.jpg" alt="" loading="lazy"><img src="assets/hits/card-clark.jpg" alt="" loading="lazy"><img src="assets/hits/card-ae.jpg" alt="" loading="lazy"><img src="assets/hits/card-flagg.jpg" alt="" loading="lazy"><img src="assets/hits/card-sga.jpg" alt="" loading="lazy"><img src="assets/hits/card-steph.jpg" alt="" loading="lazy"><img src="assets/hits/card-clark.jpg" alt="" loading="lazy"><img src="assets/hits/card-ae.jpg" alt="" loading="lazy"></div><div class="col" style="--d:66s;--dir:reverse"><img src="assets/hits/card-clark.jpg" alt="" loading="lazy"><img src="assets/hits/card-ae.jpg" alt="" loading="lazy"><img src="assets/hits/card-leclerc.jpg" alt="" loading="lazy"><img src="assets/hits/card-elly.jpg" alt="" loading="lazy"><img src="assets/hits/card-brunson.jpg" alt="" loading="lazy"><img src="assets/hits/card-clark.jpg" alt="" loading="lazy"><img src="assets/hits/card-ae.jpg" alt="" loading="lazy"><img src="assets/hits/card-leclerc.jpg" alt="" loading="lazy"><img src="assets/hits/card-elly.jpg" alt="" loading="lazy"><img src="assets/hits/card-brunson.jpg" alt="" loading="lazy"></div><div class="col" style="--d:73s;--dir:normal"><img src="assets/hits/card-elly.jpg" alt="" loading="lazy"><img src="assets/hits/card-brunson.jpg" alt="" loading="lazy"><img src="assets/cards/curry.jpg" alt="" loading="lazy"><img src="assets/cards/giannis.jpg" alt="" loading="lazy"><img src="assets/cards/bronny.jpg" alt="" loading="lazy"><img src="assets/hits/card-elly.jpg" alt="" loading="lazy"><img src="assets/hits/card-brunson.jpg" alt="" loading="lazy"><img src="assets/cards/curry.jpg" alt="" loading="lazy"><img src="assets/cards/giannis.jpg" alt="" loading="lazy"><img src="assets/cards/bronny.jpg" alt="" loading="lazy"></div></div>'
+HXJS = "<script>(()=>{const B=document.body,RM=matchMedia('(prefers-reduced-motion:reduce)').matches;\nif(B.classList.contains('hrd'))document.querySelectorAll('.hxd video').forEach(v=>{v.src=v.dataset.src;if(!RM)v.play().catch(()=>{})});\nif(B.classList.contains('hre')){const h=document.querySelector('.hero'),c=document.querySelector('.hxe .card'),im=[...c.querySelectorAll('img')],l=document.querySelector('.hxe .lbl');let i=0;\n if(!RM){h.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--ry',((x-.5)*22).toFixed(1)+'deg');c.style.setProperty('--rx',((.5-y)*16).toFixed(1)+'deg');c.style.setProperty('--mx',(x*100).toFixed(0)+'%');c.style.setProperty('--my',(y*100).toFixed(0)+'%')});h.addEventListener('pointerleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')});\n setInterval(()=>{im[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on');setTimeout(()=>{l.textContent=im[i].dataset.l},450)},3400)}}})()</script>"
 HRCSS = r'''
 /* HERO OPTIONS for review (12/16, Liz: inner heroes should not repeat the homepage hero). Default unchanged.
    ?hero=a split panel . ?hero=b short editorial banner . ?hero=c angled slice. Same copy, layout only. */
@@ -506,10 +564,10 @@ def page(slug, title, body, extra_js='', cls=''):
 <title>{e(title)} · Swish Breaks Site C3</title>{icons}
 <meta name="robots" content="noindex,nofollow">
 {fonts}
-<style>{css}{PCSS}{HDCSS}{HRCSS}</style>
+<style>{css}{PCSS}{HDCSS}{HRCSS}{HXCSS}</style>
 </head>
 <body class="ip ip-{slug} {cls}">
-<script>{{const m=location.search.match(/[?&]hd=([abc]|old)/),v=m?m[1]:'old';if(v!=='old')document.body.classList.add('hd'+v);const h=location.search.match(/[?&]hero=([abc])/);if(h)document.body.classList.add('hr'+h[1])}}</script>
+<script>{{const m=location.search.match(/[?&]hd=([abc]|old)/),v=m?m[1]:'old';if(v!=='old')document.body.classList.add('hd'+v);const h=location.search.match(/[?&]hero=([a-f])/);if(h)document.body.classList.add('hr'+h[1])}}</script>
 {nav(slug)}
 <div id="page">
 {body}
@@ -535,8 +593,9 @@ def hero(img, over, l1, l2, sub='', cta='', kick=('', ''), pos='center 35%', ext
   <svg class="border" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="bgrad" x1="0" x2="1"><stop stop-color="#0182FD"/><stop offset="1" stop-color="#02F0F8"/></linearGradient></defs><rect x="0" y="0" width="100%" height="100%" rx="18" pathLength="1"/></svg>
   {k}
   <div class="cnt"><p class="over">{over}</p><h1 class="d"><span>{l1}</span><span>{l2}</span></h1>{f'<p class="sub">{sub}</p>' if sub else ''}{f'<div class="cta">{cta}</div>' if cta else ''}</div>
+  {HXM}
   {extra}
-</header>'''
+</header>{HXJS}'''
 
 def band(img, inner, pos='center 30%', sid=''):
     return f'<section class="pband"{f" id={chr(34)}{sid}{chr(34)}" if sid else ""}><div class="band" style="background-image:url({img});background-position:{pos}"></div><div class="bwrap">{inner}</div></section>'
@@ -607,7 +666,7 @@ def sp(i, c):
 def lr(i, c):
     n, k, pf, cov, vid, br, what, live = c
     s0, e0 = span(live)
-    return (f'<button class="lr" type="button" aria-pressed="false" data-i="{i}" data-pf="{PFK[pf]}" data-s="{s0}" data-e="{e0}" style="--cc:{CC[k]}">'
+    return (f'<button class="lr" type="button" aria-pressed="false" data-i="{i}" data-pf="{PFK[pf]}" data-e="{e0}" style="--cc:{CC[k]}">'
             f'<img src="assets/ch/cover/{cov}.webp" alt="" loading="lazy"><span class="ln"><b>{e(n)}</b><em>{pf}</em></span>'
             f'<span class="tk" title="Usually live {e(live)}"><i style="left:{pct(s0):.2f}%;width:{pct(e0) - pct(s0):.2f}%"></i></span><span class="ls"></span>'
             f'<span class="lf crewrow">{"".join(face(x) for x in [y.strip() for y in br.split(",")])}</span><span class="la" aria-hidden="true">→</span></button>')
@@ -791,9 +850,9 @@ REEL = [('assets/brand/nba-store.jpg', 'NBA Store × Stephen A. Smith × Topps')
 about = f'''{hero('assets/imgCrewPhoto.webp', 'About Swish', 'Built by Collectors.', 'For Collectors.', '',
  '<a class="btn" href="#story">Our story</a><a class="btn" href="#careers">See Open Roles</a>', ('SINCE 2020', 'NEW YORK'), 'center 30%')}
 <section class="stats" aria-label="Swish by the numbers">
-  <div class="stat"><div class="n" data-v="2.9" data-s="M+">2.9M+</div><div class="l">Orders shipped</div></div>
-  <div class="stat" style="--d:.1s"><div class="n" data-v="825" data-s="K+">825K+</div><div class="l">Followers</div></div>
-  <div class="stat" style="--d:.2s"><div class="n" data-v="55" data-s="+">55+</div><div class="l">On-air personalities</div></div>
+  <div class="stat"><div class="n" data-v="2.9">2.9M+</div><div class="l">Orders shipped</div></div>
+  <div class="stat" style="--d:.1s"><div class="n" data-v="825">825K+</div><div class="l">Followers</div></div>
+  <div class="stat" style="--d:.2s"><div class="n" data-v="55">55+</div><div class="l">On-air personalities</div></div>
 </section>
 {mq(['Built by Collectors', 'For Collectors'])}
 <section class="sec" id="story">
@@ -875,7 +934,7 @@ learn = f'''{hero('assets/hero/slide2.jpg', 'New to breaks or new to Swish? Star
  <div class="hd"><div><div class="eye rv"><b>BREAKS 101</b></div><h2 class="d rv">What is a<br><span class="cy">card break?</span></h2></div>
  <div class="side rv d1"><p>A break is when a breaker opens a sealed product live on stream, and every card goes to whoever owns the matching spot: a team, a player or a random slot.</p></div></div>
  <div class="eye rv"><b>BREAK FORMATS</b></div>
- <div class="stack">{''.join(f'<div class="sk" style="--i:{i}"><div class="n">0{i+1}</div><div><h3>{e(a)}</h3><p>{e(b)}</p></div></div>' for i, (a, b) in enumerate(FMTS))}</div>
+ <div class="hxstk">{''.join(f'<div class="sk" style="--i:{i}"><div class="n">0{i+1}</div><div><h3>{e(a)}</h3><p>{e(b)}</p></div></div>' for i, (a, b) in enumerate(FMTS))}</div>
  <div class="fmts" style="margin-top:30px">{''.join(f'<div class="rv d{i}"><div class="n">0{i+1}</div><h3>{e(a)}</h3><p>{e(b)}</p></div>' for i, (a, b) in enumerate(FMTS))}</div>
  <div class="after rv"><div class="stat"><div class="n">3–5</div><div class="l">Business days to ship</div></div>
   <div><div class="eye"><b>AFTER THE HIT</b></div><p>Your cards ship within 3-5 business days. When base cards don't ship, we donate them.<br>Questions about an order? Head to <a href="#" data-soon>Help</a>.</p></div></div>
