@@ -503,9 +503,11 @@ CARDS = [
  ['Swish Breaks', 'breaks', FL, 'breaks-fl', 'breaks.mp4', 'Fife, Donzy, Deuce, Mads, Moose, Jayo', None, '11 AM ET - 3:30 AM ET.'],
  ['Swish Breaks', 'breaks', TT, 'breaks-tt', 'breaks.mp4', 'Cowboy, Lasky, Trix, Jordan, Jay', 'Team breaks of the biggest/newest product releases specializing in Basketball, Football, and Baseball', '10 AM ET - 3:30 AM ET.'],
  ['Swish Rips', 'rips', TT, 'rips-tt', 'rips.mp4', 'Clover, Nate, Joey', 'Condensed player breaks of the biggest/newest product releases specializing in Basketball, Football, and Baseball', '10 AM ET - 3:30 AM ET.'],
- ['Swish Grails', 'grails', TT, 'grails-tt', None, 'Breezy, Zone, Mintz, BtOmZz', None, '10 AM ET - 3:30 AM ET.'],
  ['Swish Poke', 'poke', TT, 'poke-tt', 'poke.mp4', 'T-rose, Saint, Mikey, ChiChi', '250-spot character breaks featuring sets like 151, Prismatic Evolutions, Ascended Heores, 30th Anniversary + more', '10 AM ET - 3:30 AM ET.'],
 ]
+# 12/16 Liz: 9 channels. Matches the homepage's 9 tiles (Breaks x3, Bats, Hits, Rips, Smash, Poke x2). The Page Copy doc also has a Swish Grails TikTok card; kept here, unused, until Swish confirms.
+GRAILS = ['Swish Grails', 'grails', TT, 'grails-tt', None, 'Breezy, Zone, Mintz, BtOmZz', None, '10 AM ET - 3:30 AM ET.']
+NCH = len(CARDS)
 PFK = {WN: 'wn', FL: 'fl', TT: 'tt'}
 def ini(n): return re.sub('[^A-Za-z]', '', n)[:2].upper()
 def face(n):
@@ -555,19 +557,19 @@ BOARD = (f'<div class="lbv-only"><div class="amb" aria-hidden="true"><i></i><i><
          f'<div class="rows">{"".join(lr(i, c) for i, c in enumerate(CARDS))}</div><div class="nowl" hidden><span>NOW</span></div></div></div>'
          f'<p class="lbnote">Based on each channel’s usual hours, New York time.</p></div>')
 PFB = ''.join(f'<button class="pft" type="button" aria-pressed="{str(i == 0).lower()}" data-f="{k}">{n} <em>{c}</em></button>'
-              for i, (k, n, c) in enumerate([('all', 'ALL', 10), ('wn', 'WHATNOT', 4), ('fl', 'FANATICS LIVE', 2), ('tt', 'TIKTOK', 4)]))
+              for i, (k, n, c) in enumerate([('all', 'ALL', NCH)] + [(PFK[p], p.upper(), sum(c[2] == p for c in CARDS)) for p in (WN, FL, TT)]))
 watch = f'''{hero('assets/hero/slide3.jpg', 'Watch', 'Watch Swish', 'Live.',
  '55+ breakers across Whatnot, Fanatics Live and TikTok.<br>There’s a stream for every type of collector.',
  '<a class="btn" href="#channels">See the channels</a><a class="btn" href="learn.html#breaks-101">Breaks 101</a>', ('WHATNOT · FANATICS', 'TIKTOK'), 'center 40%')}
 <section class="ch sec" id="channels">
- {tag('C3 12/16 v2 · Watch. Built from the homepage channel tiles (same cover, hover clip and frame colour). Copy from the client doc “Page Copy”. Doc titles the Breaks Fanatics card “Swish Poke” (typo, shown as Swish Breaks). Blank in the doc: Breaks Fanatics + Grails “What we break”. * = headshot needed (Will, Squintz, Jayo, Jordan, Jay, Saint). Grails: no clip yet. Hero photo = homepage slide 3 (our pick, from the Swish photos already on the site). Section title “10 channels. 3 platforms.” and hero button labels are ours (counted from the doc). ?pages=v1 = first pass. FX pass 12/16, rejected, kept as ?fx=on: hero photo settles + headline rises, headlines wipe up; ?ticker=on adds an outlined marquee, off by default 12/16 (words = the channel names). CHANNEL BOARD 12/16 (?watch=grid = the tile grid): hover or tap a channel to put it on the stage; nothing on it needs updating beyond the doc copy. ?board=sched = schedule version (set aside 12/16: hours would need keeping up). In that version “On now” / “Back …” is worked out from each channel’s “Usually live” hours in the doc against New York time. It is not a live feed from Whatnot, Fanatics or TikTok; a true live status needs the platforms’ data or Swish’s stream schedule. The line “Based on each channel’s usual hours, New York time.” and the “On now / Back / until” labels are ours. ?t=20:30 sets the clock for review. Stage clips are the homepage clips (270px wide), so they look soft at this size: higher-res clips needed. Grails: no clip yet. REVIEW 12/16: three new channel directions to compare, <a href="channels-concepts.html" style="color:var(--lime);text-decoration:underline">open the mockups</a>. 12/16 v3 (?stage=plain = without): the board takes the selected channel’s colour and a blurred copy of its cover, with a channel-switch flash. Closing CTA = homepage ring around the Swish Live reel (?cta=band = photo band); ring words repeat the doc’s “Breaks 101” and “What’s a break?”.', 'right:var(--pad);top:30px')}
- <div class="hd"><div><div class="eye rv"><b>CHANNELS</b></div><h2 class="d rv">10 channels.<br><span class="cy">3 platforms.</span></h2></div>
+ {tag('C3 12/16 v2 · Watch. Built from the homepage channel tiles (same cover, hover clip and frame colour). Copy from the client doc “Page Copy”. Doc titles the Breaks Fanatics card “Swish Poke” (typo, shown as Swish Breaks). Blank in the doc: Breaks Fanatics “What we break”. * = headshot needed (Will, Squintz, Jayo, Jordan, Jay, Saint). Hero photo = homepage slide 3 (our pick, from the Swish photos already on the site). Section title “9 channels. 3 platforms.” and hero button labels are ours. 9 CHANNELS 12/16 (per Liz): matches the homepage’s 9 tiles; the doc also has a Swish Grails TikTok card (crew Breezy, Zone, Mintz, BtOmZz), left out until Swish confirms which 9. ?pages=v1 = first pass. FX pass 12/16, rejected, kept as ?fx=on: hero photo settles + headline rises, headlines wipe up; ?ticker=on adds an outlined marquee, off by default 12/16 (words = the channel names). CHANNEL BOARD 12/16 (?watch=grid = the tile grid): hover or tap a channel to put it on the stage; nothing on it needs updating beyond the doc copy. ?board=sched = schedule version (set aside 12/16: hours would need keeping up). In that version “On now” / “Back …” is worked out from each channel’s “Usually live” hours in the doc against New York time. It is not a live feed from Whatnot, Fanatics or TikTok; a true live status needs the platforms’ data or Swish’s stream schedule. The line “Based on each channel’s usual hours, New York time.” and the “On now / Back / until” labels are ours. ?t=20:30 sets the clock for review. Stage clips are the homepage clips (270px wide), so they look soft at this size: higher-res clips needed. REVIEW 12/16: three new channel directions to compare, <a href="channels-concepts.html" style="color:var(--lime);text-decoration:underline">open the mockups</a>. 12/16 v3 (?stage=plain = without): the board takes the selected channel’s colour and a blurred copy of its cover, with a channel-switch flash. Closing CTA = homepage ring around the Swish Live reel (?cta=band = photo band); ring words repeat the doc’s “Breaks 101” and “What’s a break?”.', 'right:var(--pad);top:30px')}
+ <div class="hd"><div><div class="eye rv"><b>CHANNELS</b></div><h2 class="d rv">{NCH} channels.<br><span class="cy">3 platforms.</span></h2></div>
  <div class="side rv d1"><b>55+ breakers</b><span>Across Whatnot, Fanatics Live and TikTok.</span></div></div>
  <div class="lbbar"><div class="pfbar" role="group" aria-label="Filter channels by platform">{PFB}</div><div class="nyc lbv-only">New York <b id="nyt">&nbsp;</b></div></div>
  {BOARD}
  <div class="chs gridv" id="chs">{''.join(tile(c) for c in CARDS)}</div>
 </section>
-{mq(['Swish Breaks', 'Swish Hits', 'Swish Poke', 'Swish Smash', 'Swish Bats', 'Swish Rips', 'Swish Grails'])}
+{mq(['Swish Breaks', 'Swish Hits', 'Swish Poke', 'Swish Smash', 'Swish Bats', 'Swish Rips'])}
 <div class="ctab-w">{band('assets/imgCrewPhoto.webp', '''<div class="eye rv"><b>BREAKS 101</b></div><h2 class="d big rv">What’s a<br><span class="cy">break?</span></h2><p class="lead rv d1">Learn how a break works before you jump in.</p><div class="row rv d2"><a class="hgo" href="learn.html#breaks-101"><span>Breaks 101</span><i aria-hidden="true">→</i></a></div>''', 'center 30%')}</div>
 <section class="wcta"><div><div class="eye rv"><b>BREAKS 101</b></div><h2 class="d rv">What’s a<br><span class="cy">break?</span></h2><p class="rv d1">Learn how a break works before you jump in.</p><a class="hgo rv d2" href="learn.html#breaks-101"><span>Breaks 101</span><i aria-hidden="true">→</i></a></div>
 <div class="wring rv d1">{ring('BREAKS 101 · WHAT’S A BREAK? · BREAKS 101 · WHAT’S A BREAK? · ')}<video src="assets/who-reel.mp4" poster="assets/who-reel.jpg" muted loop playsinline autoplay preload="none"></video></div></section>'''
@@ -729,7 +731,7 @@ def info(n, pf, names, nm, what, live, k):
             f'<p class="names">{nm}</p><dl><dt class="dt">What we break</dt><dd>{e(what) if what else NEED()}</dd><dt class="dt">Usually live</dt><dd>{e(live)}</dd></dl>'
             f'<a class="hgo" href="#" data-soon="Opens {e(n)} on {pf}"><span>Watch on {pf}</span><i aria-hidden="true">↗</i></a>')
 FEED = ''.join((lambda n, k, pf, cov, vid, names, nm, what, live: f'''<article class="fs" style="--cc:{CC[k]}"><div class="fbg" style="background-image:url(assets/ch/cover/{cov}.webp)"></div>
-<div class="fl"><div class="fn">{i + 1:02d} <i>/ 10</i></div><div class="plat" style="color:{CC[k]}">{pf}</div><h3>{e(n)}</h3><a class="hgo" href="#" data-soon="Opens {e(n)} on {pf}"><span>Watch on {pf}</span><i aria-hidden="true">↗</i></a></div>
+<div class="fl"><div class="fn">{i + 1:02d} <i>/ {NCH:02d}</i></div><div class="plat" style="color:{CC[k]}">{pf}</div><h3>{e(n)}</h3><a class="hgo" href="#" data-soon="Opens {e(n)} on {pf}"><span>Watch on {pf}</span><i aria-hidden="true">↗</i></a></div>
 <div class="fph c cov in" style="--cc:{CC[k]}"><div class="im">{media(cov, vid, n, pf)}</div></div>
 <div class="fr"><div class="crewrow">{"".join(face(x) for x in names)}</div><p class="names">{nm}</p><dl><dt class="dt">What we break</dt><dd>{e(what) if what else NEED()}</dd><dt class="dt">Usually live</dt><dd>{e(live)}</dd></dl></div></article>''')(*ccdata(c)) for i, c in enumerate(CARDS))
 ROOM = ''.join((lambda n, k, pf, cov, vid, names, nm, what, live: f'<button class="scr" type="button" style="--cc:{CC[k]}" data-i="{i}"><span class="im">{media(cov, vid, n, pf)}</span><b>{e(n)}</b><em>{pf}</em></button>')(*ccdata(c)) for i, c in enumerate(CARDS))
@@ -773,8 +775,8 @@ dd{margin:0 0 14px;font-size:var(--bt);font-weight:300;line-height:1.5;opacity:.
 .ri h3{font:900 clamp(28px,2.8vw,60px)/1 var(--f-d);text-transform:uppercase;margin:0}.ri .plat{grid-row:1;grid-column:1/-1}.ri .crewrow,.ri .names{margin:0}.ri dl{display:none}
 /* C · card spread */
 .spread{position:relative;height:min(86vh,860px);overflow:clip;background:radial-gradient(50% 60% at 50% 100%,#0182FD33,#0000 70%),var(--ink)}
-.kc{container-type:inline-size;position:absolute;left:50%;bottom:9%;width:clamp(150px,12vw,230px);aspect-ratio:9/16;margin-left:calc(clamp(150px,12vw,230px)/-2);padding:0;border:0;background:none;color:#fff;cursor:pointer;transform-origin:50% 160%;transform:rotate(calc((var(--i) - 4.5)*7deg));transition:transform .7s var(--ease),z-index 0s;perspective:1400px;z-index:1}
-.kc:hover{z-index:4;transform:rotate(calc((var(--i) - 4.5)*7deg)) translateY(-40px)}
+.kc{container-type:inline-size;position:absolute;left:50%;bottom:9%;width:clamp(150px,12vw,230px);aspect-ratio:9/16;margin-left:calc(clamp(150px,12vw,230px)/-2);padding:0;border:0;background:none;color:#fff;cursor:pointer;transform-origin:50% 160%;transform:rotate(calc((var(--i) - 4)*7deg));transition:transform .7s var(--ease),z-index 0s;perspective:1400px;z-index:1}
+.kc:hover{z-index:4;transform:rotate(calc((var(--i) - 4)*7deg)) translateY(-40px)}
 .kin{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s var(--ease)}
 .kf,.kb{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px}
 .kf .im{height:100%;box-shadow:0 0 0 1px #ffffff26,0 20px 40px #000a}
@@ -787,7 +789,7 @@ dd{margin:0 0 14px;font-size:var(--bt);font-weight:300;line-height:1.5;opacity:.
 @media (max-width:760px),(pointer:coarse) and (max-height:500px){
  .fs{grid-template-columns:1fr;align-content:center;gap:14px;padding:70px var(--pad) 30px}.fph{height:46vh;justify-self:center;order:-1}.fl h3{font-size:30px;margin:6px 0 14px}.fn{font-size:34px;margin-bottom:8px}.fr{display:none}
  .scrs{overflow-x:auto;height:50vh}.scr{flex:0 0 26vw}.scrs .scr.on{flex:0 0 52vw}.ri{grid-template-columns:1fr}
- .kc{width:28vw;margin-left:-14vw;transform-origin:50% 180%;transform:rotate(calc((var(--i) - 4.5)*6deg))}.kc.on{transform:translateY(-18vh) scale(2)}
+ .kc{width:28vw;margin-left:-14vw;transform-origin:50% 180%;transform:rotate(calc((var(--i) - 4)*6deg))}.kc.on{transform:translateY(-18vh) scale(2)}
  .cct{flex-wrap:wrap}.cct p{margin:0}
 }
 </style>"""
@@ -795,7 +797,7 @@ concepts = f'''{CCCSS}
 <section class="cch"><div class="eye"><b>REVIEW · WATCH CHANNELS</b></div><h1 class="d">Three new<br><span class="cy">directions.</span></h1><p>Quick working mockups with the real covers, clips and crew, to compare before we build one into the Watch page. Copy is the doc’s; nothing here is final styling.</p></section>
 <div class="cct"><span>A</span><b>Vertical feed</b><p>Scroll inside the box: each channel fills the screen like a TikTok or Whatnot feed and snaps one at a time.</p></div>
 <div class="fwrap"><div class="feed" id="feed">{FEED}</div><div class="fdots" id="fdots">{"<b></b>" * len(CARDS)}</div><div class="fhint">Scroll for the next channel ↓</div></div>
-<div class="cct"><span>B</span><b>Control room</b><p>Every channel’s screen plays at once. Hover (tap on phones) to bring one up; the rest dim. Only 7 clips exist for 10 channels, so some repeat and Grails shows its cover.</p></div>
+<div class="cct"><span>B</span><b>Control room</b><p>Every channel’s screen plays at once. Hover (tap on phones) to bring one up; the rest dim. 9 channels share 7 clips (Swish Breaks is on all 3 platforms), so some screens repeat.</p></div>
 <section class="room"><div class="scrs" id="scrs">{ROOM}</div><div class="rpanel">{ROOMI}</div></section>
 <div class="cct"><span>C</span><b>Card spread</b><p>The 10 covers fanned like a hand of cards. Click one: it lifts and flips to its back with the crew, what they break and the Watch button. Click again to put it back.</p></div>
 <section class="spread" id="spread"><div class="khint">Pick a card</div>{SPREAD}</section>'''
