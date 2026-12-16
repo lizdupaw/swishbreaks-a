@@ -751,6 +751,41 @@ body:not(.bsched) .lr .ln b{font-size:clamp(15px,1.15vw,21px)}
 .lr:hover .la,.lr[aria-pressed=true] .la{opacity:1;transform:none}
 body:not(.bsched) .lr:hover{background:linear-gradient(90deg,color-mix(in srgb,var(--cc) 14%,transparent),transparent 70%)}
 @media (max-width:760px),(pointer:coarse) and (max-height:500px){body:not(.bsched) .lr{grid-template-columns:44px minmax(0,1fr) 20px}body:not(.bsched) .lr>img{width:44px;height:44px}.lr .lf{display:none}}
+/* Watch 12/16 v3 (default; ?stage=plain = without): the board takes the selected channel's colour + photo, channel-switch flash, bigger stage */
+body:not(.splain) #channels{position:relative;isolation:isolate;overflow:clip;transition:--x 0s}
+.amb{display:none}
+body:not(.splain):not(.gridw) .amb{display:block;position:absolute;left:0;right:0;top:clamp(300px,24vw,420px);bottom:0;z-index:-1;pointer-events:none}
+.amb i{position:absolute;inset:-12% -6%;background:center 30%/cover;filter:blur(80px) saturate(1.5);opacity:0;transition:opacity 1s ease}
+.amb i.on{opacity:.42}
+.amb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--char) 0%,#0000 22%,#0000 75%,var(--char) 100%),linear-gradient(90deg,#0000 40%,var(--char) 100%)}
+@media (min-width:1101px){body:not(.splain) .lbw{grid-template-columns:minmax(0,56fr) minmax(0,44fr)}}
+body:not(.splain) .sp{grid-template-columns:clamp(240px,19vw,400px) minmax(0,1fr)}
+body:not(.splain) .sp h3{font-size:clamp(36px,3.9vw,86px);line-height:.92;margin:12px 0 22px}
+body:not(.splain) .sp .c .im{box-shadow:0 0 0 2px var(--cc),0 0 90px -6px var(--cc),0 40px 80px #000b}
+.zp{display:none}
+body:not(.splain) .zp{display:block;position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;background:repeating-linear-gradient(0deg,#ffffff30 0 2px,#0000 2px 5px),var(--cc);mix-blend-mode:screen}
+body:not(.splain) .sp.zap .zp{animation:zap .5s steps(7) both}
+body:not(.splain) .sp.zap .c{animation:zjit .38s steps(5) both}
+@keyframes zap{0%{opacity:1;transform:scaleY(.03)}18%{opacity:1;transform:scaleY(1)}55%{opacity:.5}100%{opacity:0}}
+@keyframes zjit{0%{transform:translate(4px,-2px)}25%{transform:translate(-5px,2px)}50%{transform:translate(3px,1px)}75%{transform:translate(-2px,-1px)}100%{transform:none}}
+body:not(.splain) .sp.zap h3{animation:zname .5s cubic-bezier(.16,.8,.2,1) both}
+@keyframes zname{from{opacity:0;transform:translateX(-24px);letter-spacing:.08em}to{opacity:1;transform:none}}
+body:not(.splain) .lr{transition:background .25s,padding .3s cubic-bezier(.16,.8,.2,1)}
+body:not(.splain):not(.bsched) .lr[aria-pressed=true]{padding-left:22px}
+/* Watch closing CTA: homepage ring around the Swish Live reel (?cta=band = photo band) */
+.wcta{position:relative;overflow:clip;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(40px,6vw,120px);padding:clamp(100px,10vw,190px) var(--pad);background:radial-gradient(55% 75% at 78% 50%,#0182FD3d,#0182FD00 70%),var(--ink)}
+.wcta h2{font-size:clamp(48px,6.4vw,140px);line-height:.92;margin-top:18px}
+.wcta p{max-width:520px;font-size:var(--bl);font-weight:300;opacity:.9;margin:24px 0 34px}
+.wring{position:relative;width:clamp(220px,21vw,400px);aspect-ratio:1;margin-right:clamp(20px,6vw,130px)}
+.wring video,.wring img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;box-shadow:0 0 0 3px var(--blue),0 0 90px #0182FD77}
+.wring .ring{opacity:1!important;width:158%;left:50%;top:50%;transform:translate(-50%,-50%)!important}
+.wring .ring text{font-size:24px}
+.wcta .hgo{height:64px;padding:0 30px 0 34px;font-size:14px}
+.ctab .wcta,.ctab-w .pband{display:none}
+@media (max-width:760px),(pointer:coarse) and (max-height:500px){
+ .wcta{grid-template-columns:1fr;justify-items:start;padding:80px var(--pad) 90px}.wring{order:-1;justify-self:center;width:52vw;margin:40px 0 30px}.wcta h2{font-size:clamp(40px,12vw,60px)}
+ body:not(.splain) .sp{grid-template-columns:38vw minmax(0,1fr)}body:not(.splain) .sp h3{font-size:clamp(22px,6.6vw,32px)}
+ body:not(.splain) .amb{top:330px}}
 /* ---- ABOUT ---- */
 .ip .stats{padding-top:clamp(60px,5vw,96px)}
 .story{display:grid;grid-template-columns:minmax(0,clamp(300px,31vw,640px)) minmax(0,1fr);gap:clamp(30px,5vw,120px);align-items:start}
