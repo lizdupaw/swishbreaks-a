@@ -222,7 +222,8 @@ html:not(.chold) .ip .chs{display:grid;overflow:visible;grid-template-columns:re
 .fx .sec h2.d.rv.in,.fx .pband h2.d.rv.in,.fx .crew h2.d.rv.in,.fx .wallhd h2.d.rv.in,.fx .cocd h2.d.rv.in{clip-path:inset(-10% -5% -25% -5%);transform:none}
 /* marquee: outlined display type, speeds up with scroll */
 .mq{display:none}
-.fx .mq{display:block;overflow:hidden;padding:clamp(26px,3vw,60px) 0;border-block:1px solid #ffffff14;background:var(--ink);user-select:none}
+body:not(.tick) #conduct{padding-top:0}
+.fx.tick .mq{display:block;overflow:hidden;padding:clamp(26px,3vw,60px) 0;border-block:1px solid #ffffff14;background:var(--ink);user-select:none}
 .mq .mqt{display:flex;width:max-content;will-change:transform}
 .mq span{font:900 clamp(54px,8.4vw,190px)/1 var(--f-d);text-transform:uppercase;white-space:nowrap;padding-right:.35em;color:transparent;-webkit-text-stroke:1.5px #ffffff55}
 .mq span:nth-child(odd) em{color:var(--cyan);-webkit-text-stroke:0}
@@ -300,14 +301,14 @@ const nav=$('nav.top');addEventListener('scroll',()=>nav.classList.toggle('solid
 /* ======== FX layer · ?fx=off = v2.1 · ?team=cards = headshot cards ======== */
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,PH=()=>matchMedia('(max-width:760px),(pointer:coarse) and (max-height:500px)').matches;
 if(!/[?&]fx=off/.test(location.search))document.body.classList.add('fx');
-if(/[?&]team=cards/.test(location.search))document.body.classList.add('tcards');
+if(/[?&]team=cards/.test(location.search))document.body.classList.add('tcards');if(/[?&]ticker=on/.test(location.search))document.body.classList.add('tick');
 const FX=document.body.classList.contains('fx');
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 if(FX&&!RM){
  /* hero drifts slower than the page and the copy lifts away */
  (()=>{const par=$('.hero .par'),cnt=$('.hero .cnt');if(!par)return;const f=()=>{const y=scrollY,h=innerHeight;if(y>h*1.2)return;par.style.transform=`translate3d(0,${y*.32}px,0)`;cnt.style.transform=`translate3d(0,${-y*.12}px,0)`;cnt.style.opacity=1-cl(y/(h*.75))};addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});f()})();
  /* marquees: drift left, faster while scrolling */
- (()=>{const ms=$$('.mq .mqt');if(!ms.length)return;let ly=scrollY,v=0;const st=ms.map(()=>({x:0,on:false}));
+ (()=>{const ms=$$('.mq .mqt');if(!ms.length||!document.body.classList.contains('tick'))return;let ly=scrollY,v=0;const st=ms.map(()=>({x:0,on:false}));
   ms.forEach((m,i)=>new IntersectionObserver(es=>st[i].on=es[0].isIntersecting).observe(m.parentNode));
   const t=()=>{const d=scrollY-ly;ly=scrollY;v=v*.9+Math.min(60,Math.abs(d))*.1;ms.forEach((m,i)=>{if(!st[i].on)return;const w=m.scrollWidth/2;st[i].x-=(.55+v*.9)*(i%2?-1:1);if(st[i].x<-w)st[i].x+=w;if(st[i].x>0)st[i].x-=w;m.style.transform=`translate3d(${st[i].x}px,0,0)`});requestAnimationFrame(t)};requestAnimationFrame(t)})();
  /* pinned horizontal reel */
@@ -413,7 +414,7 @@ watch = f'''{hero('assets/hero/slide3.jpg', 'Watch', 'Watch Swish', 'Live.',
  '55+ breakers across Whatnot, Fanatics Live and TikTok.<br>There’s a stream for every type of collector.',
  '<a class="btn" href="#channels">See the channels</a><a class="btn" href="learn.html#breaks-101">Breaks 101</a>', ('WHATNOT · FANATICS', 'TIKTOK'), 'center 40%')}
 <section class="ch sec" id="channels">
- {tag('C3 12/16 v2 · Watch. Built from the homepage channel tiles (same cover, hover clip and frame colour). Copy from the client doc “Page Copy”. Doc titles the Breaks Fanatics card “Swish Poke” (typo, shown as Swish Breaks). Blank in the doc: Breaks Fanatics + Grails “What we break”. * = headshot needed (Will, Squintz, Jayo, Jordan, Jay, Saint). Grails: no clip yet. Hero photo = homepage slide 3 (our pick, from the Swish photos already on the site). Section title “10 channels. 3 platforms.” and hero button labels are ours (counted from the doc). ?pages=v1 = first pass. FX pass 12/16 (?fx=off = without it): hero photo settles + headline rises, headlines wipe up, outlined marquee (words = the channel names).', 'right:var(--pad);top:30px')}
+ {tag('C3 12/16 v2 · Watch. Built from the homepage channel tiles (same cover, hover clip and frame colour). Copy from the client doc “Page Copy”. Doc titles the Breaks Fanatics card “Swish Poke” (typo, shown as Swish Breaks). Blank in the doc: Breaks Fanatics + Grails “What we break”. * = headshot needed (Will, Squintz, Jayo, Jordan, Jay, Saint). Grails: no clip yet. Hero photo = homepage slide 3 (our pick, from the Swish photos already on the site). Section title “10 channels. 3 platforms.” and hero button labels are ours (counted from the doc). ?pages=v1 = first pass. FX pass 12/16 (?fx=off = without it): hero photo settles + headline rises, headlines wipe up; ?ticker=on adds an outlined marquee, off by default 12/16 (words = the channel names).', 'right:var(--pad);top:30px')}
  <div class="hd"><div><div class="eye rv"><b>CHANNELS</b></div><h2 class="d rv">10 channels.<br><span class="cy">3 platforms.</span></h2></div>
  <div class="side rv d1"><b>55+ breakers</b><span>Across Whatnot, Fanatics Live and TikTok.</span></div></div>
  <div class="pfbar" role="group" aria-label="Filter channels by platform">{PFB}</div>
@@ -445,7 +446,7 @@ about = f'''{hero('assets/imgCrewPhoto.webp', 'About Swish', 'Built by Collector
 </section>
 {mq(['Built by Collectors', 'For Collectors'])}
 <section class="sec" id="story">
- {tag('C3 12/16 v2 · About. Copy from the client doc. Our Story headline is blank in the doc, so the letter’s own first line leads for now. Stats = the homepage numbers. Photos: hero = Meet the Crew band photo; reel = the homepage Who We Are brand moments (our picks, client to confirm). Kicker “Since 2020 · New York” comes from the letter. Blank in the doc: Kranz + Aberman titles, Brett’s last name, team headshots, roles link, partner/press contacts, press kit. FX pass 12/16 (?fx=off = without it): hero photo settles + headline rises, headlines wipe up, outlined marquee (words = the hero headline), letter lights up as you scroll, photo reel pins and slides sideways, team shown as a name roster until headshots arrive (?team=cards = headshot cards).', 'right:var(--pad);top:30px')}
+ {tag('C3 12/16 v2 · About. Copy from the client doc. Our Story headline is blank in the doc, so the letter’s own first line leads for now. Stats = the homepage numbers. Photos: hero = Meet the Crew band photo; reel = the homepage Who We Are brand moments (our picks, client to confirm). Kicker “Since 2020 · New York” comes from the letter. Blank in the doc: Kranz + Aberman titles, Brett’s last name, team headshots, roles link, partner/press contacts, press kit. FX pass 12/16 (?fx=off = without it): hero photo settles + headline rises, headlines wipe up; ?ticker=on adds an outlined marquee, off by default 12/16 (words = the hero headline), letter lights up as you scroll, photo reel pins and slides sideways, team shown as a name roster until headshots arrive (?team=cards = headshot cards).', 'right:var(--pad);top:30px')}
  <div class="story">
   <div class="l"><div class="eye rv"><b>OUR STORY</b></div><h2 class="d rv">Every collection<br><span class="cy">starts with a feeling.</span></h2><p class="rv d1" style="margin-top:22px">{NEED('Headline needed')}</p></div>
   <div class="letter rv">
@@ -491,7 +492,7 @@ def hit(h):
 community = f'''{hero('assets/hero/slide1.jpg', 'Pulled live. Celebrated together.', 'Swish', 'Community.', '',
  '<a class="btn" href="#wall">The Big Hits Wall</a><a class="btn" href="#reserve">Swish Reserve</a>', ('BIG HITS WALL', 'SWISH RESERVE'), 'center 55%')}
 <section class="sec" id="wall">
- {tag('C3 12/16 v2 · Swish Community. Built from the homepage Big Hits (ring, lime button, hit cards: hover plays the rip). Copy from the client doc; the doc has no page headline, so the hero says “Swish Community” (the page name). The 10 hits = the homepage set; who pulled each, breaker and date are not supplied yet. Code of Conduct: heading only in the doc. Swish Reserve body copy: “Need copy here” in the doc. The form sends nothing. Hero = homepage slide 1 (the National), Reserve band = Release Day photo (our picks). FX pass 12/16 (?fx=off = without it): hero photo settles + headline rises, headlines wipe up, outlined marquee (words = the doc line “Pulled live. Celebrated together.”). Reserve form = compact card (?form=big = full width).', 'right:var(--pad);top:30px')}
+ {tag('C3 12/16 v2 · Swish Community. Built from the homepage Big Hits (ring, lime button, hit cards: hover plays the rip). Copy from the client doc; the doc has no page headline, so the hero says “Swish Community” (the page name). The 10 hits = the homepage set; who pulled each, breaker and date are not supplied yet. Code of Conduct: heading only in the doc. Swish Reserve body copy: “Need copy here” in the doc. The form sends nothing. Hero = homepage slide 1 (the National), Reserve band = Release Day photo (our picks). FX pass 12/16 (?fx=off = without it): hero photo settles + headline rises, headlines wipe up; ?ticker=on adds an outlined marquee, off by default 12/16 (words = the doc line “Pulled live. Celebrated together.”). Reserve form = compact card (?form=big = full width).', 'right:var(--pad);top:30px')}
  <div class="wallhd">
   <div><div class="eye rv"><b>SWISH COMMUNITY</b></div><h2 class="d rv">The Big<br><span class="cy">Hits Wall</span></h2><div class="tg rv d1">Pulled live. Celebrated together.</div><p class="rv d1">The best pulls from our streams, relive the moment.</p><a class="hgo rv d2" href="watch.html"><span>Catch the Next One Live</span><i aria-hidden="true">→</i></a></div>
   <div class="wslot rv d1">{RING}<img src="assets/imgAELogomanCard.jpg" alt="Panini Eminence Logoman Patch Auto, Anthony Edwards, 1/1"></div>
@@ -519,7 +520,7 @@ FMTS = [('Team breaks', 'Buy a team and get every card of that team pulled in th
 learn = f'''{hero('assets/hero/slide2.jpg', 'New to breaks or new to Swish? Start here.', 'Breaks,', 'Explained.', '',
  '<a class="btn" href="#breaks-101">Breaks 101</a><a class="btn" href="#join">How to join</a>', ('BREAKS 101', 'HOW TO JOIN'), 'center 30%')}
 <section class="sec" id="breaks-101">
- {tag('C3 12/16 v2 · Learn. Copy from the client doc. Format numbers, the “3–5” stat and the platform tiles are layout (homepage stats + channel tiles), not new copy. Team sheets: none supplied yet. Hero = homepage slide 2 (our pick). Platform tiles reuse the channel covers. FX pass 12/16 (?fx=off = without it): hero photo settles + headline rises, headlines wipe up, outlined marquee (words = the four format names), formats stack as you scroll (?fx=off = 4-column row).', 'right:var(--pad);top:30px')}
+ {tag('C3 12/16 v2 · Learn. Copy from the client doc. Format numbers, the “3–5” stat and the platform tiles are layout (homepage stats + channel tiles), not new copy. Team sheets: none supplied yet. Hero = homepage slide 2 (our pick). Platform tiles reuse the channel covers. FX pass 12/16 (?fx=off = without it): hero photo settles + headline rises, headlines wipe up; ?ticker=on adds an outlined marquee, off by default 12/16 (words = the four format names), formats stack as you scroll (?fx=off = 4-column row).', 'right:var(--pad);top:30px')}
  <div class="hd"><div><div class="eye rv"><b>BREAKS 101</b></div><h2 class="d rv">What is a<br><span class="cy">card break?</span></h2></div>
  <div class="side rv d1"><p>A break is when a breaker opens a sealed product live on stream, and every card goes to whoever owns the matching spot: a team, a player or a random slot.</p></div></div>
  <div class="eye rv"><b>BREAK FORMATS</b></div>

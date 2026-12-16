@@ -797,7 +797,8 @@ html:not(.chold) .ip .chs{display:grid;overflow:visible;grid-template-columns:re
 .fx .sec h2.d.rv.in,.fx .pband h2.d.rv.in,.fx .crew h2.d.rv.in,.fx .wallhd h2.d.rv.in,.fx .cocd h2.d.rv.in{clip-path:inset(-10% -5% -25% -5%);transform:none}
 /* marquee: outlined display type, speeds up with scroll */
 .mq{display:none}
-.fx .mq{display:block;overflow:hidden;padding:clamp(26px,3vw,60px) 0;border-block:1px solid #ffffff14;background:var(--ink);user-select:none}
+body:not(.tick) #conduct{padding-top:0}
+.fx.tick .mq{display:block;overflow:hidden;padding:clamp(26px,3vw,60px) 0;border-block:1px solid #ffffff14;background:var(--ink);user-select:none}
 .mq .mqt{display:flex;width:max-content;will-change:transform}
 .mq span{font:900 clamp(54px,8.4vw,190px)/1 var(--f-d);text-transform:uppercase;white-space:nowrap;padding-right:.35em;color:transparent;-webkit-text-stroke:1.5px #ffffff55}
 .mq span:nth-child(odd) em{color:var(--cyan);-webkit-text-stroke:0}
@@ -932,14 +933,14 @@ const nav=$('nav.top');addEventListener('scroll',()=>nav.classList.toggle('solid
 /* ======== FX layer · ?fx=off = v2.1 · ?team=cards = headshot cards ======== */
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,PH=()=>matchMedia('(max-width:760px),(pointer:coarse) and (max-height:500px)').matches;
 if(!/[?&]fx=off/.test(location.search))document.body.classList.add('fx');
-if(/[?&]team=cards/.test(location.search))document.body.classList.add('tcards');
+if(/[?&]team=cards/.test(location.search))document.body.classList.add('tcards');if(/[?&]ticker=on/.test(location.search))document.body.classList.add('tick');
 const FX=document.body.classList.contains('fx');
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 if(FX&&!RM){
  /* hero drifts slower than the page and the copy lifts away */
  (()=>{const par=$('.hero .par'),cnt=$('.hero .cnt');if(!par)return;const f=()=>{const y=scrollY,h=innerHeight;if(y>h*1.2)return;par.style.transform=`translate3d(0,${y*.32}px,0)`;cnt.style.transform=`translate3d(0,${-y*.12}px,0)`;cnt.style.opacity=1-cl(y/(h*.75))};addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});f()})();
  /* marquees: drift left, faster while scrolling */
- (()=>{const ms=$$('.mq .mqt');if(!ms.length)return;let ly=scrollY,v=0;const st=ms.map(()=>({x:0,on:false}));
+ (()=>{const ms=$$('.mq .mqt');if(!ms.length||!document.body.classList.contains('tick'))return;let ly=scrollY,v=0;const st=ms.map(()=>({x:0,on:false}));
   ms.forEach((m,i)=>new IntersectionObserver(es=>st[i].on=es[0].isIntersecting).observe(m.parentNode));
   const t=()=>{const d=scrollY-ly;ly=scrollY;v=v*.9+Math.min(60,Math.abs(d))*.1;ms.forEach((m,i)=>{if(!st[i].on)return;const w=m.scrollWidth/2;st[i].x-=(.55+v*.9)*(i%2?-1:1);if(st[i].x<-w)st[i].x+=w;if(st[i].x>0)st[i].x-=w;m.style.transform=`translate3d(${st[i].x}px,0,0)`});requestAnimationFrame(t)};requestAnimationFrame(t)})();
  /* pinned horizontal reel */
