@@ -675,6 +675,69 @@ html:not(.chold) .ip .chs{display:grid;overflow:visible;grid-template-columns:re
 .ip .c .names{font:700 clamp(12px,.8vw,15px)/1.35 var(--f-c);letter-spacing:.05em;text-transform:uppercase;opacity:.8;margin:0 0 18px}
 .ip .c .names i{font-style:normal;color:var(--lime)}
 .ip .c dl{margin:0 0 14px}.ip .c dd{margin:0 0 16px;font-size:clamp(12px,.78vw,14px);font-weight:300;line-height:1.45;opacity:.9}
+
+/* ---- WATCH: live board (12/16) · ?watch=grid = the tile grid ---- */
+.lbv .gridv{display:none}
+.gridw .lbv-only{display:none}
+.lbbar{display:flex;align-items:center;justify-content:space-between;gap:16px 30px;flex-wrap:wrap;margin:0 0 clamp(22px,2vw,40px)}
+.lbbar .pfbar{margin:0}
+.nyc{display:flex;align-items:center;gap:12px;font:700 clamp(12px,.85vw,15px) var(--f-c);letter-spacing:.14em;text-transform:uppercase;color:#ffffffb3}
+.nyc b{font:700 clamp(20px,1.6vw,30px)/1 var(--f-b);letter-spacing:-.01em;color:#fff;text-transform:none}
+.lbw{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:clamp(24px,3vw,64px);align-items:start}
+/* stage: the selected channel */
+.stage{position:sticky;top:96px}
+.sp{display:grid;grid-template-columns:clamp(190px,15.5vw,330px) minmax(0,1fr);gap:clamp(18px,2vw,40px);align-items:start}
+.sp[hidden]{display:none}
+.sp.go{animation:spIn .5s var(--ease) both}
+@keyframes spIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.sp .c{margin:0}
+.sp .c .im{box-shadow:0 0 0 1px color-mix(in srgb,var(--cc) 55%,transparent),0 0 46px -8px var(--cc)}
+.sp .c .im video{opacity:1}
+.sp .plat{font:700 clamp(11px,.75vw,14px) var(--f-c);letter-spacing:.12em;color:var(--cc);text-transform:uppercase}
+.sp h3{font:900 clamp(26px,2.4vw,52px)/1 var(--f-d);text-transform:uppercase;margin:10px 0 16px}
+.st{display:inline-flex;align-items:center;gap:10px;height:34px;padding:0 16px;border-radius:99px;border:1px solid #ffffff33;font:700 12px var(--f-c);letter-spacing:.14em;text-transform:uppercase;margin-bottom:22px}
+.st .stu{font-weight:500;opacity:.75;letter-spacing:.1em}
+.st.on{border-color:#ff3b3b88;background:#ff3b3b1f}
+.ldot{position:relative;width:8px;height:8px;border-radius:50%;background:#ffffff55;flex:0 0 auto}
+.on .ldot{background:#ff3b3b}
+.on .ldot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #ff3b3b;animation:ldp 1.6s ease-out infinite}
+@keyframes ldp{from{transform:scale(.5);opacity:1}to{transform:scale(1.6);opacity:0}}
+.sp .crewrow{margin-bottom:10px}
+.sp .names{font:700 clamp(12px,.8vw,15px)/1.35 var(--f-c);letter-spacing:.05em;text-transform:uppercase;opacity:.8;margin:0 0 20px}
+.sp .names i{font-style:normal;color:var(--lime)}
+.sp dl{margin:0 0 24px}.sp dd{margin:0 0 16px;font-size:var(--bt);font-weight:300;line-height:1.5;opacity:.9;max-width:420px}
+/* schedule: one row per channel, bars = usual hours */
+.sched{position:relative}
+.axis{padding-left:12px}
+.lr,.axis{display:grid;grid-template-columns:42px minmax(0,clamp(120px,10vw,190px)) minmax(0,1fr) clamp(92px,7vw,128px);align-items:center;gap:clamp(10px,1vw,18px)}
+.axis{height:30px;border-bottom:1px solid #ffffff1f}
+.axis .ax{grid-column:3;position:relative;height:100%}
+.axis .ax span{position:absolute;bottom:8px;transform:translateX(-50%);font:700 11px var(--f-c);letter-spacing:.1em;color:#ffffff80;white-space:nowrap}
+.lr{width:100%;padding:9px 10px 9px 12px;border:0;border-bottom:1px solid #ffffff14;background:none;color:#fff;text-align:left;cursor:pointer;position:relative;transition:background .25s}
+.lr[hidden]{display:none}
+.lr:hover{background:#ffffff0a}
+.lr[aria-pressed=true]{background:linear-gradient(90deg,color-mix(in srgb,var(--cc) 22%,transparent),transparent 70%)}
+.lr[aria-pressed=true]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cc)}
+.lr img{width:42px;height:42px;object-fit:cover;object-position:50% 22%;border-radius:8px;display:block}
+.sp .hgo{white-space:nowrap;height:52px;padding:0 22px;gap:12px;font-size:12px;letter-spacing:.12em}
+.lr .ln b{display:block;font:900 clamp(13px,.95vw,17px)/1.1 var(--f-d);text-transform:uppercase}
+.lr .ln em{display:block;margin-top:4px;font:700 11px var(--f-c);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--cc)}
+.tk{position:relative;height:12px;border-radius:99px;background:#ffffff0f}
+.tk i{position:absolute;top:0;bottom:0;border-radius:99px;background:color-mix(in srgb,var(--cc) 45%,#0A0A0C);transition:background .3s}
+.lr.on .tk i,.lr[aria-pressed=true] .tk i{background:var(--cc)}
+.lr .ls{display:flex;align-items:center;justify-content:flex-end;gap:8px;font:700 11px var(--f-c);letter-spacing:.1em;text-transform:uppercase;color:#ffffffa6;text-align:right}
+.lr.on .ls{color:#fff}
+.nowl{position:absolute;top:22px;bottom:0;width:2px;margin-left:-1px;background:#ff3b3b;pointer-events:none;z-index:2}
+.nowl span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);padding:3px 7px;border-radius:4px;background:#ff3b3b;font:700 10px var(--f-c);letter-spacing:.12em;white-space:nowrap}
+.lbnote{margin:18px 0 0;font:700 11px var(--f-c);letter-spacing:.12em;text-transform:uppercase;color:#ffffff80}
+@media (max-width:1100px){.lbw{grid-template-columns:1fr}.stage{position:relative;top:auto}}
+@media (max-width:760px),(pointer:coarse) and (max-height:500px){
+ .sp{grid-template-columns:38vw minmax(0,1fr);gap:16px}.sp h3{font-size:clamp(20px,6vw,28px);margin:6px 0 12px}.st{height:30px;padding:0 12px;font-size:10px;margin-bottom:14px}
+ .sp dl{display:none}.sp .hgo{white-space:normal;height:auto;min-height:46px;padding:10px 16px;font-size:11px;letter-spacing:.1em;gap:10px;max-width:100%;line-height:1.3}
+ .lr,.axis{grid-template-columns:34px minmax(0,1fr) auto;row-gap:8px}
+ .lr img{width:34px;height:34px}.lbbar{display:grid;gap:14px}.lbbar .pfbar{flex-wrap:nowrap;justify-content:flex-start;margin:0 calc(var(--pad)*-1);padding:0 var(--pad)}.lr .tk{grid-column:1/-1;order:9}.axis .ax{grid-column:1/-1}.axis>span:not(.ax){display:none}
+ .axis .ax span:nth-child(even){display:none}
+}
 /* ---- ABOUT ---- */
 .ip .stats{padding-top:clamp(60px,5vw,96px)}
 .story{display:grid;grid-template-columns:minmax(0,clamp(300px,31vw,640px)) minmax(0,1fr);gap:clamp(30px,5vw,120px);align-items:start}
@@ -897,11 +960,62 @@ body:not(.tick) #conduct{padding-top:0}
   
 </header>
 <section class="ch sec" id="channels">
- <div class="tag" style="right:var(--pad);top:30px">C3 12/16 v2 · Watch. Built from the homepage channel tiles (same cover, hover clip and frame colour). Copy from the client doc “Page Copy”. Doc titles the Breaks Fanatics card “Swish Poke” (typo, shown as Swish Breaks). Blank in the doc: Breaks Fanatics + Grails “What we break”. * = headshot needed (Will, Squintz, Jayo, Jordan, Jay, Saint). Grails: no clip yet. Hero photo = homepage slide 3 (our pick, from the Swish photos already on the site). Section title “10 channels. 3 platforms.” and hero button labels are ours (counted from the doc). ?pages=v1 = first pass. FX pass 12/16, rejected, kept as ?fx=on: hero photo settles + headline rises, headlines wipe up; ?ticker=on adds an outlined marquee, off by default 12/16 (words = the channel names).</div>
+ <div class="tag" style="right:var(--pad);top:30px">C3 12/16 v2 · Watch. Built from the homepage channel tiles (same cover, hover clip and frame colour). Copy from the client doc “Page Copy”. Doc titles the Breaks Fanatics card “Swish Poke” (typo, shown as Swish Breaks). Blank in the doc: Breaks Fanatics + Grails “What we break”. * = headshot needed (Will, Squintz, Jayo, Jordan, Jay, Saint). Grails: no clip yet. Hero photo = homepage slide 3 (our pick, from the Swish photos already on the site). Section title “10 channels. 3 platforms.” and hero button labels are ours (counted from the doc). ?pages=v1 = first pass. FX pass 12/16, rejected, kept as ?fx=on: hero photo settles + headline rises, headlines wipe up; ?ticker=on adds an outlined marquee, off by default 12/16 (words = the channel names). LIVE BOARD 12/16 (?watch=grid = the tile grid): “On now” / “Back …” is worked out from each channel’s “Usually live” hours in the doc against New York time. It is not a live feed from Whatnot, Fanatics or TikTok; a true live status needs the platforms’ data or Swish’s stream schedule. The line “Based on each channel’s usual hours, New York time.” and the “On now / Back / until” labels are ours. ?t=20:30 sets the clock for review. Stage clips are the homepage clips (270px wide), so they look soft at this size: higher-res clips needed. Grails: no clip yet.</div>
  <div class="hd"><div><div class="eye rv"><b>CHANNELS</b></div><h2 class="d rv">10 channels.<br><span class="cy">3 platforms.</span></h2></div>
  <div class="side rv d1"><b>55+ breakers</b><span>Across Whatnot, Fanatics Live and TikTok.</span></div></div>
- <div class="pfbar" role="group" aria-label="Filter channels by platform"><button class="pft" type="button" aria-pressed="true" data-f="all">ALL <em>10</em></button><button class="pft" type="button" aria-pressed="false" data-f="wn">WHATNOT <em>4</em></button><button class="pft" type="button" aria-pressed="false" data-f="fl">FANATICS LIVE <em>2</em></button><button class="pft" type="button" aria-pressed="false" data-f="tt">TIKTOK <em>4</em></button></div>
- <div class="chs" id="chs"><article class="c cov" style="--cc:#04a5fe" data-pf="wn" data-v="assets/ch/breaks.mp4">
+ <div class="lbbar"><div class="pfbar" role="group" aria-label="Filter channels by platform"><button class="pft" type="button" aria-pressed="true" data-f="all">ALL <em>10</em></button><button class="pft" type="button" aria-pressed="false" data-f="wn">WHATNOT <em>4</em></button><button class="pft" type="button" aria-pressed="false" data-f="fl">FANATICS LIVE <em>2</em></button><button class="pft" type="button" aria-pressed="false" data-f="tt">TIKTOK <em>4</em></button></div><div class="nyc lbv-only">New York <b id="nyt">&nbsp;</b></div></div>
+ <div class="lbv-only"><div class="lbw"><aside class="stage" aria-live="polite"><div class="sp" data-i="0" style="--cc:#04a5fe" hidden>
+<div class="c cov in" style="--cc:#04a5fe"><div class="im"><img src="assets/ch/cover/breaks-wn.webp" alt="Swish Breaks crew, live on Whatnot"><video muted loop playsinline preload="none" data-src="assets/ch/breaks.mp4"></video></div></div>
+<div class="spi"><div class="plat">Whatnot</div><h3>Swish Breaks</h3><div class="st"><span class="ldot"></span><b class="stt"></b><span class="stu"></span></div>
+<div class="crewrow"><img src="assets/faces3/zuck.jpg" alt="" title="Zuck" loading="lazy"><img src="assets/faces3/lese.jpg" alt="" title="Lese" loading="lazy"><img src="assets/faces3/splat.jpg" alt="" title="Splatt" loading="lazy"><img src="assets/faces3/chef.jpg" alt="" title="Chef" loading="lazy"><img src="assets/faces3/smalls.jpg" alt="" title="Smalls" loading="lazy"><img src="assets/faces3/rosey.jpg" alt="" title="Rosey" loading="lazy"><img src="assets/faces3/coop.jpg" alt="" title="Coop" loading="lazy"></div><p class="names">Zuck · Lese · Splatt · Chef · Smalls · Rosey · Coop</p>
+<dl><dt class="dt">What we break</dt><dd>Sports - team breaks, player breaks.</dd><dt class="dt">Usually live</dt><dd>11am ET - 2am ET</dd></dl>
+<a class="hgo" href="#" data-soon="Opens Swish Breaks on Whatnot"><span>Watch on Whatnot</span><i aria-hidden="true">↗</i></a></div></div><div class="sp" data-i="1" style="--cc:#df7d00" hidden>
+<div class="c cov in" style="--cc:#df7d00"><div class="im"><img src="assets/ch/cover/hits-wn.webp" alt="Swish Hits crew, live on Whatnot"><video muted loop playsinline preload="none" data-src="assets/ch/hits.mp4"></video></div></div>
+<div class="spi"><div class="plat">Whatnot</div><h3>Swish Hits</h3><div class="st"><span class="ldot"></span><b class="stt"></b><span class="stu"></span></div>
+<div class="crewrow"><img src="assets/faces3/big-country.jpg" alt="" title="Country" loading="lazy"><img src="assets/faces3/witz.jpg" alt="" title="Witz" loading="lazy"><img src="assets/faces3/vandy.jpg" alt="" title="Vandy" loading="lazy"></div><p class="names">Country · Witz · Vandy</p>
+<dl><dt class="dt">What we break</dt><dd>Condensed player breaks and team breaks of every new release to hit the market, Basketball, Football, College Football, Baseball, Tennis, and so much more!</dd><dt class="dt">Usually live</dt><dd>10 AM ET - 1:00 AM ET.</dd></dl>
+<a class="hgo" href="#" data-soon="Opens Swish Hits on Whatnot"><span>Watch on Whatnot</span><i aria-hidden="true">↗</i></a></div></div><div class="sp" data-i="2" style="--cc:#fbed00" hidden>
+<div class="c cov in" style="--cc:#fbed00"><div class="im"><img src="assets/ch/cover/poke-wn.webp" alt="Swish Poke crew, live on Whatnot"><video muted loop playsinline preload="none" data-src="assets/ch/poke.mp4"></video></div></div>
+<div class="spi"><div class="plat">Whatnot</div><h3>Swish Poke</h3><div class="st"><span class="ldot"></span><b class="stt"></b><span class="stu"></span></div>
+<div class="crewrow"><span title="Will: headshot needed">WI</span><img src="assets/faces3/amaan.jpg" alt="" title="Amaan" loading="lazy"><img src="assets/faces3/vin.jpg" alt="" title="Vin" loading="lazy"></div><p class="names">Will<i>*</i> · Amaan · Vin</p>
+<dl><dt class="dt">What we break</dt><dd>Pokemon Team Type breaks 33-Spots</dd><dt class="dt">Usually live</dt><dd>10 AM ET - 1:00 AM ET.</dd></dl>
+<a class="hgo" href="#" data-soon="Opens Swish Poke on Whatnot"><span>Watch on Whatnot</span><i aria-hidden="true">↗</i></a></div></div><div class="sp" data-i="3" style="--cc:#f84602" hidden>
+<div class="c cov in" style="--cc:#f84602"><div class="im"><img src="assets/ch/cover/smash-wn.webp" alt="Swish Smash crew, live on Whatnot"><video muted loop playsinline preload="none" data-src="assets/ch/smash.mp4"></video></div></div>
+<div class="spi"><div class="plat">Whatnot</div><h3>Swish Smash</h3><div class="st"><span class="ldot"></span><b class="stt"></b><span class="stu"></span></div>
+<div class="crewrow"><img src="assets/faces3/mr-c.jpg" alt="" title="Mr.C" loading="lazy"><img src="assets/faces3/rc.jpg" alt="" title="RC" loading="lazy"></div><p class="names">Mr.C · RC</p>
+<dl><dt class="dt">What we break</dt><dd>Condensed character breaks and movie breaks of all entertainment products in the hobby; Disney, Marvel, Spongebob and so much more.</dd><dt class="dt">Usually live</dt><dd>6PM ET - 2 AM ET</dd></dl>
+<a class="hgo" href="#" data-soon="Opens Swish Smash on Whatnot"><span>Watch on Whatnot</span><i aria-hidden="true">↗</i></a></div></div><div class="sp" data-i="4" style="--cc:#57fc05" hidden>
+<div class="c cov in" style="--cc:#57fc05"><div class="im"><img src="assets/ch/cover/bats-fl.webp" alt="Swish Bats crew, live on Fanatics Live"><video muted loop playsinline preload="none" data-src="assets/ch/bats.mp4"></video></div></div>
+<div class="spi"><div class="plat">Fanatics Live</div><h3>Swish Bats</h3><div class="st"><span class="ldot"></span><b class="stt"></b><span class="stu"></span></div>
+<div class="crewrow"><img src="assets/faces3/zeus.jpg" alt="" title="Zeus" loading="lazy"><img src="assets/faces3/slice.jpg" alt="" title="Slice" loading="lazy"><img src="assets/faces3/bt.jpg" alt="" title="BT" loading="lazy"><img src="assets/faces3/jb.jpg" alt="" title="JB" loading="lazy"><img src="assets/faces3/kenny.jpg" alt="" title="Kenny" loading="lazy"><span title="Squintz: headshot needed">SQ</span></div><p class="names">Zeus · Slice · BT · JB · Kenny · Squintz<i>*</i></p>
+<dl><dt class="dt">What we break</dt><dd>Team breaks and condensed player breaks of the biggest and newest product releases specializing in Baseball.</dd><dt class="dt">Usually live</dt><dd>8am ET - 2 AM ET</dd></dl>
+<a class="hgo" href="#" data-soon="Opens Swish Bats on Fanatics Live"><span>Watch on Fanatics Live</span><i aria-hidden="true">↗</i></a></div></div><div class="sp" data-i="5" style="--cc:#04a5fe" hidden>
+<div class="c cov in" style="--cc:#04a5fe"><div class="im"><img src="assets/ch/cover/breaks-fl.webp" alt="Swish Breaks crew, live on Fanatics Live"><video muted loop playsinline preload="none" data-src="assets/ch/breaks.mp4"></video></div></div>
+<div class="spi"><div class="plat">Fanatics Live</div><h3>Swish Breaks</h3><div class="st"><span class="ldot"></span><b class="stt"></b><span class="stu"></span></div>
+<div class="crewrow"><img src="assets/faces3/fife.jpg" alt="" title="Fife" loading="lazy"><img src="assets/faces3/donzy.jpg" alt="" title="Donzy" loading="lazy"><img src="assets/faces3/deuce.jpg" alt="" title="Deuce" loading="lazy"><img src="assets/faces3/mads.jpg" alt="" title="Mads" loading="lazy"><img src="assets/faces3/moose.jpg" alt="" title="Moose" loading="lazy"><span title="Jayo: headshot needed">JA</span></div><p class="names">Fife · Donzy · Deuce · Mads · Moose · Jayo<i>*</i></p>
+<dl><dt class="dt">What we break</dt><dd><span class="need">Copy needed</span></dd><dt class="dt">Usually live</dt><dd>11 AM ET - 3:30 AM ET.</dd></dl>
+<a class="hgo" href="#" data-soon="Opens Swish Breaks on Fanatics Live"><span>Watch on Fanatics Live</span><i aria-hidden="true">↗</i></a></div></div><div class="sp" data-i="6" style="--cc:#04a5fe" hidden>
+<div class="c cov in" style="--cc:#04a5fe"><div class="im"><img src="assets/ch/cover/breaks-tt.webp" alt="Swish Breaks crew, live on TikTok"><video muted loop playsinline preload="none" data-src="assets/ch/breaks.mp4"></video></div></div>
+<div class="spi"><div class="plat">TikTok</div><h3>Swish Breaks</h3><div class="st"><span class="ldot"></span><b class="stt"></b><span class="stu"></span></div>
+<div class="crewrow"><img src="assets/faces3/cowboy.jpg" alt="" title="Cowboy" loading="lazy"><img src="assets/faces3/lasky.jpg" alt="" title="Lasky" loading="lazy"><img src="assets/faces3/trix.jpg" alt="" title="Trix" loading="lazy"><span title="Jordan: headshot needed">JO</span><span title="Jay: headshot needed">JA</span></div><p class="names">Cowboy · Lasky · Trix · Jordan<i>*</i> · Jay<i>*</i></p>
+<dl><dt class="dt">What we break</dt><dd>Team breaks of the biggest/newest product releases specializing in Basketball, Football, and Baseball</dd><dt class="dt">Usually live</dt><dd>10 AM ET - 3:30 AM ET.</dd></dl>
+<a class="hgo" href="#" data-soon="Opens Swish Breaks on TikTok"><span>Watch on TikTok</span><i aria-hidden="true">↗</i></a></div></div><div class="sp" data-i="7" style="--cc:#5d34f3" hidden>
+<div class="c cov in" style="--cc:#5d34f3"><div class="im"><img src="assets/ch/cover/rips-tt.webp" alt="Swish Rips crew, live on TikTok"><video muted loop playsinline preload="none" data-src="assets/ch/rips.mp4"></video></div></div>
+<div class="spi"><div class="plat">TikTok</div><h3>Swish Rips</h3><div class="st"><span class="ldot"></span><b class="stt"></b><span class="stu"></span></div>
+<div class="crewrow"><img src="assets/faces3/clover.jpg" alt="" title="Clover" loading="lazy"><img src="assets/faces3/nate-dawg.jpg" alt="" title="Nate" loading="lazy"><img src="assets/faces3/joey.jpg" alt="" title="Joey" loading="lazy"></div><p class="names">Clover · Nate · Joey</p>
+<dl><dt class="dt">What we break</dt><dd>Condensed player breaks of the biggest/newest product releases specializing in Basketball, Football, and Baseball</dd><dt class="dt">Usually live</dt><dd>10 AM ET - 3:30 AM ET.</dd></dl>
+<a class="hgo" href="#" data-soon="Opens Swish Rips on TikTok"><span>Watch on TikTok</span><i aria-hidden="true">↗</i></a></div></div><div class="sp" data-i="8" style="--cc:#e4eac8" hidden>
+<div class="c cov in" style="--cc:#e4eac8"><div class="im"><img src="assets/ch/cover/grails-tt.webp" alt="Swish Grails crew, live on TikTok"></div></div>
+<div class="spi"><div class="plat">TikTok</div><h3>Swish Grails</h3><div class="st"><span class="ldot"></span><b class="stt"></b><span class="stu"></span></div>
+<div class="crewrow"><img src="assets/faces3/breezy.jpg" alt="" title="Breezy" loading="lazy"><img src="assets/faces3/zone.jpg" alt="" title="Zone" loading="lazy"><img src="assets/faces3/mintz.jpg" alt="" title="Mintz" loading="lazy"><img src="assets/faces3/btomz.jpg" alt="" title="BtOmZz" loading="lazy"></div><p class="names">Breezy · Zone · Mintz · BtOmZz</p>
+<dl><dt class="dt">What we break</dt><dd><span class="need">Copy needed</span></dd><dt class="dt">Usually live</dt><dd>10 AM ET - 3:30 AM ET.</dd></dl>
+<a class="hgo" href="#" data-soon="Opens Swish Grails on TikTok"><span>Watch on TikTok</span><i aria-hidden="true">↗</i></a></div></div><div class="sp" data-i="9" style="--cc:#fbed00" hidden>
+<div class="c cov in" style="--cc:#fbed00"><div class="im"><img src="assets/ch/cover/poke-tt.webp" alt="Swish Poke crew, live on TikTok"><video muted loop playsinline preload="none" data-src="assets/ch/poke.mp4"></video></div></div>
+<div class="spi"><div class="plat">TikTok</div><h3>Swish Poke</h3><div class="st"><span class="ldot"></span><b class="stt"></b><span class="stu"></span></div>
+<div class="crewrow"><img src="assets/faces3/t-rose.jpg" alt="" title="T-rose" loading="lazy"><span title="Saint: headshot needed">SA</span><img src="assets/faces3/mikey.jpg" alt="" title="Mikey" loading="lazy"><img src="assets/faces3/chichi.jpg" alt="" title="ChiChi" loading="lazy"></div><p class="names">T-rose · Saint<i>*</i> · Mikey · ChiChi</p>
+<dl><dt class="dt">What we break</dt><dd>250-spot character breaks featuring sets like 151, Prismatic Evolutions, Ascended Heores, 30th Anniversary + more</dd><dt class="dt">Usually live</dt><dd>10 AM ET - 3:30 AM ET.</dd></dl>
+<a class="hgo" href="#" data-soon="Opens Swish Poke on TikTok"><span>Watch on TikTok</span><i aria-hidden="true">↗</i></a></div></div></aside><div class="sched"><div class="axis" aria-hidden="true"><span></span><span></span><span class="ax"><span style=left:0%>8A</span><span style=left:10%>10A</span><span style=left:20%>12P</span><span style=left:30%>2P</span><span style=left:40%>4P</span><span style=left:50%>6P</span><span style=left:60%>8P</span><span style=left:70%>10P</span><span style=left:80%>12A</span><span style=left:90%>2A</span><span style=left:100%>4A</span></span><span></span></div><div class="rows"><button class="lr" type="button" aria-pressed="false" data-i="0" data-pf="wn" data-s="660" data-e="1560" style="--cc:#04a5fe"><img src="assets/ch/cover/breaks-wn.webp" alt="" loading="lazy"><span class="ln"><b>Swish Breaks</b><em>Whatnot</em></span><span class="tk" title="Usually live 11am ET - 2am ET"><i style="left:15.00%;width:75.00%"></i></span><span class="ls"></span></button><button class="lr" type="button" aria-pressed="false" data-i="1" data-pf="wn" data-s="600" data-e="1500" style="--cc:#df7d00"><img src="assets/ch/cover/hits-wn.webp" alt="" loading="lazy"><span class="ln"><b>Swish Hits</b><em>Whatnot</em></span><span class="tk" title="Usually live 10 AM ET - 1:00 AM ET."><i style="left:10.00%;width:75.00%"></i></span><span class="ls"></span></button><button class="lr" type="button" aria-pressed="false" data-i="2" data-pf="wn" data-s="600" data-e="1500" style="--cc:#fbed00"><img src="assets/ch/cover/poke-wn.webp" alt="" loading="lazy"><span class="ln"><b>Swish Poke</b><em>Whatnot</em></span><span class="tk" title="Usually live 10 AM ET - 1:00 AM ET."><i style="left:10.00%;width:75.00%"></i></span><span class="ls"></span></button><button class="lr" type="button" aria-pressed="false" data-i="3" data-pf="wn" data-s="1080" data-e="1560" style="--cc:#f84602"><img src="assets/ch/cover/smash-wn.webp" alt="" loading="lazy"><span class="ln"><b>Swish Smash</b><em>Whatnot</em></span><span class="tk" title="Usually live 6PM ET - 2 AM ET"><i style="left:50.00%;width:40.00%"></i></span><span class="ls"></span></button><button class="lr" type="button" aria-pressed="false" data-i="4" data-pf="fl" data-s="480" data-e="1560" style="--cc:#57fc05"><img src="assets/ch/cover/bats-fl.webp" alt="" loading="lazy"><span class="ln"><b>Swish Bats</b><em>Fanatics Live</em></span><span class="tk" title="Usually live 8am ET - 2 AM ET"><i style="left:0.00%;width:90.00%"></i></span><span class="ls"></span></button><button class="lr" type="button" aria-pressed="false" data-i="5" data-pf="fl" data-s="660" data-e="1650" style="--cc:#04a5fe"><img src="assets/ch/cover/breaks-fl.webp" alt="" loading="lazy"><span class="ln"><b>Swish Breaks</b><em>Fanatics Live</em></span><span class="tk" title="Usually live 11 AM ET - 3:30 AM ET."><i style="left:15.00%;width:82.50%"></i></span><span class="ls"></span></button><button class="lr" type="button" aria-pressed="false" data-i="6" data-pf="tt" data-s="600" data-e="1650" style="--cc:#04a5fe"><img src="assets/ch/cover/breaks-tt.webp" alt="" loading="lazy"><span class="ln"><b>Swish Breaks</b><em>TikTok</em></span><span class="tk" title="Usually live 10 AM ET - 3:30 AM ET."><i style="left:10.00%;width:87.50%"></i></span><span class="ls"></span></button><button class="lr" type="button" aria-pressed="false" data-i="7" data-pf="tt" data-s="600" data-e="1650" style="--cc:#5d34f3"><img src="assets/ch/cover/rips-tt.webp" alt="" loading="lazy"><span class="ln"><b>Swish Rips</b><em>TikTok</em></span><span class="tk" title="Usually live 10 AM ET - 3:30 AM ET."><i style="left:10.00%;width:87.50%"></i></span><span class="ls"></span></button><button class="lr" type="button" aria-pressed="false" data-i="8" data-pf="tt" data-s="600" data-e="1650" style="--cc:#e4eac8"><img src="assets/ch/cover/grails-tt.webp" alt="" loading="lazy"><span class="ln"><b>Swish Grails</b><em>TikTok</em></span><span class="tk" title="Usually live 10 AM ET - 3:30 AM ET."><i style="left:10.00%;width:87.50%"></i></span><span class="ls"></span></button><button class="lr" type="button" aria-pressed="false" data-i="9" data-pf="tt" data-s="600" data-e="1650" style="--cc:#fbed00"><img src="assets/ch/cover/poke-tt.webp" alt="" loading="lazy"><span class="ln"><b>Swish Poke</b><em>TikTok</em></span><span class="tk" title="Usually live 10 AM ET - 3:30 AM ET."><i style="left:10.00%;width:87.50%"></i></span><span class="ls"></span></button></div><div class="nowl" hidden><span>NOW</span></div></div></div><p class="lbnote">Based on each channel’s usual hours, New York time.</p></div>
+ <div class="chs gridv" id="chs"><article class="c cov" style="--cc:#04a5fe" data-pf="wn" data-v="assets/ch/breaks.mp4">
 <div class="im"><img src="assets/ch/cover/breaks-wn.webp" alt="Swish Breaks crew, live on Whatnot" loading="lazy"><video muted loop playsinline preload="none"></video></div>
 <div class="plat">Whatnot</div><h3>Swish Breaks</h3>
 <div class="crewrow"><img src="assets/faces3/zuck.jpg" alt="" title="Zuck" loading="lazy"><img src="assets/faces3/lese.jpg" alt="" title="Lese" loading="lazy"><img src="assets/faces3/splat.jpg" alt="" title="Splatt" loading="lazy"><img src="assets/faces3/chef.jpg" alt="" title="Chef" loading="lazy"><img src="assets/faces3/smalls.jpg" alt="" title="Smalls" loading="lazy"><img src="assets/faces3/rosey.jpg" alt="" title="Rosey" loading="lazy"><img src="assets/faces3/coop.jpg" alt="" title="Coop" loading="lazy"></div><p class="names">Zuck · Lese · Splatt · Chef · Smalls · Rosey · Coop</p>
@@ -1009,6 +1123,21 @@ if(FX&&!RM){
 }
 /* Join: the step nearest the middle of the screen lights up */
 if(FX){const li=$$('.jsteps li');if(li.length){const f=()=>{let b=null,bd=1e9;li.forEach(l=>{const r=l.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-innerHeight*.5);if(d<bd){bd=d;b=l}});li.forEach(l=>l.classList.toggle('act',l===b))};addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});f()}}
-</script><script>$$('.pft').forEach(b=>b.onclick=()=>{$$('.pft').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;$$('#chs .c').forEach(c=>{c.hidden=f!=='all'&&c.dataset.pf!==f;if(!c.hidden)c.classList.add('in')})});</script>
+</script><script>
+const GRID=/[?&]watch=grid/.test(location.search);document.body.classList.add(GRID?'gridw':'lbv');
+/* live board: New York time decides which channels are usually on (?t=HH:MM fakes the clock for review) */
+const NYNOW=()=>{const q=location.search.match(/[?&]t=(\d{1,2}):(\d\d)/);if(q)return +q[1]*60+ +q[2];const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());return +p.find(x=>x.type==='hour').value*60+ +p.find(x=>x.type==='minute').value};
+const fmt=m=>{m=((m%1440)+1440)%1440;const h=Math.floor(m/60),mi=m%60;return (h%12||12)+(mi?':'+String(mi).padStart(2,'0'):'')+(h<12?' AM':' PM')};
+const rows=$$('.lr'),sps=$$('.sp');let sel=-1,picked=false;
+const st=r=>{const n=NYNOW(),s=+r.dataset.s,e=+r.dataset.e,m=n<s&&n+1440<e?n+1440:n;return m>=s&&m<e?{on:1,t:'On now',u:'until '+fmt(e)}:{on:0,t:'Back',u:fmt(s),wait:(s-n+1440)%1440}};
+function pick(i,user){if(i===sel)return;sel=i;rows.forEach(r=>r.setAttribute('aria-pressed',+r.dataset.i===i));sps.forEach(p=>{const on=+p.dataset.i===i,v=p.querySelector('video');p.hidden=!on;p.classList.toggle('go',on);if(v){if(on){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}});if(user&&matchMedia('(max-width:1100px)').matches)$('.stage').scrollIntoView({behavior:'smooth',block:'center'})}
+function tick(){const n=NYNOW();$('#nyt').textContent=fmt(n);
+ rows.forEach(r=>{const x=st(r);r.classList.toggle('on',!!x.on);r.querySelector('.ls').innerHTML=x.on?'<span class="ldot"></span>On now':'Back '+x.u;const p=sps[+r.dataset.i];p.querySelector('.st').classList.toggle('on',!!x.on);p.querySelector('.stt').textContent=x.t;p.querySelector('.stu').textContent=x.u});
+ const l=$('.nowl'),tk=$('.lr:not([hidden]) .tk');if(tk){const k=((n<480?n+1440:n)-480)/1200;l.hidden=k<0||k>1;const sr=$('.sched').getBoundingClientRect(),tr=tk.getBoundingClientRect();l.style.left=(tr.left-sr.left+k*tr.width)+'px'}
+ if(!picked){const vis=rows.filter(r=>!r.hidden),on=vis.find(r=>r.classList.contains('on'));const nx=on||vis.slice().sort((a,b)=>st(a).wait-st(b).wait)[0];if(nx)pick(+nx.dataset.i)}}
+rows.forEach(r=>r.onclick=()=>{picked=true;pick(+r.dataset.i,true)});
+$$('.pft').forEach(b=>b.onclick=()=>{$$('.pft').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;$$('#chs .c').forEach(c=>{c.hidden=f!=='all'&&c.dataset.pf!==f;if(!c.hidden)c.classList.add('in')});rows.forEach(r=>r.hidden=f!=='all'&&r.dataset.pf!==f);if(rows[sel]&&rows[sel].hidden){picked=false;sel=-1}tick()});
+if(!GRID){tick();setInterval(tick,30000);addEventListener('resize',tick)}
+</script>
 </body>
 </html>

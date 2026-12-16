@@ -100,6 +100,69 @@ html:not(.chold) .ip .chs{display:grid;overflow:visible;grid-template-columns:re
 .ip .c .names{font:700 clamp(12px,.8vw,15px)/1.35 var(--f-c);letter-spacing:.05em;text-transform:uppercase;opacity:.8;margin:0 0 18px}
 .ip .c .names i{font-style:normal;color:var(--lime)}
 .ip .c dl{margin:0 0 14px}.ip .c dd{margin:0 0 16px;font-size:clamp(12px,.78vw,14px);font-weight:300;line-height:1.45;opacity:.9}
+
+/* ---- WATCH: live board (12/16) · ?watch=grid = the tile grid ---- */
+.lbv .gridv{display:none}
+.gridw .lbv-only{display:none}
+.lbbar{display:flex;align-items:center;justify-content:space-between;gap:16px 30px;flex-wrap:wrap;margin:0 0 clamp(22px,2vw,40px)}
+.lbbar .pfbar{margin:0}
+.nyc{display:flex;align-items:center;gap:12px;font:700 clamp(12px,.85vw,15px) var(--f-c);letter-spacing:.14em;text-transform:uppercase;color:#ffffffb3}
+.nyc b{font:700 clamp(20px,1.6vw,30px)/1 var(--f-b);letter-spacing:-.01em;color:#fff;text-transform:none}
+.lbw{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:clamp(24px,3vw,64px);align-items:start}
+/* stage: the selected channel */
+.stage{position:sticky;top:96px}
+.sp{display:grid;grid-template-columns:clamp(190px,15.5vw,330px) minmax(0,1fr);gap:clamp(18px,2vw,40px);align-items:start}
+.sp[hidden]{display:none}
+.sp.go{animation:spIn .5s var(--ease) both}
+@keyframes spIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.sp .c{margin:0}
+.sp .c .im{box-shadow:0 0 0 1px color-mix(in srgb,var(--cc) 55%,transparent),0 0 46px -8px var(--cc)}
+.sp .c .im video{opacity:1}
+.sp .plat{font:700 clamp(11px,.75vw,14px) var(--f-c);letter-spacing:.12em;color:var(--cc);text-transform:uppercase}
+.sp h3{font:900 clamp(26px,2.4vw,52px)/1 var(--f-d);text-transform:uppercase;margin:10px 0 16px}
+.st{display:inline-flex;align-items:center;gap:10px;height:34px;padding:0 16px;border-radius:99px;border:1px solid #ffffff33;font:700 12px var(--f-c);letter-spacing:.14em;text-transform:uppercase;margin-bottom:22px}
+.st .stu{font-weight:500;opacity:.75;letter-spacing:.1em}
+.st.on{border-color:#ff3b3b88;background:#ff3b3b1f}
+.ldot{position:relative;width:8px;height:8px;border-radius:50%;background:#ffffff55;flex:0 0 auto}
+.on .ldot{background:#ff3b3b}
+.on .ldot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #ff3b3b;animation:ldp 1.6s ease-out infinite}
+@keyframes ldp{from{transform:scale(.5);opacity:1}to{transform:scale(1.6);opacity:0}}
+.sp .crewrow{margin-bottom:10px}
+.sp .names{font:700 clamp(12px,.8vw,15px)/1.35 var(--f-c);letter-spacing:.05em;text-transform:uppercase;opacity:.8;margin:0 0 20px}
+.sp .names i{font-style:normal;color:var(--lime)}
+.sp dl{margin:0 0 24px}.sp dd{margin:0 0 16px;font-size:var(--bt);font-weight:300;line-height:1.5;opacity:.9;max-width:420px}
+/* schedule: one row per channel, bars = usual hours */
+.sched{position:relative}
+.axis{padding-left:12px}
+.lr,.axis{display:grid;grid-template-columns:42px minmax(0,clamp(120px,10vw,190px)) minmax(0,1fr) clamp(92px,7vw,128px);align-items:center;gap:clamp(10px,1vw,18px)}
+.axis{height:30px;border-bottom:1px solid #ffffff1f}
+.axis .ax{grid-column:3;position:relative;height:100%}
+.axis .ax span{position:absolute;bottom:8px;transform:translateX(-50%);font:700 11px var(--f-c);letter-spacing:.1em;color:#ffffff80;white-space:nowrap}
+.lr{width:100%;padding:9px 10px 9px 12px;border:0;border-bottom:1px solid #ffffff14;background:none;color:#fff;text-align:left;cursor:pointer;position:relative;transition:background .25s}
+.lr[hidden]{display:none}
+.lr:hover{background:#ffffff0a}
+.lr[aria-pressed=true]{background:linear-gradient(90deg,color-mix(in srgb,var(--cc) 22%,transparent),transparent 70%)}
+.lr[aria-pressed=true]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cc)}
+.lr img{width:42px;height:42px;object-fit:cover;object-position:50% 22%;border-radius:8px;display:block}
+.sp .hgo{white-space:nowrap;height:52px;padding:0 22px;gap:12px;font-size:12px;letter-spacing:.12em}
+.lr .ln b{display:block;font:900 clamp(13px,.95vw,17px)/1.1 var(--f-d);text-transform:uppercase}
+.lr .ln em{display:block;margin-top:4px;font:700 11px var(--f-c);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--cc)}
+.tk{position:relative;height:12px;border-radius:99px;background:#ffffff0f}
+.tk i{position:absolute;top:0;bottom:0;border-radius:99px;background:color-mix(in srgb,var(--cc) 45%,#0A0A0C);transition:background .3s}
+.lr.on .tk i,.lr[aria-pressed=true] .tk i{background:var(--cc)}
+.lr .ls{display:flex;align-items:center;justify-content:flex-end;gap:8px;font:700 11px var(--f-c);letter-spacing:.1em;text-transform:uppercase;color:#ffffffa6;text-align:right}
+.lr.on .ls{color:#fff}
+.nowl{position:absolute;top:22px;bottom:0;width:2px;margin-left:-1px;background:#ff3b3b;pointer-events:none;z-index:2}
+.nowl span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);padding:3px 7px;border-radius:4px;background:#ff3b3b;font:700 10px var(--f-c);letter-spacing:.12em;white-space:nowrap}
+.lbnote{margin:18px 0 0;font:700 11px var(--f-c);letter-spacing:.12em;text-transform:uppercase;color:#ffffff80}
+@media (max-width:1100px){.lbw{grid-template-columns:1fr}.stage{position:relative;top:auto}}
+@media (max-width:760px),(pointer:coarse) and (max-height:500px){
+ .sp{grid-template-columns:38vw minmax(0,1fr);gap:16px}.sp h3{font-size:clamp(20px,6vw,28px);margin:6px 0 12px}.st{height:30px;padding:0 12px;font-size:10px;margin-bottom:14px}
+ .sp dl{display:none}.sp .hgo{white-space:normal;height:auto;min-height:46px;padding:10px 16px;font-size:11px;letter-spacing:.1em;gap:10px;max-width:100%;line-height:1.3}
+ .lr,.axis{grid-template-columns:34px minmax(0,1fr) auto;row-gap:8px}
+ .lr img{width:34px;height:34px}.lbbar{display:grid;gap:14px}.lbbar .pfbar{flex-wrap:nowrap;justify-content:flex-start;margin:0 calc(var(--pad)*-1);padding:0 var(--pad)}.lr .tk{grid-column:1/-1;order:9}.axis .ax{grid-column:1/-1}.axis>span:not(.ax){display:none}
+ .axis .ax span:nth-child(even){display:none}
+}
 /* ---- ABOUT ---- */
 .ip .stats{padding-top:clamp(60px,5vw,96px)}
 .story{display:grid;grid-template-columns:minmax(0,clamp(300px,31vw,640px)) minmax(0,1fr);gap:clamp(30px,5vw,120px);align-items:start}
@@ -408,21 +471,69 @@ def tile(c):
 <div class="crewrow">{''.join(face(x) for x in names)}</div><p class="names">{nm}</p>
 <dl><dt class="dt">What we break</dt><dd>{e(what) if what else NEED()}</dd><dt class="dt">Usually live</dt><dd>{e(live)}</dd></dl>
 <div class="pf"><a class="one" href="#" data-soon="Opens {e(n)} on {pf}">Watch on {pf}<i>↗</i></a></div></article>'''
+
+def hm(t):
+    m = re.match(r'\s*(\d{1,2})(?::(\d\d))?\s*([AaPp][Mm])', t)
+    h, mi, ap = int(m.group(1)), int(m.group(2) or 0), m.group(3).lower()
+    return (h % 12 + (12 if ap == 'pm' else 0)) * 60 + mi
+def span(live):
+    a, b = [x.strip() for x in live.split('-')]
+    s0, e0 = hm(a), hm(b)
+    return s0, e0 + 1440 if e0 <= s0 else e0
+AX0, AXL = 8 * 60, 20 * 60   # axis runs 8 AM to 4 AM New York time
+def pct(m): return max(0, min(100, (m - AX0) / AXL * 100))
+def sp(i, c):
+    n, k, pf, cov, vid, br, what, live = c
+    names = [x.strip() for x in br.split(',')]
+    nm = ' · '.join(e(x) if FACE.get(x) else f'{e(x)}<i>*</i>' for x in names)
+    return f'''<div class="sp" data-i="{i}" style="--cc:{CC[k]}" hidden>
+<div class="c cov in" style="--cc:{CC[k]}"><div class="im"><img src="assets/ch/cover/{cov}.webp" alt="{e(n)} crew, live on {pf}">{f'<video muted loop playsinline preload="none" data-src="assets/ch/{vid}"></video>' if vid else ''}</div></div>
+<div class="spi"><div class="plat">{pf}</div><h3>{e(n)}</h3><div class="st"><span class="ldot"></span><b class="stt"></b><span class="stu"></span></div>
+<div class="crewrow">{''.join(face(x) for x in names)}</div><p class="names">{nm}</p>
+<dl><dt class="dt">What we break</dt><dd>{e(what) if what else NEED()}</dd><dt class="dt">Usually live</dt><dd>{e(live)}</dd></dl>
+<a class="hgo" href="#" data-soon="Opens {e(n)} on {pf}"><span>Watch on {pf}</span><i aria-hidden="true">↗</i></a></div></div>'''
+def lr(i, c):
+    n, k, pf, cov, vid, br, what, live = c
+    s0, e0 = span(live)
+    return (f'<button class="lr" type="button" aria-pressed="false" data-i="{i}" data-pf="{PFK[pf]}" data-s="{s0}" data-e="{e0}" style="--cc:{CC[k]}">'
+            f'<img src="assets/ch/cover/{cov}.webp" alt="" loading="lazy"><span class="ln"><b>{e(n)}</b><em>{pf}</em></span>'
+            f'<span class="tk" title="Usually live {e(live)}"><i style="left:{pct(s0):.2f}%;width:{pct(e0) - pct(s0):.2f}%"></i></span><span class="ls"></span></button>')
+AXT = ['8A', '10A', '12P', '2P', '4P', '6P', '8P', '10P', '12A', '2A', '4A']
+BOARD = (f'<div class="lbv-only"><div class="lbw"><aside class="stage" aria-live="polite">{"".join(sp(i, c) for i, c in enumerate(CARDS))}</aside>'
+         f'<div class="sched"><div class="axis" aria-hidden="true"><span></span><span></span><span class="ax">{"".join(f"<span style=left:{j * 10}%>{t}</span>" for j, t in enumerate(AXT))}</span><span></span></div>'
+         f'<div class="rows">{"".join(lr(i, c) for i, c in enumerate(CARDS))}</div><div class="nowl" hidden><span>NOW</span></div></div></div>'
+         f'<p class="lbnote">Based on each channel’s usual hours, New York time.</p></div>')
 PFB = ''.join(f'<button class="pft" type="button" aria-pressed="{str(i == 0).lower()}" data-f="{k}">{n} <em>{c}</em></button>'
               for i, (k, n, c) in enumerate([('all', 'ALL', 10), ('wn', 'WHATNOT', 4), ('fl', 'FANATICS LIVE', 2), ('tt', 'TIKTOK', 4)]))
 watch = f'''{hero('assets/hero/slide3.jpg', 'Watch', 'Watch Swish', 'Live.',
  '55+ breakers across Whatnot, Fanatics Live and TikTok.<br>There’s a stream for every type of collector.',
  '<a class="btn" href="#channels">See the channels</a><a class="btn" href="learn.html#breaks-101">Breaks 101</a>', ('WHATNOT · FANATICS', 'TIKTOK'), 'center 40%')}
 <section class="ch sec" id="channels">
- {tag('C3 12/16 v2 · Watch. Built from the homepage channel tiles (same cover, hover clip and frame colour). Copy from the client doc “Page Copy”. Doc titles the Breaks Fanatics card “Swish Poke” (typo, shown as Swish Breaks). Blank in the doc: Breaks Fanatics + Grails “What we break”. * = headshot needed (Will, Squintz, Jayo, Jordan, Jay, Saint). Grails: no clip yet. Hero photo = homepage slide 3 (our pick, from the Swish photos already on the site). Section title “10 channels. 3 platforms.” and hero button labels are ours (counted from the doc). ?pages=v1 = first pass. FX pass 12/16, rejected, kept as ?fx=on: hero photo settles + headline rises, headlines wipe up; ?ticker=on adds an outlined marquee, off by default 12/16 (words = the channel names).', 'right:var(--pad);top:30px')}
+ {tag('C3 12/16 v2 · Watch. Built from the homepage channel tiles (same cover, hover clip and frame colour). Copy from the client doc “Page Copy”. Doc titles the Breaks Fanatics card “Swish Poke” (typo, shown as Swish Breaks). Blank in the doc: Breaks Fanatics + Grails “What we break”. * = headshot needed (Will, Squintz, Jayo, Jordan, Jay, Saint). Grails: no clip yet. Hero photo = homepage slide 3 (our pick, from the Swish photos already on the site). Section title “10 channels. 3 platforms.” and hero button labels are ours (counted from the doc). ?pages=v1 = first pass. FX pass 12/16, rejected, kept as ?fx=on: hero photo settles + headline rises, headlines wipe up; ?ticker=on adds an outlined marquee, off by default 12/16 (words = the channel names). LIVE BOARD 12/16 (?watch=grid = the tile grid): “On now” / “Back …” is worked out from each channel’s “Usually live” hours in the doc against New York time. It is not a live feed from Whatnot, Fanatics or TikTok; a true live status needs the platforms’ data or Swish’s stream schedule. The line “Based on each channel’s usual hours, New York time.” and the “On now / Back / until” labels are ours. ?t=20:30 sets the clock for review. Stage clips are the homepage clips (270px wide), so they look soft at this size: higher-res clips needed. Grails: no clip yet.', 'right:var(--pad);top:30px')}
  <div class="hd"><div><div class="eye rv"><b>CHANNELS</b></div><h2 class="d rv">10 channels.<br><span class="cy">3 platforms.</span></h2></div>
  <div class="side rv d1"><b>55+ breakers</b><span>Across Whatnot, Fanatics Live and TikTok.</span></div></div>
- <div class="pfbar" role="group" aria-label="Filter channels by platform">{PFB}</div>
- <div class="chs" id="chs">{''.join(tile(c) for c in CARDS)}</div>
+ <div class="lbbar"><div class="pfbar" role="group" aria-label="Filter channels by platform">{PFB}</div><div class="nyc lbv-only">New York <b id="nyt">&nbsp;</b></div></div>
+ {BOARD}
+ <div class="chs gridv" id="chs">{''.join(tile(c) for c in CARDS)}</div>
 </section>
 {mq(['Swish Breaks', 'Swish Hits', 'Swish Poke', 'Swish Smash', 'Swish Bats', 'Swish Rips', 'Swish Grails'])}
 {band('assets/imgCrewPhoto.webp', '''<div class="eye rv"><b>BREAKS 101</b></div><h2 class="d big rv">What’s a<br><span class="cy">break?</span></h2><p class="lead rv d1">Learn how a break works before you jump in.</p><div class="row rv d2"><a class="hgo" href="learn.html#breaks-101"><span>Breaks 101</span><i aria-hidden="true">→</i></a></div>''', 'center 30%')}'''
-watch_js = '''<script>$$('.pft').forEach(b=>b.onclick=()=>{$$('.pft').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;$$('#chs .c').forEach(c=>{c.hidden=f!=='all'&&c.dataset.pf!==f;if(!c.hidden)c.classList.add('in')})});</script>'''
+watch_js = r'''<script>
+const GRID=/[?&]watch=grid/.test(location.search);document.body.classList.add(GRID?'gridw':'lbv');
+/* live board: New York time decides which channels are usually on (?t=HH:MM fakes the clock for review) */
+const NYNOW=()=>{const q=location.search.match(/[?&]t=(\d{1,2}):(\d\d)/);if(q)return +q[1]*60+ +q[2];const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());return +p.find(x=>x.type==='hour').value*60+ +p.find(x=>x.type==='minute').value};
+const fmt=m=>{m=((m%1440)+1440)%1440;const h=Math.floor(m/60),mi=m%60;return (h%12||12)+(mi?':'+String(mi).padStart(2,'0'):'')+(h<12?' AM':' PM')};
+const rows=$$('.lr'),sps=$$('.sp');let sel=-1,picked=false;
+const st=r=>{const n=NYNOW(),s=+r.dataset.s,e=+r.dataset.e,m=n<s&&n+1440<e?n+1440:n;return m>=s&&m<e?{on:1,t:'On now',u:'until '+fmt(e)}:{on:0,t:'Back',u:fmt(s),wait:(s-n+1440)%1440}};
+function pick(i,user){if(i===sel)return;sel=i;rows.forEach(r=>r.setAttribute('aria-pressed',+r.dataset.i===i));sps.forEach(p=>{const on=+p.dataset.i===i,v=p.querySelector('video');p.hidden=!on;p.classList.toggle('go',on);if(v){if(on){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}});if(user&&matchMedia('(max-width:1100px)').matches)$('.stage').scrollIntoView({behavior:'smooth',block:'center'})}
+function tick(){const n=NYNOW();$('#nyt').textContent=fmt(n);
+ rows.forEach(r=>{const x=st(r);r.classList.toggle('on',!!x.on);r.querySelector('.ls').innerHTML=x.on?'<span class="ldot"></span>On now':'Back '+x.u;const p=sps[+r.dataset.i];p.querySelector('.st').classList.toggle('on',!!x.on);p.querySelector('.stt').textContent=x.t;p.querySelector('.stu').textContent=x.u});
+ const l=$('.nowl'),tk=$('.lr:not([hidden]) .tk');if(tk){const k=((n<480?n+1440:n)-480)/1200;l.hidden=k<0||k>1;const sr=$('.sched').getBoundingClientRect(),tr=tk.getBoundingClientRect();l.style.left=(tr.left-sr.left+k*tr.width)+'px'}
+ if(!picked){const vis=rows.filter(r=>!r.hidden),on=vis.find(r=>r.classList.contains('on'));const nx=on||vis.slice().sort((a,b)=>st(a).wait-st(b).wait)[0];if(nx)pick(+nx.dataset.i)}}
+rows.forEach(r=>r.onclick=()=>{picked=true;pick(+r.dataset.i,true)});
+$$('.pft').forEach(b=>b.onclick=()=>{$$('.pft').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;$$('#chs .c').forEach(c=>{c.hidden=f!=='all'&&c.dataset.pf!==f;if(!c.hidden)c.classList.add('in')});rows.forEach(r=>r.hidden=f!=='all'&&r.dataset.pf!==f);if(rows[sel]&&rows[sel].hidden){picked=false;sel=-1}tick()});
+if(!GRID){tick();setInterval(tick,30000);addEventListener('resize',tick)}
+</script>'''
 
 # ---------------- ABOUT ----------------
 LEAD = [('Andrew Rimland', 'CEO'), ('Jesse Rimland', 'Co-Founder'), ('Steve Flisler', 'COO'), ('Jacob Edri', 'Chief Product Officer'),
