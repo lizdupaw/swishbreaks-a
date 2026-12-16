@@ -969,7 +969,7 @@ body:not(.tick) #conduct{padding-top:0}
 }
 @media (prefers-reduced-motion:reduce){.fx .letter .w{opacity:1}.fx .jsteps li{opacity:1}.fx .hs .pin{position:relative;height:auto}.fx .hs .win{overflow-x:auto}.sk{position:relative;top:auto}}
 
-/* 12/16 Liz: "repeating headers from the home page feel dated". Header options for review, default unchanged: ?hd=a broadcast, ?hd=b editorial, ?hd=c mixed. Footer left as is. */
+/* 12/16 Liz: "repeating headers from the home page feel dated". Liz picked C (mixed) 12/16 = DEFAULT; ?hd=old = homepage-style headers; ?hd=a broadcast, ?hd=b editorial. Footer left as is (shared with the homepage). */
 :is(.hda,.hdb,.hdc) .eye b::before,:is(.hda,.hdb,.hdc) .eye b::after{background:none;width:auto;height:auto}
 .hda .eye b{background:var(--lime);color:#0A0A0C;padding:6px 10px 5px;border-radius:2px;font:700 13px/1 var(--f-c);letter-spacing:.16em}
 .hda .eye b::before,.hda .eye b::after{display:none}
@@ -985,7 +985,7 @@ body:not(.tick) #conduct{padding-top:0}
 </style>
 </head>
 <body class="ip ip-learn ip-join">
-<script>{const m=location.search.match(/[?&]hd=([abc])/);if(m)document.body.classList.add('hd'+m[1])}</script>
+<script>{const m=location.search.match(/[?&]hd=([abc]|old)/),v=m?m[1]:'c';if(v!=='old')document.body.classList.add('hd'+v)}</script>
 <nav class="top" aria-label="Main">
   <a class="ltab" href="index.html" aria-label="Swish Breaks home">        <svg class="logo-svg" viewBox="0 0 59.2376 65.4703" width="59" height="65" aria-hidden="true">
         <defs><linearGradient id="nav-logo-grad" x1="59.2376" y1="54.2668" x2="0.953375" y2="54.2668" gradientUnits="userSpaceOnUse"><stop stop-color="#02F0F8"/><stop offset="1" stop-color="#0182FD"/></linearGradient></defs>
