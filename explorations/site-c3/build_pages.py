@@ -102,7 +102,7 @@ html:not(.chold) .ip .chs{display:grid;overflow:visible;grid-template-columns:re
 .ip .c dl{margin:0 0 14px}.ip .c dd{margin:0 0 16px;font-size:clamp(12px,.78vw,14px);font-weight:300;line-height:1.45;opacity:.9}
 
 /* ---- WATCH: live board (12/16) · ?watch=grid = the tile grid ---- */
-.lbv .gridv{display:none}
+body.lbv .ip .chs.gridv,html body.lbv .chs.gridv{display:none!important}
 .gridw .lbv-only{display:none}
 .lbbar{display:flex;align-items:center;justify-content:space-between;gap:16px 30px;flex-wrap:wrap;margin:0 0 clamp(22px,2vw,40px)}
 .lbbar .pfbar{margin:0}
@@ -143,7 +143,7 @@ html:not(.chold) .ip .chs{display:grid;overflow:visible;grid-template-columns:re
 .lr:hover{background:#ffffff0a}
 .lr[aria-pressed=true]{background:linear-gradient(90deg,color-mix(in srgb,var(--cc) 22%,transparent),transparent 70%)}
 .lr[aria-pressed=true]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cc)}
-.lr img{width:42px;height:42px;object-fit:cover;object-position:50% 22%;border-radius:8px;display:block}
+.lr>img{width:42px;height:42px;object-fit:cover;object-position:50% 22%;border-radius:8px;display:block}
 .sp .hgo{white-space:nowrap;height:52px;padding:0 22px;gap:12px;font-size:12px;letter-spacing:.12em}
 .lr .ln b{display:block;font:900 clamp(13px,.95vw,17px)/1.1 var(--f-d);text-transform:uppercase}
 .lr .ln em{display:block;margin-top:4px;font:700 11px var(--f-c);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--cc)}
@@ -160,9 +160,22 @@ html:not(.chold) .ip .chs{display:grid;overflow:visible;grid-template-columns:re
  .sp{grid-template-columns:38vw minmax(0,1fr);gap:16px}.sp h3{font-size:clamp(20px,6vw,28px);margin:6px 0 12px}.st{height:30px;padding:0 12px;font-size:10px;margin-bottom:14px}
  .sp dl{display:none}.sp .hgo{white-space:normal;height:auto;min-height:46px;padding:10px 16px;font-size:11px;letter-spacing:.1em;gap:10px;max-width:100%;line-height:1.3}
  .lr,.axis{grid-template-columns:34px minmax(0,1fr) auto;row-gap:8px}
- .lr img{width:34px;height:34px}.lbbar{display:grid;gap:14px}.lbbar .pfbar{flex-wrap:nowrap;justify-content:flex-start;margin:0 calc(var(--pad)*-1);padding:0 var(--pad)}.lr .tk{grid-column:1/-1;order:9}.axis .ax{grid-column:1/-1}.axis>span:not(.ax){display:none}
+ .lr>img{width:34px;height:34px}.lbbar{display:grid;gap:14px}.lbbar .pfbar{flex-wrap:nowrap;justify-content:flex-start;margin:0 calc(var(--pad)*-1);padding:0 var(--pad)}.lr .tk{grid-column:1/-1;order:9}.axis .ax{grid-column:1/-1}.axis>span:not(.ax){display:none}
  .axis .ax span:nth-child(even){display:none}
 }
+/* live board, surf mode (default 12/16): no hours, no clock; hover or tap a channel to put it on the stage · ?board=sched = schedule version */
+body:not(.bsched) .tk,body:not(.bsched) .ls,body:not(.bsched) .axis,body:not(.bsched) .nowl,body:not(.bsched) .nyc,body:not(.bsched) .lbnote,body:not(.bsched) .sp .st{display:none!important}
+.bsched .lf,.bsched .la{display:none}
+body:not(.bsched) .lr{grid-template-columns:52px minmax(0,1fr) auto 24px;padding-top:12px;padding-bottom:12px}
+body:not(.bsched) .lr>img{width:52px;height:52px}
+body:not(.bsched) .lr .ln b{font-size:clamp(15px,1.15vw,21px)}
+.lr .lf{margin:0;flex-wrap:nowrap}
+.lr .lf img,.lr .lf span{width:34px;height:34px;margin-left:-9px;border-radius:50%;border:2px solid var(--char);object-fit:cover}
+.lr .lf>:first-child{margin-left:0}
+.lr .la{font-size:18px;color:var(--cc);opacity:0;transform:translateX(-8px);transition:opacity .25s,transform .25s}
+.lr:hover .la,.lr[aria-pressed=true] .la{opacity:1;transform:none}
+body:not(.bsched) .lr:hover{background:linear-gradient(90deg,color-mix(in srgb,var(--cc) 14%,transparent),transparent 70%)}
+@media (max-width:760px),(pointer:coarse) and (max-height:500px){body:not(.bsched) .lr{grid-template-columns:44px minmax(0,1fr) 20px}body:not(.bsched) .lr>img{width:44px;height:44px}.lr .lf{display:none}}
 /* ---- ABOUT ---- */
 .ip .stats{padding-top:clamp(60px,5vw,96px)}
 .story{display:grid;grid-template-columns:minmax(0,clamp(300px,31vw,640px)) minmax(0,1fr);gap:clamp(30px,5vw,120px);align-items:start}
@@ -497,7 +510,8 @@ def lr(i, c):
     s0, e0 = span(live)
     return (f'<button class="lr" type="button" aria-pressed="false" data-i="{i}" data-pf="{PFK[pf]}" data-s="{s0}" data-e="{e0}" style="--cc:{CC[k]}">'
             f'<img src="assets/ch/cover/{cov}.webp" alt="" loading="lazy"><span class="ln"><b>{e(n)}</b><em>{pf}</em></span>'
-            f'<span class="tk" title="Usually live {e(live)}"><i style="left:{pct(s0):.2f}%;width:{pct(e0) - pct(s0):.2f}%"></i></span><span class="ls"></span></button>')
+            f'<span class="tk" title="Usually live {e(live)}"><i style="left:{pct(s0):.2f}%;width:{pct(e0) - pct(s0):.2f}%"></i></span><span class="ls"></span>'
+            f'<span class="lf crewrow">{"".join(face(x) for x in [y.strip() for y in br.split(",")])}</span><span class="la" aria-hidden="true">→</span></button>')
 AXT = ['8A', '10A', '12P', '2P', '4P', '6P', '8P', '10P', '12A', '2A', '4A']
 BOARD = (f'<div class="lbv-only"><div class="lbw"><aside class="stage" aria-live="polite">{"".join(sp(i, c) for i, c in enumerate(CARDS))}</aside>'
          f'<div class="sched"><div class="axis" aria-hidden="true"><span></span><span></span><span class="ax">{"".join(f"<span style=left:{j * 10}%>{t}</span>" for j, t in enumerate(AXT))}</span><span></span></div>'
@@ -509,7 +523,7 @@ watch = f'''{hero('assets/hero/slide3.jpg', 'Watch', 'Watch Swish', 'Live.',
  '55+ breakers across Whatnot, Fanatics Live and TikTok.<br>There’s a stream for every type of collector.',
  '<a class="btn" href="#channels">See the channels</a><a class="btn" href="learn.html#breaks-101">Breaks 101</a>', ('WHATNOT · FANATICS', 'TIKTOK'), 'center 40%')}
 <section class="ch sec" id="channels">
- {tag('C3 12/16 v2 · Watch. Built from the homepage channel tiles (same cover, hover clip and frame colour). Copy from the client doc “Page Copy”. Doc titles the Breaks Fanatics card “Swish Poke” (typo, shown as Swish Breaks). Blank in the doc: Breaks Fanatics + Grails “What we break”. * = headshot needed (Will, Squintz, Jayo, Jordan, Jay, Saint). Grails: no clip yet. Hero photo = homepage slide 3 (our pick, from the Swish photos already on the site). Section title “10 channels. 3 platforms.” and hero button labels are ours (counted from the doc). ?pages=v1 = first pass. FX pass 12/16, rejected, kept as ?fx=on: hero photo settles + headline rises, headlines wipe up; ?ticker=on adds an outlined marquee, off by default 12/16 (words = the channel names). LIVE BOARD 12/16 (?watch=grid = the tile grid): “On now” / “Back …” is worked out from each channel’s “Usually live” hours in the doc against New York time. It is not a live feed from Whatnot, Fanatics or TikTok; a true live status needs the platforms’ data or Swish’s stream schedule. The line “Based on each channel’s usual hours, New York time.” and the “On now / Back / until” labels are ours. ?t=20:30 sets the clock for review. Stage clips are the homepage clips (270px wide), so they look soft at this size: higher-res clips needed. Grails: no clip yet.', 'right:var(--pad);top:30px')}
+ {tag('C3 12/16 v2 · Watch. Built from the homepage channel tiles (same cover, hover clip and frame colour). Copy from the client doc “Page Copy”. Doc titles the Breaks Fanatics card “Swish Poke” (typo, shown as Swish Breaks). Blank in the doc: Breaks Fanatics + Grails “What we break”. * = headshot needed (Will, Squintz, Jayo, Jordan, Jay, Saint). Grails: no clip yet. Hero photo = homepage slide 3 (our pick, from the Swish photos already on the site). Section title “10 channels. 3 platforms.” and hero button labels are ours (counted from the doc). ?pages=v1 = first pass. FX pass 12/16, rejected, kept as ?fx=on: hero photo settles + headline rises, headlines wipe up; ?ticker=on adds an outlined marquee, off by default 12/16 (words = the channel names). CHANNEL BOARD 12/16 (?watch=grid = the tile grid): hover or tap a channel to put it on the stage; nothing on it needs updating beyond the doc copy. ?board=sched = schedule version (set aside 12/16: hours would need keeping up). In that version “On now” / “Back …” is worked out from each channel’s “Usually live” hours in the doc against New York time. It is not a live feed from Whatnot, Fanatics or TikTok; a true live status needs the platforms’ data or Swish’s stream schedule. The line “Based on each channel’s usual hours, New York time.” and the “On now / Back / until” labels are ours. ?t=20:30 sets the clock for review. Stage clips are the homepage clips (270px wide), so they look soft at this size: higher-res clips needed. Grails: no clip yet.', 'right:var(--pad);top:30px')}
  <div class="hd"><div><div class="eye rv"><b>CHANNELS</b></div><h2 class="d rv">10 channels.<br><span class="cy">3 platforms.</span></h2></div>
  <div class="side rv d1"><b>55+ breakers</b><span>Across Whatnot, Fanatics Live and TikTok.</span></div></div>
  <div class="lbbar"><div class="pfbar" role="group" aria-label="Filter channels by platform">{PFB}</div><div class="nyc lbv-only">New York <b id="nyt">&nbsp;</b></div></div>
@@ -519,7 +533,7 @@ watch = f'''{hero('assets/hero/slide3.jpg', 'Watch', 'Watch Swish', 'Live.',
 {mq(['Swish Breaks', 'Swish Hits', 'Swish Poke', 'Swish Smash', 'Swish Bats', 'Swish Rips', 'Swish Grails'])}
 {band('assets/imgCrewPhoto.webp', '''<div class="eye rv"><b>BREAKS 101</b></div><h2 class="d big rv">What’s a<br><span class="cy">break?</span></h2><p class="lead rv d1">Learn how a break works before you jump in.</p><div class="row rv d2"><a class="hgo" href="learn.html#breaks-101"><span>Breaks 101</span><i aria-hidden="true">→</i></a></div>''', 'center 30%')}'''
 watch_js = r'''<script>
-const GRID=/[?&]watch=grid/.test(location.search);document.body.classList.add(GRID?'gridw':'lbv');
+const GRID=/[?&]watch=grid/.test(location.search),SCHED=/[?&]board=sched/.test(location.search);if(SCHED)document.body.classList.add('bsched');document.body.classList.add(GRID?'gridw':'lbv');
 /* live board: New York time decides which channels are usually on (?t=HH:MM fakes the clock for review) */
 const NYNOW=()=>{const q=location.search.match(/[?&]t=(\d{1,2}):(\d\d)/);if(q)return +q[1]*60+ +q[2];const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());return +p.find(x=>x.type==='hour').value*60+ +p.find(x=>x.type==='minute').value};
 const fmt=m=>{m=((m%1440)+1440)%1440;const h=Math.floor(m/60),mi=m%60;return (h%12||12)+(mi?':'+String(mi).padStart(2,'0'):'')+(h<12?' AM':' PM')};
@@ -530,9 +544,9 @@ function tick(){const n=NYNOW();$('#nyt').textContent=fmt(n);
  rows.forEach(r=>{const x=st(r);r.classList.toggle('on',!!x.on);r.querySelector('.ls').innerHTML=x.on?'<span class="ldot"></span>On now':'Back '+x.u;const p=sps[+r.dataset.i];p.querySelector('.st').classList.toggle('on',!!x.on);p.querySelector('.stt').textContent=x.t;p.querySelector('.stu').textContent=x.u});
  const l=$('.nowl'),tk=$('.lr:not([hidden]) .tk');if(tk){const k=((n<480?n+1440:n)-480)/1200;l.hidden=k<0||k>1;const sr=$('.sched').getBoundingClientRect(),tr=tk.getBoundingClientRect();l.style.left=(tr.left-sr.left+k*tr.width)+'px'}
  if(!picked){const vis=rows.filter(r=>!r.hidden),on=vis.find(r=>r.classList.contains('on'));const nx=on||vis.slice().sort((a,b)=>st(a).wait-st(b).wait)[0];if(nx)pick(+nx.dataset.i)}}
-rows.forEach(r=>r.onclick=()=>{picked=true;pick(+r.dataset.i,true)});
-$$('.pft').forEach(b=>b.onclick=()=>{$$('.pft').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;$$('#chs .c').forEach(c=>{c.hidden=f!=='all'&&c.dataset.pf!==f;if(!c.hidden)c.classList.add('in')});rows.forEach(r=>r.hidden=f!=='all'&&r.dataset.pf!==f);if(rows[sel]&&rows[sel].hidden){picked=false;sel=-1}tick()});
-if(!GRID){tick();setInterval(tick,30000);addEventListener('resize',tick)}
+rows.forEach(r=>{r.onclick=()=>{picked=true;pick(+r.dataset.i,true)};if(!SCHED&&matchMedia('(hover:hover)').matches)r.addEventListener('mouseenter',()=>{picked=true;pick(+r.dataset.i)})});
+$$('.pft').forEach(b=>b.onclick=()=>{$$('.pft').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;$$('#chs .c').forEach(c=>{c.hidden=f!=='all'&&c.dataset.pf!==f;if(!c.hidden)c.classList.add('in')});rows.forEach(r=>r.hidden=f!=='all'&&r.dataset.pf!==f);if(rows[sel]&&rows[sel].hidden){picked=false;sel=-1}if(SCHED)tick();else if(sel<0){const v=rows.find(r=>!r.hidden);if(v)pick(+v.dataset.i)}});
+if(!GRID){if(SCHED){tick();setInterval(tick,30000);addEventListener('resize',tick)}else pick(0)}
 </script>'''
 
 # ---------------- ABOUT ----------------
