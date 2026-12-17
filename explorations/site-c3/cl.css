@@ -213,3 +213,6 @@ body.wallrail #wall .wallhd{grid-template-columns:minmax(0,1fr)!important;column
 body.wallrail #wall .wall{--wg:clamp(16px,1.6vw,26px);column-gap:var(--wg)!important}
 @media (min-width:1100px){body.wallrail #wall .wall{grid-auto-columns:calc((100% - 4 * var(--wg)) / 5)!important}}
 @media (min-width:761px) and (max-width:1099px){body.wallrail #wall .wall{grid-auto-columns:calc((100% - 2 * var(--wg)) / 3)!important}}
+/* 12/17 Liz "there is two eyebrows?": Break formats as a subhead (doc has it as a subhead, same level as What Is a Card Break? / After the Hit). Preview ?fmt=h */
+html body.fmth #breaks-101>.eye b{font:400 min(2vw,3.4vh,36px)/1 var(--f-e,"Bebas Neue"),Impact,sans-serif!important;letter-spacing:.05em!important;color:var(--cyan)!important;text-transform:uppercase}
+html body.fmth #breaks-101>.eye b::before,html body.fmth #breaks-101>.eye b::after{display:none!important}
