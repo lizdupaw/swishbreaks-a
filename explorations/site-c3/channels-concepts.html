@@ -2016,8 +2016,8 @@ const FX=[['words','Headlines rise word by word'],['drift','Photos drift as you 
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 /* 12/17 Liz: 4, 5 and 6 on by default (closest to the homepage: scroll-driven fill like the globe, tilt like Big Hits, count-up like the trust bar). 1-3 stay switchable. ?mi=off = none */
 /* 12/17 Liz "i like all the motion stuff": all six on by default (new storage key so earlier saved picks don't hold them back). Panel still switches each one */
-let on=new Set(['words','drift','wipe','line','mag','count']);
-try{const sv=localStorage.getItem('swmi3');if(sv)on=new Set(JSON.parse(sv))}catch(e){}
+/* 12/17 Liz kept 03-06; 01 words + 02 drift off by default (still switchable) */let on=new Set(['wipe','line','mag','count']);
+try{const sv=localStorage.getItem('swmi4');if(sv)on=new Set(JSON.parse(sv))}catch(e){}
 const q=location.search.match(/[?&]mi=([\w,]+)/);if(q)on=new Set(q[1]==='all'?FX.map(f=>f[0]):q[1]==='off'?[]:q[1].split(','));
 const inView=el=>{const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight};
 const above=el=>el.getBoundingClientRect().bottom<=0;
@@ -2059,10 +2059,10 @@ let cio;const NS='.jsteps .n,.hxstk .n';
 const count={on(){cio=once($$(NS),(el,now)=>{if(now)return;const t=el.dataset.mio||el.textContent.trim(),v=parseInt(t,10);if(isNaN(v))return;run(el,0,v,t.length,900+v*120)},.6);if(!on.has('line'))once($$('#story2 .yr:not(.ym)'),(el,now)=>{if(!now)countYr(el)},.6)},off(){cio&&cio.disconnect();$$('[data-mio]').forEach(el=>el.textContent=el.dataset.mio)}};
 
 const API={words,drift,wipe,line,mag,count};
-function set(k,v){if(v){on.add(k);R.classList.add('mi-'+k);API[k].on()}else{on.delete(k);R.classList.remove('mi-'+k);API[k].off()}try{localStorage.setItem('swmi3',JSON.stringify([...on]))}catch(e){}paint()}
+function set(k,v){if(v){on.add(k);R.classList.add('mi-'+k);API[k].on()}else{on.delete(k);R.classList.remove('mi-'+k);API[k].off()}try{localStorage.setItem('swmi4',JSON.stringify([...on]))}catch(e){}paint()}
 
 /* panel */
-const P=document.createElement('div');P.id='mip';P.innerHTML='<button type="button" class="mipt" aria-expanded="false" aria-controls="mipb">Motion preview <b></b></button><div class="mipb" id="mipb" hidden><p>All six are on by default. Switch any off to compare.'+(RM?'<br><em>Your device has Reduce Motion on, so these stay off.</em>':'')+'</p><ul>'+FX.map((f,i)=>'<li><button type="button" data-k="'+f[0]+'" aria-pressed="false"'+(RM?' disabled':'')+'><i></i><span><small>0'+(i+1)+'</small>'+f[1]+'</span></button></li>').join('')+'</ul><div class="mipa"><button type="button" data-all="1"'+(RM?' disabled':'')+'>All on</button><button type="button" data-all="0"'+(RM?' disabled':'')+'>All off</button></div><div class="mipm"><button type="button" data-mock aria-pressed="false"><i></i><span><small>NEW</small>Homepage-style sections (Big Hits ring, Meet the Crew band)</span></button></div></div>';
+const P=document.createElement('div');P.id='mip';P.innerHTML='<button type="button" class="mipt" aria-expanded="false" aria-controls="mipb">Motion preview <b></b></button><div class="mipb" id="mipb" hidden><p>03 to 06 are on by default. Switch any on or off to compare.'+(RM?'<br><em>Your device has Reduce Motion on, so these stay off.</em>':'')+'</p><ul>'+FX.map((f,i)=>'<li><button type="button" data-k="'+f[0]+'" aria-pressed="false"'+(RM?' disabled':'')+'><i></i><span><small>0'+(i+1)+'</small>'+f[1]+'</span></button></li>').join('')+'</ul><div class="mipa"><button type="button" data-all="1"'+(RM?' disabled':'')+'>All on</button><button type="button" data-all="0"'+(RM?' disabled':'')+'>All off</button></div><div class="mipm"><button type="button" data-mock aria-pressed="false"><i></i><span><small>NEW</small>Homepage-style sections (Big Hits ring, Meet the Crew band)</span></button></div></div>';
 document.body.appendChild(P);
 const T=P.querySelector('.mipt'),B=P.querySelector('.mipb');
 function paint(){const mb=P.querySelector('[data-mock]');if(mb)mb.setAttribute('aria-pressed',document.documentElement.classList.contains('mock'));T.querySelector('b').textContent=on.size+'/'+FX.length;$$('[data-k]',P).forEach(b=>b.setAttribute('aria-pressed',on.has(b.dataset.k)))}
