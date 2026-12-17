@@ -691,7 +691,7 @@ def _egg():
     assert egg.endswith('})();')
     return markup + '<script>{' + hits + 'window.SWISH_HITS=HITS;' + paths + 'let nuking=false;' + nuke + 'window.SWISH_NUKE4=nuke4;}\n' + egg + '</script>'
 EGG = _egg()
-MI = '<style>' + open('mi.css').read() + open('cl.css').read() + '</style><script>if(/[?&]cl=old/.test(location.search))document.body.classList.add("clold");if(/[?&]cl=v1/.test(location.search))document.body.classList.add("clv1");' + open('cl.js').read() + '</script><script>' + open('mi.js').read() + '</script>'
+MI = '<style>' + open('mi.css').read() + open('cl.css').read() + '</style><script>if(/[?&]cl=old/.test(location.search))document.body.classList.add("clold");if(/[?&]cl=v1/.test(location.search))document.body.classList.add("clv1");if(/[?&]rs=wide/.test(location.search))document.body.classList.add("rswide");' + open('cl.js').read() + '</script><script>' + open('mi.js').read() + '</script>'
 def page(slug, title, body, extra_js='', cls=''):
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -780,7 +780,7 @@ def face(n):
     h = HANDLE.get(HALIAS.get(n, n)) or HANDLE.get(n)
     inner = f'<img src="assets/faces3/{f}.jpg" alt="" loading="lazy">' if f else f'<b>{ini(n)}</b>'
     tip = f'<i class="tip"><b>{e(n)}</b>{e(h) if h else "<u>Handle needed</u>"}{"" if f else "<u>Headshot needed</u>"}</i>'
-    return f'<button class="hf" type="button" aria-label="{e(n)}{", " + e(h) if h else ""}">{inner}{tip}</button>'
+    return f'<span class="hf" tabindex="0" role="img" aria-label="{e(n)}{", " + e(h) if h else ""}">{inner}{tip}</span>'  # span, not button: these sit inside the spread's card buttons
 HFCSS = r"""/* 12/17 crew faces like the homepage (.cf): hover = grow + cyan ring + name/handle tip */
 .crewrow .hf{position:relative;flex:0 0 auto;width:clamp(30px,2.05vw,46px);height:clamp(30px,2.05vw,46px);border-radius:50%;border:2px solid var(--char,#1b1b1d);margin:0 0 0 -8px;padding:0;background:#2f2f34;color:#fff;cursor:default;z-index:1;transition:transform .3s cubic-bezier(.34,1.56,.64,1),border-color .25s;font:600 10px var(--f-b)}
 .crewrow>.hf:first-child{margin-left:0;transform-origin:0 50%}
@@ -895,6 +895,10 @@ ZCSS = r"""body:not(.zzw) .zz-only{display:none!important}
 .zph .zpl{position:absolute;left:14px;bottom:14px;padding:7px 12px;border-radius:99px;background:rgba(10,10,12,.72);backdrop-filter:blur(6px);font:ultra-condensed 700 11px var(--f-c);letter-spacing:.12em;text-transform:uppercase}
 @media (max-width:760px){.zr,.zr.flip{grid-template-columns:1fr;row-gap:22px;min-height:0;padding:44px 0}.zr .zph,.zr.flip .zph{order:-1;height:auto;width:100%;aspect-ratio:4/5}.zcr{flex-direction:column;align-items:flex-start;gap:10px}}
 @media (prefers-reduced-motion:reduce){.zph img{transition:none}.zr:hover .zph img{transform:none}}
+/* 12/17 Liz "spacing on these": channel rows had the copy hard left and the photo hard right. Pair now sits centred with a set gap */
+@media (min-width:761px){.zr{grid-template-columns:fit-content(560px) auto;justify-content:center;column-gap:clamp(64px,7vw,140px)}.zr.flip{grid-template-columns:auto fit-content(560px)}}
+/* 12/17 Liz "spacing": the What's a break? CTA had the copy hard left and the card hard right with a wide gap. Pair now sits centred with a set gap. ?cta=wide = before */
+@media (min-width:1201px){html:not(.ctawide):not(.ctaring) .wcta{grid-template-columns:auto auto;justify-content:center;column-gap:clamp(64px,7vw,140px)}html:not(.ctawide):not(.ctaring) .wcta>div:first-child{container-type:normal}html:not(.ctawide):not(.ctaring) .wcta h2{font-size:min(4.6vw,104px)}}
 """
 SPREAD = ''.join((lambda n, k, pf, cov, vid, names, nm, what, live: f'''<button class="kc" type="button" style="--cc:{CC[k]};--i:{i}" data-i="{i}"><span class="kin"><span class="kf"><span class="im">{media(cov, vid, n, pf)}</span></span><span class="kb">{info(n, pf, names, nm, what, live, k).replace('<a class="hgo"', '<span class="hgo"').replace('</a>', '</span>')}</span></span></button>''')(*ccdata(c)) for i, c in enumerate(CARDS))
 SCSS = r'''.spread .plat{font:ultra-condensed 700 clamp(11px,.8vw,14px) var(--f-c);letter-spacing:.12em;text-transform:uppercase}
@@ -1032,7 +1036,7 @@ document.addEventListener('click',e=>{const f=e.target.closest('.hf');document.q
 function zflip(){$$('.zr:not([hidden])').forEach((r,j)=>r.classList.toggle('flip',j%2===1))}
 if(ZZ){zflip();const RMZ=matchMedia('(prefers-reduced-motion:reduce)').matches;$$('.zr').forEach(r=>{const v=r.querySelector('.zph video');if(!v||RMZ)return;if(matchMedia('(hover:hover)').matches){r.addEventListener('mouseenter',()=>lazyPlay(v,true));r.addEventListener('mouseleave',()=>lazyPlay(v,false))}else new IntersectionObserver(([x])=>lazyPlay(v,x.intersectionRatio>.6),{threshold:[0,.6]}).observe(r)})}
 /* card spread under the CTA (12/16; off by default after Liz pointed to the Break now / Brag later pull; ?spread=on) */
-if(/[?&]spread=on/.test(location.search))document.documentElement.classList.add('spreadon');if(/[?&]cta=ring/.test(location.search))document.documentElement.classList.add('ctaring');
+if(/[?&]cta=wide/.test(location.search))document.documentElement.classList.add('ctawide');if(/[?&]spread=on/.test(location.search))document.documentElement.classList.add('spreadon');if(/[?&]cta=ring/.test(location.search))document.documentElement.classList.add('ctaring');
 {const bn=$('[data-breaknow]');if(bn)new IntersectionObserver(([e])=>bn.classList.toggle('is-inview',e.isIntersecting),{threshold:.2}).observe(bn)}
 (()=>{const sp=$('#spread');if(!sp)return;const ks=$$('.kc');ks.forEach(k=>k.onclick=e=>{if(e.target.closest('.hgo'))return;const on=!k.classList.contains('on');ks.forEach(x=>x.classList.remove('on'));k.classList.toggle('on',on);sp.classList.toggle('has',on)})})();
 if(BOARDM){if(SCHED){tick();setInterval(tick,30000);addEventListener('resize',tick)}else pick(0)}
@@ -1488,7 +1492,7 @@ dd{margin:0 0 14px;font-size:var(--bt);font-weight:300;line-height:1.5;opacity:.
  .cct{flex-wrap:wrap}.cct p{margin:0}
 }
 </style>"""
-concepts = f'''{CCCSS}
+concepts = f'''{CCCSS}<style>{HFCSS}</style>
 <section class="cch"><div class="eye"><b>REVIEW · WATCH CHANNELS</b></div><h1 class="d">Channel<br><span class="cy">directions.</span></h1><p>Quick working mockups with the real covers, clips and crew, to compare before we build one into the Watch page. Copy is the doc’s; nothing here is final styling.</p></section>
 <div class="cct"><span>D · NEW</span><b>Feed + channel guide</b><p>A + B together: A’s full-screen feed, with B’s playing screens as a guide down the side. Every channel’s name and platform is always showing; scroll to go one by one, or click any channel to jump to it. On phones the guide becomes a strip across the top.</p></div>
 <div class="dwrap"><div class="dfeed" id="dfeed">{DFEED}</div><nav class="drail" id="drail" aria-label="Channels"><div class="drh">Channels</div>{DRAIL}</nav></div>

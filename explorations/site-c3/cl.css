@@ -193,3 +193,6 @@ html body.cl2.ip-learn #breaks-101 .after .stat .l{margin:0!important;line-heigh
 html body.cl2.ip-learn #breaks-101 .after .eye{margin:0 0 clamp(12px,1.2vw,20px)!important}
 html body.cl2.ip-learn #breaks-101 .after p{margin:0!important;line-height:1.7!important}
 @media (max-width:760px){html body.cl2.ip-learn #breaks-101 .after .stat{padding:0 0 18px!important}}
+
+/* 12/17 Liz "spacing": Swish Reserve had the heading hard left and the form hard right with a wide gap. Pair now sits centred with a set gap. ?rs=wide = before */
+@media (min-width:1101px){html body.cl2.ip-community:not(.rswide) #reserve .bwrap{grid-template-columns:auto minmax(0,620px);justify-content:center;column-gap:clamp(64px,7vw,140px)}}
