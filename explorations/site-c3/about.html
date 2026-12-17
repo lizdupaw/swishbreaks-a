@@ -617,7 +617,7 @@ html:not(.chhold) .c.cov:hover .im img{transform:none}
 html:not(.chhold) .c.cov .im video{inset:auto;left:3.4%;top:2.1%;width:93.2%;height:95.8%;border-radius:4px;z-index:0}
 html:not(.chhold) .chs:has(.c:hover) .c:not(:hover) .im::after{opacity:.35}
 html:not(.chhold) .chs:has(.c:hover) .c:not(:hover) h3,html:not(.chhold) .chs:has(.c:hover) .c:not(:hover) p{opacity:.6}
-
+/* 12/17 Liz: nav type matches the Watch Live pill (Poppins 600, uppercase, tracked). ?navtype=old = previous */html:not(.navold) .links>a:not(.pill){font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 /* ---------- C3 inner pages (v2: homepage components) ---------- */
 /* 12/16 v2.1 (Liz: body copy is massive): --bt = body text, --bl = intro/lead text. ?type=big = previous sizes */
 .ip{--bt:clamp(14px,.88vw,17px);--bl:clamp(14px,.98vw,18px)}
@@ -990,7 +990,7 @@ body:not(.tick) #conduct{padding-top:0}
 .hra .hero h1 span:last-child::before,.hrb .hero h1 span:last-child::before,.hrc .hero h1 span:last-child::before{display:none}
 .hra .hero .par,.hrc .hero .par{transform:none!important}
 /* A split panel */
-.hra .hero{height:74vh;min-height:560px;background:var(--ink)}
+.hra .hero{height:74vh;min-height:560px;background:var(--ink)}/* 12/17 Liz: header back to the lighter black (--char, same as the sections). ?hbg=ink = darker */body.hra:not(.hbgink) .hero{background:var(--char)}body.hra:not(.hbgink) nav.top:not(.solid){background:var(--char)}body.hra:not(.hbgink) .ahn{background:var(--char)}body.hra:not(.hbgink) .ahn::before,body.hra:not(.hbgink) .ahn::after{background:radial-gradient(circle at 0 100%,#0000 calc(var(--R) - .5px),var(--char) var(--R))}
 .hra .hero .par{inset:100px var(--pad) 48px 54%;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px #ffffff14,0 30px 90px -30px #0182fd80;animation:hrIn 1.2s cubic-bezier(.16,.8,.2,1) both}
 .hra .hero .sh{display:none}
 .hra .hero h1{font-size:clamp(30px,3.6vw,80px)}.ip-join.hra .hero h1{font-size:clamp(28px,3vw,64px)}.hra .hero .cnt{right:50%;bottom:auto;top:50%;transform:translateY(-36%)!important;opacity:1!important}
@@ -1186,10 +1186,11 @@ body:not(.hrd) .hxd,body:not(.hre) .hxe,body:not(.hrf) .hxf{display:none!importa
 }
 @media (prefers-reduced-motion:reduce){.hxd figure,.hxf .col,.hxe .card{animation:none}}
 </style>
-<script>if(/[?&]nav=chev/.test(location.search))document.documentElement.classList.add('navchev')</script>
+<script>if(/[?&]navtype=old/.test(location.search))document.documentElement.classList.add('navold')</script><script>if(/[?&]nav=chev/.test(location.search))document.documentElement.classList.add('navchev')</script>
 <script>/* 12/17 Liz: type = Poppins + Science Gothic, Tungsten for eyebrows. Bebas Neue / Barlow Condensed (from Option B) removed; ?type=old brings them back */if(/[?&]type=old/.test(location.search)){document.documentElement.classList.add('typeold');const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@600;700&display=swap';document.head.appendChild(l)}</script>
 </head>
 <body class="ip ip-about ">
+<script>if(/[?&]hbg=ink/.test(location.search))document.body.classList.add('hbgink')</script>
 <script>/* 12/17 Liz: Andrew does not like repeating text. Marquees + rotating text rings hidden on these pages; ?rep=on brings them back */if(!/[?&]rep=on/.test(location.search))document.body.classList.add('norep')</script><style>.norep .mq,.norep .ring{display:none!important}</style>
 <script>{const m=location.search.match(/[?&]hd=([abc]|old)/),v=m?m[1]:'old';if(v!=='old')document.body.classList.add('hd'+v);const h=location.search.match(/[?&]hero=([a-f]|old)/),hv=h?h[1]:('about'==='watch'?'d':'a');if(hv&&hv!=='old')document.body.classList.add('hr'+hv);if(/[?&]story=old/.test(location.search))document.body.classList.add('sold');if(/[?&]team=(old|cards)/.test(location.search))document.body.classList.add('told');if(/[?&]pp=old/.test(location.search))document.body.classList.add('pold');const rl=location.search.match(/[?&]reel=(index|mosaic|cards|frame)/);document.body.classList.add('r'+(rl?rl[1]:'index'))}</script>
 <nav class="top" aria-label="Main">
