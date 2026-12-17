@@ -1315,7 +1315,91 @@ const pin=document.createElement('div');pin.className='ahpin';[...h.children].fo
 const sh=document.createElement('div');sh.className='ahsh';par.after(sh);
 par.addEventListener('animationend',()=>par.classList.add('rdy'),{once:true});setTimeout(()=>par.classList.add('rdy'),1500);
 let t=0;const up=()=>{t=0;const d=h.offsetHeight-innerHeight,y=Math.min(Math.max(-h.getBoundingClientRect().top,0),d),p=d>0?y/d:0,e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;h.style.setProperty('--p',e.toFixed(4))};
-addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(up)},{passive:true});addEventListener('resize',up);up()})()</script><style>.ip-about:not(.tbon) #stats{display:none}</style>
+addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(up)},{passive:true});addEventListener('resize',up);up()})()</script><!-- 12/17 About hero moodboard mocks (Liz's moodboard): ?ah=s (crew breaking through the Swish S), ?ah=type (COLLECTORS. as the image, crew in front), ?ah=stack (stacked outline word), ?ah=slab (crew in a graded slab). Inspired by the board, not copied. Crew cutout = assets/crew-cutout.webp, made from imgCrewPhoto.webp locally (no upload). Default hero unchanged. -->
+<style>
+.ahm .hero .par,.ahm .hero .sh,.ahm .hero .wash,.ahm .hero::after{display:none!important}
+.ahm .hero{height:100vh!important;min-height:660px!important;max-height:1040px;background:var(--ink);overflow:hidden}
+.ahm .hero .cnt{z-index:5}.ahm .hero .cta{display:flex;flex-wrap:wrap;gap:14px}.ahm .hero .over{white-space:nowrap}
+.ahw{position:absolute;inset:0;pointer-events:none}
+.ahw .crew{position:absolute;display:block;filter:drop-shadow(0 30px 50px #000c);background:none!important;border-radius:0!important;object-fit:contain!important;inset:auto;margin:0}
+@keyframes mIn{from{opacity:0;translate:0 60px}to{opacity:1;translate:0 0}}
+@keyframes mL{from{translate:-40% 0;opacity:0}to{translate:0 0;opacity:1}}
+@keyframes mR{from{translate:40% 0;opacity:0}to{translate:0 0;opacity:1}}
+@keyframes mF{from{opacity:0}to{opacity:1}}
+
+/* 1. S BREAK */
+.ahs-on .hero .cnt{right:auto!important;left:var(--pad)!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;width:min(40vw,620px);max-width:none}
+.ahs-on .hero h1{font-size:clamp(30px,3.4vw,72px)!important}
+.ahs .art{position:absolute;right:-3vw;bottom:-2%;height:min(88vh,940px);aspect-ratio:60/66}
+.ahs svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ahs .back path{fill:url(#sg1);animation:mL 1.1s .1s cubic-bezier(.16,.8,.2,1) both}
+.ahs .front path{fill:url(#sg2);animation:mR 1.1s .25s cubic-bezier(.16,.8,.2,1) both}
+.ahs .crew{left:-14%;width:128%;bottom:31%;animation:mInC 1.1s .55s cubic-bezier(.16,.8,.2,1) both}
+.ahs .line{position:absolute;height:3px;background:linear-gradient(90deg,var(--blue),var(--cyan));transform:rotate(-38deg);transform-origin:left;animation:mF .8s 1.2s both}
+.ahs .glow{position:absolute;right:10%;top:20%;width:40vw;height:40vw;border-radius:50%;background:radial-gradient(#0182fd40,#0182fd00 65%)}
+
+/* 2. TYPE AS IMAGE */
+.ahtype-on .hero .cnt{left:var(--pad)!important;right:var(--pad)!important;top:110px!important;bottom:auto!important;transform:none!important;display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:40px}
+.ahtype-on .hero .cnt .over{grid-column:1/-1}
+.ahtype-on .hero h1{font-size:clamp(26px,2.6vw,54px)!important;grid-column:1}
+.ahtype-on .hero .cta{grid-column:2;grid-row:2;margin:0!important}
+.aht .big{position:absolute;left:-1vw;bottom:5%;font:900 100px/.8 var(--f-d);font-stretch:50%;color:var(--cyan);letter-spacing:-.01em;white-space:nowrap;text-transform:uppercase;animation:mIn 1.1s .1s cubic-bezier(.16,.8,.2,1) both}
+.aht .big.o{color:transparent;-webkit-text-stroke:2px #02f0f8;z-index:3;opacity:.0}
+.aht .crew{left:50%;bottom:0;height:62vh;width:auto!important;max-width:none!important;translate:-50% 0;animation:mIn 1.1s .45s cubic-bezier(.16,.8,.2,1) both;z-index:2}
+.aht .crew{animation-name:mInC}
+@keyframes mInC{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+.aht .fade{position:absolute;left:0;right:0;bottom:0;height:14%;background:linear-gradient(0deg,var(--ink),#0A0A0C00);z-index:3}
+
+/* 3. STACK */
+.ahstack-on .hero .cnt{left:var(--pad)!important;right:auto!important;bottom:7%!important;top:auto!important;transform:none!important;width:min(44vw,620px);max-width:none;padding:28px 32px;background:#0A0A0Ccc;backdrop-filter:blur(10px);border-radius:18px;box-shadow:0 0 0 1px #ffffff14}
+.ahstack-on .hero h1{font-size:clamp(26px,2.8vw,58px)!important}
+.ahst{display:flex;flex-direction:column;justify-content:center;gap:0;padding-top:70px}
+.ahst .r{font:900 clamp(60px,10.4vw,210px)/.86 var(--f-d);text-transform:uppercase;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px #ffffff2e;transform:skewX(-10deg) translateX(var(--x,0));will-change:transform}
+.ahst .r.s{color:var(--cyan);-webkit-text-stroke:0;text-shadow:0 0 60px #02f0f855}
+.ahst .r:nth-child(odd){--d:1}.ahst .r:nth-child(even){--d:-1}
+.ahst .r{animation:mF .8s both}.ahst .r:nth-child(2){animation-delay:.06s}.ahst .r:nth-child(3){animation-delay:.12s}.ahst .r:nth-child(4){animation-delay:.18s}.ahst .r:nth-child(5){animation-delay:.24s}.ahst .r:nth-child(6){animation-delay:.3s}
+
+/* 4. SLAB */
+.ahslab-on .hero .cnt{right:auto!important;left:var(--pad)!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;width:min(42vw,640px);max-width:none}
+.ahslab-on .hero h1{font-size:clamp(30px,3.4vw,72px)!important}
+.ahsl{perspective:1400px}
+.ahsl .slab{position:absolute;right:calc(var(--pad) + 2vw);top:50%;height:min(76vh,800px);aspect-ratio:3/4.6;margin-top:calc(min(76vh,800px) * -.46);border-radius:22px;padding:14px;background:linear-gradient(160deg,#ffffff2e,#ffffff08 40%,#ffffff14);box-shadow:inset 0 0 0 1px #ffffff40,inset 0 0 0 6px #ffffff0d,0 40px 90px -20px #000,0 0 80px -30px #02f0f8;transform:rotateY(var(--ry,-10deg)) rotateX(var(--rx,4deg));transition:transform .4s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d;animation:mIn 1.1s .15s cubic-bezier(.16,.8,.2,1) both;pointer-events:auto}
+.ahsl .lab{height:17%;border-radius:10px;background:linear-gradient(135deg,#0d0f14,#151a24);box-shadow:inset 0 0 0 1px #02f0f855;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:0 16px;color:#fff}
+.ahsl .lab img{height:58%;border-radius:8px}
+.ahsl .lab .t{font:400 clamp(14px,1.2vw,20px)/1.15 var(--f-e);letter-spacing:.12em}
+.ahsl .lab .t em{display:block;font-style:normal;color:var(--cyan)}
+.ahsl .lab .g{font:800 clamp(28px,2.6vw,46px)/1 var(--f-n);font-stretch:extra-condensed;background:linear-gradient(180deg,#fff,#02f0f8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ahsl .win{position:relative;height:calc(83% - 12px);margin-top:12px;border-radius:10px;overflow:hidden;box-shadow:inset 0 0 0 2px #02f0f8,0 0 0 4px #0182fd55;background:url(assets/imgCrewPhoto.webp) 50% 30%/cover}
+.ahsl .holo{position:absolute;inset:0;border-radius:22px;background:linear-gradient(115deg,#0000 30%,#ff7ad966 40%,#7afcff66 46%,#fffb7a55 52%,#0000 62%);background-size:250% 100%;background-position:var(--hx,120%) 0;mix-blend-mode:color-dodge;transition:background-position .4s}
+.ahsl .need{position:absolute;right:var(--pad);top:96px;pointer-events:auto}
+
+@media (max-width:760px){
+ .ahm .hero{height:auto!important;min-height:0!important;max-height:none;padding:96px var(--pad) 0;display:flex;flex-direction:column}
+ .ahm .hero .cnt{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;max-width:none!important;order:1}
+ .ahw{position:relative;inset:auto;height:62vw;order:2;margin:24px calc(var(--pad) * -1) 0}
+ .ahs .art{height:100%;left:0;right:0;margin:0 auto;bottom:0}.ahs .crew{left:-20%;width:140%}
+ .ahtype-on .hero .cnt{display:block}.ahtype-on .hero .cta{margin-top:20px!important}
+ .aht{height:62vw}.aht .crew{height:auto!important;width:100%!important;max-width:none!important}.ahm .hero h1.d{font-size:min(clamp(21px,7.4vw,30px),calc(100cqw / (var(--n) * .87)))!important}.ahm .hero .cnt{container-type:inline-size;width:auto!important}
+ .ahstack-on .hero .cnt{padding:0;background:none;backdrop-filter:none;box-shadow:none}
+ .ahst{order:0;height:auto;padding:0 0 20px;margin-top:0}.ahst .r{font-size:17vw}
+ .ahsl{height:118vw}.ahsl .slab{left:0;right:0;margin:0 auto;top:4%;height:108vw}.ahsl .need{display:none}
+}
+@media (prefers-reduced-motion:reduce){.ahw *{animation:none!important;transition:none!important}}
+</style>
+<script>(()=>{const m=location.search.match(/[?&]ah=(s|type|stack|slab)(?:&|$)/);if(!m)return;const v=m[1],B=document.body,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,h=document.querySelector('.hero');if(!h)return;B.classList.add('ahm','ah'+v+'-on');const w=document.createElement('div');w.setAttribute('aria-hidden','true');
+const CREW='<img class="crew" src="assets/crew-cutout.webp" alt="">';
+if(v==='s'){w.className='ahw ahs';w.innerHTML='<div class="glow"></div><div class="art"><svg class="back" viewBox="0 0 60 66" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="sg1" x1="60" x2="0" y1="0" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#02F0F8"/><stop offset="1" stop-color="#0182FD"/></linearGradient><linearGradient id="sg2" x1="0" x2="60" y1="43" y2="66" gradientUnits="userSpaceOnUse"><stop stop-color="#0182FD"/><stop offset="1" stop-color="#02F0F8"/></linearGradient></defs><path d="M41.3567 0L58.286 17.667V22.4059H40.8516V14.6747C40.8516 13.5619 39.9467 12.6594 38.8311 12.6594H20.6664C19.5803 12.6594 18.6999 13.5374 18.6999 14.6208V22.2883L0.00170455 7.50232V0H41.3567Z"/></svg>'+CREW+'<svg class="front" viewBox="0 0 60 66" preserveAspectRatio="xMidYMid meet"><path d="M18.3876 43.0632V50.7943C18.3877 51.9071 19.2925 52.8098 20.4081 52.8098H38.5728C39.6591 52.8098 40.5394 51.9316 40.5394 50.8481V43.1805L59.2376 57.9666V65.4703H17.8825L0.953377 47.8018V43.0632H18.3876Z"/></svg></div>'}
+if(v==='type'){w.className='ahw aht';w.innerHTML='<div class="big">Collectors.</div>'+CREW+'<div class="fade"></div>'}
+if(v==='stack'){w.className='ahw ahst';const W='Collectors';w.innerHTML=[0,1,2,3,4,5].map(i=>'<div class="r'+(i===2?' s':'')+'">'+W+' '+W+' '+W+'</div>').join('')}
+if(v==='slab'){w.className='ahw ahsl';w.innerHTML='<div class="slab"><div class="lab"><img src="assets/favicon.svg" alt=""><div class="t">Swish Breaks<em>Since 2020 · New York</em></div><div class="g">10</div></div><div class="win"></div><div class="holo"></div></div>'}
+h.appendChild(w);
+if(v==='slab'){const n=document.createElement('div');n.className='need';n.innerHTML='<span class="needp" style="display:inline-block;padding:6px 10px;border:1px dashed #d7ff3a;border-radius:99px;color:#d7ff3a;font:600 11px/1 Poppins,sans-serif;letter-spacing:.08em;text-transform:uppercase">Our wording: slab label + grade 10</span>';w.appendChild(n)}
+if(v==='type'){const b=w.querySelector('.big');const fit=()=>{b.style.fontSize='100px';const avail=h.clientWidth-2*parseFloat(getComputedStyle(h).paddingLeft||0)-2*parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pad'))||h.clientWidth*.8;const target=innerWidth*1.02;b.style.fontSize=(100*target/b.scrollWidth).toFixed(1)+'px'};fit();document.fonts&&document.fonts.ready.then(fit);addEventListener('resize',fit)}
+if(RM)return;
+if(v==='stack'){const rs=[...w.querySelectorAll('.r')];let t=0;const up=()=>{t=0;const y=scrollY;rs.forEach((r,i)=>r.style.setProperty('--x',((i%2?-1:1)*(y*.35+i*0)-(i%2?0:160))+'px'))};up();addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(up)},{passive:true})}
+if(v==='slab'){const sl=w.querySelector('.slab');h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect(),x=e.clientX/r.width,y=(e.clientY-r.top)/r.height;sl.style.setProperty('--ry',((x-.5)*24-6).toFixed(1)+'deg');sl.style.setProperty('--rx',((.5-y)*14).toFixed(1)+'deg');sl.style.setProperty('--hx',(140-x*160).toFixed(0)+'%')})}
+if(v==='s'||v==='type'){const c=w.querySelector('.crew');h.addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5;c.style.translate=(v==='type'?'calc(-50% + ':'calc(0px + ')+(x*-14).toFixed(1)+'px) 0'})}
+})()</script><style>.ip-about:not(.tbon) #stats{display:none}</style>
 <section class="stats" id="stats" aria-label="Swish by the numbers">
   <div class="stat"><div class="n" data-v="2.9" data-s="M+">2.9M+</div><div class="l">Orders shipped</div></div>
   <div class="stat" style="--d:.1s"><div class="n" data-v="825" data-s="K+">825K+</div><div class="l">Followers</div></div>
