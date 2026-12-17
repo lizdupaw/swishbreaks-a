@@ -459,7 +459,7 @@ HXCSS = r'''
    12/17 Liz: D = DEFAULT on Watch only; A (rounded split panel) = DEFAULT on every other inner page. ?hero=old = original homepage-style hero.
    ?hero=d stream wall (real channel clips) . ?hero=e the pull (real hit cards from the homepage) . ?hero=f card wall */
 body:not(.hrd) .hxd,body:not(.hre) .hxe,body:not(.hrf) .hxf{display:none!important}
-.hrd .hero,.hre .hero,.hrf .hero{background:var(--ink)}
+.hrd .hero,.hre .hero,.hrf .hero{background:var(--ink)}/* 12/17 Liz "watch live head needs to be the lighter black": Watch header to --char like About. ?hbg=ink = darker */body.hrd:not(.hbgink) .hero,body.hrd:not(.hbgink) nav.top:not(.solid){background:var(--char)}
 .hrd .hero .par,.hre .hero .par,.hrf .hero .par,.hrd .hero .wash,.hre .hero .wash,.hrf .hero .wash,.hrd .hero svg.border,.hre .hero svg.border,.hrf .hero svg.border,.hrd .hero .kick,.hre .hero .kick,.hrf .hero .kick,.hrd .hero .sh,.hre .hero .sh{display:none}
 .hrd .hero h1 span:last-child,.hre .hero h1 span:last-child,.hrf .hero h1 span:last-child{padding-left:0}
 .hrd .hero h1 span:last-child::before,.hre .hero h1 span:last-child::before,.hrf .hero h1 span:last-child::before{display:none}
