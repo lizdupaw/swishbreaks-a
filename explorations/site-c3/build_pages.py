@@ -691,6 +691,7 @@ def _egg():
     assert egg.endswith('})();')
     return markup + '<script>{' + hits + 'window.SWISH_HITS=HITS;' + paths + 'let nuking=false;' + nuke + 'window.SWISH_NUKE4=nuke4;}\n' + egg + '</script>'
 EGG = _egg()
+MI = '<style>' + open('mi.css').read() + '</style><script>' + open('mi.js').read() + '</script>'
 def page(slug, title, body, extra_js='', cls=''):
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -715,7 +716,7 @@ def page(slug, title, body, extra_js='', cls=''):
 {footer}
 </div>
 <div id="soon" role="status" aria-live="polite"></div>
-{JS}{extra_js}{EGG}
+{JS}{extra_js}{EGG}{MI}
 </body>
 </html>'''
 

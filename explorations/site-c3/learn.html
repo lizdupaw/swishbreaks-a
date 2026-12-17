@@ -1381,6 +1381,116 @@ if(FX){const li=$$('.jsteps li');if(li.length){const f=()=>{let b=null,bd=1e9;li
  addEventListener('keydown',e=>{if(!P.classList.contains('on'))return;if(e.key==='Escape')close();else if([' ','ArrowDown','ArrowUp','PageDown','PageUp','Home','End'].includes(e.key))e.preventDefault();});
  const lock=e=>{if(P.classList.contains('on'))e.preventDefault();};addEventListener('wheel',lock,{passive:false});addEventListener('touchmove',lock,{passive:false});
  if(NOW){const iv=setInterval(()=>{if(!E.children.length&&!P.classList.contains('on'))spawn();},1200);}
- addEventListener('scroll',()=>{const d=Math.abs(scrollY-last);last=scrollY;acc+=d;if(acc>next){acc=0;next=1100+Math.random()*1400;if(Math.random()<.7)spawn();}},{passive:true});})();</script>
+ addEventListener('scroll',()=>{const d=Math.abs(scrollY-last);last=scrollY;acc+=d;if(acc>next){acc=0;next=1100+Math.random()*1400;if(Math.random()<.7)spawn();}},{passive:true});})();</script><style>/* Motion preview (mi.js). Every rule sits under html.mi-* so nothing changes until an effect is switched on */
+html.mi-words #page h2.d.rv{clip-path:none!important;transform:none!important;opacity:1!important}
+html.mi-words #page h2.d .miw{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.08em .04em .14em;margin:-.08em -.04em -.14em}
+html.mi-words #page h2.d .miwi{display:inline-block;transform:translateY(112%) rotate(4deg);transform-origin:0 100%;transition:transform .95s cubic-bezier(.16,.8,.2,1) calc(var(--wi) * 85ms)}
+html.mi-words #page h2.d.miin .miwi{transform:none}
+html.mi-words #page h2.d.minow .miwi{transition:none}
+
+html.mi-drift .pband{overflow:hidden}
+html.mi-drift .pband .band{inset:-9% 0!important;transform:translate3d(0,var(--py,0%),0);will-change:transform}
+html.mi-drift .wfr img{transform:translate3d(0,var(--py,0%),0) scale(1.16)!important;transition:none!important;will-change:transform}
+html.mi-drift #mph img{transform:translate3d(0,var(--py,0%),0) scale(1.14)!important;will-change:transform}
+
+html.mi-wipe .wfr.miwp,html.mi-wipe #mph.miwp{clip-path:inset(100% 0 0 0 round 24px);transition:clip-path 1.25s cubic-bezier(.7,0,.2,1)}
+html.mi-wipe .pband.miwp .band{clip-path:inset(0 50% 0 50%);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1)}
+html.mi-wipe .wfr.miwp.miwpin,html.mi-wipe #mph.miwp.miwpin{clip-path:inset(0 0 0 0 round 24px)}
+html.mi-wipe .pband.miwp.miwpin .band{clip-path:inset(0 0 0 0)}
+
+html.mi-line.mi-lineok #story2 .chap .mifl{position:absolute;z-index:0;display:block;transform-origin:top;transform:scaleY(0);background:linear-gradient(180deg,var(--lime),var(--blue) 50%,var(--cyan));border-radius:3px;box-shadow:0 0 12px #02f0f866;transition:transform .18s linear;pointer-events:none}
+html.mi-line.mi-lineok body.stv #story2 .chap li::before{transition:border-color .45s,box-shadow .45s,transform .45s cubic-bezier(.34,1.56,.64,1)!important;z-index:1}
+html.mi-line.mi-lineok body.stv #story2 .chap li:not(.mion)::before{border-color:#3a3a3a!important;box-shadow:none!important;transform:scale(.8)!important}
+html.mi-line.mi-lineok body.stv #story2 .chap li .yr,html.mi-line.mi-lineok body.stv #story2 .chap li .tgh,html.mi-line.mi-lineok body.stv #story2 .chap li .tx{transition:opacity .6s}
+html.mi-line.mi-lineok body.stv #story2 .chap li:not(.mion) .yr,html.mi-line.mi-lineok body.stv #story2 .chap li:not(.mion) .tgh{opacity:.3}
+html.mi-line.mi-lineok body.stv #story2 .chap li:not(.mion) .tx{opacity:.45}
+
+html.mi-mag #page .btn,html.mi-mag nav.top .live{transition:translate .35s cubic-bezier(.2,.9,.3,1.3),background .25s,color .25s,border-color .25s,box-shadow .25s}
+html.mi-mag .tcard,html.mi-mag #chs .c,html.mi-mag .wfr{transition:rotate .5s cubic-bezier(.2,.8,.2,1);transform-style:flat}
+
+#mip{position:fixed;left:16px;bottom:16px;z-index:9000;font:500 13px/1.35 Poppins,system-ui,sans-serif;color:#fff}
+#mip .mipt{display:flex;align-items:center;gap:10px;padding:10px 14px 10px 16px;border-radius:999px;border:1px solid #ffffff2a;background:#0b0c0fe6;color:#fff;font:600 11px/1 Poppins,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 10px 30px -10px #000}
+#mip .mipt b{display:grid;place-items:center;min-width:30px;height:20px;padding:0 6px;border-radius:999px;background:#c6ff00;color:#000;font-size:10px;letter-spacing:.04em}
+#mip .mipb{position:absolute;left:0;bottom:calc(100% + 10px);width:min(340px,calc(100vw - 32px));padding:18px;border-radius:18px;background:#0b0c0ff2;border:1px solid #ffffff1f;box-shadow:0 24px 60px -20px #000;backdrop-filter:blur(10px)}
+#mip .mipb[hidden]{display:none}
+#mip p{margin:0 0 12px;font-size:12px;opacity:.75}
+#mip ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+#mip [data-k]{display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border:0;border-radius:10px;background:none;color:#fff;font:inherit;text-align:left;cursor:pointer}
+#mip [data-k]:hover{background:#ffffff0d}
+#mip [data-k] i{flex:none;position:relative;width:32px;height:18px;border-radius:999px;background:#ffffff26;transition:background .2s}
+#mip [data-k] i::after{content:"";position:absolute;left:3px;top:3px;width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .2s}
+#mip [data-k][aria-pressed=true] i{background:#02f0f8}
+#mip [data-k][aria-pressed=true] i::after{transform:translateX(14px);background:#000}
+#mip [data-k] small{display:block;font-size:10px;letter-spacing:.18em;opacity:.5}
+#mip .mipa{display:flex;gap:8px;margin-top:12px}
+#mip .mipa button{flex:1;padding:9px;border-radius:999px;border:1px solid #ffffff33;background:none;color:#fff;font:600 11px/1 Poppins,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+#mip .mipa button:hover{border-color:#02f0f8;color:#02f0f8}
+#mip button:disabled{opacity:.4;cursor:not-allowed}
+#mip button:focus-visible{outline:2px solid #02f0f8;outline-offset:2px}
+@media print{#mip{display:none}}
+</style><script>/* 12/17 Liz asked for more micro-interactions + scroll effects. Preview only: all off until switched on in the Motion panel (bottom left) or with ?mi=all / ?mi=words,drift,... Choices are remembered across pages. Everything stays off under Reduce Motion. */
+(()=>{
+const R=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const FX=[['words','Headlines rise word by word'],['drift','Photos drift as you scroll'],['wipe','Photos wipe in'],['line','Timeline fills as you scroll (About)'],['mag','Buttons pull to the cursor, cards tilt'],['count','Numbers count up']];
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+let on=new Set();
+try{on=new Set(JSON.parse(localStorage.getItem('swmi')||'[]'))}catch(e){}
+const q=location.search.match(/[?&]mi=([\w,]+)/);if(q)on=new Set(q[1]==='all'?FX.map(f=>f[0]):q[1]==='off'?[]:q[1].split(','));
+const inView=el=>{const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight};
+const above=el=>el.getBoundingClientRect().bottom<=0;
+const once=(els,fn,th=.3)=>{const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.unobserve(x.target);fn(x.target)}}),{threshold:th});els.forEach(e=>above(e)?fn(e,1):io.observe(e));return io};
+
+/* 1 words */
+const H=()=>$$('#page h2.d');
+function split(h){if(h.dataset.mis)return;h.dataset.mis=1;let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const parts=c.textContent.split(/(\s+)/);if(parts.length===1&&!parts[0].trim())return;const f=document.createDocumentFragment();parts.forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}const o=document.createElement('span');o.className='miw';const w=document.createElement('span');w.className='miwi';w.style.setProperty('--wi',i++);w.textContent=p;o.appendChild(w);f.appendChild(o)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR'&&!c.classList.contains('need'))walk(c)})};walk(h)}
+let wio;const words={on(){H().forEach(split);wio=once(H(),(h,now)=>{if(now)h.classList.add('minow');h.classList.add('miin')},.35)},off(){wio&&wio.disconnect();H().forEach(h=>h.classList.remove('miin','minow'))}};
+
+/* 2 drift (parallax) */
+const DR='.pband,.wfr,#mph';let raf=0;
+const dtick=()=>{raf=0;const vh=innerHeight;$$(DR).forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)return;const p=((r.top+r.height/2)-vh/2)/vh;el.style.setProperty('--py',(Math.max(-1,Math.min(1,p))*-6).toFixed(2)+'%')})};
+const dreq=()=>{if(!raf)raf=requestAnimationFrame(dtick)};
+const drift={on(){addEventListener('scroll',dreq,{passive:true});addEventListener('resize',dreq);dtick()},off(){removeEventListener('scroll',dreq);removeEventListener('resize',dreq);$$(DR).forEach(el=>el.style.removeProperty('--py'))}};
+
+/* 3 wipe */
+const WP='.wfr,#mph,.pband';let pio;
+const wipe={on(){$$(WP).forEach(el=>{if(!inView(el)&&!above(el))el.classList.add('miwp')});pio=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){pio.unobserve(x.target);x.target._mi.classList.add('miwpin')}}),{threshold:.2});$$(WP).forEach(el=>{if(above(el)){el.classList.add('miwpin');return}const w=el.classList.contains('pband')?el:el.parentElement;w._mi=el;pio.observe(w)})},off(){pio&&pio.disconnect();$$(WP).forEach(el=>el.classList.remove('miwp','miwpin'))}};
+
+/* 4 timeline fill (About, vertical layout) */
+let fl,ch,lt=0;
+const ltick=()=>{lt=0;if(!fl)return;const r=ch.getBoundingClientRect(),cs=getComputedStyle(ch,'::before'),t=parseFloat(cs.top)||0,b=parseFloat(cs.bottom)||0,len=r.height-t-b;Object.assign(fl.style,{left:cs.left,top:t+'px',width:cs.width,height:len+'px'});const k=Math.max(0,Math.min(1,(innerHeight*.94-(r.top+t))/len));fl.style.transform='scaleY('+k.toFixed(4)+')';const y=r.top+t+len*k;$$('li',ch).forEach(li=>{const lr=li.getBoundingClientRect(),hit=y>=lr.top+12;if(hit&&!li.classList.contains('mion')){li.classList.add('mion');const yr=li.querySelector('.yr:not(.ym)');if(yr&&on.has('count'))countYr(yr)}else if(!hit)li.classList.remove('mion')})};
+const lreq=()=>{if(!lt)lt=requestAnimationFrame(ltick)};
+const line={on(){ch=document.querySelector('body.stv #story2 .chap');if(!ch)return;fl=document.createElement('i');fl.className='mifl';fl.setAttribute('aria-hidden','true');ch.prepend(fl);R.classList.add('mi-lineok');addEventListener('scroll',lreq,{passive:true});addEventListener('resize',lreq);ltick()},off(){removeEventListener('scroll',lreq);removeEventListener('resize',lreq);fl&&fl.remove();fl=null;R.classList.remove('mi-lineok');ch&&$$('li',ch).forEach(li=>li.classList.remove('mion'))}};
+
+/* 5 magnetic buttons + card tilt */
+const MB='#page .btn,nav.top .live',TC='.tcard,#chs .c,.wfr';
+const mm=e=>{const b=e.currentTarget,r=b.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);b.style.translate=(dx*.22).toFixed(1)+'px '+(dy*.32).toFixed(1)+'px'};
+const ml=e=>{e.currentTarget.style.translate=''};
+const tm=e=>{const c=e.currentTarget;if(c.classList.contains('open'))return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.rotate=(-y).toFixed(3)+' '+x.toFixed(3)+' 0 '+(Math.hypot(x,y)*9).toFixed(2)+'deg';c.style.setProperty('--mx',(x+.5)*100+'%');c.style.setProperty('--my',(y+.5)*100+'%')};
+const tl=e=>{e.currentTarget.style.rotate=''};
+const mag={on(){if(!FINE)return;$$(MB).forEach(b=>{b.addEventListener('pointermove',mm);b.addEventListener('pointerleave',ml)});$$(TC).forEach(c=>{c.parentNode.style.perspective='1100px';c.addEventListener('pointermove',tm);c.addEventListener('pointerleave',tl)})},off(){$$(MB).forEach(b=>{b.removeEventListener('pointermove',mm);b.removeEventListener('pointerleave',ml);b.style.translate=''});$$(TC).forEach(c=>{c.removeEventListener('pointermove',tm);c.removeEventListener('pointerleave',tl);c.style.rotate='';c.parentNode.style.perspective=''})}};
+
+/* 6 count up */
+const run=(el,from,to,pad,ms)=>{if(!el.dataset.mio)el.dataset.mio=el.textContent;const t0=performance.now(),f=t=>{const k=Math.min(1,(t-t0)/ms),v=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));el.textContent=String(v).padStart(pad,'0');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+function countYr(el){const v=parseInt(el.dataset.mio||el.textContent,10);if(v)run(el,v-14,v,4,1100)}
+let cio;const NS='.jsteps .n,.hxstk .n';
+const count={on(){cio=once($$(NS),(el,now)=>{if(now)return;const t=el.dataset.mio||el.textContent.trim(),v=parseInt(t,10);if(isNaN(v))return;run(el,0,v,t.length,900+v*120)},.6);if(!on.has('line'))once($$('#story2 .yr:not(.ym)'),(el,now)=>{if(!now)countYr(el)},.6)},off(){cio&&cio.disconnect();$$('[data-mio]').forEach(el=>el.textContent=el.dataset.mio)}};
+
+const API={words,drift,wipe,line,mag,count};
+function set(k,v){if(v){on.add(k);R.classList.add('mi-'+k);API[k].on()}else{on.delete(k);R.classList.remove('mi-'+k);API[k].off()}try{localStorage.setItem('swmi',JSON.stringify([...on]))}catch(e){}paint()}
+
+/* panel */
+const P=document.createElement('div');P.id='mip';P.innerHTML='<button type="button" class="mipt" aria-expanded="false" aria-controls="mipb">Motion preview <b></b></button><div class="mipb" id="mipb" hidden><p>Preview only. Switch effects on to compare, then tell us which to keep.'+(RM?'<br><em>Your device has Reduce Motion on, so these stay off.</em>':'')+'</p><ul>'+FX.map((f,i)=>'<li><button type="button" data-k="'+f[0]+'" aria-pressed="false"'+(RM?' disabled':'')+'><i></i><span><small>0'+(i+1)+'</small>'+f[1]+'</span></button></li>').join('')+'</ul><div class="mipa"><button type="button" data-all="1"'+(RM?' disabled':'')+'>All on</button><button type="button" data-all="0"'+(RM?' disabled':'')+'>All off</button></div></div>';
+document.body.appendChild(P);
+const T=P.querySelector('.mipt'),B=P.querySelector('.mipb');
+function paint(){T.querySelector('b').textContent=on.size+'/'+FX.length;$$('[data-k]',P).forEach(b=>b.setAttribute('aria-pressed',on.has(b.dataset.k)))}
+T.onclick=()=>{const o=B.hidden;B.hidden=!o;T.setAttribute('aria-expanded',o)};
+P.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)set(b.dataset.k,!on.has(b.dataset.k));const a=e.target.closest('[data-all]');if(a)FX.forEach(f=>{if(on.has(f[0])!==(a.dataset.all==='1'))set(f[0],a.dataset.all==='1')})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!B.hidden){B.hidden=true;T.setAttribute('aria-expanded','false')}});
+if(RM)on.clear();
+const start=[...on];on.clear();
+if(document.readyState==='complete')start.forEach(k=>set(k,1));else addEventListener('load',()=>start.forEach(k=>set(k,1)));
+paint();
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,47 @@
+/* Motion preview (mi.js). Every rule sits under html.mi-* so nothing changes until an effect is switched on */
+html.mi-words #page h2.d.rv{clip-path:none!important;transform:none!important;opacity:1!important}
+html.mi-words #page h2.d .miw{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.08em .04em .14em;margin:-.08em -.04em -.14em}
+html.mi-words #page h2.d .miwi{display:inline-block;transform:translateY(112%) rotate(4deg);transform-origin:0 100%;transition:transform .95s cubic-bezier(.16,.8,.2,1) calc(var(--wi) * 85ms)}
+html.mi-words #page h2.d.miin .miwi{transform:none}
+html.mi-words #page h2.d.minow .miwi{transition:none}
+
+html.mi-drift .pband{overflow:hidden}
+html.mi-drift .pband .band{inset:-9% 0!important;transform:translate3d(0,var(--py,0%),0);will-change:transform}
+html.mi-drift .wfr img{transform:translate3d(0,var(--py,0%),0) scale(1.16)!important;transition:none!important;will-change:transform}
+html.mi-drift #mph img{transform:translate3d(0,var(--py,0%),0) scale(1.14)!important;will-change:transform}
+
+html.mi-wipe .wfr.miwp,html.mi-wipe #mph.miwp{clip-path:inset(100% 0 0 0 round 24px);transition:clip-path 1.25s cubic-bezier(.7,0,.2,1)}
+html.mi-wipe .pband.miwp .band{clip-path:inset(0 50% 0 50%);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1)}
+html.mi-wipe .wfr.miwp.miwpin,html.mi-wipe #mph.miwp.miwpin{clip-path:inset(0 0 0 0 round 24px)}
+html.mi-wipe .pband.miwp.miwpin .band{clip-path:inset(0 0 0 0)}
+
+html.mi-line.mi-lineok #story2 .chap .mifl{position:absolute;z-index:0;display:block;transform-origin:top;transform:scaleY(0);background:linear-gradient(180deg,var(--lime),var(--blue) 50%,var(--cyan));border-radius:3px;box-shadow:0 0 12px #02f0f866;transition:transform .18s linear;pointer-events:none}
+html.mi-line.mi-lineok body.stv #story2 .chap li::before{transition:border-color .45s,box-shadow .45s,transform .45s cubic-bezier(.34,1.56,.64,1)!important;z-index:1}
+html.mi-line.mi-lineok body.stv #story2 .chap li:not(.mion)::before{border-color:#3a3a3a!important;box-shadow:none!important;transform:scale(.8)!important}
+html.mi-line.mi-lineok body.stv #story2 .chap li .yr,html.mi-line.mi-lineok body.stv #story2 .chap li .tgh,html.mi-line.mi-lineok body.stv #story2 .chap li .tx{transition:opacity .6s}
+html.mi-line.mi-lineok body.stv #story2 .chap li:not(.mion) .yr,html.mi-line.mi-lineok body.stv #story2 .chap li:not(.mion) .tgh{opacity:.3}
+html.mi-line.mi-lineok body.stv #story2 .chap li:not(.mion) .tx{opacity:.45}
+
+html.mi-mag #page .btn,html.mi-mag nav.top .live{transition:translate .35s cubic-bezier(.2,.9,.3,1.3),background .25s,color .25s,border-color .25s,box-shadow .25s}
+html.mi-mag .tcard,html.mi-mag #chs .c,html.mi-mag .wfr{transition:rotate .5s cubic-bezier(.2,.8,.2,1);transform-style:flat}
+
+#mip{position:fixed;left:16px;bottom:16px;z-index:9000;font:500 13px/1.35 Poppins,system-ui,sans-serif;color:#fff}
+#mip .mipt{display:flex;align-items:center;gap:10px;padding:10px 14px 10px 16px;border-radius:999px;border:1px solid #ffffff2a;background:#0b0c0fe6;color:#fff;font:600 11px/1 Poppins,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 10px 30px -10px #000}
+#mip .mipt b{display:grid;place-items:center;min-width:30px;height:20px;padding:0 6px;border-radius:999px;background:#c6ff00;color:#000;font-size:10px;letter-spacing:.04em}
+#mip .mipb{position:absolute;left:0;bottom:calc(100% + 10px);width:min(340px,calc(100vw - 32px));padding:18px;border-radius:18px;background:#0b0c0ff2;border:1px solid #ffffff1f;box-shadow:0 24px 60px -20px #000;backdrop-filter:blur(10px)}
+#mip .mipb[hidden]{display:none}
+#mip p{margin:0 0 12px;font-size:12px;opacity:.75}
+#mip ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+#mip [data-k]{display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border:0;border-radius:10px;background:none;color:#fff;font:inherit;text-align:left;cursor:pointer}
+#mip [data-k]:hover{background:#ffffff0d}
+#mip [data-k] i{flex:none;position:relative;width:32px;height:18px;border-radius:999px;background:#ffffff26;transition:background .2s}
+#mip [data-k] i::after{content:"";position:absolute;left:3px;top:3px;width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .2s}
+#mip [data-k][aria-pressed=true] i{background:#02f0f8}
+#mip [data-k][aria-pressed=true] i::after{transform:translateX(14px);background:#000}
+#mip [data-k] small{display:block;font-size:10px;letter-spacing:.18em;opacity:.5}
+#mip .mipa{display:flex;gap:8px;margin-top:12px}
+#mip .mipa button{flex:1;padding:9px;border-radius:999px;border:1px solid #ffffff33;background:none;color:#fff;font:600 11px/1 Poppins,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+#mip .mipa button:hover{border-color:#02f0f8;color:#02f0f8}
+#mip button:disabled{opacity:.4;cursor:not-allowed}
+#mip button:focus-visible{outline:2px solid #02f0f8;outline-offset:2px}
+@media print{#mip{display:none}}
