@@ -566,6 +566,7 @@ def page(slug, title, body, extra_js='', cls=''):
 <meta name="robots" content="noindex,nofollow">
 {fonts}
 <style>{css}{PCSS}{HDCSS}{HRCSS}{HXCSS}</style>
+<script>if(/[?&]nav=chev/.test(location.search))document.documentElement.classList.add('navchev')</script>
 </head>
 <body class="ip ip-{slug} {cls}">
 <script>{{const m=location.search.match(/[?&]hd=([abc]|old)/),v=m?m[1]:'old';if(v!=='old')document.body.classList.add('hd'+v);const h=location.search.match(/[?&]hero=([a-f]|old)/),hv=h?h[1]:('{slug}'==='watch'?'d':'a');if(hv&&hv!=='old')document.body.classList.add('hr'+hv)}}</script>

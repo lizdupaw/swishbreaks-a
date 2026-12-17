@@ -62,7 +62,7 @@ html.ripintro .ltab:not(:hover):not(:focus-visible) .logo-top,html.ripintro .lta
 .links{display:flex;align-items:center;gap:34px;font-size:14px}
 .links>a:not(.pill){display:inline-flex;align-items:center;gap:6px;opacity:.9;transition:color .2s}
 .links>a:not(.pill):hover{opacity:1;color:var(--cyan)}
-.chev{width:9px;height:9px;transition:transform .25s}.links>a:hover .chev{transform:rotate(180deg)}
+.chev{width:9px;height:9px;transition:transform .25s}.links>a:hover .chev{transform:rotate(180deg)}html:not(.navchev) .chev{display:none}
 .pill .badge{margin-left:-2px;letter-spacing:0}@media (max-width:400px){html .pill{height:40px;padding:0 14px;gap:7px;margin-left:8px;font-size:11px;letter-spacing:.1em}}@media (max-width:340px){html .pill{padding:0 11px;gap:6px;letter-spacing:.06em;font-size:10.5px}}.badge{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--lime);color:var(--ink);font:700 10px var(--f-b)}
 .pill{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 22px;margin-left:14px;border:1.5px solid var(--blue);border-radius:999px;font:600 12px var(--f-b);letter-spacing:.14em;transition:background .25s}
 .pill:hover{background:var(--blue)}
@@ -643,6 +643,7 @@ html:not(.chhold) .chs:has(.c:hover) .c:not(:hover) h3,html:not(.chhold) .chs:ha
 .lcount em{font-style:normal;color:#ffffff66;font-size:11px}
 @media (max-width:760px),(pointer:coarse) and (max-height:500px){.size{height:auto}.ltile b{font-size:9px;padding:3px 5px 2px;left:4px;top:4px}.ltile i{font-size:9px;letter-spacing:.04em;left:5px;right:3px;bottom:5px}}
 </style>
+<script>/* 12/17 Liz: no dropdowns, so the nav arrows are hidden; ?nav=chev shows them */if(/[?&]nav=chev/.test(location.search))document.documentElement.classList.add('navchev')</script>
 </head>
 <body>
 <div id="intro" aria-hidden="true"><script>if(/[?&]intro=solid/.test(location.search))document.documentElement.classList.add('isolid');if(/[?&]hero=lift/.test(location.search))document.documentElement.classList.add('hlift');if(/[?&]crew=photo/.test(location.search))document.documentElement.classList.add('crewphoto')</script>
