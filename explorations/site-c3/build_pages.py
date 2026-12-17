@@ -737,7 +737,8 @@ html body.ip #page .pin2 .p2l h2{margin:0;font-size:clamp(30px,min(3.4vw,6vh),68
 @media (max-width:760px),(prefers-reduced-motion:reduce){.pin2{height:auto}.pin2 .p2s{position:relative;height:auto;padding:64px 0 40px}.pin2 .p2g{position:relative;grid-template-columns:1fr;padding:0 var(--pad);gap:6px}.pin2 .p2slot{width:min(44vw,40svh);margin:22vw auto}.pin2 .p2l>*,.pin2 .p2r>*{opacity:1;transform:none}.pin2 .p2ring{opacity:1}.pin2 .p2c{transform:none}.pin2 .p2r{padding-left:0}}
 @media (prefers-reduced-motion:reduce){.pin2 .p2ring svg{animation:none}.pin2 .p2i{transition:none}}
 """
-PIN2JS = r"""if(/[?&]mock=on/.test(location.search))document.documentElement.classList.add('mock');
+PIN2JS = r"""/* 12/17 Liz "im not seeing them" (the artifact viewer drops ?mock=on): mockups now show by default; switch in the Motion preview panel, or ?mock=off */
+(()=>{let m=!/[?&]mock=off/.test(location.search);try{if(!/[?&]mock=on/.test(location.search)&&localStorage.getItem('swmock')==='0')m=false}catch(e){}if(m)document.documentElement.classList.add('mock')})();
 addEventListener('DOMContentLoaded',()=>{const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,PH=()=>matchMedia('(max-width:760px)').matches;
 document.querySelectorAll('.pin2').forEach(s=>{const v=s.querySelector('video');
  const fl=on=>{if(on===s.classList.contains('flip'))return;s.classList.toggle('flip',on);if(v){if(on){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}};
@@ -747,7 +748,7 @@ document.querySelectorAll('.pin2').forEach(s=>{const v=s.querySelector('video');
   s.style.setProperty('--ro',Math.min(1,Math.max(0,(p-.32)/.2)).toFixed(3));s.classList.toggle('on',p>.36);if(v)fl(p>.55)}
  addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()});
 /* About band: cards rise in one by one like the homepage crew */
-const rl=document.querySelector('html.mock #tmrail');if(rl){const cs=[...rl.children];if(RM)cs.forEach(c=>c.classList.add('in'));else new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){cs.forEach((c,i)=>setTimeout(()=>c.classList.add('in'),90*Math.min(i,6)));o.disconnect()}},{threshold:.15}).observe(rl)}
+const rl=document.querySelector('#tmrail');if(rl){const cs=[...rl.children];if(RM)cs.forEach(c=>c.classList.add('in'));else new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){cs.forEach((c,i)=>setTimeout(()=>c.classList.add('in'),90*Math.min(i,6)));o.disconnect()}},{threshold:.15}).observe(rl)}
 });
 """
 
@@ -772,7 +773,7 @@ html.mock #tmrail .tcard{display:flex;flex-direction:column}html.mock #tmrail .t
 @media (prefers-reduced-motion:reduce){html.mock #tmrail>*{opacity:1;transform:none;transition:none}}
 """
 
-MI = '<style>' + open('mi.css').read() + open('cl.css').read() + PIN2CSS + MOCKCSS + '</style><script>' + PIN2JS + 'if(/[?&]cl=old/.test(location.search))document.body.classList.add("clold");if(/[?&]cl=v1/.test(location.search))document.body.classList.add("clv1");if(/[?&]rs=wide/.test(location.search))document.body.classList.add("rswide");' + open('cl.js').read() + '</script><script>' + open('mi.js').read() + '</script>'
+MI = '<style>' + open('mi.css').read() + open('cl.css').read() + PIN2CSS + MOCKCSS + '</style><script>' + PIN2JS + 'if(/[?&]cl=old/.test(location.search))document.body.classList.add("clold");if(/[?&]cl=v1/.test(location.search))document.body.classList.add("clv1");if(/[?&]rs=wide/.test(location.search))document.body.classList.add("rswide");if(/[?&]by=old/.test(location.search))document.body.classList.add("byold");if(/[?&]sub=bebas/.test(location.search))document.body.classList.add("subbebas");' + open('cl.js').read() + '</script><script>' + open('mi.js').read() + '</script>'
 def page(slug, title, body, extra_js='', cls=''):
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -1452,7 +1453,7 @@ HITS = [('ae', 'Anthony Edwards', 'Eminence Logoman Patch Auto 1/1'), ('kobe', '
 def hit(h):
     k, n, s = h
     return f'''<article class="hit" data-v="assets/rips/{k}.mp4"><div class="m"><img src="assets/hits/card-{k}.jpg" alt="{e(n)}, {e(s)}" loading="lazy"><video muted loop playsinline preload="none"></video><span class="wr"><span class="dot"></span>WATCH THE RIP</span></div>
-<h4>{e(n)}</h4><p>{e(s)}</p><div class="by"><span><em>PULLED BY</em><u>@streamer needed</u></span><span><em>BREAKER</em><u>Needed</u></span><span><em>DATE</em><u>Needed</u></span></div></article>'''
+<h4>{e(n)}</h4><p>{e(s)}</p><div class="by"><span><em>PULLED BY</em><u>Needed</u></span><span><em>BREAKER</em><u>Needed</u></span><span><em>DATE</em><u>Needed</u></span></div></article>'''
 community = f'''{hero('assets/ff/ff-5786.jpg', 'Pulled live. Celebrated together.', 'Swish', 'Community.', '',
  '<a class="btn" href="#wall">The Big Hits Wall</a><a class="btn" href="#reserve">Swish Reserve</a>', ('BIG HITS WALL', 'SWISH RESERVE'), 'center 55%')}
 <section class="sec" id="wall">

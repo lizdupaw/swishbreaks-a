@@ -196,3 +196,10 @@ html body.cl2.ip-learn #breaks-101 .after p{margin:0!important;line-height:1.7!i
 
 /* 12/17 Liz "spacing": Swish Reserve had the heading hard left and the form hard right with a wide gap. Pair now sits centred with a set gap. ?rs=wide = before */
 @media (min-width:1101px){html body.cl2.ip-community:not(.rswide) #reserve .bwrap{grid-template-columns:auto minmax(0,620px);justify-content:center;column-gap:clamp(64px,7vw,140px)}}
+/* 12/17 Liz "terrible / do like two column": Big Hits credits = 2-col grid (label | value), one line each. ?by=old = previous */
+html body.cl2.ip-community:not(.byold) #wall .wall .hit .by{display:grid!important;grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:5px;align-items:baseline;margin-top:10px;padding-top:9px;border-top:1px solid #ffffff1f}
+html body.cl2.ip-community:not(.byold) #wall .wall .hit .by span{display:contents}
+html body.cl2.ip-community:not(.byold) #wall .wall .hit .by em{white-space:nowrap;font-size:.82em;letter-spacing:.12em}
+html body.cl2.ip-community:not(.byold) #wall .wall .hit .by u{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+/* 12/17 Liz "can we see what bebas neue looks like on subheads": preview only, ?sub=bebas (Our Story years + "A place for every collector") */
+html body.subbebas #story2 .chap .yr,html body.subbebas #story2 .chap li:last-child .tgh,html body.subbebas .chap .yr,html body.subbebas .chap li:last-child .tgh{font-family:var(--f-e,"Bebas Neue"),Impact,sans-serif!important;font-weight:400!important;font-stretch:normal!important;font-size:min(2vw,3.4vh,36px)!important;letter-spacing:.05em!important;line-height:1!important}

@@ -45,3 +45,7 @@ html.mi-mag .tcard,html.mi-mag #chs .c,html.mi-mag .wfr{transition:rotate .5s cu
 #mip button:disabled{opacity:.4;cursor:not-allowed}
 #mip button:focus-visible{outline:2px solid #02f0f8;outline-offset:2px}
 @media print{#mip{display:none}}
+
+/* 12/17 mockups switch */#mip .mipm{margin-top:10px;padding-top:10px;border-top:1px solid #ffffff1a}#mip .mipm button{width:100%}
+
+#mip [data-mock]{display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border:0;border-radius:10px;background:none;color:#fff;font:inherit;text-align:left;cursor:pointer}#mip [data-mock]:hover{background:#ffffff0d}#mip [data-mock] i{flex:none;position:relative;width:32px;height:18px;border-radius:999px;background:#ffffff26;transition:background .2s}#mip [data-mock] i::after{content:"";position:absolute;left:3px;top:3px;width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .2s}#mip [data-mock][aria-pressed=true] i{background:#02f0f8}#mip [data-mock][aria-pressed=true] i::after{transform:translateX(14px);background:#000}#mip [data-mock] small{display:block;font-size:10px;letter-spacing:.18em;opacity:.5}
