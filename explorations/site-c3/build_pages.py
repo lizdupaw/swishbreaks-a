@@ -630,7 +630,7 @@ HRCSS = r'''
 
 /* 12/17 Team v2 + Careers/Partners v2 (Liz: "photo overlays", "these need work too"). ?team=old, ?pp=old = v1 */
 .ip-about:not(.told) #team{display:none}.ip-about.told .tm2{display:none}
-.ip-about:not(.pold) .ppold{display:none}.ip-about.pold .cp2{display:none}
+.ip-about:not(.pold) .ppold{display:none}.ip-about.pold .cp2{display:none}/* 12/17 Liz: Join the team + Partners follow the homepage Who We Are style (framed photo + eyebrow, two-tone headline, copy, outline button). ?cp=old = the two cards */.ip-about:not(.cpold) .cp2{display:none}.ip-about.cpold .cp3,.ip-about.pold .cp3{display:none}.cp3{display:flex;flex-direction:column;gap:clamp(70px,8vw,150px)}.wrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;column-gap:clamp(40px,6vw,130px)}.wrow.flip .wfr{order:2}.wfr{margin:0;position:relative;aspect-ratio:8/9;max-height:78vh;border-radius:24px;overflow:hidden;box-shadow:0 0 0 2px #0182fd,0 0 0 2px #02f0f8,0 30px 80px -30px #0182fd66;background:#101114}.wfr::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:linear-gradient(160deg,#0182fd,#02f0f8);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}.wfr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.4s cubic-bezier(.16,.8,.2,1)}.wrow.in .wfr img{transform:scale(1)}.wfr:hover img{transform:scale(1.04)}.wtx{display:flex;flex-direction:column;align-items:flex-start}.wtx h2{font-size:clamp(32px,3.6vw,78px);line-height:.95;margin:16px 0 22px}.wtx p{max-width:560px;font-size:clamp(15px,1.15vw,21px);line-height:1.65;font-weight:300;opacity:.85;margin:0 0 34px}.wtx .row{display:flex;gap:14px;flex-wrap:wrap}.wtx small{margin-top:20px;font:ultra-condensed 700 12px var(--f-c);letter-spacing:.08em;text-transform:uppercase;opacity:.8}@media (max-width:760px){.wrow{grid-template-columns:1fr;row-gap:28px}.wrow.flip .wfr{order:0}.wfr{aspect-ratio:4/3.4}}
 .tm2{position:relative}
 .tmhd{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:clamp(40px,4.5vw,90px)}
 .tmhd h2{font-size:clamp(32px,4vw,88px);line-height:.96;margin:0}
@@ -1129,9 +1129,25 @@ if(v==='stack'){const rs=[...w.querySelectorAll('.r')];let t=0;const up=()=>{t=0
 if(v==='slab'){const sl=w.querySelector('.slab');h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect(),x=e.clientX/r.width,y=(e.clientY-r.top)/r.height;sl.style.setProperty('--ry',((x-.5)*24-6).toFixed(1)+'deg');sl.style.setProperty('--rx',((.5-y)*14).toFixed(1)+'deg');sl.style.setProperty('--hx',(140-x*160).toFixed(0)+'%')})}
 if(v==='s'||v==='type'){const c=w.querySelector('.crew');h.addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5;c.style.translate=(v==='type'?'calc(-50% + ':'calc(0px + ')+(x*-14).toFixed(1)+'px) 0'})}
 })()</script>"""
+AHN = """<!-- 12/17 About hero ?ah=notch (Liz: from our sketches, try the notch). Current split layout + header/buttons; the photo panel gets a notched top-right corner with an arrow in it. Arrow jumps to Our story (our choice, same target as the first button). -->
+<style>
+.ahnotch .hero .par{--N:clamp(82px,6.6vw,118px);--R:22px}
+.ahn{position:absolute;top:0;right:0;width:var(--N);height:var(--N);background:var(--ink);border-bottom-left-radius:var(--R);z-index:3;pointer-events:auto}
+.ahn::before,.ahn::after{content:"";position:absolute;width:var(--R);height:var(--R);background:radial-gradient(circle at 0 100%,#0000 calc(var(--R) - .5px),var(--ink) var(--R))}
+.ahn::before{top:0;right:100%}
+.ahn::after{top:100%;right:0}
+.ahn a{position:absolute;right:0;top:0;width:calc(var(--N) - 12px);height:calc(var(--N) - 12px);display:grid;place-items:center;border-radius:calc(var(--R) - 4px);color:#fff;transition:transform .35s cubic-bezier(.3,1.5,.5,1);animation:ahNo .7s 1.1s cubic-bezier(.3,1.5,.5,1) both}
+.ahn a svg{width:56%;height:56%;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.ahn a:hover{color:var(--cyan)}.ahn a:hover svg{transform:translate(4px,-4px)}
+.ahn a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@keyframes ahNo{from{transform:scale(0) rotate(-45deg)}to{transform:none}}
+@media (max-width:760px){.ahnotch .hero .par{--N:66px;--R:16px}}
+@media (prefers-reduced-motion:reduce){.ahn a,.ahn a svg{animation:none;transition:none}}
+</style>
+<script>(()=>{if(!/[?&]ah=notch/.test(location.search))return;const par=document.querySelector('.hero .par');if(!par)return;document.body.classList.add('ahnotch');const n=document.createElement('div');n.className='ahn';n.innerHTML='<a href="#story2" aria-label="Our story"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="square" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>';par.appendChild(n)})()</script>"""
 about = f'''{hero('assets/imgCrewPhoto.webp', 'About Swish', 'Built by Collectors.', 'For Collectors.', '',
- '<a class="btn" href="#story2">Our story</a><a class="btn" href="#careers2">See Open Roles</a>', ('SINCE 2020', 'NEW YORK'), 'center 30%')}
-<script>/* 12/17 Liz: remove trust bar on About. ?tb=on brings it back */if(/[?&]tb=on/.test(location.search))document.body.classList.add('tbon');/* 12/17 Liz: years in Tungsten (stand-in Bebas Neue, Tungsten not licensed here) ?yr=old = outlined; logo after timeline removed, ?tl=logo = back */if(/[?&]yr=old/.test(location.search))document.body.classList.add('yrold');if(/[?&]tl=logo/.test(location.search))document.body.classList.add('tllogo');if(/[?&]story=big/.test(location.search))document.body.classList.add('stbig');if(/[?&]tl=v/.test(location.search))document.body.classList.add('tlv');if(/[?&]pqline=on/.test(location.search))document.body.classList.add('pqline')</script>{AH}{AHC}{AHM}<style>.ip-about:not(.tbon) #stats{{display:none}}</style>
+ '<a class="btn" href="#story2">Our story</a><a class="btn" href="#careers3">See Open Roles</a>', ('SINCE 2020', 'NEW YORK'), 'center 30%')}
+<script>/* 12/17 Liz: remove trust bar on About. ?tb=on brings it back */if(/[?&]tb=on/.test(location.search))document.body.classList.add('tbon');/* 12/17 Liz: years in Tungsten (stand-in Bebas Neue, Tungsten not licensed here) ?yr=old = outlined; logo after timeline removed, ?tl=logo = back */if(/[?&]yr=old/.test(location.search))document.body.classList.add('yrold');if(/[?&]tl=logo/.test(location.search))document.body.classList.add('tllogo');if(/[?&]story=big/.test(location.search))document.body.classList.add('stbig');if(/[?&]tl=v/.test(location.search))document.body.classList.add('tlv');if(/[?&]pqline=on/.test(location.search))document.body.classList.add('pqline');if(/[?&]cp=old/.test(location.search))document.body.classList.add('cpold')</script>{AH}{AHC}{AHM}{AHN}<style>.ip-about:not(.tbon) #stats{{display:none}}</style>
 <section class="stats" id="stats" aria-label="Swish by the numbers">
   <div class="stat"><div class="n" data-v="2.9" data-s="M+">2.9M+</div><div class="l">Orders shipped</div></div>
   <div class="stat" style="--d:.1s"><div class="n" data-v="825" data-s="K+">825K+</div><div class="l">Followers</div></div>
@@ -1170,6 +1186,10 @@ about = f'''{hero('assets/imgCrewPhoto.webp', 'About Swish', 'Built by Collector
  <div class="tmhd"><h2 class="d rv" id="tm2h">Leadership <span class="cy">and management</span></h2><div class="rv d1">{NEED('Headshots needed')}</div></div>
  <div class="tmg"><h3 class="tml rv">Leadership</h3><div class="tmgrid">{''.join(tp(*p) for p in LEAD)}</div></div>
  <div class="tmg"><h3 class="tml rv">Management</h3><div class="tmgrid">{''.join(tp(*p) for p in MGMT)}</div></div>
+</section>
+<section class="sec cp3" aria-label="Careers, partners and press">
+ <div class="wrow rv" id="careers3"><figure class="wfr"><img src="assets/hero/slide1.jpg" alt="The Swish team together at a card show" loading="lazy"></figure><div class="wtx"><div class="eye"><b>CAREERS</b></div><h2 class="d">Join<br><span class="cy">the team.</span></h2><p>We're building the best team in collecting: breakers, content, operations and more. If you love the hobby and want to help bring collectors together, we want to hear from you.</p><div class="row"><a class="btn" href="#" data-soon="Open roles link needed">See Open Roles</a></div></div></div>
+ <div class="wrow flip rv" id="press3"><figure class="wfr"><img src="assets/hero/slide3.jpg" alt="Swish breakers live in the studio" loading="lazy"></figure><div class="wtx"><div class="eye"><b>PARTNERS &amp; PRESS</b></div><h2 class="d">Partners<br><span class="cy">&amp; press.</span></h2><p>Some of our favorite moments started with a simple conversation. Have a partnership idea or a story to tell? Reach out.</p><div class="row"><a class="btn" href="#" data-soon="Partner contact needed">Partner With Us</a><a class="btn" href="#" data-soon="Press contact needed">Press Inquiries</a></div><small>Press kit (logos, founder photos, fast facts) {NEED('Needed')}</small></div></div>
 </section>
 <section class="sec cp2" aria-label="Careers, partners and press">
  <div class="cpg">
