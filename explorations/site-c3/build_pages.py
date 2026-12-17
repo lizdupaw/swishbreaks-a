@@ -553,6 +553,7 @@ HRCSS = r'''
  .hrb .hero .cnt{display:block}
  .hrb .hero .cnt p.sub{margin:14px 0 0;padding-left:14px}
 }
+@media (min-width:761px){.ip .hero h1+.cta{margin-top:clamp(30px,2.6vw,48px)}}
 @media (prefers-reduced-motion:reduce){.hra .hero .par,.hrc .hero .par,.hrc .hero::after{animation:none}}
 '''
 
