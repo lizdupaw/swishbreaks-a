@@ -1056,7 +1056,7 @@ body:not(.tick) #conduct{padding-top:0}
 .mr .ma{width:clamp(18px,1.4vw,26px);height:clamp(18px,1.4vw,26px);opacity:0;transform:translate(-8px,8px);transition:.35s}
 .mr.on,.mr:hover,.mr:focus-visible{color:#fff}.mr.on .mn{opacity:1}
 .mr.on .ma,.mr:hover .ma{opacity:1;transform:none;color:var(--cyan)}
-.mr:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+.mr:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}/* 12/17 Liz: click a moment to expand details about the photo (lorem for now). ?mrd=off = no expand */.mrd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.16,1,.3,1)}.mrd>div{overflow:hidden;min-height:0}.mrd p{margin:0;padding:clamp(14px,1.2vw,22px) 0 0;max-width:620px;font-size:clamp(14px,1vw,18px);line-height:1.65;font-weight:300;color:#ffffffd9}.mrd small{display:inline-block;margin:12px 0 clamp(16px,1.4vw,26px);padding:4px 10px;border:1px dashed var(--lime);border-radius:99px;font:600 11px var(--f-b);letter-spacing:.08em;color:var(--lime)}.mr.open+.mrd{grid-template-rows:1fr}.mr.open .ma{transform:rotate(90deg)!important;opacity:1;color:var(--cyan)}.mrd{border-bottom:1px solid transparent}.mr.open+.mrd{border-bottom-color:#ffffff1f}html body.mrdoff .mrd{display:none}@media (prefers-reduced-motion:reduce){.mrd{transition:none}}
 .mph{position:relative;aspect-ratio:16/10;max-height:min(60vh,560px);justify-self:start;width:100%;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 0 0 1px #ffffff1a,0 40px 100px -30px #0182fd66}
 .mph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .7s,transform 1.4s cubic-bezier(.16,.8,.2,1)}
 .mph img.on{opacity:1;transform:none}
