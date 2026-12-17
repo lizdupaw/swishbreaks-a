@@ -605,6 +605,58 @@ HRCSS = r'''
  .mos{grid-template-columns:1fr 1fr;grid-template-rows:56vw 42vw 42vw}.mo0{grid-row:auto;grid-column:1/3}.mo3{grid-column:1/3}
 }
 @media (prefers-reduced-motion:reduce){.mph img{transition:opacity .3s;transform:none}.mr.on::after{transition:none}}
+
+/* 12/17 Our Story v2 (default). ?story=old = v1 */
+.ip-about:not(.sold) #story{display:none}.ip-about.sold .st2{display:none}
+.st2{position:relative}
+.sthd{max-width:1100px}.sthd h2{font-size:clamp(34px,4.4vw,96px);line-height:.96;margin:16px 0 18px}
+.chap{list-style:none;margin:clamp(50px,6vw,110px) 0 0;padding:0;position:relative}
+.chap::before{content:"";position:absolute;left:calc(clamp(180px,22vw,400px) + clamp(20px,2.5vw,55px));top:10px;bottom:10px;width:1px;background:linear-gradient(var(--blue),var(--cyan) 70%,#02f0f800)}
+.chap li{display:grid;grid-template-columns:clamp(180px,22vw,400px) minmax(0,1fr);column-gap:clamp(40px,5vw,110px);padding:0 0 clamp(50px,5vw,96px);position:relative}
+.chap li::before{content:"";position:absolute;left:calc(clamp(180px,22vw,400px) + clamp(20px,2.5vw,55px) - 6px);top:clamp(14px,1.6vw,30px);width:13px;height:13px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px var(--cyan),0 0 16px var(--cyan)}
+.chap .yr{font:900 clamp(44px,5vw,100px)/.85 var(--f-d);color:transparent;-webkit-text-stroke:1.5px var(--cyan);letter-spacing:-.01em;padding-right:24px}
+.chap .ym svg{width:clamp(56px,5vw,96px);height:auto;display:block}
+.chap .tx{max-width:760px}
+.chap .tx p{margin:0 0 1.1em;font-size:clamp(16px,1.15vw,21px);line-height:1.7;font-weight:300;opacity:.92}
+.chap .tgh{font:700 clamp(20px,1.65vw,34px)/1.1 var(--f-c);color:var(--cyan);letter-spacing:.03em;text-transform:uppercase;margin:0 0 18px}
+.pq{margin:clamp(10px,2vw,40px) 0 0;padding:clamp(40px,4vw,80px) 0 0;border-top:1px solid #ffffff1f;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(30px,5vw,100px);align-items:end}
+.pq blockquote{margin:0;font-size:clamp(26px,3vw,64px);line-height:1;text-wrap:balance}
+.pq figcaption b{display:block;font:400 clamp(26px,1.9vw,38px)/1.05 var(--f-n);font-weight:400;white-space:nowrap}
+.pq figcaption small{display:block;font:600 12px var(--f-b);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-top:10px}
+@media (max-width:760px){
+ .chap::before{left:6px}.chap li{grid-template-columns:1fr;padding-left:34px;row-gap:14px}.chap li::before{left:0;top:10px}
+ .chap .yr{font-size:56px}.pq{grid-template-columns:1fr}
+}
+
+/* 12/17 Team v2 + Careers/Partners v2 (Liz: "photo overlays", "these need work too"). ?team=old, ?pp=old = v1 */
+.ip-about:not(.told) #team{display:none}.ip-about.told .tm2{display:none}
+.ip-about:not(.pold) .ppold{display:none}.ip-about.pold .cp2{display:none}
+.tm2{position:relative}
+.tmhd{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:clamp(40px,4.5vw,90px)}
+.tmhd h2{font-size:clamp(32px,4vw,88px);line-height:.96;margin:0}
+.tmg{display:grid;grid-template-columns:clamp(150px,19vw,360px) minmax(0,1fr);column-gap:clamp(40px,5vw,110px);padding:clamp(26px,2.4vw,44px) 0;border-top:1px solid #ffffff1f}
+.tml{font:700 clamp(18px,1.5vw,30px)/1 var(--f-c);color:var(--cyan);letter-spacing:.04em;text-transform:uppercase;margin:8px 0 0}
+.tmgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,.8vw,14px)}
+.tp{display:flex;align-items:center;gap:clamp(14px,1.2vw,22px);padding:clamp(14px,1.2vw,22px);border-radius:18px;background:#ffffff06;box-shadow:inset 0 0 0 1px #ffffff12;transition:background .35s,box-shadow .35s}
+.tp:hover{background:#0182fd14;box-shadow:inset 0 0 0 1px #0182fd88}
+.tp .mono{flex:0 0 auto;width:clamp(48px,3.8vw,68px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:900 clamp(13px,1vw,18px)/1 var(--f-d);letter-spacing:.04em;color:var(--cyan);box-shadow:inset 0 0 0 1.5px #02f0f880;transition:.35s}
+.tp:hover .mono{background:linear-gradient(135deg,var(--blue),var(--cyan));color:var(--ink);box-shadow:none}
+.tp b{display:block;font:700 clamp(19px,1.45vw,28px)/1.05 var(--f-c);text-transform:uppercase;letter-spacing:.02em}
+.tp div>span{display:block;margin-top:6px;font-size:clamp(12px,.82vw,15px);opacity:.7}
+.cpg{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.4vw,26px)}
+.cpc{position:relative;overflow:hidden;border-radius:28px;padding:clamp(34px,3.6vw,72px);background:#101114;box-shadow:inset 0 0 0 1px #ffffff14;display:flex;flex-direction:column;align-items:flex-start;min-height:clamp(380px,32vw,560px);transition:box-shadow .45s}
+.cpc::before{content:"";position:absolute;width:70%;aspect-ratio:1;right:-20%;top:-30%;border-radius:50%;filter:blur(40px);opacity:.35;transition:opacity .45s,transform .8s var(--ease);pointer-events:none}
+.cpl::before{background:radial-gradient(closest-side,var(--lime),#c4f50000)}.cpb::before{background:radial-gradient(closest-side,var(--blue),#0182fd00)}
+.cpc:hover::before{opacity:.55;transform:scale(1.1)}.cpl:hover{box-shadow:inset 0 0 0 1px #c4f50066}.cpb:hover{box-shadow:inset 0 0 0 1px #0182fd88}
+.cpc>*{position:relative}
+.cpc h2{font-size:clamp(32px,3.4vw,76px);line-height:.95;margin:16px 0 20px}
+.cpc p{max-width:520px;font-size:clamp(15px,1.1vw,20px);line-height:1.6;font-weight:300;opacity:.9;margin:0 0 auto;padding-bottom:30px}
+.cpc .row{display:flex;gap:14px;flex-wrap:wrap}
+.cpc small{margin-top:18px;font:700 12px var(--f-c);letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.cpa{position:absolute!important;right:clamp(26px,2.6vw,52px);top:clamp(26px,2.6vw,52px);width:clamp(34px,2.8vw,54px);height:auto;transition:transform .45s var(--ease)}
+.cpl .cpa{color:var(--lime)}.cpb .cpa{color:var(--cyan)}.cpc:hover .cpa{transform:translate(4px,-4px)}
+@media (max-width:1100px){.tmgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.tmg{grid-template-columns:1fr;row-gap:16px}.tmgrid{grid-template-columns:1fr}.cpg{grid-template-columns:1fr}.cpc{min-height:0}}
 @media (min-width:761px){.ip .hero h1+.cta{margin-top:clamp(30px,2.6vw,48px)}}
 @media (prefers-reduced-motion:reduce){.hra .hero .par,.hrc .hero .par,.hrc .hero::after{animation:none}}
 '''
@@ -622,7 +674,7 @@ def page(slug, title, body, extra_js='', cls=''):
 <script>if(/[?&]nav=chev/.test(location.search))document.documentElement.classList.add('navchev')</script>
 </head>
 <body class="ip ip-{slug} {cls}">
-<script>{{const m=location.search.match(/[?&]hd=([abc]|old)/),v=m?m[1]:'old';if(v!=='old')document.body.classList.add('hd'+v);const h=location.search.match(/[?&]hero=([a-f]|old)/),hv=h?h[1]:('{slug}'==='watch'?'d':'a');if(hv&&hv!=='old')document.body.classList.add('hr'+hv);const rl=location.search.match(/[?&]reel=(index|mosaic|cards|frame)/);document.body.classList.add('r'+(rl?rl[1]:'index'))}}</script>
+<script>{{const m=location.search.match(/[?&]hd=([abc]|old)/),v=m?m[1]:'old';if(v!=='old')document.body.classList.add('hd'+v);const h=location.search.match(/[?&]hero=([a-f]|old)/),hv=h?h[1]:('{slug}'==='watch'?'d':'a');if(hv&&hv!=='old')document.body.classList.add('hr'+hv);if(/[?&]story=old/.test(location.search))document.body.classList.add('sold');if(/[?&]team=(old|cards)/.test(location.search))document.body.classList.add('told');if(/[?&]pp=old/.test(location.search))document.body.classList.add('pold');const rl=location.search.match(/[?&]reel=(index|mosaic|cards|frame)/);document.body.classList.add('r'+(rl?rl[1]:'index'))}}</script>
 {nav(slug)}
 <div id="page">
 {body}
@@ -895,6 +947,9 @@ LEAD = [('Andrew Rimland', 'CEO'), ('Jesse Rimland', 'Co-Founder'), ('Steve Flis
         ('Cael Hamel', 'Head of Content and Community')]
 MGMT = [('Will Sanchez', 'Lead Software Engineer'), ('Simran Juneja', 'Lead Data & Analytics Engineer'), ('Nick Famularo', 'Sr Manager Fulfillment Operations'),
         ('Madi Dean', 'Lead Customer Success Manager'), ('James Holland', 'Broadcast Production Manager')]
+def tp(n, t):
+    i = ''.join(w[0] for w in n.split()[:2]).upper()
+    return f'<article class="tp rv"><span class="mono" aria-hidden="true">{i}</span><div><b>{e(n)}</b><span>{e(t) if t else NEED("Title needed")}</span></div></article>'
 def rrow(i, n, t):
     return f'<div class="rr rv"><span class="ri">{i:02d}</span><b class="rn">{e(n)}</b><span class="rt">{e(t) if t else NEED("Title needed")}</span></div>'
 def pcard(n, t):
@@ -903,13 +958,23 @@ def pcard(n, t):
 REEL = [('assets/brand/nba-store.jpg', 'NBA Store × Stephen A. Smith × Topps'), ('assets/brand/fanatics-hq.jpg', 'Fanatics HQ private event'),
         ('assets/brand/big-bodega.jpg', 'Swish vs Big Bodega'), ('assets/brand/release-day.jpg', 'Release Day')]
 about = f'''{hero('assets/imgCrewPhoto.webp', 'About Swish', 'Built by Collectors.', 'For Collectors.', '',
- '<a class="btn" href="#story">Our story</a><a class="btn" href="#careers">See Open Roles</a>', ('SINCE 2020', 'NEW YORK'), 'center 30%')}
-<section class="stats" aria-label="Swish by the numbers">
-  <div class="stat"><div class="n" data-v="2.9">2.9M+</div><div class="l">Orders shipped</div></div>
-  <div class="stat" style="--d:.1s"><div class="n" data-v="825">825K+</div><div class="l">Followers</div></div>
-  <div class="stat" style="--d:.2s"><div class="n" data-v="55">55+</div><div class="l">On-air personalities</div></div>
+ '<a class="btn" href="#story2">Our story</a><a class="btn" href="#careers2">See Open Roles</a>', ('SINCE 2020', 'NEW YORK'), 'center 30%')}
+<section class="stats" id="stats" aria-label="Swish by the numbers">
+  <div class="stat"><div class="n" data-v="2.9" data-s="M+">2.9M+</div><div class="l">Orders shipped</div></div>
+  <div class="stat" style="--d:.1s"><div class="n" data-v="825" data-s="K+">825K+</div><div class="l">Followers</div></div>
+  <div class="stat" style="--d:.2s"><div class="n" data-v="55" data-s="+">55+</div><div class="l">On-air personalities</div></div>
 </section>
 {mq(['Built by Collectors', 'For Collectors'])}
+<section class="sec st2" id="story2" aria-labelledby="st2h">
+ {tag('12/17 Our Story v2 (Liz: v1 “feels thrown together”). Same letter, word for word, laid out as chapters: 2006 and 2020 are the years in the letter; “A place for every collector” is the doc’s own subhead; the pull quote is the letter’s last line; sign-off as written. Headline = the letter’s first line, the doc headline is still blank. ?story=old = v1.', 'right:var(--pad);top:30px')}
+ <div class="sthd"><div class="eye rv"><b>OUR STORY</b></div><h2 class="d rv" id="st2h">Every collection <span class="cy">starts with a feeling.</span></h2><div class="rv d1">{NEED('Headline needed')}</div></div>
+ <ol class="chap">
+  <li class="rv"><div class="yr" aria-hidden="true">2006</div><div class="tx"><p>For our co-founders, brothers Drew and Jesse Rimland, that feeling began in 2006. They were two kids with binders full of trading cards, spending afternoons sorting through pages, trading with friends, and debating who had the better collection. Jesse was all Kobe. Drew was all LeBron. Those binders held more than cards. They held memories, friendships, and a love for the game that never faded.</p></div></li>
+  <li class="rv"><div class="yr" aria-hidden="true">2020</div><div class="tx"><p>In 2020, Drew and Jesse turned that childhood passion into Swish. What began in a small town in New Jersey has grown into the largest collecting community in New York City. Through it all, our purpose has stayed the same: to share the joy of collecting with as many people as possible.</p></div></li>
+  <li class="rv"><div class="yr ym" aria-hidden="true">{LOGO}</div><div class="tx"><h3 class="tgh">A place for every collector</h3><p>Collecting has always been about more than what’s on the card. It’s the player who made you fall in love with the game. It’s the memory of opening packs with a parent, a sibling, or a best friend. It’s the conversations, the stories, and the people you meet along the way.</p><p>That’s what Swish is built around. Our streams are a place to gather, learn about the players and products you love, and connect with people who share your passion.</p></div></li>
+ </ol>
+ <figure class="pq rv"><blockquote class="d">Whether you’ve been collecting your whole life or you’re just getting started, <span class="cy">you belong here.</span></blockquote><figcaption><b>See you on stream, Andrew</b><small>CEO and Co-founder</small></figcaption></figure>
+</section>
 <section class="sec" id="story">
  {tag('C3 12/16 v2 · About. Copy from the client doc. Our Story headline is blank in the doc, so the letter’s own first line leads for now. Stats = the homepage numbers. Photos: hero = Meet the Crew band photo; reel = the homepage Who We Are brand moments (our picks, client to confirm). Kicker “Since 2020 · New York” comes from the letter. Blank in the doc: Kranz + Aberman titles, Brett’s last name, team headshots, roles link, partner/press contacts, press kit. FX pass 12/16, rejected, kept as ?fx=on: hero photo settles + headline rises, headlines wipe up; ?ticker=on adds an outlined marquee, off by default 12/16 (words = the hero headline), letter lights up as you scroll, photo reel pins and slides sideways, team shown as a name roster until headshots arrive (?team=cards = headshot cards).', 'right:var(--pad);top:30px')}
  <div class="story">
@@ -927,6 +992,18 @@ about = f'''{hero('assets/imgCrewPhoto.webp', 'About Swish', 'Built by Collector
 <section class="sec mom" aria-labelledby="momh"><div class="momhd"><div class="eye rv"><b>SWISH IRL</b></div><h2 class="d rv" id="momh">The people you meet<br><span class="cy">along the way.</span></h2>{tag("12/17 Title = the letter&#8217;s own line (&#8220;the people you meet along the way&#8221;), eyebrow &#8220;Swish IRL&#8221; = Liz 12/17. Ours to confirm.", "right:0;top:0")}</div><div class="mix" id="mix">{''.join(f'<button class="mr{" on" if i==0 else ""}" type="button" data-i="{i}"><span class="mt">{e(c)}</span><svg class="ma" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15L15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>' for i, (s, c) in enumerate(REEL))}</div><div class="mph" id="mph">{''.join(f'<img src="{s}" alt="{e(c)}"{" class=on" if i==0 else ""} loading="lazy">' for i, (s, c) in enumerate(REEL))}<i class="mbar"></i></div></section>
 <section class="sec mos" aria-label="Swish moments">{''.join(f'<figure class="mo mo{i} rv"><img src="{s}" alt="{e(c)}" loading="lazy"><figcaption><i>{i+1:02d}</i>{e(c)}</figcaption></figure>' for i, (s, c) in enumerate(REEL))}</section>
 <section class="hs sec" style="padding-top:0"><div class="pin"><div class="win"><div class="reel">{''.join(f'<figure class="rv"><div class="fm"><img src="{s}" alt="{e(c)}" loading="lazy"><span class="rcap"><i>{i+1:02d} / {len(REEL):02d}</i>{e(c)}</span></div><figcaption class="fcap">{e(c)}</figcaption></figure>' for i, (s, c) in enumerate(REEL))}</div></div><div class="hprog" aria-hidden="true"><b></b></div></div></section>
+<section class="sec tm2" id="team2" aria-labelledby="tm2h">
+ {tag('12/17 Team v2 (Liz: photo overlays + layout). No background photos; names and titles from the doc; initials stand in until headshots arrive. ?team=old = v1.', 'right:var(--pad);top:30px')}
+ <div class="tmhd"><h2 class="d rv" id="tm2h">Leadership <span class="cy">and management</span></h2><div class="rv d1">{NEED('Headshots needed')}</div></div>
+ <div class="tmg"><h3 class="tml rv">Leadership</h3><div class="tmgrid">{''.join(tp(*p) for p in LEAD)}</div></div>
+ <div class="tmg"><h3 class="tml rv">Management</h3><div class="tmgrid">{''.join(tp(*p) for p in MGMT)}</div></div>
+</section>
+<section class="sec cp2" aria-label="Careers, partners and press">
+ <div class="cpg">
+  <div class="cpc cpl rv" id="careers2"><div class="eye"><b>CAREERS</b></div><h2 class="d">Join<br><span class="cy">the team.</span></h2><p>We're building the best team in collecting: breakers, content, operations and more. If you love the hobby and want to help bring collectors together, we want to hear from you.</p><div class="row"><a class="hgo" href="#" data-soon="Open roles link needed"><span>See Open Roles</span><i aria-hidden="true">→</i></a></div><svg class="cpa" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 30L30 10M14 10h16v16" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></div>
+  <div class="cpc cpb rv d1" id="press2"><div class="eye"><b>PARTNERS &amp; PRESS</b></div><h2 class="d">Partners<br><span class="cy">&amp; press.</span></h2><p>Some of our favorite moments started with a simple conversation. Have a partnership idea or a story to tell? Reach out.</p><div class="row"><a class="btn blue" href="#" data-soon="Partner contact needed">Partner With Us</a><a class="btn" href="#" data-soon="Press contact needed">Press Inquiries</a></div><small>Press kit (logos, founder photos, fast facts) {NEED('Needed')}</small><svg class="cpa" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 30L30 10M14 10h16v16" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></div>
+ </div>
+</section>
 <section class="crew" id="team">
   <div class="band" style="background-image:url(assets/hero/slide2.jpg)"></div>
   <div class="in-wrap">
@@ -938,13 +1015,24 @@ about = f'''{hero('assets/imgCrewPhoto.webp', 'About Swish', 'Built by Collector
     <div class="roster" data-g="mgmt" hidden>{''.join(rrow(i + 1, *p) for i, p in enumerate(MGMT))}</div>
   </div>
 </section>
-<section class="sec">
+<section class="sec ppold">
  <div class="two">
   <div class="ppan rv" id="careers"><img src="assets/hero/slide1.jpg" alt="" loading="lazy" style="object-position:50% 60%"><div class="pwrap"><div class="eye"><b>CAREERS</b></div><h2 class="d">Join<br><span class="cy">the team.</span></h2><p>We're building the best team in collecting: breakers, content, operations and more. If you love the hobby and want to help bring collectors together, we want to hear from you.</p><div class="row"><a class="hgo" href="#" data-soon="Open roles link needed"><span>See Open Roles</span><i aria-hidden="true">→</i></a></div></div></div>
   <div class="ppan rv d1" id="press"><img src="assets/brand/nba-store.jpg" alt="" loading="lazy" style="object-position:50% 30%"><div class="pwrap"><div class="eye"><b>PARTNERS &amp; PRESS</b></div><h2 class="d">Partners<br><span class="cy">&amp; press.</span></h2><p>Some of our favorite moments started with a simple conversation. Have a partnership idea or a story to tell? Reach out.</p><div class="row"><a class="btn blue" href="#" data-soon="Partner contact needed">Partner With Us</a><a class="btn" href="#" data-soon="Press contact needed">Press Inquiries</a></div><small>Press kit (logos, founder photos, fast facts) {NEED('Needed')}</small></div></div>
  </div>
 </section>'''
-about_js = '''<script>(()=>{const rows=[...document.querySelectorAll('#mix .mr')],im=[...document.querySelectorAll('#mph img')];if(!rows.length)return;const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;let cur=0,t=null,hold=false,vis=false;
+about_js = '''<script>/* 12/17 trust bar = the homepage one (Version C notes, Steven: rotate up to 2 more rows). Row 2 = homepage row 2 (Swish's own "20 hours a day. 7 days a week." + 3 platforms). ?stats=static = no rotation; off under Reduce Motion */
+(()=>{const sec=document.getElementById('stats');if(!sec||matchMedia('(prefers-reduced-motion:reduce)').matches||/[?&]stats=static/.test(location.search))return;
+const STATROWS=[[['20','Hours live a day'],['7','Days a week'],['3','Platforms']]];
+const st=[...sec.querySelectorAll('.stat')],rows=[st.map(x=>[x.querySelector('.n').dataset.v+x.querySelector('.n').dataset.s,x.querySelector('.l').textContent]),...STATROWS.slice(0,2)];
+let ri=0,hov=false,vis=false,tm=0;sec.addEventListener('mouseenter',()=>hov=true);sec.addEventListener('mouseleave',()=>hov=false);
+new IntersectionObserver(es=>vis=es[0].isIntersecting,{threshold:.3}).observe(sec);
+const dots=document.createElement('div');dots.className='sdots';dots.setAttribute('aria-hidden','true');dots.innerHTML=rows.map((_,k)=>`<i${k?'':' class="on"'}></i>`).join('');sec.style.position='relative';sec.appendChild(dots);
+st.forEach(x=>x.classList.add('rot'));
+const swap=()=>{if(hov||!vis||document.hidden)return;ri=(ri+1)%rows.length;const r=rows[ri];[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===ri));
+ st.forEach((x,i)=>[x.querySelector('.n'),x.querySelector('.l')].forEach((el,j)=>{el.animate([{transform:'none',opacity:1},{transform:'translateY(-45%)',opacity:0}],{duration:380,easing:'cubic-bezier(.55,0,.75,.2)',delay:i*90+j*40,fill:'forwards'}).onfinish=()=>{el.textContent=r[i][j];el.animate([{transform:'translateY(45%)',opacity:0},{transform:'none',opacity:1}],{duration:520,easing:'cubic-bezier(.16,1,.3,1)',fill:'forwards'});};}));};
+const go=()=>{if(sec.classList.contains('in')&&!tm)setTimeout(()=>{if(!tm)tm=setInterval(swap,6000);},2600);};new MutationObserver(go).observe(sec,{attributes:true,attributeFilter:['class']});go();})();</script>
+<script>(()=>{const rows=[...document.querySelectorAll('#mix .mr')],im=[...document.querySelectorAll('#mph img')];if(!rows.length)return;const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;let cur=0,t=null,hold=false,vis=false;
 const set=i=>{cur=i;rows.forEach((r,k)=>{r.classList.toggle('on',k===i);r.setAttribute('aria-pressed',k===i)});im.forEach((m,k)=>m.classList.toggle('on',k===i));const r=rows[i];r.classList.remove('on');void r.offsetWidth;r.classList.add('on')};
 const mx=document.querySelector('#mix');const go=()=>{mx.classList.toggle('held',hold);clearTimeout(t);if(RM||hold||!vis)return;t=setTimeout(()=>{set((cur+1)%rows.length);go()},5000)};
 rows.forEach((r,i)=>{r.addEventListener('mouseenter',()=>{hold=true;mx.classList.add('held');clearTimeout(t);set(i)});r.addEventListener('click',()=>{hold=true;mx.classList.add('held');clearTimeout(t);set(i)});r.addEventListener('focus',()=>{hold=true;set(i)})});
