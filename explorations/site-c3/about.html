@@ -1285,7 +1285,37 @@ if(v==='reel'){const S=[['assets/imgCrewPhoto.webp','',''],['assets/brand/nba-st
 if(v==='frame'){x.className='ahx ahf';x.innerHTML='<svg preserveAspectRatio="none"><defs><linearGradient id="ahg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#0182FD"/><stop offset="1" stop-color="#02F0F8"/></linearGradient></defs><path pathLength="1" vector-effect="non-scaling-stroke"/></svg><div class="s"><img src="assets/favicon.svg" alt=""></div><div class="stripe"></div><div class="st">SINCE 2020 <i></i> NEW YORK</div>';par.appendChild(x);
  const sv=x.querySelector('svg'),pa=sv.querySelector('path');const draw=()=>{const w=sv.clientWidth,h=sv.clientHeight,n=innerWidth<761?72:100,r=26;sv.setAttribute('viewBox','0 0 '+w+' '+h);pa.setAttribute('d','M'+n+' 0 H'+(w-r)+' Q'+w+' 0 '+w+' '+r+' V'+(h-r)+' Q'+w+' '+h+' '+(w-r)+' '+h+' H'+r+' Q0 '+h+' 0 '+(h-r)+' V'+n+' Z')};draw();addEventListener('resize',draw)}
 if(v==='live'){x.className='ahx ahl';x.innerHTML='<div class="card">'+(RM?'<img src="assets/ch/breaks.jpg" alt="">':'<video muted loop playsinline autoplay poster="assets/ch/breaks.jpg" src="assets/ch/breaks.mp4"></video>')+'<span class="live"><i></i>LIVE</span><div class="lb">Swish Breaks<em>Whatnot</em></div></div><div class="on"><b>9</b> CHANNELS · 3 PLATFORMS</div>';par.appendChild(x)}
-})()</script><style>.ip-about:not(.tbon) #stats{display:none}</style>
+})()</script><!-- 12/17 About hero ?ah=cine (Liz: options felt boring / not elevated). Same split layout on load; headline masks in line by line, cyan line gets one light sweep; photo follows the cursor slightly. On scroll (desktop 1100+) the photo panel expands to full bleed and the headline sits over the crew. Reduced motion / phone / tablet: no pin, no motion. -->
+<style>
+.ahcine .hero h1 span{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.ahcine .hero h1 span>b{display:inline-block;font:inherit;transform:translateY(110%);animation:ahMask 1s cubic-bezier(.16,.8,.2,1) forwards}
+.ahcine .hero h1 span:nth-child(2)>b{animation-delay:.14s}
+.ahcine .hero h1 span:last-child>b{background:linear-gradient(100deg,var(--cyan) 0 40%,#fff 50%,var(--cyan) 60% 100%);background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ahMask 1s .28s cubic-bezier(.16,.8,.2,1) forwards,ahSweep 1.6s 1.3s ease-in-out forwards}
+.ahcine .hero .over,.ahcine .hero .cta{animation:ahFade .9s .55s ease both}
+.ahcine .hero .par .ph{transform:translate(calc(var(--mx,0px) + 26% * var(--p,0)),var(--my,0px)) scale(calc(1.1 - .1 * var(--p,0)));transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+@keyframes ahMask{to{transform:none}}
+@keyframes ahSweep{to{background-position:0 0}}
+@keyframes ahFade{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+@media (min-width:1100px){
+ .ahpin-on .hero{height:calc(100vh + 80vh)!important;min-height:0!important;overflow:visible!important}
+ .ahpin{position:sticky;top:0;height:100vh;overflow:hidden}
+ .ahpin-on .hero .par{inset:calc(100px * (1 - var(--p))) calc(var(--pad) * (1 - var(--p))) calc(48px * (1 - var(--p))) calc(54% * (1 - var(--p)))!important;border-radius:calc(22px * (1 - var(--p)))}
+ .ahpin-on .hero .par.rdy{animation:none;clip-path:none}
+ .ahpin-on .ahsh{position:absolute;inset:0;pointer-events:none;opacity:var(--p);background:linear-gradient(90deg,var(--ink) 0%,var(--ink) 24%,#0A0A0Cd9 33%,#0A0A0C66 45%,#0A0A0C00 58%),linear-gradient(0deg,#0A0A0Cb3,#0A0A0C00 30%)}
+ .ahpin-on .hero .cnt{z-index:3}
+}
+@media (prefers-reduced-motion:reduce){.ahcine .hero h1 span>b,.ahcine .hero .over,.ahcine .hero .cta{animation:none!important;transform:none;opacity:1}.ahcine .hero h1 span:last-child>b{background:none;color:var(--cyan)}}
+</style>
+<script>(()=>{if(!/[?&]ah=cine/.test(location.search))return;const B=document.body,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,h=document.querySelector('.hero'),par=h&&h.querySelector('.par');if(!par)return;B.classList.add('ahcine');
+h.querySelectorAll('h1 span').forEach(s=>{s.innerHTML='<b>'+s.innerHTML+'</b>'});
+if(RM)return;const ph=par.querySelector('.ph');
+h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect();par.style.setProperty('--mx',((e.clientX/r.width-.5)*-18).toFixed(1)+'px');par.style.setProperty('--my',(((e.clientY-r.top)/r.height-.5)*-12).toFixed(1)+'px')});
+const mq=matchMedia('(min-width:1100px)');if(!mq.matches)return;
+const pin=document.createElement('div');pin.className='ahpin';[...h.children].forEach(c=>pin.appendChild(c));h.appendChild(pin);B.classList.add('ahpin-on');
+const sh=document.createElement('div');sh.className='ahsh';par.after(sh);
+par.addEventListener('animationend',()=>par.classList.add('rdy'),{once:true});setTimeout(()=>par.classList.add('rdy'),1500);
+let t=0;const up=()=>{t=0;const d=h.offsetHeight-innerHeight,y=Math.min(Math.max(-h.getBoundingClientRect().top,0),d),p=d>0?y/d:0,e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;h.style.setProperty('--p',e.toFixed(4))};
+addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(up)},{passive:true});addEventListener('resize',up);up()})()</script><style>.ip-about:not(.tbon) #stats{display:none}</style>
 <section class="stats" id="stats" aria-label="Swish by the numbers">
   <div class="stat"><div class="n" data-v="2.9" data-s="M+">2.9M+</div><div class="l">Orders shipped</div></div>
   <div class="stat" style="--d:.1s"><div class="n" data-v="825" data-s="K+">825K+</div><div class="l">Followers</div></div>
