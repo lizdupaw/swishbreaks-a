@@ -1893,6 +1893,14 @@ body.wallrail .wsc .ct{flex:none;font:600 14px/1 var(--f-b);letter-spacing:.14em
 body.wallrail #wall .wall{grid-auto-columns:calc(min(31vh,17.5vw) * 5 / 7)}
 @media (max-width:760px){body.wallrail #wall .wall{grid-auto-columns:58vw}}
 @media (max-width:760px){body.wallrail #wall .wallhd>div:first-child>.hgo{grid-row:5!important;white-space:nowrap;padding:0 22px}}
+/* 12/17 Liz: After the Hit card was cramped (padding lost to an older rule, label clipped). Even padding all round, number + label stacked with room, copy block centred against it */
+html body.cl2.ip-learn:not(.ip-join):not(.clold):not(.clv1) #breaks-101 .after{padding:clamp(26px,2.6vw,46px) clamp(28px,3vw,54px)!important;column-gap:clamp(32px,4vw,72px)!important;align-items:center!important;overflow:visible}
+html body.cl2.ip-learn #breaks-101 .after .stat{display:flex!important;flex-direction:column;align-items:flex-start;gap:clamp(10px,1vw,16px);padding:0 clamp(32px,4vw,72px) 0 0!important;align-self:stretch;justify-content:center}
+html body.cl2.ip-learn #breaks-101 .after .stat .n{margin:0!important;line-height:.82!important}
+html body.cl2.ip-learn #breaks-101 .after .stat .l{margin:0!important;line-height:1.1!important;white-space:nowrap}
+html body.cl2.ip-learn #breaks-101 .after .eye{margin:0 0 clamp(12px,1.2vw,20px)!important}
+html body.cl2.ip-learn #breaks-101 .after p{margin:0!important;line-height:1.7!important}
+@media (max-width:760px){html body.cl2.ip-learn #breaks-101 .after .stat{padding:0 0 18px!important}}
 </style><script>if(/[?&]cl=old/.test(location.search))document.body.classList.add("clold");if(/[?&]cl=v1/.test(location.search))document.body.classList.add("clv1");/* 12/17 Liz: Community + Learn follow About. Header photo gets the About notch + arrow (to the first section). ?cl=v1 = first pass, ?cl=old = before */
 (()=>{const B=document.body,pg=B.classList.contains('ip-community')?'#wall':(B.classList.contains('ip-learn')&&!B.classList.contains('ip-join')?'#breaks-101':null);if(!pg||B.classList.contains('clold')||B.classList.contains('clv1'))return;B.classList.add('cl2');const par=document.querySelector('.hero .par');if(!par)return;B.classList.add('ahnotch');const n=document.createElement('div');n.className='ahn';n.innerHTML='<a href="'+pg+'" aria-label="'+(pg==='#wall'?'The Big Hits Wall':'Breaks 101')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M6 18 16.2 7.8M8 6h10v10"/></svg></a>';par.appendChild(n)})();
 /* 12/17 Liz: How to join cards: notch + arrow on the photo (About header notch); the repeated "How to join a Swish break on X" line drops (kept as the link's label) */
