@@ -1025,7 +1025,8 @@ body:not(.tick) #conduct{padding-top:0}
 }
 @media (prefers-reduced-motion:reduce){.hra .hero .par,.hrc .hero .par,.hrc .hero::after{animation:none}}
 
-/* HERO OPTIONS round 2 (12/16, Liz: "more cool but not abstract"). Real Swish material only. Default unchanged.
+/* HERO OPTIONS round 2 (12/16, Liz: "more cool but not abstract"). Real Swish material only.
+   12/17 Liz: D = DEFAULT on Watch only; About = A (rounded split panel); other pages unchanged. ?hero=old = original homepage-style hero.
    ?hero=d stream wall (real channel clips) . ?hero=e the pull (real hit cards from the homepage) . ?hero=f card wall */
 body:not(.hrd) .hxd,body:not(.hre) .hxe,body:not(.hrf) .hxf{display:none!important}
 .hrd .hero,.hre .hero,.hrf .hero{background:var(--ink)}
@@ -1082,7 +1083,7 @@ body:not(.hrd) .hxd,body:not(.hre) .hxe,body:not(.hrf) .hxf{display:none!importa
 </style>
 </head>
 <body class="ip ip-watch ">
-<script>{const m=location.search.match(/[?&]hd=([abc]|old)/),v=m?m[1]:'old';if(v!=='old')document.body.classList.add('hd'+v);const h=location.search.match(/[?&]hero=([a-f])/);if(h)document.body.classList.add('hr'+h[1])}</script>
+<script>{const m=location.search.match(/[?&]hd=([abc]|old)/),v=m?m[1]:'old';if(v!=='old')document.body.classList.add('hd'+v);const h=location.search.match(/[?&]hero=([a-f]|old)/),hv=h?h[1]:({watch:'d',about:'a'})['watch'];if(hv&&hv!=='old')document.body.classList.add('hr'+hv)}</script>
 <nav class="top" aria-label="Main">
   <a class="ltab" href="index.html" aria-label="Swish Breaks home">        <svg class="logo-svg" viewBox="0 0 59.2376 65.4703" width="59" height="65" aria-hidden="true">
         <defs><linearGradient id="nav-logo-grad" x1="59.2376" y1="54.2668" x2="0.953375" y2="54.2668" gradientUnits="userSpaceOnUse"><stop stop-color="#02F0F8"/><stop offset="1" stop-color="#0182FD"/></linearGradient></defs>

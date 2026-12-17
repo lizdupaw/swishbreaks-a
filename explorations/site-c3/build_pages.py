@@ -454,7 +454,8 @@ HDCSS = r'''
 .hdc .d:not(#footer .d) .cy,.hdc .hero h1.d span+span{display:inline-block;font-family:var(--f-d);font-stretch:50%;font-weight:900;text-transform:uppercase;letter-spacing:0;font-size:1.22em;line-height:.9}
 '''
 HXCSS = r'''
-/* HERO OPTIONS round 2 (12/16, Liz: "more cool but not abstract"). Real Swish material only. Default unchanged.
+/* HERO OPTIONS round 2 (12/16, Liz: "more cool but not abstract"). Real Swish material only.
+   12/17 Liz: D = DEFAULT on Watch only; About = A (rounded split panel); other pages unchanged. ?hero=old = original homepage-style hero.
    ?hero=d stream wall (real channel clips) . ?hero=e the pull (real hit cards from the homepage) . ?hero=f card wall */
 body:not(.hrd) .hxd,body:not(.hre) .hxe,body:not(.hrf) .hxf{display:none!important}
 .hrd .hero,.hre .hero,.hrf .hero{background:var(--ink)}
@@ -567,7 +568,7 @@ def page(slug, title, body, extra_js='', cls=''):
 <style>{css}{PCSS}{HDCSS}{HRCSS}{HXCSS}</style>
 </head>
 <body class="ip ip-{slug} {cls}">
-<script>{{const m=location.search.match(/[?&]hd=([abc]|old)/),v=m?m[1]:'old';if(v!=='old')document.body.classList.add('hd'+v);const h=location.search.match(/[?&]hero=([a-f])/);if(h)document.body.classList.add('hr'+h[1])}}</script>
+<script>{{const m=location.search.match(/[?&]hd=([abc]|old)/),v=m?m[1]:'old';if(v!=='old')document.body.classList.add('hd'+v);const h=location.search.match(/[?&]hero=([a-f]|old)/),hv=h?h[1]:({{watch:'d',about:'a'}})['{slug}'];if(hv&&hv!=='old')document.body.classList.add('hr'+hv)}}</script>
 {nav(slug)}
 <div id="page">
 {body}
