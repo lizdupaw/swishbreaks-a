@@ -573,18 +573,20 @@ HRCSS = r'''
 .ip-about .mom,.ip-about .mos{display:none}
 .ip-about.rindex .mom{display:grid}.ip-about.rmosaic .mos{display:grid}
 .ip-about.rindex .hs,.ip-about.rmosaic .hs{display:none}
-.mom{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(30px,5vw,110px);align-items:center;padding-top:0}
+.mom{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:clamp(30px,5vw,100px);row-gap:clamp(30px,3vw,56px);align-items:center;position:relative}
+.momhd{grid-column:1/-1;position:relative}.momhd h2{margin-top:14px}
+.mom .mph{grid-column:1;grid-row:2}.mom .mix{grid-column:2;grid-row:2}
 .mix{display:flex;flex-direction:column;border-top:1px solid #ffffff1f}
-.mr{all:unset;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:clamp(14px,1.6vw,30px);align-items:center;padding:clamp(18px,1.7vw,32px) 0;border-bottom:1px solid #ffffff1f;position:relative;color:#ffffff73;transition:color .35s}
+.mr{all:unset;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:clamp(14px,1.6vw,30px);align-items:center;padding:clamp(16px,1.4vw,26px) 0;border-bottom:1px solid #ffffff1f;position:relative;color:#ffffff73;transition:color .35s}
 .mr::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan))}
 .mr.on::after{width:100%;transition:width var(--mdur,5s) linear}
 .mix.held .mr.on::after{transition-duration:.45s}.mr .mn{min-width:2.6em;font:700 clamp(11px,.8vw,15px)/1 var(--f-b);letter-spacing:.18em;color:var(--cyan);opacity:.6}
-.mr .mt{font:900 clamp(20px,1.85vw,38px)/1.05 var(--f-d);text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
+.mr .mt{font:900 clamp(18px,1.6vw,32px)/1.05 var(--f-d);text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
 .mr .ma{width:clamp(18px,1.4vw,26px);height:clamp(18px,1.4vw,26px);opacity:0;transform:translate(-8px,8px);transition:.35s}
 .mr.on,.mr:hover,.mr:focus-visible{color:#fff}.mr.on .mn{opacity:1}
 .mr.on .ma,.mr:hover .ma{opacity:1;transform:none;color:var(--cyan)}
 .mr:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
-.mph{position:relative;aspect-ratio:4/5;max-height:78vh;justify-self:end;width:100%;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 0 0 1px #ffffff1a,0 40px 100px -30px #0182fd66}
+.mph{position:relative;aspect-ratio:16/10;max-height:min(60vh,560px);justify-self:start;width:100%;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 0 0 1px #ffffff1a,0 40px 100px -30px #0182fd66}
 .mph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .7s,transform 1.4s cubic-bezier(.16,.8,.2,1)}
 .mph img.on{opacity:1;transform:none}
 /* mosaic */
@@ -598,7 +600,7 @@ HRCSS = r'''
 .mo figcaption{position:absolute;left:clamp(18px,1.6vw,30px);right:clamp(18px,1.6vw,30px);bottom:clamp(18px,1.6vw,28px);z-index:3;font:900 clamp(15px,1.3vw,26px)/1.05 var(--f-d);text-transform:uppercase;text-wrap:balance}
 .mo figcaption i{display:block;font:700 clamp(10px,.7vw,13px)/1 var(--f-b);letter-spacing:.2em;color:var(--cyan);font-style:normal;margin-bottom:10px}
 @media (max-width:760px){
- .mom{grid-template-columns:1fr;gap:22px}.mph{order:-1;aspect-ratio:4/4.4;max-height:none}
+ .mom{grid-template-columns:1fr;gap:22px}.mom .mph,.mom .mix{grid-column:1;grid-row:auto}.momhd{order:-2}.mom .mph{order:-1}.mph{aspect-ratio:4/3;max-height:none}
  .mr .mt{font-size:17px}.mr{padding:16px 0}
  .mos{grid-template-columns:1fr 1fr;grid-template-rows:56vw 42vw 42vw}.mo0{grid-row:auto;grid-column:1/3}.mo3{grid-column:1/3}
 }
@@ -922,7 +924,7 @@ about = f'''{hero('assets/imgCrewPhoto.webp', 'About Swish', 'Built by Collector
   </div>
  </div>
 </section>
-<section class="sec mom" aria-label="Swish moments"><div class="mix" id="mix">{''.join(f'<button class="mr{" on" if i==0 else ""}" type="button" data-i="{i}"><span class="mn">{i+1:02d}</span><span class="mt">{e(c)}</span><svg class="ma" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15L15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>' for i, (s, c) in enumerate(REEL))}</div><div class="mph" id="mph">{''.join(f'<img src="{s}" alt="{e(c)}"{" class=on" if i==0 else ""} loading="lazy">' for i, (s, c) in enumerate(REEL))}<i class="mbar"></i></div></section>
+<section class="sec mom" aria-labelledby="momh"><div class="momhd"><div class="eye rv"><b>SWISH LIVE</b></div><h2 class="d rv" id="momh">The people you meet<br><span class="cy">along the way.</span></h2>{tag("12/17 Title = the letter&#8217;s own line (&#8220;the people you meet along the way&#8221;), eyebrow = the homepage label over these photos. Ours to confirm.", "right:0;top:0")}</div><div class="mix" id="mix">{''.join(f'<button class="mr{" on" if i==0 else ""}" type="button" data-i="{i}"><span class="mt">{e(c)}</span><svg class="ma" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15L15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>' for i, (s, c) in enumerate(REEL))}</div><div class="mph" id="mph">{''.join(f'<img src="{s}" alt="{e(c)}"{" class=on" if i==0 else ""} loading="lazy">' for i, (s, c) in enumerate(REEL))}<i class="mbar"></i></div></section>
 <section class="sec mos" aria-label="Swish moments">{''.join(f'<figure class="mo mo{i} rv"><img src="{s}" alt="{e(c)}" loading="lazy"><figcaption><i>{i+1:02d}</i>{e(c)}</figcaption></figure>' for i, (s, c) in enumerate(REEL))}</section>
 <section class="hs sec" style="padding-top:0"><div class="pin"><div class="win"><div class="reel">{''.join(f'<figure class="rv"><div class="fm"><img src="{s}" alt="{e(c)}" loading="lazy"><span class="rcap"><i>{i+1:02d} / {len(REEL):02d}</i>{e(c)}</span></div><figcaption class="fcap">{e(c)}</figcaption></figure>' for i, (s, c) in enumerate(REEL))}</div></div><div class="hprog" aria-hidden="true"><b></b></div></div></section>
 <section class="crew" id="team">
