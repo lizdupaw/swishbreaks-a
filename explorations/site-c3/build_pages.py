@@ -675,6 +675,7 @@ def page(slug, title, body, extra_js='', cls=''):
 <script>/* 12/17 Liz: type = Poppins + Science Gothic, Tungsten for eyebrows. Bebas Neue / Barlow Condensed (from Option B) removed; ?type=old brings them back */if(/[?&]type=old/.test(location.search)){{document.documentElement.classList.add('typeold');const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@600;700&display=swap';document.head.appendChild(l)}}</script>
 </head>
 <body class="ip ip-{slug} {cls}">
+<script>/* 12/17 Liz: Andrew does not like repeating text. Marquees + rotating text rings hidden on these pages; ?rep=on brings them back */if(!/[?&]rep=on/.test(location.search))document.body.classList.add('norep')</script><style>.norep .mq,.norep .ring{{display:none!important}}</style>
 <script>{{const m=location.search.match(/[?&]hd=([abc]|old)/),v=m?m[1]:'old';if(v!=='old')document.body.classList.add('hd'+v);const h=location.search.match(/[?&]hero=([a-f]|old)/),hv=h?h[1]:('{slug}'==='watch'?'d':'a');if(hv&&hv!=='old')document.body.classList.add('hr'+hv);if(/[?&]story=old/.test(location.search))document.body.classList.add('sold');if(/[?&]team=(old|cards)/.test(location.search))document.body.classList.add('told');if(/[?&]pp=old/.test(location.search))document.body.classList.add('pold');const rl=location.search.match(/[?&]reel=(index|mosaic|cards|frame)/);document.body.classList.add('r'+(rl?rl[1]:'index'))}}</script>
 {nav(slug)}
 <div id="page">
