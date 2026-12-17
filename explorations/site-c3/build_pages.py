@@ -833,6 +833,44 @@ const g=document.getElementById('rsv-glass');if(g&&!RM){let t=0,live=false,raf;c
  if(FP){g.addEventListener('pointermove',ev=>{live=true;const r=g.getBoundingClientRect();g.style.setProperty('--mx',(ev.clientX-r.left)+'px');g.style.setProperty('--my',(ev.clientY-r.top)+'px')});g.addEventListener('pointerleave',()=>{live=false;drift()})}}
 });
 """
+
+# 12/17 Liz "can the form open when you click the button - so we dont have this random section":
+# the Reserve form becomes a pop-up opened by Request an Introduction. ?form=section = the form section below.
+MOCKCSS += r"""
+html.mock:not(.formsec) body #reserve{position:fixed!important;inset:0;z-index:400;display:none;place-items:center;padding:20px;margin:0!important;overflow:auto;background:#0a0a0cd9!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .3s}
+html.mock:not(.formsec) body #reserve.open{display:grid}
+html.mock:not(.formsec) body #reserve.show{opacity:1}
+html.mock:not(.formsec) body #reserve .bwrap{min-height:0!important;padding:0!important;width:min(760px,100%);max-width:none!important;margin:auto}
+html.mock:not(.formsec) body #reserve .rform{position:relative;transform:translateY(24px) scale(.97);transition:transform .45s cubic-bezier(.2,.8,.2,1)!important;opacity:1!important;box-shadow:0 40px 100px #000c,inset 0 0 0 1px #ffffff14!important;max-width:none!important;justify-self:stretch!important}
+html.mock:not(.formsec) body #reserve.show .rform{transform:none}
+#reserve .rmh{display:none}
+html.mock:not(.formsec) body #reserve .rmh{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:6px}
+html body.ip #page #reserve .rmh h3{margin:0;font:900 clamp(26px,min(2.6vw,4.4vh),44px)/.95 var(--f-d);text-transform:uppercase;letter-spacing:.01em}
+#reserve .rmh .tg{font:ultra-condensed 700 clamp(15px,1.1vw,20px) var(--f-c);color:var(--cyan);letter-spacing:.03em;margin-top:10px;text-transform:uppercase}
+#reserve .rmx{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff33;background:none;color:#fff;font:300 26px/1 var(--f-b);cursor:pointer;display:grid;place-items:center;transition:border-color .2s,transform .2s}
+#reserve .rmx:hover,#reserve .rmx:focus-visible{border-color:var(--cyan);transform:rotate(90deg);outline:none}
+html.rlock,html.rlock body{overflow:hidden}
+@media (prefers-reduced-motion:reduce){html.mock body #reserve,html.mock body #reserve .rform{transition:none!important}}
+"""
+PIN2JS += r"""
+if(/[?&]form=section/.test(location.search))document.documentElement.classList.add('formsec');
+addEventListener('DOMContentLoaded',()=>{const H=document.documentElement,R=document.getElementById('reserve');if(!R||!document.getElementById('rsv-glass'))return;
+const F=R.querySelector('#rform');let last=null;
+const hd=document.createElement('div');hd.className='rmh';hd.innerHTML='<div><h3 id="rmt">Swish <span class="cy">Reserve.</span></h3><div class="tg">By invitation only.</div></div><button type="button" class="rmx" aria-label="Close">×</button>';F.prepend(hd);
+const modal=()=>H.classList.contains('mock')&&!H.classList.contains('formsec');
+const open=()=>{last=document.activeElement;R.setAttribute('role','dialog');R.setAttribute('aria-modal','true');R.setAttribute('aria-labelledby','rmt');R.querySelectorAll('.rv').forEach(x=>x.classList.add('in'));R.classList.add('open');H.classList.add('rlock');requestAnimationFrame(()=>requestAnimationFrame(()=>R.classList.add('show')));setTimeout(()=>{const i=F.querySelector('input');if(i)i.focus({preventScroll:true})},60)};
+const close=()=>{R.classList.remove('show');H.classList.remove('rlock');setTimeout(()=>{R.classList.remove('open');R.removeAttribute('role');R.removeAttribute('aria-modal')},matchMedia('(prefers-reduced-motion:reduce)').matches?0:300);if(last&&last.focus)last.focus({preventScroll:true})};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#reserve"]');if(!a||!modal())return;e.preventDefault();
+ /* the hero button scrolls to the Reserve intro; the intro buttons open the form */
+ if(!a.closest('.rsvx,#pin-reserve')){const t=document.querySelector('.rsvx:not([style*="none"])');const v=[...document.querySelectorAll('.rsvx,#pin-reserve')].find(x=>getComputedStyle(x).display!=='none');if(v)scrollTo({top:v.getBoundingClientRect().top+scrollY-76,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
+ open()});
+hd.querySelector('.rmx').addEventListener('click',close);
+R.addEventListener('click',e=>{if(e.target===R||e.target.classList.contains('bwrap'))close()});
+document.addEventListener('keydown',e=>{if(!R.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='Tab'){const f=[...R.querySelectorAll('button,input,select,a[href]')].filter(x=>x.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+F.addEventListener('submit',()=>{if(modal())setTimeout(close,400)});
+if(location.hash==='#reserve'&&modal())open();
+});
+"""
 MI = '<style>' + open('mi.css').read() + open('cl.css').read() + PIN2CSS + MOCKCSS + '</style><script>' + PIN2JS + 'if(/[?&]cl=old/.test(location.search))document.body.classList.add("clold");if(/[?&]cl=v1/.test(location.search))document.body.classList.add("clv1");if(/[?&]rs=wide/.test(location.search))document.body.classList.add("rswide");if(/[?&]by=old/.test(location.search))document.body.classList.add("byold");if(/[?&]band=old/.test(location.search))document.body.classList.add("bandold");if(!/[?&]sub=old/.test(location.search))document.body.classList.add("subbebas");' + open('cl.js').read() + '</script><script>' + open('mi.js').read() + '</script>'
 def page(slug, title, body, extra_js='', cls=''):
     return f'''<!DOCTYPE html>
@@ -1683,7 +1721,7 @@ _ins('community.html', r'<section[^>]*id="reserve"', pin2('pin-reserve',
     'assets/ff/ff-7183.jpg', pos='30% 45%',
     note='MOCK 12/17 (?mock=on) · homepage Big Hits motion for the Reserve intro: photo card grows in, ring spins. Heading, line and button label from the doc; body copy still “Need copy here”. The form follows below. Photo = Fanatics Fest slab display (not on the homepage).'))
 _RTX = ('<div class="rtx"><h2 class="d">Swish<br><span class="cy">Reserve.</span></h2><div class="tg">By invitation only.</div>'
-        f'<p>{NEED("Copy needed")}</p><a class="hgo" href="#reserve"><span>Request an Introduction</span><i aria-hidden="true">↓</i></a></div>')
+        f'<p>{NEED("Copy needed")}</p><a class="hgo" href="#reserve" aria-haspopup="dialog"><span>Request an Introduction</span><i aria-hidden="true">→</i></a></div>')
 _ins('community.html', r'<section[^>]*id="reserve"',
     '<section class="rsvx mock-only" id="rsv-card" aria-label="Swish Reserve">'
     + tag('MOCK 12/17 · A (default): invitation card. Liz: the spinning ring is used a lot, try something else. Card unfolds in, foil lettering, tilts with the cursor. Card words = the doc’s “Swish Reserve” + “By invitation only”; no invented member number. ?rsv=glass = B spotlight, ?rsv=ring = ring.', 'left:var(--pad);top:30px')

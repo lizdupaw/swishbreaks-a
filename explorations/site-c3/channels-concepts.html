@@ -1786,6 +1786,10 @@ html body.cl2.ip-community:not(.byold) #wall .wall .hit .by em{white-space:nowra
 html body.cl2.ip-community:not(.byold) #wall .wall .hit .by u{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 /* 12/17 Liz "can we see what bebas neue looks like on subheads": default 12/17 (Liz: "Use Bebas subheads"), ?sub=old = Science Gothic (Our Story years + "A place for every collector") */
 html body.subbebas #story2 .chap .yr,html body.subbebas #story2 .chap li:last-child .tgh,html body.subbebas .chap .yr,html body.subbebas .chap li:last-child .tgh{font-family:var(--f-e,"Bebas Neue"),Impact,sans-serif!important;font-weight:400!important;font-stretch:normal!important;font-size:min(2vw,3.4vh,36px)!important;letter-spacing:.05em!important;line-height:1!important}
+/* 12/17 Liz "im not loving the text style" (credits): labels = Bebas eyebrow, muted; values = Poppins, upright. Placeholder values stay lime so they read as "needed". ?by=old = previous */
+html body.cl2.ip-community:not(.byold) #wall .wall .hit .by{row-gap:7px;column-gap:14px;border-top-color:#ffffff14}
+html body.cl2.ip-community:not(.byold) #wall .wall .hit .by em{font:400 1.08em/1 var(--f-e,"Bebas Neue"),Impact,sans-serif;letter-spacing:.14em;color:#ffffff73}
+html body.cl2.ip-community:not(.byold) #wall .wall .hit .by u{font:500 .95em/1 var(--f-b);font-style:normal;letter-spacing:.01em;color:var(--lime);opacity:.85}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -1885,6 +1889,21 @@ html body.ip #page .rsvx h2{margin:0;font-size:clamp(30px,min(3.4vw,6vh),68px)!i
 
 @media (max-width:760px){#rsv-card .rcw{grid-template-columns:1fr;row-gap:40px;justify-items:center;text-align:left}#rsv-card .icard{width:min(86vw,420px)}#rsv-glass .sh{display:none}#rsv-glass .bg{filter:blur(6px) brightness(.4)}}
 @media (prefers-reduced-motion:reduce){#rsv-card .icard,#rsv-card .rtx>*{opacity:1!important;transform:none!important;transition:none!important}#rsv-card .icard .k,#rsv-card .icard .sheen{animation:none}#rsv-glass .sh{display:none}#rsv-glass .bg{filter:blur(6px) brightness(.4)}}
+
+html.mock:not(.formsec) body #reserve{position:fixed!important;inset:0;z-index:400;display:none;place-items:center;padding:20px;margin:0!important;overflow:auto;background:#0a0a0cd9!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .3s}
+html.mock:not(.formsec) body #reserve.open{display:grid}
+html.mock:not(.formsec) body #reserve.show{opacity:1}
+html.mock:not(.formsec) body #reserve .bwrap{min-height:0!important;padding:0!important;width:min(760px,100%);max-width:none!important;margin:auto}
+html.mock:not(.formsec) body #reserve .rform{position:relative;transform:translateY(24px) scale(.97);transition:transform .45s cubic-bezier(.2,.8,.2,1)!important;opacity:1!important;box-shadow:0 40px 100px #000c,inset 0 0 0 1px #ffffff14!important;max-width:none!important;justify-self:stretch!important}
+html.mock:not(.formsec) body #reserve.show .rform{transform:none}
+#reserve .rmh{display:none}
+html.mock:not(.formsec) body #reserve .rmh{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:6px}
+html body.ip #page #reserve .rmh h3{margin:0;font:900 clamp(26px,min(2.6vw,4.4vh),44px)/.95 var(--f-d);text-transform:uppercase;letter-spacing:.01em}
+#reserve .rmh .tg{font:ultra-condensed 700 clamp(15px,1.1vw,20px) var(--f-c);color:var(--cyan);letter-spacing:.03em;margin-top:10px;text-transform:uppercase}
+#reserve .rmx{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff33;background:none;color:#fff;font:300 26px/1 var(--f-b);cursor:pointer;display:grid;place-items:center;transition:border-color .2s,transform .2s}
+#reserve .rmx:hover,#reserve .rmx:focus-visible{border-color:var(--cyan);transform:rotate(90deg);outline:none}
+html.rlock,html.rlock body{overflow:hidden}
+@media (prefers-reduced-motion:reduce){html.mock body #reserve,html.mock body #reserve .rform{transition:none!important}}
 </style><script>/* 12/17 Liz "im not seeing them" (the artifact viewer drops ?mock=on): mockups now show by default; switch in the Motion preview panel, or ?mock=off */
 (()=>{let m=!/[?&]mock=off/.test(location.search);try{if(!/[?&]mock=on/.test(location.search)&&localStorage.getItem('swmock')==='0')m=false}catch(e){}if(m)document.documentElement.classList.add('mock')})();
 addEventListener('DOMContentLoaded',()=>{const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,PH=()=>matchMedia('(max-width:760px)').matches;
@@ -1906,6 +1925,24 @@ const c=document.getElementById('rsv-card');if(c){const k=c.querySelector('.icar
 const g=document.getElementById('rsv-glass');if(g&&!RM){let t=0,live=false,raf;const drift=()=>{if(live)return;t+=.006;g.style.setProperty('--mx',(50+28*Math.sin(t))+'%');g.style.setProperty('--my',(48+14*Math.sin(t*1.7))+'%');raf=requestAnimationFrame(drift)};
  new IntersectionObserver(es=>{cancelAnimationFrame(raf);if(es[0].isIntersecting)drift()}).observe(g);
  if(FP){g.addEventListener('pointermove',ev=>{live=true;const r=g.getBoundingClientRect();g.style.setProperty('--mx',(ev.clientX-r.left)+'px');g.style.setProperty('--my',(ev.clientY-r.top)+'px')});g.addEventListener('pointerleave',()=>{live=false;drift()})}}
+});
+
+if(/[?&]form=section/.test(location.search))document.documentElement.classList.add('formsec');
+addEventListener('DOMContentLoaded',()=>{const H=document.documentElement,R=document.getElementById('reserve');if(!R||!document.getElementById('rsv-glass'))return;
+const F=R.querySelector('#rform');let last=null;
+const hd=document.createElement('div');hd.className='rmh';hd.innerHTML='<div><h3 id="rmt">Swish <span class="cy">Reserve.</span></h3><div class="tg">By invitation only.</div></div><button type="button" class="rmx" aria-label="Close">×</button>';F.prepend(hd);
+const modal=()=>H.classList.contains('mock')&&!H.classList.contains('formsec');
+const open=()=>{last=document.activeElement;R.setAttribute('role','dialog');R.setAttribute('aria-modal','true');R.setAttribute('aria-labelledby','rmt');R.querySelectorAll('.rv').forEach(x=>x.classList.add('in'));R.classList.add('open');H.classList.add('rlock');requestAnimationFrame(()=>requestAnimationFrame(()=>R.classList.add('show')));setTimeout(()=>{const i=F.querySelector('input');if(i)i.focus({preventScroll:true})},60)};
+const close=()=>{R.classList.remove('show');H.classList.remove('rlock');setTimeout(()=>{R.classList.remove('open');R.removeAttribute('role');R.removeAttribute('aria-modal')},matchMedia('(prefers-reduced-motion:reduce)').matches?0:300);if(last&&last.focus)last.focus({preventScroll:true})};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#reserve"]');if(!a||!modal())return;e.preventDefault();
+ /* the hero button scrolls to the Reserve intro; the intro buttons open the form */
+ if(!a.closest('.rsvx,#pin-reserve')){const t=document.querySelector('.rsvx:not([style*="none"])');const v=[...document.querySelectorAll('.rsvx,#pin-reserve')].find(x=>getComputedStyle(x).display!=='none');if(v)scrollTo({top:v.getBoundingClientRect().top+scrollY-76,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
+ open()});
+hd.querySelector('.rmx').addEventListener('click',close);
+R.addEventListener('click',e=>{if(e.target===R||e.target.classList.contains('bwrap'))close()});
+document.addEventListener('keydown',e=>{if(!R.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='Tab'){const f=[...R.querySelectorAll('button,input,select,a[href]')].filter(x=>x.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+F.addEventListener('submit',()=>{if(modal())setTimeout(close,400)});
+if(location.hash==='#reserve'&&modal())open();
 });
 if(/[?&]cl=old/.test(location.search))document.body.classList.add("clold");if(/[?&]cl=v1/.test(location.search))document.body.classList.add("clv1");if(/[?&]rs=wide/.test(location.search))document.body.classList.add("rswide");if(/[?&]by=old/.test(location.search))document.body.classList.add("byold");if(/[?&]band=old/.test(location.search))document.body.classList.add("bandold");if(!/[?&]sub=old/.test(location.search))document.body.classList.add("subbebas");/* 12/17 Liz: Community + Learn follow About. Header photo gets the About notch + arrow (to the first section). ?cl=v1 = first pass, ?cl=old = before */
 (()=>{const B=document.body,pg=B.classList.contains('ip-community')?'#wall':(B.classList.contains('ip-learn')&&!B.classList.contains('ip-join')?'#breaks-101':null);if(!pg||B.classList.contains('clold')||B.classList.contains('clv1'))return;B.classList.add('cl2');const par=document.querySelector('.hero .par');if(!par)return;B.classList.add('ahnotch');const n=document.createElement('div');n.className='ahn';n.innerHTML='<a href="'+pg+'" aria-label="'+(pg==='#wall'?'The Big Hits Wall':'Breaks 101')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M6 18 16.2 7.8M8 6h10v10"/></svg></a>';par.appendChild(n)})();

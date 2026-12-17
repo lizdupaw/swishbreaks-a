@@ -203,3 +203,7 @@ html body.cl2.ip-community:not(.byold) #wall .wall .hit .by em{white-space:nowra
 html body.cl2.ip-community:not(.byold) #wall .wall .hit .by u{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 /* 12/17 Liz "can we see what bebas neue looks like on subheads": default 12/17 (Liz: "Use Bebas subheads"), ?sub=old = Science Gothic (Our Story years + "A place for every collector") */
 html body.subbebas #story2 .chap .yr,html body.subbebas #story2 .chap li:last-child .tgh,html body.subbebas .chap .yr,html body.subbebas .chap li:last-child .tgh{font-family:var(--f-e,"Bebas Neue"),Impact,sans-serif!important;font-weight:400!important;font-stretch:normal!important;font-size:min(2vw,3.4vh,36px)!important;letter-spacing:.05em!important;line-height:1!important}
+/* 12/17 Liz "im not loving the text style" (credits): labels = Bebas eyebrow, muted; values = Poppins, upright. Placeholder values stay lime so they read as "needed". ?by=old = previous */
+html body.cl2.ip-community:not(.byold) #wall .wall .hit .by{row-gap:7px;column-gap:14px;border-top-color:#ffffff14}
+html body.cl2.ip-community:not(.byold) #wall .wall .hit .by em{font:400 1.08em/1 var(--f-e,"Bebas Neue"),Impact,sans-serif;letter-spacing:.14em;color:#ffffff73}
+html body.cl2.ip-community:not(.byold) #wall .wall .hit .by u{font:500 .95em/1 var(--f-b);font-style:normal;letter-spacing:.01em;color:var(--lime);opacity:.85}
