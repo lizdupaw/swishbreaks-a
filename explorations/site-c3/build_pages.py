@@ -553,6 +553,20 @@ HRCSS = r'''
  .hrb .hero .cnt{display:block}
  .hrb .hero .cnt p.sub{margin:14px 0 0;padding-left:14px}
 }
+/* 12/17 Liz: "the type is weird" (FOR orphaned). Split panel: 2nd line never breaks, headline shrinks to fit it; 1st line balances */
+.hra .hero .cnt{container-type:inline-size}.hra .hero h1 span{text-wrap:balance}.hra .hero h1 span:last-child{white-space:nowrap}
+.hra .hero h1.d{font-size:min(clamp(30px,3.6vw,80px),calc(100cqw / (var(--n) * .87)))}.hra.ip-join .hero h1.d{font-size:min(clamp(28px,3vw,64px),calc(100cqw / (var(--n) * .87)))}
+@media (max-width:760px){.hra .hero h1.d{font-size:min(clamp(21px,7.4vw,30px),calc(100cqw / (var(--n) * .87)))}}
+/* 12/17 Liz: about reel cards "look terrible" (inset blend frame breaks on light photos). New default: clean photo, caption inside, hover glow. ?reel=frame = old frame */
+.ip-about:not(.rframe) .reel .fm::after{inset:0;border:1px solid #ffffff1f;border-radius:24px;mix-blend-mode:normal;transition:box-shadow .5s,border-color .5s}
+.ip-about:not(.rframe) .reel figure:hover .fm::after{border-color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue),inset 0 0 60px #0182fd55}
+.ip-about:not(.rframe) .reel .fm img{filter:saturate(.9) brightness(.92)}
+.ip-about:not(.rframe) .reel .fm::before{content:"";position:absolute;inset:45% 0 0;z-index:1;background:linear-gradient(#0000,#000d);pointer-events:none}
+.reel .rcap{display:none}
+.ip-about:not(.rframe) .reel .rcap{display:block;position:absolute;left:clamp(18px,1.6vw,30px);right:clamp(18px,1.6vw,30px);bottom:clamp(18px,1.6vw,30px);z-index:2;font:900 clamp(16px,1.35vw,26px)/1.05 var(--f-d);letter-spacing:.02em;text-transform:uppercase;text-wrap:balance}
+.ip-about:not(.rframe) .reel .rcap i{display:block;font:700 clamp(10px,.7vw,13px)/1 var(--f-b);letter-spacing:.2em;color:var(--cyan);font-style:normal;margin-bottom:12px}
+.ip-about:not(.rframe) .reel .fcap{display:none}
+@media (max-width:760px){.ip-about:not(.rframe) .reel .rcap{font-size:14px;left:16px;right:16px;bottom:16px}}
 @media (min-width:761px){.ip .hero h1+.cta{margin-top:clamp(30px,2.6vw,48px)}}
 @media (prefers-reduced-motion:reduce){.hra .hero .par,.hrc .hero .par,.hrc .hero::after{animation:none}}
 '''
@@ -570,7 +584,7 @@ def page(slug, title, body, extra_js='', cls=''):
 <script>if(/[?&]nav=chev/.test(location.search))document.documentElement.classList.add('navchev')</script>
 </head>
 <body class="ip ip-{slug} {cls}">
-<script>{{const m=location.search.match(/[?&]hd=([abc]|old)/),v=m?m[1]:'old';if(v!=='old')document.body.classList.add('hd'+v);const h=location.search.match(/[?&]hero=([a-f]|old)/),hv=h?h[1]:('{slug}'==='watch'?'d':'a');if(hv&&hv!=='old')document.body.classList.add('hr'+hv)}}</script>
+<script>{{const m=location.search.match(/[?&]hd=([abc]|old)/),v=m?m[1]:'old';if(v!=='old')document.body.classList.add('hd'+v);const h=location.search.match(/[?&]hero=([a-f]|old)/),hv=h?h[1]:('{slug}'==='watch'?'d':'a');if(hv&&hv!=='old')document.body.classList.add('hr'+hv);if(/[?&]reel=frame/.test(location.search))document.body.classList.add('rframe')}}</script>
 {nav(slug)}
 <div id="page">
 {body}
@@ -595,7 +609,7 @@ def hero(img, over, l1, l2, sub='', cta='', kick=('', ''), pos='center 35%', ext
   <div class="sh"></div><div class="wash"></div>
   <svg class="border" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="bgrad" x1="0" x2="1"><stop stop-color="#0182FD"/><stop offset="1" stop-color="#02F0F8"/></linearGradient></defs><rect x="0" y="0" width="100%" height="100%" rx="18" pathLength="1"/></svg>
   {k}
-  <div class="cnt"><p class="over">{over}</p><h1 class="d"><span>{l1}</span><span>{l2}</span></h1>{f'<p class="sub">{sub}</p>' if sub else ''}{f'<div class="cta">{cta}</div>' if cta else ''}</div>
+  <div class="cnt"><p class="over">{over}</p><h1 class="d" style="--n:{len(l2)}"><span>{l1}</span><span>{l2}</span></h1>{f'<p class="sub">{sub}</p>' if sub else ''}{f'<div class="cta">{cta}</div>' if cta else ''}</div>
   {HXM}
   {extra}
 </header>{HXJS}'''
@@ -872,7 +886,7 @@ about = f'''{hero('assets/imgCrewPhoto.webp', 'About Swish', 'Built by Collector
   </div>
  </div>
 </section>
-<section class="hs sec" style="padding-top:0"><div class="pin"><div class="win"><div class="reel">{''.join(f'<figure class="rv"><div class="fm"><img src="{s}" alt="{e(c)}" loading="lazy"></div><figcaption class="fcap">{e(c)}</figcaption></figure>' for s, c in REEL)}</div></div><div class="hprog" aria-hidden="true"><b></b></div></div></section>
+<section class="hs sec" style="padding-top:0"><div class="pin"><div class="win"><div class="reel">{''.join(f'<figure class="rv"><div class="fm"><img src="{s}" alt="{e(c)}" loading="lazy"><span class="rcap"><i>{i+1:02d} / {len(REEL):02d}</i>{e(c)}</span></div><figcaption class="fcap">{e(c)}</figcaption></figure>' for i, (s, c) in enumerate(REEL))}</div></div><div class="hprog" aria-hidden="true"><b></b></div></div></section>
 <section class="crew" id="team">
   <div class="band" style="background-image:url(assets/hero/slide2.jpg)"></div>
   <div class="in-wrap">
