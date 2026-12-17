@@ -1232,7 +1232,60 @@ if(B.classList.contains('hrd'))document.querySelectorAll('.hxd video').forEach(v
 if(B.classList.contains('hre')){const h=document.querySelector('.hero'),c=document.querySelector('.hxe .card'),im=[...c.querySelectorAll('img')],l=document.querySelector('.hxe .lbl');let i=0;
  if(!RM){h.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--ry',((x-.5)*22).toFixed(1)+'deg');c.style.setProperty('--rx',((.5-y)*16).toFixed(1)+'deg');c.style.setProperty('--mx',(x*100).toFixed(0)+'%');c.style.setProperty('--my',(y*100).toFixed(0)+'%')});h.addEventListener('pointerleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')});
  setInterval(()=>{im[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on');setTimeout(()=>{l.textContent=im[i].dataset.l},450)},3400)}}})()</script>
-<script>/* 12/17 Liz: remove trust bar on About. ?tb=on brings it back */if(/[?&]tb=on/.test(location.search))document.body.classList.add('tbon');/* 12/17 Liz: years in Tungsten (stand-in Bebas Neue, Tungsten not licensed here) ?yr=old = outlined; logo after timeline removed, ?tl=logo = back */if(/[?&]yr=old/.test(location.search))document.body.classList.add('yrold');if(/[?&]tl=logo/.test(location.search))document.body.classList.add('tllogo');if(/[?&]story=big/.test(location.search))document.body.classList.add('stbig');if(/[?&]tl=v/.test(location.search))document.body.classList.add('tlv');if(/[?&]pqline=on/.test(location.search))document.body.classList.add('pqline')</script><style>.ip-about:not(.tbon) #stats{display:none}</style>
+<script>/* 12/17 Liz: remove trust bar on About. ?tb=on brings it back */if(/[?&]tb=on/.test(location.search))document.body.classList.add('tbon');/* 12/17 Liz: years in Tungsten (stand-in Bebas Neue, Tungsten not licensed here) ?yr=old = outlined; logo after timeline removed, ?tl=logo = back */if(/[?&]yr=old/.test(location.search))document.body.classList.add('yrold');if(/[?&]tl=logo/.test(location.search))document.body.classList.add('tllogo');if(/[?&]story=big/.test(location.search))document.body.classList.add('stbig');if(/[?&]tl=v/.test(location.search))document.body.classList.add('tlv');if(/[?&]pqline=on/.test(location.search))document.body.classList.add('pqline')</script><!-- 12/17 About hero options (Liz: layout good, feels boring vs the rest). Same split layout; only the photo panel changes. ?ah=reel | frame | live. No param = current hero. -->
+<style>
+.ahx{position:absolute;inset:0;pointer-events:none;z-index:2}
+/* REEL: crew photo + the 4 IRL photos already on this page, crossfade + slow zoom */
+.ahreel .hero .par .ph{animation:ahKb 9s ease-out both}
+.ahr .s{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.12);transition:opacity 1s ease,transform 6s linear}
+.ahr .s.on{opacity:1;transform:scale(1)}
+.ahr .bars{position:absolute;top:18px;left:18px;right:18px;display:flex;gap:6px}
+.ahr .bars i{flex:1;height:3px;border-radius:3px;background:#ffffff33;overflow:hidden}
+.ahr .bars i::after{content:"";display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.ahr .bars i.done::after{width:100%}
+.ahr .bars i.on::after{animation:ahBar 4.2s linear forwards}
+.ahr .cap{position:absolute;left:18px;bottom:18px;padding:9px 14px;border-radius:10px;background:#0A0A0Ccc;backdrop-filter:blur(8px);font:600 13px/1.2 var(--f-b,Poppins),sans-serif;color:#fff;transition:opacity .4s}
+.ahr .cap b{display:block;font:400 13px/1 var(--f-e);letter-spacing:.14em;color:var(--cyan);margin-bottom:4px}
+.ahr .cap:empty{opacity:0}
+/* FRAME: gradient border draws on, notched corner with the Swish S, date stamp, slow zoom */
+.ahframe .hero .par{overflow:visible;animation:none;clip-path:none}
+.ahframe .hero .par .slides{position:absolute;inset:0;border-radius:22px;overflow:hidden;clip-path:polygon(92px 0,100% 0,100% 100%,0 100%,0 92px)}
+.ahframe .hero .par .ph{animation:ahKb 12s ease-out both}
+.ahf svg{position:absolute;inset:-8px;width:calc(100% + 16px);height:calc(100% + 16px);overflow:visible}
+.ahf svg path{fill:none;stroke:url(#ahg);stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;animation:ahDraw 1.6s .5s cubic-bezier(.6,0,.2,1) forwards}
+.ahf .s{position:absolute;left:-8px;top:-8px;width:84px;height:84px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(135deg,var(--blue),var(--cyan));box-shadow:0 12px 40px -10px #02f0f880;animation:ahPop .6s 1.6s cubic-bezier(.3,1.6,.5,1) both}
+.ahf .s img{width:52px;height:52px;border-radius:10px}
+.ahf .st{position:absolute;right:22px;bottom:20px;font:400 clamp(16px,1.3vw,22px)/1 var(--f-e);letter-spacing:.16em;color:#fff;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:10px;background:#0A0A0Cb3;backdrop-filter:blur(8px);animation:ahUp .7s 1.9s ease both}
+.ahf .st i{width:7px;height:7px;border-radius:50%;background:var(--cyan)}
+.ahf .stripe{position:absolute;right:-8px;top:24%;width:10px;height:34%;border-radius:6px;background:linear-gradient(180deg,var(--blue),var(--cyan));animation:ahUp .7s 2s ease both}
+/* LIVE: photo + a live stream card (homepage Swish Breaks clip) */
+.ahlive .hero .par .ph{animation:ahKb 12s ease-out both}
+.ahl .card{position:absolute;left:20px;bottom:20px;width:clamp(120px,10.5vw,190px);aspect-ratio:9/14;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 0 0 2px #04a5fe,0 24px 60px -12px #000;animation:ahUp .8s 1s cubic-bezier(.16,.8,.2,1) both;transform:rotate(-3deg)}
+.ahl video,.ahl .card img{width:100%;height:100%;object-fit:cover;display:block}
+.ahl .live{position:absolute;top:10px;left:10px;display:flex;gap:6px;align-items:center;padding:5px 9px;border-radius:6px;background:#e5172f;font:700 11px/1 var(--f-b,Poppins),sans-serif;letter-spacing:.08em;color:#fff}
+.ahl .live i{width:6px;height:6px;border-radius:50%;background:#fff;animation:ahBlink 1.2s infinite}
+.ahl .lb{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;background:linear-gradient(180deg,#0000,#000d);font:600 12px/1.25 var(--f-b,Poppins),sans-serif;color:#fff}
+.ahl .lb em{display:block;font-style:normal;font-weight:400;opacity:.7}
+.ahl .on{position:absolute;right:20px;bottom:20px;padding:9px 13px;border-radius:10px;background:#0A0A0Cb3;backdrop-filter:blur(8px);font:400 15px/1 var(--f-e);letter-spacing:.14em;color:#fff;animation:ahUp .7s 1.3s ease both}
+.ahl .on b{color:var(--cyan);font-weight:400}
+@keyframes ahKb{from{transform:scale(1.14)}to{transform:scale(1)}}
+@keyframes ahBar{to{width:100%}}
+@keyframes ahDraw{to{stroke-dashoffset:0}}
+@keyframes ahPop{from{transform:scale(0) rotate(-20deg)}to{transform:none}}
+@keyframes ahUp{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+@keyframes ahBlink{50%{opacity:.25}}
+@media (max-width:760px){.ahl .card{width:96px;left:12px;bottom:12px}.ahl .on{top:12px;right:12px;bottom:auto;font-size:12px;padding:7px 10px}.ahf .s{width:60px;height:60px}.ahf .s img{width:38px;height:38px}.ahframe .hero .par .slides{clip-path:polygon(64px 0,100% 0,100% 100%,0 100%,0 64px)}}
+@media (prefers-reduced-motion:reduce){.ahx *,.ahreel .hero .par .ph,.ahframe .hero .par .ph,.ahlive .hero .par .ph{animation:none!important;transition:none!important}.ahf svg path{stroke-dashoffset:0}}
+</style>
+<script>(()=>{const m=location.search.match(/[?&]ah=(reel|frame|live)/);if(!m)return;const v=m[1],B=document.body,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,par=document.querySelector('.hero .par');if(!par)return;B.classList.add('ah'+v);const x=document.createElement('div');x.setAttribute('aria-hidden','true');
+if(v==='reel'){const S=[['assets/imgCrewPhoto.webp','',''],['assets/brand/nba-store.jpg','Swish IRL','NBA Store × Stephen A. Smith × Topps'],['assets/brand/fanatics-hq.jpg','Swish IRL','Fanatics HQ private event'],['assets/brand/big-bodega.jpg','Swish IRL','Swish vs Big Bodega'],['assets/brand/release-day.jpg','Swish IRL','Release Day']];
+ x.className='ahx ahr';x.innerHTML=S.map((s,i)=>'<div class="s'+(i?'':' on')+'" style="background-image:url('+s[0]+')"></div>').join('')+'<div class="bars">'+S.map((s,i)=>'<i'+(i?'':' class="on"')+'></i>').join('')+'</div><div class="cap"></div>';par.appendChild(x);
+ if(RM)return;const sl=[...x.querySelectorAll('.s')],br=[...x.querySelectorAll('.bars i')],cap=x.querySelector('.cap');let i=0;
+ setInterval(()=>{sl[i].classList.remove('on');br[i].classList.remove('on');br[i].classList.add('done');i=(i+1)%S.length;if(!i)br.forEach(b=>b.classList.remove('done'));sl[i].classList.add('on');void br[i].offsetWidth;br[i].classList.add('on');cap.innerHTML=S[i][1]?'<b>'+S[i][1]+'</b>'+S[i][2]:''},4200)}
+if(v==='frame'){x.className='ahx ahf';x.innerHTML='<svg preserveAspectRatio="none"><defs><linearGradient id="ahg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#0182FD"/><stop offset="1" stop-color="#02F0F8"/></linearGradient></defs><path pathLength="1" vector-effect="non-scaling-stroke"/></svg><div class="s"><img src="assets/favicon.svg" alt=""></div><div class="stripe"></div><div class="st">SINCE 2020 <i></i> NEW YORK</div>';par.appendChild(x);
+ const sv=x.querySelector('svg'),pa=sv.querySelector('path');const draw=()=>{const w=sv.clientWidth,h=sv.clientHeight,n=innerWidth<761?72:100,r=26;sv.setAttribute('viewBox','0 0 '+w+' '+h);pa.setAttribute('d','M'+n+' 0 H'+(w-r)+' Q'+w+' 0 '+w+' '+r+' V'+(h-r)+' Q'+w+' '+h+' '+(w-r)+' '+h+' H'+r+' Q0 '+h+' 0 '+(h-r)+' V'+n+' Z')};draw();addEventListener('resize',draw)}
+if(v==='live'){x.className='ahx ahl';x.innerHTML='<div class="card">'+(RM?'<img src="assets/ch/breaks.jpg" alt="">':'<video muted loop playsinline autoplay poster="assets/ch/breaks.jpg" src="assets/ch/breaks.mp4"></video>')+'<span class="live"><i></i>LIVE</span><div class="lb">Swish Breaks<em>Whatnot</em></div></div><div class="on"><b>9</b> CHANNELS · 3 PLATFORMS</div>';par.appendChild(x)}
+})()</script><style>.ip-about:not(.tbon) #stats{display:none}</style>
 <section class="stats" id="stats" aria-label="Swish by the numbers">
   <div class="stat"><div class="n" data-v="2.9" data-s="M+">2.9M+</div><div class="l">Orders shipped</div></div>
   <div class="stat" style="--d:.1s"><div class="n" data-v="825" data-s="K+">825K+</div><div class="l">Followers</div></div>
@@ -1241,7 +1294,7 @@ if(B.classList.contains('hre')){const h=document.querySelector('.hero'),c=docume
 <div class="mq" aria-hidden="true"><div class="mqt"><span><em>Built by Collectors</em><i></i></span><span><em>For Collectors</em><i></i></span><span><em>Built by Collectors</em><i></i></span><span><em>For Collectors</em><i></i></span></div></div>
 <section class="sec st2" id="story2" aria-labelledby="st2h">
  <div class="tag" style="right:var(--pad);top:30px">12/17 Our Story v2 (Liz: v1 “feels thrown together”). Same letter, word for word, laid out as chapters: 2006 and 2020 are the years in the letter; “A place for every collector” is the doc’s own subhead; the pull quote is the letter’s last line; sign-off as written. Headline = the letter’s first line, the doc headline is still blank. ?story=old = v1.</div>
- <div class="sthd"><div class="eye rv"><b>OUR STORY</b></div><h2 class="d rv" id="st2h">Every collection <span class="cy">starts with a feeling.</span></h2><div class="rv d1"><span class="need">Headline needed</span></div></div>
+ <div class="sthd"><div class="eye rv"><b>OUR STORY</b></div><h2 class="d rv" id="st2h">Every collection<br> <span class="cy">starts with a feeling.</span></h2><div class="rv d1"><span class="need">Headline needed</span></div></div>
  <ol class="chap">
   <li class="rv"><div class="yr" aria-hidden="true">2006</div><div class="tx"><p>For our co-founders, brothers Drew and Jesse Rimland, that feeling began in 2006. They were two kids with binders full of trading cards, spending afternoons sorting through pages, trading with friends, and debating who had the better collection. Jesse was all Kobe. Drew was all LeBron. Those binders held more than cards. They held memories, friendships, and a love for the game that never faded.</p></div></li>
   <li class="rv"><div class="yr" aria-hidden="true">2020</div><div class="tx"><p>In 2020, Drew and Jesse turned that childhood passion into Swish. What began in a small town in New Jersey has grown into the largest collecting community in New York City. Through it all, our purpose has stayed the same: to share the joy of collecting with as many people as possible.</p></div></li>
