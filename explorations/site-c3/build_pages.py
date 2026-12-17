@@ -1781,8 +1781,7 @@ _ins('watch.html', r'<div class="ctab-w">',
     + tag('MOCK 12/17 · Liz: replace the ring here too. The Brunson rip clip plays inside the BREAKS 101 letters; letters settle in as you scroll. Same words + clip as before (doc bottom-of-page line + Breaks 101 button). ?cta101=ring = ring.', 'left:var(--pad);top:30px')
     + '<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Breaks 101</h2>'
     '<div class="kxc"><canvas aria-hidden="true"></canvas><video muted loop playsinline preload="none" data-src="assets/rips/brunson.mp4" aria-hidden="true"></video><video muted loop playsinline preload="none" data-src="assets/rips/wemby.mp4" aria-hidden="true"></video><video muted loop playsinline preload="none" data-src="assets/rips/clark.mp4" aria-hidden="true"></video><video muted loop playsinline preload="none" data-src="assets/rips/ae.mp4" aria-hidden="true"></video><video muted loop playsinline preload="none" data-src="assets/rips/steph.mp4" aria-hidden="true"></video><video muted loop playsinline preload="none" data-src="assets/rips/flagg.mp4" aria-hidden="true"></video></div>'
-    '<span class="wr"><i></i>Watch the rip</span>'
-    '<div class="kxt"><div class="tg">What’s a break?</div><p>Learn how a break works before you jump in.</p><a class="hgo" href="learn.html#breaks-101"><span>Breaks 101</span><i aria-hidden="true">→</i></a></div></section>')
+        '<div class="kxt"><div class="tg">What’s a break?</div><p>Learn how a break works before you jump in.</p><a class="hgo" href="learn.html#breaks-101"><span>Breaks 101</span><i aria-hidden="true">→</i></a></div></section>')
 _ins('watch.html', r'<div class="ctab-w">', pin2('pin-cta',
     '<h2 class="d">Breaks<br><span class="cy">101</span></h2><div class="tg">What’s a break?</div>',
     '<p>Learn how a break works before you jump in.</p><a class="hgo" href="learn.html#breaks-101"><span>Breaks 101</span><i aria-hidden="true">→</i></a>',
