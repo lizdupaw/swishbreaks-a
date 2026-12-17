@@ -1037,6 +1037,42 @@ body:not(.tick) #conduct{padding-top:0}
 .ip-about:not(.rframe) .reel .rcap i{display:block;font:700 clamp(10px,.7vw,13px)/1 var(--f-b);letter-spacing:.2em;color:var(--cyan);font-style:normal;margin-bottom:12px}
 .ip-about:not(.rframe) .reel .fcap{display:none}
 @media (max-width:760px){.ip-about:not(.rframe) .reel .rcap{font-size:14px;left:16px;right:16px;bottom:16px}}
+
+/* 12/17 Liz: "can we not match the home page? New layout" for the About photo moments. Same 4 photos + captions.
+   DEFAULT ?reel=index (list + big photo) . ?reel=mosaic (bento grid) . ?reel=cards (homepage reel, captions inside) . ?reel=frame (homepage reel as was) */
+.ip-about .mom,.ip-about .mos{display:none}
+.ip-about.rindex .mom{display:grid}.ip-about.rmosaic .mos{display:grid}
+.ip-about.rindex .hs,.ip-about.rmosaic .hs{display:none}
+.mom{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(30px,5vw,110px);align-items:center;padding-top:0}
+.mix{display:flex;flex-direction:column;border-top:1px solid #ffffff1f}
+.mr{all:unset;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:clamp(14px,1.6vw,30px);align-items:center;padding:clamp(18px,1.7vw,32px) 0;border-bottom:1px solid #ffffff1f;position:relative;color:#ffffff73;transition:color .35s}
+.mr::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.mr.on::after{width:100%;transition:width var(--mdur,5s) linear}
+.mix.held .mr.on::after{transition-duration:.45s}.mr .mn{min-width:2.6em;font:700 clamp(11px,.8vw,15px)/1 var(--f-b);letter-spacing:.18em;color:var(--cyan);opacity:.6}
+.mr .mt{font:900 clamp(20px,1.85vw,38px)/1.05 var(--f-d);text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
+.mr .ma{width:clamp(18px,1.4vw,26px);height:clamp(18px,1.4vw,26px);opacity:0;transform:translate(-8px,8px);transition:.35s}
+.mr.on,.mr:hover,.mr:focus-visible{color:#fff}.mr.on .mn{opacity:1}
+.mr.on .ma,.mr:hover .ma{opacity:1;transform:none;color:var(--cyan)}
+.mr:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+.mph{position:relative;aspect-ratio:4/5;max-height:78vh;justify-self:end;width:100%;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 0 0 1px #ffffff1a,0 40px 100px -30px #0182fd66}
+.mph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .7s,transform 1.4s cubic-bezier(.16,.8,.2,1)}
+.mph img.on{opacity:1;transform:none}
+/* mosaic */
+.mos{grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:repeat(2,clamp(220px,22vw,400px));gap:clamp(12px,1.2vw,22px);padding-top:0}
+.mo{position:relative;margin:0;border-radius:22px;overflow:hidden;background:#000}
+.mo0{grid-row:1/3}.mo3{grid-column:2/4}
+.mo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.mo::before{content:"";position:absolute;inset:40% 0 0;z-index:1;background:linear-gradient(#0000,#000d)}
+.mo::after{content:"";position:absolute;inset:0;border-radius:22px;box-shadow:inset 0 0 0 1px #ffffff1f;transition:box-shadow .5s;z-index:2}
+.mo:hover img{transform:scale(1.05)}.mo:hover::after{box-shadow:inset 0 0 0 2px var(--blue),inset 0 0 60px #0182fd55}
+.mo figcaption{position:absolute;left:clamp(18px,1.6vw,30px);right:clamp(18px,1.6vw,30px);bottom:clamp(18px,1.6vw,28px);z-index:3;font:900 clamp(15px,1.3vw,26px)/1.05 var(--f-d);text-transform:uppercase;text-wrap:balance}
+.mo figcaption i{display:block;font:700 clamp(10px,.7vw,13px)/1 var(--f-b);letter-spacing:.2em;color:var(--cyan);font-style:normal;margin-bottom:10px}
+@media (max-width:760px){
+ .mom{grid-template-columns:1fr;gap:22px}.mph{order:-1;aspect-ratio:4/4.4;max-height:none}
+ .mr .mt{font-size:17px}.mr{padding:16px 0}
+ .mos{grid-template-columns:1fr 1fr;grid-template-rows:56vw 42vw 42vw}.mo0{grid-row:auto;grid-column:1/3}.mo3{grid-column:1/3}
+}
+@media (prefers-reduced-motion:reduce){.mph img{transition:opacity .3s;transform:none}.mr.on::after{transition:none}}
 @media (min-width:761px){.ip .hero h1+.cta{margin-top:clamp(30px,2.6vw,48px)}}
 @media (prefers-reduced-motion:reduce){.hra .hero .par,.hrc .hero .par,.hrc .hero::after{animation:none}}
 
@@ -1099,7 +1135,7 @@ body:not(.hrd) .hxd,body:not(.hre) .hxe,body:not(.hrf) .hxf{display:none!importa
 <script>if(/[?&]nav=chev/.test(location.search))document.documentElement.classList.add('navchev')</script>
 </head>
 <body class="ip ip-watch ">
-<script>{const m=location.search.match(/[?&]hd=([abc]|old)/),v=m?m[1]:'old';if(v!=='old')document.body.classList.add('hd'+v);const h=location.search.match(/[?&]hero=([a-f]|old)/),hv=h?h[1]:('watch'==='watch'?'d':'a');if(hv&&hv!=='old')document.body.classList.add('hr'+hv);if(/[?&]reel=frame/.test(location.search))document.body.classList.add('rframe')}</script>
+<script>{const m=location.search.match(/[?&]hd=([abc]|old)/),v=m?m[1]:'old';if(v!=='old')document.body.classList.add('hd'+v);const h=location.search.match(/[?&]hero=([a-f]|old)/),hv=h?h[1]:('watch'==='watch'?'d':'a');if(hv&&hv!=='old')document.body.classList.add('hr'+hv);const rl=location.search.match(/[?&]reel=(index|mosaic|cards|frame)/);document.body.classList.add('r'+(rl?rl[1]:'index'))}</script>
 <nav class="top" aria-label="Main">
   <a class="ltab" href="index.html" aria-label="Swish Breaks home">        <svg class="logo-svg" viewBox="0 0 59.2376 65.4703" width="59" height="65" aria-hidden="true">
         <defs><linearGradient id="nav-logo-grad" x1="59.2376" y1="54.2668" x2="0.953375" y2="54.2668" gradientUnits="userSpaceOnUse"><stop stop-color="#02F0F8"/><stop offset="1" stop-color="#0182FD"/></linearGradient></defs>

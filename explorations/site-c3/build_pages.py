@@ -567,6 +567,42 @@ HRCSS = r'''
 .ip-about:not(.rframe) .reel .rcap i{display:block;font:700 clamp(10px,.7vw,13px)/1 var(--f-b);letter-spacing:.2em;color:var(--cyan);font-style:normal;margin-bottom:12px}
 .ip-about:not(.rframe) .reel .fcap{display:none}
 @media (max-width:760px){.ip-about:not(.rframe) .reel .rcap{font-size:14px;left:16px;right:16px;bottom:16px}}
+
+/* 12/17 Liz: "can we not match the home page? New layout" for the About photo moments. Same 4 photos + captions.
+   DEFAULT ?reel=index (list + big photo) . ?reel=mosaic (bento grid) . ?reel=cards (homepage reel, captions inside) . ?reel=frame (homepage reel as was) */
+.ip-about .mom,.ip-about .mos{display:none}
+.ip-about.rindex .mom{display:grid}.ip-about.rmosaic .mos{display:grid}
+.ip-about.rindex .hs,.ip-about.rmosaic .hs{display:none}
+.mom{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(30px,5vw,110px);align-items:center;padding-top:0}
+.mix{display:flex;flex-direction:column;border-top:1px solid #ffffff1f}
+.mr{all:unset;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:clamp(14px,1.6vw,30px);align-items:center;padding:clamp(18px,1.7vw,32px) 0;border-bottom:1px solid #ffffff1f;position:relative;color:#ffffff73;transition:color .35s}
+.mr::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.mr.on::after{width:100%;transition:width var(--mdur,5s) linear}
+.mix.held .mr.on::after{transition-duration:.45s}.mr .mn{min-width:2.6em;font:700 clamp(11px,.8vw,15px)/1 var(--f-b);letter-spacing:.18em;color:var(--cyan);opacity:.6}
+.mr .mt{font:900 clamp(20px,1.85vw,38px)/1.05 var(--f-d);text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
+.mr .ma{width:clamp(18px,1.4vw,26px);height:clamp(18px,1.4vw,26px);opacity:0;transform:translate(-8px,8px);transition:.35s}
+.mr.on,.mr:hover,.mr:focus-visible{color:#fff}.mr.on .mn{opacity:1}
+.mr.on .ma,.mr:hover .ma{opacity:1;transform:none;color:var(--cyan)}
+.mr:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+.mph{position:relative;aspect-ratio:4/5;max-height:78vh;justify-self:end;width:100%;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 0 0 1px #ffffff1a,0 40px 100px -30px #0182fd66}
+.mph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .7s,transform 1.4s cubic-bezier(.16,.8,.2,1)}
+.mph img.on{opacity:1;transform:none}
+/* mosaic */
+.mos{grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:repeat(2,clamp(220px,22vw,400px));gap:clamp(12px,1.2vw,22px);padding-top:0}
+.mo{position:relative;margin:0;border-radius:22px;overflow:hidden;background:#000}
+.mo0{grid-row:1/3}.mo3{grid-column:2/4}
+.mo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.mo::before{content:"";position:absolute;inset:40% 0 0;z-index:1;background:linear-gradient(#0000,#000d)}
+.mo::after{content:"";position:absolute;inset:0;border-radius:22px;box-shadow:inset 0 0 0 1px #ffffff1f;transition:box-shadow .5s;z-index:2}
+.mo:hover img{transform:scale(1.05)}.mo:hover::after{box-shadow:inset 0 0 0 2px var(--blue),inset 0 0 60px #0182fd55}
+.mo figcaption{position:absolute;left:clamp(18px,1.6vw,30px);right:clamp(18px,1.6vw,30px);bottom:clamp(18px,1.6vw,28px);z-index:3;font:900 clamp(15px,1.3vw,26px)/1.05 var(--f-d);text-transform:uppercase;text-wrap:balance}
+.mo figcaption i{display:block;font:700 clamp(10px,.7vw,13px)/1 var(--f-b);letter-spacing:.2em;color:var(--cyan);font-style:normal;margin-bottom:10px}
+@media (max-width:760px){
+ .mom{grid-template-columns:1fr;gap:22px}.mph{order:-1;aspect-ratio:4/4.4;max-height:none}
+ .mr .mt{font-size:17px}.mr{padding:16px 0}
+ .mos{grid-template-columns:1fr 1fr;grid-template-rows:56vw 42vw 42vw}.mo0{grid-row:auto;grid-column:1/3}.mo3{grid-column:1/3}
+}
+@media (prefers-reduced-motion:reduce){.mph img{transition:opacity .3s;transform:none}.mr.on::after{transition:none}}
 @media (min-width:761px){.ip .hero h1+.cta{margin-top:clamp(30px,2.6vw,48px)}}
 @media (prefers-reduced-motion:reduce){.hra .hero .par,.hrc .hero .par,.hrc .hero::after{animation:none}}
 '''
@@ -584,7 +620,7 @@ def page(slug, title, body, extra_js='', cls=''):
 <script>if(/[?&]nav=chev/.test(location.search))document.documentElement.classList.add('navchev')</script>
 </head>
 <body class="ip ip-{slug} {cls}">
-<script>{{const m=location.search.match(/[?&]hd=([abc]|old)/),v=m?m[1]:'old';if(v!=='old')document.body.classList.add('hd'+v);const h=location.search.match(/[?&]hero=([a-f]|old)/),hv=h?h[1]:('{slug}'==='watch'?'d':'a');if(hv&&hv!=='old')document.body.classList.add('hr'+hv);if(/[?&]reel=frame/.test(location.search))document.body.classList.add('rframe')}}</script>
+<script>{{const m=location.search.match(/[?&]hd=([abc]|old)/),v=m?m[1]:'old';if(v!=='old')document.body.classList.add('hd'+v);const h=location.search.match(/[?&]hero=([a-f]|old)/),hv=h?h[1]:('{slug}'==='watch'?'d':'a');if(hv&&hv!=='old')document.body.classList.add('hr'+hv);const rl=location.search.match(/[?&]reel=(index|mosaic|cards|frame)/);document.body.classList.add('r'+(rl?rl[1]:'index'))}}</script>
 {nav(slug)}
 <div id="page">
 {body}
@@ -886,6 +922,8 @@ about = f'''{hero('assets/imgCrewPhoto.webp', 'About Swish', 'Built by Collector
   </div>
  </div>
 </section>
+<section class="sec mom" aria-label="Swish moments"><div class="mix" id="mix">{''.join(f'<button class="mr{" on" if i==0 else ""}" type="button" data-i="{i}"><span class="mn">{i+1:02d}</span><span class="mt">{e(c)}</span><svg class="ma" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15L15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>' for i, (s, c) in enumerate(REEL))}</div><div class="mph" id="mph">{''.join(f'<img src="{s}" alt="{e(c)}"{" class=on" if i==0 else ""} loading="lazy">' for i, (s, c) in enumerate(REEL))}<i class="mbar"></i></div></section>
+<section class="sec mos" aria-label="Swish moments">{''.join(f'<figure class="mo mo{i} rv"><img src="{s}" alt="{e(c)}" loading="lazy"><figcaption><i>{i+1:02d}</i>{e(c)}</figcaption></figure>' for i, (s, c) in enumerate(REEL))}</section>
 <section class="hs sec" style="padding-top:0"><div class="pin"><div class="win"><div class="reel">{''.join(f'<figure class="rv"><div class="fm"><img src="{s}" alt="{e(c)}" loading="lazy"><span class="rcap"><i>{i+1:02d} / {len(REEL):02d}</i>{e(c)}</span></div><figcaption class="fcap">{e(c)}</figcaption></figure>' for i, (s, c) in enumerate(REEL))}</div></div><div class="hprog" aria-hidden="true"><b></b></div></div></section>
 <section class="crew" id="team">
   <div class="band" style="background-image:url(assets/hero/slide2.jpg)"></div>
@@ -904,7 +942,12 @@ about = f'''{hero('assets/imgCrewPhoto.webp', 'About Swish', 'Built by Collector
   <div class="ppan rv d1" id="press"><img src="assets/brand/nba-store.jpg" alt="" loading="lazy" style="object-position:50% 30%"><div class="pwrap"><div class="eye"><b>PARTNERS &amp; PRESS</b></div><h2 class="d">Partners<br><span class="cy">&amp; press.</span></h2><p>Some of our favorite moments started with a simple conversation. Have a partnership idea or a story to tell? Reach out.</p><div class="row"><a class="btn blue" href="#" data-soon="Partner contact needed">Partner With Us</a><a class="btn" href="#" data-soon="Press contact needed">Press Inquiries</a></div><small>Press kit (logos, founder photos, fast facts) {NEED('Needed')}</small></div></div>
  </div>
 </section>'''
-about_js = '''<script>$$('.crew .tab').forEach(b=>b.onclick=()=>{$$('.crew .tab').forEach(x=>x.setAttribute('aria-selected',x===b));$$('.pgrid,.roster').forEach(g=>{g.hidden=g.dataset.g!==b.dataset.t;g.querySelectorAll('.card,.rr').forEach(c=>c.classList.add('in'))})});</script>'''
+about_js = '''<script>(()=>{const rows=[...document.querySelectorAll('#mix .mr')],im=[...document.querySelectorAll('#mph img')];if(!rows.length)return;const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;let cur=0,t=null,hold=false,vis=false;
+const set=i=>{cur=i;rows.forEach((r,k)=>{r.classList.toggle('on',k===i);r.setAttribute('aria-pressed',k===i)});im.forEach((m,k)=>m.classList.toggle('on',k===i));const r=rows[i];r.classList.remove('on');void r.offsetWidth;r.classList.add('on')};
+const mx=document.querySelector('#mix');const go=()=>{mx.classList.toggle('held',hold);clearTimeout(t);if(RM||hold||!vis)return;t=setTimeout(()=>{set((cur+1)%rows.length);go()},5000)};
+rows.forEach((r,i)=>{r.addEventListener('mouseenter',()=>{hold=true;mx.classList.add('held');clearTimeout(t);set(i)});r.addEventListener('click',()=>{hold=true;mx.classList.add('held');clearTimeout(t);set(i)});r.addEventListener('focus',()=>{hold=true;set(i)})});
+document.querySelector('#mix').addEventListener('mouseleave',()=>{hold=false;go()});
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;go()},{threshold:.4}).observe(document.querySelector('#mph'));set(0)})();$$('.crew .tab').forEach(b=>b.onclick=()=>{$$('.crew .tab').forEach(x=>x.setAttribute('aria-selected',x===b));$$('.pgrid,.roster').forEach(g=>{g.hidden=g.dataset.g!==b.dataset.t;g.querySelectorAll('.card,.rr').forEach(c=>c.classList.add('in'))})});</script>'''
 
 # ---------------- COMMUNITY ----------------
 HITS = [('ae', 'Anthony Edwards', 'Eminence Logoman Patch Auto 1/1'), ('kobe', 'Kobe Bryant', 'Prizm Gold'), ('elly', 'Elly De La Cruz', 'Topps Dynasty Patch Auto RC 1/1'),
