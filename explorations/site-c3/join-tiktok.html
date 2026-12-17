@@ -1685,6 +1685,48 @@ html.mock #tmrail>*{opacity:0;transform:translateY(28px);transition:opacity .9s 
 html.mock #tmrail>.in{opacity:1;transform:none}
 html.mock #tmrail .tcard{display:flex;flex-direction:column}html.mock #tmrail .tcard .rb{margin-top:auto}
 @media (prefers-reduced-motion:reduce){html.mock #tmrail>*{opacity:1;transform:none;transition:none}}
+
+html.mock:not(.rsvring) #pin-reserve{display:none!important}
+html.mock:not(.rsvglass) #rsv-glass,html.mock.rsvglass #rsv-card,html.mock.rsvring #rsv-card,html.mock:not(.rsvglass) .rsvx#rsv-glass{display:none!important}
+html.mock.rsvglass #rsv-card{display:none!important}
+.rsvx{position:relative;background:var(--char,#1b1b1d);overflow:hidden}
+/* A · invitation card */
+#rsv-card{min-height:calc(100svh - 76px);display:grid;place-items:center;padding:clamp(60px,7vw,120px) var(--pad)}
+#rsv-card::before{content:"";position:absolute;left:50%;top:55%;width:min(90vw,1100px);aspect-ratio:2;transform:translate(-50%,-50%);background:radial-gradient(closest-side,#c6f80e22,#02f0f814 45%,transparent);pointer-events:none}
+#rsv-card .rcw{position:relative;display:grid;grid-template-columns:auto minmax(0,440px);align-items:center;justify-content:center;column-gap:clamp(56px,7vw,140px)}
+#rsv-card .ics{perspective:1200px}
+#rsv-card .icard{position:relative;width:clamp(300px,min(36vw,62vh),600px);aspect-ratio:1.586;border-radius:clamp(16px,1.6vw,26px);background:linear-gradient(140deg,#202024,#0b0b0d 48%,#17171b);border:1px solid #ffffff24;box-shadow:0 40px 80px #000a,0 0 0 1px #000 inset,0 1px 0 #ffffff1f inset;overflow:hidden;transform:rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));transform-style:preserve-3d;transition:transform .25s ease-out}
+#rsv-card .icard::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,#ffffff05 0 2px,transparent 2px 7px);pointer-events:none}
+#rsv-card .icard .lg{position:absolute;right:-8%;top:50%;width:50%;transform:translateY(-50%);opacity:.09;filter:grayscale(1) brightness(2)}#rsv-card .icard .lg .logo-word{display:none}
+#rsv-card .icard .lg svg,#rsv-card .icard .sm svg{width:100%;height:auto;display:block}
+#rsv-card .icard .sm{position:absolute;left:7%;top:10%;width:9%}
+#rsv-card .icard .k{position:absolute;left:7%;bottom:30%;font:900 clamp(26px,min(3.6vw,6vh),60px)/.9 var(--f-d);text-transform:uppercase;letter-spacing:.01em;background:linear-gradient(100deg,#c6f80e,#02f0f8 40%,#fff 55%,#02f0f8 70%,#c6f80e);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rsvfoil 6s ease-in-out infinite}
+#rsv-card .icard .k small{display:block;font:400 .4em/1 var(--f-e,"Bebas Neue"),sans-serif;letter-spacing:.3em;margin-bottom:.3em}
+#rsv-card .icard .b{position:absolute;left:7%;bottom:12%;font:600 clamp(9px,.75vw,13px) var(--f-b);letter-spacing:.32em;text-transform:uppercase;color:#ffffffb3}
+#rsv-card .icard .chip{position:absolute;right:7%;bottom:12%;width:13%;aspect-ratio:1.3;border-radius:6px;background:linear-gradient(135deg,#c6f80e,#02f0f8);opacity:.85}
+#rsv-card .icard .sheen{position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 40%,#ffffff2e 50%,transparent 60%);transform:translateX(-80%);animation:rsvsheen 5s ease-in-out 1s infinite;pointer-events:none}
+@keyframes rsvfoil{50%{background-position:100% 0}}
+@keyframes rsvsheen{0%,55%{transform:translateX(-80%)}85%,100%{transform:translateX(80%)}}
+#rsv-card .icard{opacity:0;transform:translateY(80px) rotateX(55deg) scale(.9);transition:opacity .9s,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+#rsv-card.on .icard{opacity:1;transform:rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg))}
+#rsv-card.on.tilt .icard{transition:opacity .9s,transform .25s ease-out}
+#rsv-card .rtx>*{opacity:0;transform:translateY(26px);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1)}
+#rsv-card.on .rtx>*{opacity:1;transform:none}
+#rsv-card .rtx>*:nth-child(2){transition-delay:.35s}#rsv-card .rtx>*:nth-child(3){transition-delay:.45s}#rsv-card .rtx>*:nth-child(4){transition-delay:.55s}#rsv-card .rtx>*:first-child{transition-delay:.25s}
+html body.ip #page .rsvx h2{margin:0;font-size:clamp(30px,min(3.4vw,6vh),68px)!important;line-height:.95!important}
+.rsvx .tg{font:ultra-condensed 700 clamp(18px,1.5vw,30px) var(--f-c);color:var(--cyan);letter-spacing:.03em;margin:22px 0 0;text-transform:uppercase}
+.rsvx .rtx p{margin:26px 0 22px}.rsvx .hgo{white-space:nowrap}
+/* B · spotlight photo */
+#rsv-glass{height:calc(100svh - 76px);min-height:560px;display:grid;place-items:center;text-align:center;--mx:50%;--my:50%}
+#rsv-glass .bg,#rsv-glass .sh{position:absolute;inset:0;background:url(assets/ff/ff-7183.jpg) 50% 45%/cover}
+#rsv-glass .bg{filter:blur(16px) brightness(.35) saturate(1.2);transform:scale(1.08)}
+#rsv-glass .sh{filter:brightness(.8);-webkit-mask:radial-gradient(circle clamp(140px,16vw,280px) at var(--mx) var(--my),#000 55%,transparent);mask:radial-gradient(circle clamp(140px,16vw,280px) at var(--mx) var(--my),#000 55%,transparent)}
+#rsv-glass::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 40%,#0a0a0caa);pointer-events:none}
+#rsv-glass .rtx{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+#rsv-glass .rtx a{pointer-events:auto}
+
+@media (max-width:760px){#rsv-card .rcw{grid-template-columns:1fr;row-gap:40px;justify-items:center;text-align:left}#rsv-card .icard{width:min(86vw,420px)}#rsv-glass .sh{display:none}#rsv-glass .bg{filter:blur(6px) brightness(.4)}}
+@media (prefers-reduced-motion:reduce){#rsv-card .icard,#rsv-card .rtx>*{opacity:1!important;transform:none!important;transition:none!important}#rsv-card .icard .k,#rsv-card .icard .sheen{animation:none}#rsv-glass .sh{display:none}#rsv-glass .bg{filter:blur(6px) brightness(.4)}}
 </style><script>/* 12/17 Liz "im not seeing them" (the artifact viewer drops ?mock=on): mockups now show by default; switch in the Motion preview panel, or ?mock=off */
 (()=>{let m=!/[?&]mock=off/.test(location.search);try{if(!/[?&]mock=on/.test(location.search)&&localStorage.getItem('swmock')==='0')m=false}catch(e){}if(m)document.documentElement.classList.add('mock')})();
 addEventListener('DOMContentLoaded',()=>{const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,PH=()=>matchMedia('(max-width:760px)').matches;
@@ -1697,6 +1739,15 @@ document.querySelectorAll('.pin2').forEach(s=>{const v=s.querySelector('video');
  addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()});
 /* About band: cards rise in one by one like the homepage crew */
 const rl=document.querySelector('#tmrail');if(rl){const cs=[...rl.children];if(RM)cs.forEach(c=>c.classList.add('in'));else new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){cs.forEach((c,i)=>setTimeout(()=>c.classList.add('in'),90*Math.min(i,6)));o.disconnect()}},{threshold:.15}).observe(rl)}
+});
+
+if(/[?&]rsv=glass/.test(location.search))document.documentElement.classList.add('rsvglass');if(/[?&]rsv=ring/.test(location.search))document.documentElement.classList.add('rsvring');
+addEventListener('DOMContentLoaded',()=>{const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FP=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const c=document.getElementById('rsv-card');if(c){const k=c.querySelector('.icard');new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){c.classList.add('on');setTimeout(()=>c.classList.add('tilt'),1200);o.disconnect()}},{threshold:.3}).observe(c);
+ if(!RM&&FP){c.addEventListener('pointermove',ev=>{const r=k.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;k.style.setProperty('--ty',(x*16).toFixed(2)+'deg');k.style.setProperty('--tx',(-y*12).toFixed(2)+'deg')});c.addEventListener('pointerleave',()=>{k.style.setProperty('--ty','0deg');k.style.setProperty('--tx','0deg')})}}
+const g=document.getElementById('rsv-glass');if(g&&!RM){let t=0,live=false,raf;const drift=()=>{if(live)return;t+=.006;g.style.setProperty('--mx',(50+28*Math.sin(t))+'%');g.style.setProperty('--my',(48+14*Math.sin(t*1.7))+'%');raf=requestAnimationFrame(drift)};
+ new IntersectionObserver(es=>{cancelAnimationFrame(raf);if(es[0].isIntersecting)drift()}).observe(g);
+ if(FP){g.addEventListener('pointermove',ev=>{live=true;const r=g.getBoundingClientRect();g.style.setProperty('--mx',(ev.clientX-r.left)+'px');g.style.setProperty('--my',(ev.clientY-r.top)+'px')});g.addEventListener('pointerleave',()=>{live=false;drift()})}}
 });
 if(/[?&]cl=old/.test(location.search))document.body.classList.add("clold");if(/[?&]cl=v1/.test(location.search))document.body.classList.add("clv1");if(/[?&]rs=wide/.test(location.search))document.body.classList.add("rswide");if(/[?&]by=old/.test(location.search))document.body.classList.add("byold");if(/[?&]band=old/.test(location.search))document.body.classList.add("bandold");if(/[?&]sub=bebas/.test(location.search))document.body.classList.add("subbebas");/* 12/17 Liz: Community + Learn follow About. Header photo gets the About notch + arrow (to the first section). ?cl=v1 = first pass, ?cl=old = before */
 (()=>{const B=document.body,pg=B.classList.contains('ip-community')?'#wall':(B.classList.contains('ip-learn')&&!B.classList.contains('ip-join')?'#breaks-101':null);if(!pg||B.classList.contains('clold')||B.classList.contains('clv1'))return;B.classList.add('cl2');const par=document.querySelector('.hero .par');if(!par)return;B.classList.add('ahnotch');const n=document.createElement('div');n.className='ahn';n.innerHTML='<a href="'+pg+'" aria-label="'+(pg==='#wall'?'The Big Hits Wall':'Breaks 101')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M6 18 16.2 7.8M8 6h10v10"/></svg></a>';par.appendChild(n)})();
