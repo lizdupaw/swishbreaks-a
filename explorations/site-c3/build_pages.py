@@ -895,6 +895,8 @@ ZCSS = r"""body:not(.zzw) .zz-only{display:none!important}
 .zph .zpl{position:absolute;left:14px;bottom:14px;padding:7px 12px;border-radius:99px;background:rgba(10,10,12,.72);backdrop-filter:blur(6px);font:ultra-condensed 700 11px var(--f-c);letter-spacing:.12em;text-transform:uppercase}
 @media (max-width:760px){.zr,.zr.flip{grid-template-columns:1fr;row-gap:22px;min-height:0;padding:44px 0}.zr .zph,.zr.flip .zph{order:-1;height:auto;width:100%;aspect-ratio:4/5}.zcr{flex-direction:column;align-items:flex-start;gap:10px}}
 @media (prefers-reduced-motion:reduce){.zph img{transition:none}.zr:hover .zph img{transform:none}}
+/* 12/17 Liz "names wont be there then": hovering a face shows the name + handle, so the written name list next to the faces is gone. ?crewnames=on = back */
+html:not(.crewnames) .zcr .names{display:none}
 /* 12/17 Liz "spacing on these": channel rows had the copy hard left and the photo hard right. Pair now sits centred with a set gap */
 @media (min-width:761px){.zr{grid-template-columns:fit-content(560px) auto;justify-content:center;column-gap:clamp(64px,7vw,140px)}.zr.flip{grid-template-columns:auto fit-content(560px)}}
 /* 12/17 Liz "spacing": the What's a break? CTA had the copy hard left and the card hard right with a wide gap. Pair now sits centred with a set gap. ?cta=wide = before */
@@ -1036,7 +1038,7 @@ document.addEventListener('click',e=>{const f=e.target.closest('.hf');document.q
 function zflip(){$$('.zr:not([hidden])').forEach((r,j)=>r.classList.toggle('flip',j%2===1))}
 if(ZZ){zflip();const RMZ=matchMedia('(prefers-reduced-motion:reduce)').matches;$$('.zr').forEach(r=>{const v=r.querySelector('.zph video');if(!v||RMZ)return;if(matchMedia('(hover:hover)').matches){r.addEventListener('mouseenter',()=>lazyPlay(v,true));r.addEventListener('mouseleave',()=>lazyPlay(v,false))}else new IntersectionObserver(([x])=>lazyPlay(v,x.intersectionRatio>.6),{threshold:[0,.6]}).observe(r)})}
 /* card spread under the CTA (12/16; off by default after Liz pointed to the Break now / Brag later pull; ?spread=on) */
-if(/[?&]cta=wide/.test(location.search))document.documentElement.classList.add('ctawide');if(/[?&]spread=on/.test(location.search))document.documentElement.classList.add('spreadon');if(/[?&]cta=ring/.test(location.search))document.documentElement.classList.add('ctaring');
+if(/[?&]crewnames=on/.test(location.search))document.documentElement.classList.add('crewnames');if(/[?&]cta=wide/.test(location.search))document.documentElement.classList.add('ctawide');if(/[?&]spread=on/.test(location.search))document.documentElement.classList.add('spreadon');if(/[?&]cta=ring/.test(location.search))document.documentElement.classList.add('ctaring');
 {const bn=$('[data-breaknow]');if(bn)new IntersectionObserver(([e])=>bn.classList.toggle('is-inview',e.isIntersecting),{threshold:.2}).observe(bn)}
 (()=>{const sp=$('#spread');if(!sp)return;const ks=$$('.kc');ks.forEach(k=>k.onclick=e=>{if(e.target.closest('.hgo'))return;const on=!k.classList.contains('on');ks.forEach(x=>x.classList.remove('on'));k.classList.toggle('on',on);sp.classList.toggle('has',on)})})();
 if(BOARDM){if(SCHED){tick();setInterval(tick,30000);addEventListener('resize',tick)}else pick(0)}
