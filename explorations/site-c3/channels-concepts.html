@@ -1775,7 +1775,73 @@ html body.cl2.ip-learn #breaks-101 .after p{margin:0!important;line-height:1.7!i
 
 /* 12/17 Liz "spacing": Swish Reserve had the heading hard left and the form hard right with a wide gap. Pair now sits centred with a set gap. ?rs=wide = before */
 @media (min-width:1101px){html body.cl2.ip-community:not(.rswide) #reserve .bwrap{grid-template-columns:auto minmax(0,620px);justify-content:center;column-gap:clamp(64px,7vw,140px)}}
-</style><script>if(/[?&]cl=old/.test(location.search))document.body.classList.add("clold");if(/[?&]cl=v1/.test(location.search))document.body.classList.add("clv1");if(/[?&]rs=wide/.test(location.search))document.body.classList.add("rswide");/* 12/17 Liz: Community + Learn follow About. Header photo gets the About notch + arrow (to the first section). ?cl=v1 = first pass, ?cl=old = before */
+html:not(.mock) .mock-only{display:none!important}
+.pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
+.pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.pin2 .p2g{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);align-items:center;padding:76px var(--pad) 20px;gap:30px}
+.pin2 .p2slot{position:relative;justify-self:center;width:clamp(180px,min(16.5vw,33vh),380px);aspect-ratio:430/611}
+.pin2 .p2ring{position:absolute;left:50%;top:50%;width:198%;aspect-ratio:1;transform:translate(-50%,-50%);opacity:var(--ro,0);pointer-events:none;z-index:0}
+.pin2 .p2ring svg{width:100%;height:100%;animation:p2spin 40s linear infinite}
+@keyframes p2spin{to{transform:rotate(360deg)}}
+.pin2 .p2ring text{font:700 26px var(--f-d);letter-spacing:15px;fill:var(--lime);text-transform:uppercase}
+.pin2 .p2c{position:absolute;inset:0;z-index:1;transform:translateY(var(--cy,0px)) scale(var(--cs,1)) rotate(var(--cr,0deg));will-change:transform}
+.pin2 .p2i{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.6,0,.2,1)}
+.pin2.flip .p2i{transform:rotateY(180deg)}
+.pin2 .p2f{position:absolute;inset:0;border-radius:14px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 14px 30px #0006;background:#000}
+.pin2 .p2f img,.pin2 .p2f video{width:100%;height:100%;object-fit:cover;display:block}
+.pin2 .p2f.back{transform:rotateY(180deg)}
+.pin2 .p2f.front::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff55 45%,#02F0F844 50%,transparent 65%);transform:translateX(-120%);transition:transform 1s}
+.pin2.on:not(.flip) .p2f.front::after{transform:translateX(120%)}
+.pin2 .wr{position:absolute;left:10px;top:10px;z-index:2;display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#0A0A0Ccc;font:700 9px var(--f-b);letter-spacing:.14em;color:#fff;opacity:0;transition:opacity .3s}
+.pin2 .wr i{width:7px;height:7px;border-radius:50%;background:var(--lime)}.pin2 .wr em{font-style:normal}
+.pin2.flip .wr{opacity:1}
+.pin2 .p2l>*,.pin2 .p2r>*{opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.pin2.on .p2l>*,.pin2.on .p2r>*{opacity:1;transform:none}
+.pin2 .p2l>*:nth-child(2),.pin2 .p2r>*:nth-child(2){transition-delay:.08s}.pin2 .p2l>*:nth-child(3),.pin2 .p2r>*:nth-child(3){transition-delay:.16s}.pin2 .p2l>*:nth-child(4),.pin2 .p2r>*:nth-child(4){transition-delay:.24s}
+html body.ip #page .pin2 .p2l h2{margin:0;font-size:clamp(30px,min(3.4vw,6vh),68px)!important;line-height:.95!important;white-space:nowrap}
+.pin2 .tg{font:ultra-condensed 700 clamp(18px,1.5vw,30px) var(--f-c);color:var(--cyan);letter-spacing:.03em;margin:22px 0 0;text-transform:uppercase}
+.pin2 .p2l p{font-weight:300;max-width:380px;color:#ffffffe6;margin:22px 0 0;font-size:max(14px,min(1.1vw,2vh,19px));line-height:1.55}
+.pin2 .p2r{padding-left:clamp(56px,5vw,130px)}.pin2 .hgo{white-space:nowrap}
+.pin2 .p2r .hk{display:block;font:ultra-condensed 700 clamp(15px,1.05vw,20px) var(--f-c);color:var(--cyan);letter-spacing:.06em;text-transform:uppercase}
+.pin2 .p2r p{margin:12px 0 26px;max-width:340px;font-size:max(14px,min(1vw,1.9vh,18px));font-weight:300;opacity:.88;line-height:1.5}
+.pin2 .p2fm{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:min(1.4vw,1.9vh)}
+.pin2 .p2fm li{display:grid;grid-template-columns:auto 1fr;column-gap:12px;font-size:max(13px,min(.92vw,1.75vh,16px));font-weight:300;line-height:1.45;opacity:.92}
+.pin2 .p2fm li i{font:ultra-condensed 700 1.15em var(--f-c);font-style:normal;color:var(--lime);grid-row:span 2}
+.pin2 .p2fm li b{font-weight:600;display:block}
+@media (max-width:760px),(prefers-reduced-motion:reduce){.pin2{height:auto}.pin2 .p2s{position:relative;height:auto;padding:64px 0 40px}.pin2 .p2g{position:relative;grid-template-columns:1fr;padding:0 var(--pad);gap:6px}.pin2 .p2slot{width:min(44vw,40svh);margin:22vw auto}.pin2 .p2l>*,.pin2 .p2r>*{opacity:1;transform:none}.pin2 .p2ring{opacity:1}.pin2 .p2c{transform:none}.pin2 .p2r{padding-left:0}}
+@media (prefers-reduced-motion:reduce){.pin2 .p2ring svg{animation:none}.pin2 .p2i{transition:none}}
+
+/* LEARN mock: the pinned ring carries the definition + formats, so the old block hides (After the Hit stays) */
+html.mock body #breaks-101>.hd,html.mock body #breaks-101>.eye,html.mock body #breaks-101 .hxstk,html.mock body #breaks-101 .fmts{display:none!important}
+html.mock body.ip-learn #breaks-101{min-height:0!important;padding-top:clamp(40px,5vw,90px)!important}
+html.mock body.ip-learn #breaks-101 .after{margin-top:0!important}
+/* COMMUNITY mock: Reserve intro pinned; the form follows, centred, without the repeated heading */
+html.mock body #reserve .rtx{display:none!important}
+html.mock body.ip-community #reserve .bwrap{grid-template-columns:minmax(0,760px)!important;justify-content:center!important;min-height:0!important}
+/* WATCH mock: the closing Breaks 101 CTA becomes the pinned ring */
+html.mock body .ctab-w,html.mock body .wcta{display:none!important}
+/* ABOUT mock: homepage Meet the Crew band behind the team header (photo at 28%, dark from the left, Swish blue at the bottom), cards overlap it and rise in */
+html.mock #team2{position:relative;isolation:isolate;overflow:hidden;padding-top:clamp(150px,13vw,210px)!important}
+html.mock #team2 .tmband{position:absolute;left:0;right:0;top:0;height:clamp(420px,40vw,560px);z-index:-1;pointer-events:none}
+html.mock #team2 .tmband::before{content:"";position:absolute;inset:0;background:url(assets/ff/ff-8167.jpg) center 26%/cover;opacity:.28}
+html.mock #team2 .tmband::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,12,.92),rgba(10,10,12,0) 60%),linear-gradient(180deg,rgba(1,130,253,0) 45%,#0182fd)}
+html.mock #tmrail>*{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+html.mock #tmrail>.in{opacity:1;transform:none}
+html.mock #tmrail .tcard{display:flex;flex-direction:column}html.mock #tmrail .tcard .rb{margin-top:auto}
+@media (prefers-reduced-motion:reduce){html.mock #tmrail>*{opacity:1;transform:none;transition:none}}
+</style><script>if(/[?&]mock=on/.test(location.search))document.documentElement.classList.add('mock');
+addEventListener('DOMContentLoaded',()=>{const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,PH=()=>matchMedia('(max-width:760px)').matches;
+document.querySelectorAll('.pin2').forEach(s=>{const v=s.querySelector('video');
+ const fl=on=>{if(on===s.classList.contains('flip'))return;s.classList.toggle('flip',on);if(v){if(on){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}};
+ function f(){if(!document.documentElement.classList.contains('mock'))return;if(RM||PH()){s.classList.add('on');if(!RM&&v){const r=s.querySelector('.p2slot').getBoundingClientRect();fl(r.top<innerHeight*.7&&r.bottom>innerHeight*.3)}return}
+  const r=s.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-innerHeight))),a=Math.min(1,p/.4),e=1-Math.pow(1-a,3);
+  s.style.setProperty('--cs',(.55+.45*e).toFixed(3));s.style.setProperty('--cy',((1-e)*34).toFixed(2)+'vh');s.style.setProperty('--cr',((1-e)*-9).toFixed(2)+'deg');
+  s.style.setProperty('--ro',Math.min(1,Math.max(0,(p-.32)/.2)).toFixed(3));s.classList.toggle('on',p>.36);if(v)fl(p>.55)}
+ addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()});
+/* About band: cards rise in one by one like the homepage crew */
+const rl=document.querySelector('html.mock #tmrail');if(rl){const cs=[...rl.children];if(RM)cs.forEach(c=>c.classList.add('in'));else new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){cs.forEach((c,i)=>setTimeout(()=>c.classList.add('in'),90*Math.min(i,6)));o.disconnect()}},{threshold:.15}).observe(rl)}
+});
+if(/[?&]cl=old/.test(location.search))document.body.classList.add("clold");if(/[?&]cl=v1/.test(location.search))document.body.classList.add("clv1");if(/[?&]rs=wide/.test(location.search))document.body.classList.add("rswide");/* 12/17 Liz: Community + Learn follow About. Header photo gets the About notch + arrow (to the first section). ?cl=v1 = first pass, ?cl=old = before */
 (()=>{const B=document.body,pg=B.classList.contains('ip-community')?'#wall':(B.classList.contains('ip-learn')&&!B.classList.contains('ip-join')?'#breaks-101':null);if(!pg||B.classList.contains('clold')||B.classList.contains('clv1'))return;B.classList.add('cl2');const par=document.querySelector('.hero .par');if(!par)return;B.classList.add('ahnotch');const n=document.createElement('div');n.className='ahn';n.innerHTML='<a href="'+pg+'" aria-label="'+(pg==='#wall'?'The Big Hits Wall':'Breaks 101')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M6 18 16.2 7.8M8 6h10v10"/></svg></a>';par.appendChild(n)})();
 /* 12/17 Liz: How to join cards: notch + arrow on the photo (About header notch); the repeated "How to join a Swish break on X" line drops (kept as the link's label) */
 (()=>{if(!document.body.classList.contains('cl2'))return;document.querySelectorAll('section#join .jtiles .c').forEach(c=>{const l=c.querySelector('.jlink'),im=c.querySelector('.im');if(l)c.setAttribute('aria-label',l.textContent.replace('→','').trim());if(im&&!im.querySelector('.jn')){const n=document.createElement('span');n.className='jn';n.setAttribute('aria-hidden','true');n.innerHTML='<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="square" aria-hidden="true"><path d="M6 18 16.2 7.8M8 6h10v10"/></svg></i>';im.appendChild(n)}})})();
