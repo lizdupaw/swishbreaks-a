@@ -764,16 +764,35 @@ CARDS = [
  ['Swish Breaks', 'breaks', FL, 'breaks-fl', 'breaks.mp4', 'Fife, Donzy, Deuce, Mads, Moose, Jayo', None, '11 AM ET - 3:30 AM ET.'],
  ['Swish Breaks', 'breaks', TT, 'breaks-tt', 'breaks.mp4', 'Cowboy, Lasky, Trix, Jordan, Jay', 'Team breaks of the biggest/newest product releases specializing in Basketball, Football, and Baseball', '10 AM ET - 3:30 AM ET.'],
  ['Swish Rips', 'rips', TT, 'rips-tt', 'rips.mp4', 'Clover, Nate, Joey', 'Condensed player breaks of the biggest/newest product releases specializing in Basketball, Football, and Baseball', '10 AM ET - 3:30 AM ET.'],
- ['Swish Poke', 'poke', TT, 'poke-tt', 'poke.mp4', 'T-rose, Saint, Mikey, ChiChi', '250-spot character breaks featuring sets like 151, Prismatic Evolutions, Ascended Heores, 30th Anniversary + more', '10 AM ET - 3:30 AM ET.'],
+ ['Swish Poke', 'poke', TT, 'poke-tt', 'poke.mp4', 'T-rose, Saint, Mikey, ChiChi', '250-spot character breaks featuring sets like 151, Prismatic Evolutions, Ascended Heroes, 30th Anniversary + more', '10 AM ET - 3:30 AM ET.'],
 ]
 # 12/16 Liz: 9 channels. Matches the homepage's 9 tiles (Breaks x3, Bats, Hits, Rips, Smash, Poke x2). The Page Copy doc also has a Swish Grails TikTok card; kept here, unused, until Swish confirms.
 GRAILS = ['Swish Grails', 'grails', TT, 'grails-tt', None, 'Breezy, Zone, Mintz, BtOmZz', None, '10 AM ET - 3:30 AM ET.']
 NCH = len(CARDS)
 PFK = {WN: 'wn', FL: 'fl', TT: 'tt'}
 def ini(n): return re.sub('[^A-Za-z]', '', n)[:2].upper()
+# 12/17 Liz: crew faces work like the homepage: hover (tap on phones) grows the face and shows name + handle.
+# Handles come from the homepage streamer data in template.html (from Swish's streamer spreadsheet); no handle there = "Handle needed".
+HANDLE = {m[0]: m[1] for m in re.findall(r"\['([^']{1,20})','(@[^']*)'", open('template.html', encoding='utf-8').read())}
+HALIAS = {'Country': 'Big Country', 'Mr.C': 'Mr. C', 'Splatt': 'Splat', 'Nate': 'Natedawg', 'T-rose': 'T-Rose'}
 def face(n):
     f = FACE.get(n)
-    return f'<img src="assets/faces3/{f}.jpg" alt="" title="{e(n)}" loading="lazy">' if f else f'<span title="{e(n)}: headshot needed">{ini(n)}</span>'
+    h = HANDLE.get(HALIAS.get(n, n)) or HANDLE.get(n)
+    inner = f'<img src="assets/faces3/{f}.jpg" alt="" loading="lazy">' if f else f'<b>{ini(n)}</b>'
+    tip = f'<i class="tip"><b>{e(n)}</b>{e(h) if h else "<u>Handle needed</u>"}{"" if f else "<u>Headshot needed</u>"}</i>'
+    return f'<button class="hf" type="button" aria-label="{e(n)}{", " + e(h) if h else ""}">{inner}{tip}</button>'
+HFCSS = r"""/* 12/17 crew faces like the homepage (.cf): hover = grow + cyan ring + name/handle tip */
+.crewrow .hf{position:relative;flex:0 0 auto;width:clamp(30px,2.05vw,46px);height:clamp(30px,2.05vw,46px);border-radius:50%;border:2px solid var(--char,#1b1b1d);margin:0 0 0 -8px;padding:0;background:#2f2f34;color:#fff;cursor:default;z-index:1;transition:transform .3s cubic-bezier(.34,1.56,.64,1),border-color .25s;font:600 10px var(--f-b)}
+.crewrow>.hf:first-child{margin-left:0;transform-origin:0 50%}
+.crewrow .hf img{width:100%!important;height:100%!important;margin:0!important;border:0!important;border-radius:50%;object-fit:cover;display:block;background:none}
+.crewrow .hf>b{display:grid;place-items:center;width:100%;height:100%;font-weight:600}
+.crewrow .hf:hover,.crewrow .hf:focus-visible,.crewrow .hf.on{transform:scale(1.4);z-index:6;border-color:var(--cyan);outline:none}
+.hf .tip{position:absolute;bottom:calc(100% + 6px);left:-2px;display:block;font-style:normal;text-align:left;white-space:nowrap;background:var(--cyan);color:var(--ink,#0b0b0c);border-radius:8px;padding:5px 8px;font:500 8px/1.3 var(--f-b);letter-spacing:.02em;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;pointer-events:none;text-transform:none}
+.hf .tip b{display:block;font-weight:700;font-size:9px}.hf .tip u{display:block;text-decoration:none;font-style:italic}
+.hf:hover .tip,.hf:focus-visible .tip,.hf.on .tip{opacity:1;transform:none}
+.kb .crewrow .hf{width:11cqw;height:11cqw;margin-left:-3cqw}.kb .crewrow>.hf:first-child{margin-left:0}
+@media (prefers-reduced-motion:reduce){.crewrow .hf,.hf .tip{transition:none}}
+"""
 def tile(c):
     n, k, pf, cov, vid, br, what, live = c
     names = [x.strip() for x in br.split(',')]
@@ -971,7 +990,7 @@ body:not(.fdw) .fdw-only{display:none}
 watch = f'''{hero('assets/ff/ff-6102.jpg', 'Watch', 'Watch Swish', 'Live.',
  '55+ breakers across Whatnot, Fanatics Live and TikTok.<br>There’s a stream for every type of collector.',
  '<a class="btn" href="#channels">See the channels</a><a class="btn" href="learn.html#breaks-101">Breaks 101</a>', ('WHATNOT · FANATICS', 'TIKTOK'), 'center 40%')}
-<style>{DCSS}{ZCSS}</style>
+<style>{DCSS}{ZCSS}{HFCSS}</style>
 <section class="ch sec" id="channels">
  {tag('CHANNEL ROWS 12/17 (Liz, from her reference): DEFAULT = one channel per screen, eyebrow (number + platform), name as the headline, the doc’s “What we break” as the bold line, crew, usual hours and the Watch button beside a tall rounded cover; every other row flips sides; hover plays the clip; platform filter keeps the flip-flop. ?watch=feed = the feed + guide below. 12/16 v2 · Watch. Built from the homepage channel tiles (same cover, hover clip and frame colour). Copy from the client doc “Page Copy”. Doc titles the Breaks Fanatics card “Swish Poke” (typo, shown as Swish Breaks). Blank in the doc: Breaks Fanatics “What we break”. * = headshot needed (Will, Squintz, Jayo, Jordan, Jay, Saint). Hero photo = homepage slide 3 (our pick, from the Swish photos already on the site). Section title “9 channels. 3 platforms.” and hero button labels are ours. 9 CHANNELS 12/16 (per Liz): matches the homepage’s 9 tiles; the doc also has a Swish Grails TikTok card (crew Breezy, Zone, Mintz, BtOmZz), left out until Swish confirms which 9. ?pages=v1 = first pass. FX pass 12/16, rejected, kept as ?fx=on: hero photo settles + headline rises, headlines wipe up; ?ticker=on adds an outlined marquee, off by default 12/16 (words = the channel names). CHANNEL BOARD 12/16 (?watch=grid = the tile grid): hover or tap a channel to put it on the stage; nothing on it needs updating beyond the doc copy. ?board=sched = schedule version (set aside 12/16: hours would need keeping up). In that version “On now” / “Back …” is worked out from each channel’s “Usually live” hours in the doc against New York time. It is not a live feed from Whatnot, Fanatics or TikTok; a true live status needs the platforms’ data or Swish’s stream schedule. The line “Based on each channel’s usual hours, New York time.” and the “On now / Back / until” labels are ours. ?t=20:30 sets the clock for review. Stage clips are the homepage clips (270px wide), so they look soft at this size: higher-res clips needed. WATCH v4 12/16 (Liz picked D, A + B, from the concepts page): DEFAULT = full-screen channel feed with a guide of playing screens, every channel name and platform always showing; scroll or click a channel; platform filter works on both. ?watch=board = the previous board (with ?board=sched / ?stage=plain); ?watch=grid = tile grid. No grey band 12/16: the “9 channels. 3 platforms.” heading and platform filter sit at the top of the guide (phone: filter row above the feed). CTA ART 12/16 (Liz): the “Break now. Brag later.” card pull from the original Swish build in this repo (same assets, 6 s loop; Brunson card as in Liz’s recording), next to “What’s a break?” as it sat next to “Go to Breaks 101” there; ?cta=ring = the ring around the reel. ?spread=on = the card spread (concept C) under the CTA, “Pick a card” is ours. Earlier review: channel directions to compare, <a href="channels-concepts.html" style="color:var(--lime);text-decoration:underline">open the mockups</a>. 12/16 v3 (?stage=plain = without): the board takes the selected channel’s colour and a blurred copy of its cover, with a channel-switch flash. Closing CTA = homepage ring around the Swish Live reel (?cta=band = photo band); ring words repeat the doc’s “Breaks 101” and “What’s a break?”.', 'right:var(--pad);top:30px')}
  <div class="hd"><div><div class="eye rv"><b>CHANNELS</b></div><h2 class="d rv">{NCH} channels.<br><span class="cy">3 platforms.</span></h2></div>
@@ -1009,6 +1028,7 @@ if(FEED)(()=>{const f=$('#dfeed'),sl=$$('#dfeed .fs'),rs=$$('.dr'),rail=$('#drai
  rs.forEach((r,i)=>r.onclick=()=>{if(Math.abs(i-cur)<2){f.scrollTo({top:sl[i].offsetTop,behavior:'smooth'});return}f.classList.add('jmp');setTimeout(()=>{f.scrollTop=sl[i].offsetTop;f.classList.remove('jmp')},190)});
  new IntersectionObserver(es=>rs.forEach(r=>lazyPlay(r.querySelector('video'),es[0].isIntersecting))).observe(f)})();
 /* alternating channel rows (default 12/17): flip every other visible row; hover (or on screen, touch) plays the clip */
+document.addEventListener('click',e=>{const f=e.target.closest('.hf');document.querySelectorAll('.hf.on').forEach(x=>{if(x!==f)x.classList.remove('on')});if(f)f.classList.toggle('on')});
 function zflip(){$$('.zr:not([hidden])').forEach((r,j)=>r.classList.toggle('flip',j%2===1))}
 if(ZZ){zflip();const RMZ=matchMedia('(prefers-reduced-motion:reduce)').matches;$$('.zr').forEach(r=>{const v=r.querySelector('.zph video');if(!v||RMZ)return;if(matchMedia('(hover:hover)').matches){r.addEventListener('mouseenter',()=>lazyPlay(v,true));r.addEventListener('mouseleave',()=>lazyPlay(v,false))}else new IntersectionObserver(([x])=>lazyPlay(v,x.intersectionRatio>.6),{threshold:[0,.6]}).observe(r)})}
 /* card spread under the CTA (12/16; off by default after Liz pointed to the Break now / Brag later pull; ?spread=on) */
