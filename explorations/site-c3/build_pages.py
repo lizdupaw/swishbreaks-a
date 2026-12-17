@@ -759,9 +759,11 @@ const rl=document.querySelector('#tmrail');if(rl){const cs=[...rl.children];if(R
 
 MOCKCSS = r"""
 /* LEARN mock: the pinned ring carries the definition + formats, so the old block hides (After the Hit stays) */
-html.mock body #breaks-101>.hd,html.mock body #breaks-101>.eye,html.mock body #breaks-101 .hxstk,html.mock body #breaks-101 .fmts{display:none!important}
-html.mock body.ip-learn #breaks-101{min-height:0!important;padding-top:clamp(40px,5vw,90px)!important}
-html.mock body.ip-learn #breaks-101 .after{margin-top:0!important}
+/* 12/17 Liz "remove this": the ring is off Learn; Breaks 101 back to its own layout. ?learn=ring = ring */
+html.mock:not(.learnring) #pin-learn{display:none!important}
+html.mock.learnring body #breaks-101>.hd,html.mock.learnring body #breaks-101>.eye,html.mock.learnring body #breaks-101 .hxstk,html.mock.learnring body #breaks-101 .fmts{display:none!important}
+html.mock.learnring body.ip-learn #breaks-101{min-height:0!important;padding-top:clamp(40px,5vw,90px)!important}
+html.mock.learnring body.ip-learn #breaks-101 .after{margin-top:0!important}
 /* COMMUNITY mock: Reserve intro pinned; the form follows, centred, without the repeated heading */
 html.mock body #reserve .rtx{display:none!important}
 html.mock body.ip-community #reserve .bwrap{grid-template-columns:minmax(0,760px)!important;justify-content:center!important;min-height:0!important}
@@ -896,7 +898,7 @@ html.ctaring101 #cta-vid{display:none!important}
 @media (max-width:760px){#cta-vid .kxt{flex-direction:column;gap:14px}}
 """
 PIN2JS += r"""
-if(/[?&]cta101=ring/.test(location.search))document.documentElement.classList.add('ctaring101');
+if(/[?&]learn=ring/.test(location.search))document.documentElement.classList.add('learnring');if(/[?&]cta101=ring/.test(location.search))document.documentElement.classList.add('ctaring101');
 addEventListener('DOMContentLoaded',()=>{const S=document.getElementById('cta-vid');if(!S)return;const C=S.querySelector('canvas'),VS=[...S.querySelectorAll('video')],V=VS[0],W=S.querySelector('.kxc'),x=C.getContext('2d');
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;let fam='sans-serif',vis=false,raf=0,still=null,ready=false;
 const probe=document.querySelector('h2.d');if(probe)fam=getComputedStyle(probe).fontFamily;
