@@ -1145,9 +1145,9 @@ if(v==='s'||v==='type'){const c=w.querySelector('.crew');h.addEventListener('poi
 AHN = """<!-- 12/17 About hero ?ah=notch (Liz: from our sketches, try the notch). Current split layout + header/buttons; the photo panel gets a notched top-right corner with an arrow in it. Arrow jumps to Our story (our choice, same target as the first button). -->
 <style>
 .ahnotch .hero .par{--N:clamp(82px,6.6vw,118px);--R:22px}
-/* 12/17 Liz: wider photo + bottom gradient (Swish blue, like the homepage crew band). ?ahw=old = previous */
+/* 12/17 Liz: wider photo + bottom gradient (Liz ref: clean blue wash, hard-light like the homepage hero; no dark band). ?ahw=old = previous */
 @media (min-width:761px){html body.ip-about.hra:not(.ahwold) .hero .par{left:48.5%}html body.ip-about.hra:not(.ahwold) .hero .cnt{right:52.5%}}
-html body.ip-about.hra:not(.ahwold) .hero .par::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,#0182fd00 45%,#0A0A0C55 70%,#0182fdcc 100%)}
+html body.ip-about.hra:not(.ahwold) .hero .par::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,#0BA8FF00 0%,#0BA8FF00 46%,#0BA8FF8c 72%,#0182FD 88%,#1E3BFF 100%);mix-blend-mode:hard-light}
 .ahn{position:absolute;top:0;right:0;width:var(--N);height:var(--N);background:var(--ink);border-bottom-left-radius:var(--R);z-index:3;pointer-events:auto}
 .ahn::before,.ahn::after{content:"";position:absolute;width:var(--R);height:var(--R);background:radial-gradient(circle at 0 100%,#0000 calc(var(--R) - .5px),var(--ink) var(--R))}
 .ahn::before{top:0;right:100%}
