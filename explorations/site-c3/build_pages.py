@@ -824,7 +824,7 @@ html body.ip #page .rsvx h2{margin:0;font-size:clamp(30px,min(3.4vw,6vh),68px)!i
 """
 MOCKCSS += RSVCSS
 PIN2JS += r"""
-if(/[?&]rsv=glass/.test(location.search))document.documentElement.classList.add('rsvglass');if(/[?&]rsv=ring/.test(location.search))document.documentElement.classList.add('rsvring');
+/* 12/17 Liz: "Use spotlight" = default; ?rsv=card = invitation card */if(!/[?&]rsv=(card|ring)/.test(location.search))document.documentElement.classList.add('rsvglass');if(/[?&]rsv=ring/.test(location.search))document.documentElement.classList.add('rsvring');
 addEventListener('DOMContentLoaded',()=>{const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FP=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const c=document.getElementById('rsv-card');if(c){const k=c.querySelector('.icard');new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){c.classList.add('on');setTimeout(()=>c.classList.add('tilt'),1200);o.disconnect()}},{threshold:.3}).observe(c);
  if(!RM&&FP){c.addEventListener('pointermove',ev=>{const r=k.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;k.style.setProperty('--ty',(x*16).toFixed(2)+'deg');k.style.setProperty('--tx',(-y*12).toFixed(2)+'deg')});c.addEventListener('pointerleave',()=>{k.style.setProperty('--ty','0deg');k.style.setProperty('--tx','0deg')})}}
@@ -1691,7 +1691,7 @@ _ins('community.html', r'<section[^>]*id="reserve"',
     '<span class="k"><small>Swish</small>Reserve</span><span class="b">By invitation only</span><i class="sheen"></i></div></div>'
     + _RTX + '</div></section>'
     + '<section class="rsvx mock-only" id="rsv-glass" aria-label="Swish Reserve"><div class="bg"></div><div class="sh"></div>'
-    + tag('MOCK 12/17 · B (?rsv=glass): spotlight. Photo blurred; a spotlight follows the cursor (drifts on its own when idle) and shows it sharp. Photo = Fanatics Fest slab display.', 'left:var(--pad);top:30px')
+    + tag('MOCK 12/17 · Spotlight (default, Liz picked it 12/17; ?rsv=card = invitation card, ?rsv=ring = ring). Photo blurred; a spotlight follows the cursor (drifts on its own when idle) and shows it sharp. Photo = Fanatics Fest slab display.', 'left:var(--pad);top:30px')
     + _RTX + '</section>')
 _ins('watch.html', r'<div class="ctab-w">', pin2('pin-cta',
     '<h2 class="d">Breaks<br><span class="cy">101</span></h2><div class="tg">What’s a break?</div>',

@@ -2017,7 +2017,7 @@ document.querySelectorAll('.pin2').forEach(s=>{const v=s.querySelector('video');
 const rl=document.querySelector('#tmrail');if(rl){const cs=[...rl.children];if(RM)cs.forEach(c=>c.classList.add('in'));else new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){cs.forEach((c,i)=>setTimeout(()=>c.classList.add('in'),90*Math.min(i,6)));o.disconnect()}},{threshold:.15}).observe(rl)}
 });
 
-if(/[?&]rsv=glass/.test(location.search))document.documentElement.classList.add('rsvglass');if(/[?&]rsv=ring/.test(location.search))document.documentElement.classList.add('rsvring');
+/* 12/17 Liz: "Use spotlight" = default; ?rsv=card = invitation card */if(!/[?&]rsv=(card|ring)/.test(location.search))document.documentElement.classList.add('rsvglass');if(/[?&]rsv=ring/.test(location.search))document.documentElement.classList.add('rsvring');
 addEventListener('DOMContentLoaded',()=>{const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FP=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const c=document.getElementById('rsv-card');if(c){const k=c.querySelector('.icard');new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){c.classList.add('on');setTimeout(()=>c.classList.add('tilt'),1200);o.disconnect()}},{threshold:.3}).observe(c);
  if(!RM&&FP){c.addEventListener('pointermove',ev=>{const r=k.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;k.style.setProperty('--ty',(x*16).toFixed(2)+'deg');k.style.setProperty('--tx',(-y*12).toFixed(2)+'deg')});c.addEventListener('pointerleave',()=>{k.style.setProperty('--ty','0deg');k.style.setProperty('--tx','0deg')})}}
