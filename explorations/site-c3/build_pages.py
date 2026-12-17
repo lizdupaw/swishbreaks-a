@@ -766,6 +766,9 @@ html.mock body .ctab-w,html.mock body .wcta{display:none!important}
 html.mock #team2{position:relative;isolation:isolate;overflow:hidden;padding-top:clamp(150px,13vw,210px)!important}
 html.mock #team2 .tmband{position:absolute;left:0;right:0;top:0;height:clamp(420px,40vw,560px);z-index:-1;pointer-events:none}
 html.mock #team2 .tmband::before{content:"";position:absolute;inset:0;background:url(assets/ff/ff-8167.jpg) center 26%/cover;opacity:.28}
+/* 12/17 Liz "add group photo": team group shot (Fanatics Fest NYC, IMG_6217, not on the homepage; the posed one is the About hero) shown clearly behind the heading. ?band=old = faint crowd photo */
+html.mock body:not(.bandold) #team2 .tmband::before{background:url(assets/ff/ff-6217.jpg) center 38%/cover;opacity:.62}
+html.mock body:not(.bandold) #team2 .tmband::after{background:linear-gradient(90deg,rgba(10,10,12,.88),rgba(10,10,12,.35) 55%,rgba(10,10,12,.15)),linear-gradient(180deg,rgba(26,26,26,.9),rgba(26,26,26,0) 22%,rgba(1,130,253,0) 50%,#0182fd)}
 html.mock #team2 .tmband::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,12,.92),rgba(10,10,12,0) 60%),linear-gradient(180deg,rgba(1,130,253,0) 45%,#0182fd)}
 html.mock #tmrail>*{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 html.mock #tmrail>.in{opacity:1;transform:none}
@@ -773,7 +776,7 @@ html.mock #tmrail .tcard{display:flex;flex-direction:column}html.mock #tmrail .t
 @media (prefers-reduced-motion:reduce){html.mock #tmrail>*{opacity:1;transform:none;transition:none}}
 """
 
-MI = '<style>' + open('mi.css').read() + open('cl.css').read() + PIN2CSS + MOCKCSS + '</style><script>' + PIN2JS + 'if(/[?&]cl=old/.test(location.search))document.body.classList.add("clold");if(/[?&]cl=v1/.test(location.search))document.body.classList.add("clv1");if(/[?&]rs=wide/.test(location.search))document.body.classList.add("rswide");if(/[?&]by=old/.test(location.search))document.body.classList.add("byold");if(/[?&]sub=bebas/.test(location.search))document.body.classList.add("subbebas");' + open('cl.js').read() + '</script><script>' + open('mi.js').read() + '</script>'
+MI = '<style>' + open('mi.css').read() + open('cl.css').read() + PIN2CSS + MOCKCSS + '</style><script>' + PIN2JS + 'if(/[?&]cl=old/.test(location.search))document.body.classList.add("clold");if(/[?&]cl=v1/.test(location.search))document.body.classList.add("clv1");if(/[?&]rs=wide/.test(location.search))document.body.classList.add("rswide");if(/[?&]by=old/.test(location.search))document.body.classList.add("byold");if(/[?&]band=old/.test(location.search))document.body.classList.add("bandold");if(/[?&]sub=bebas/.test(location.search))document.body.classList.add("subbebas");' + open('cl.js').read() + '</script><script>' + open('mi.js').read() + '</script>'
 def page(slug, title, body, extra_js='', cls=''):
     return f'''<!DOCTYPE html>
 <html lang="en">
