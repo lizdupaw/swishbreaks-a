@@ -615,11 +615,11 @@ HRCSS = r'''
 .chap li{display:grid;grid-template-columns:clamp(180px,22vw,400px) minmax(0,1fr);column-gap:clamp(40px,5vw,110px);padding:0 0 clamp(50px,5vw,96px);position:relative}
 .chap li::before{content:"";position:absolute;left:calc(clamp(180px,22vw,400px) + clamp(20px,2.5vw,55px) - 6px);top:clamp(14px,1.6vw,30px);width:13px;height:13px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px var(--cyan),0 0 16px var(--cyan)}
 .chap .yr{font:900 clamp(44px,5vw,100px)/.85 var(--f-d);color:transparent;-webkit-text-stroke:1.5px var(--cyan);letter-spacing:-.01em;padding-right:24px}
-.chap .ym svg{width:clamp(56px,5vw,96px);height:auto;display:block}
+.chap .ym svg{width:clamp(56px,5vw,96px);height:auto;display:block}body:not(.tllogo) .chap .ym svg{display:none}body:not(.yrold) .chap .yr{font:400 clamp(72px,7.4vw,150px)/.8 var(--f-n);color:var(--cyan);-webkit-text-stroke:0;letter-spacing:.01em}
 .chap .tx{max-width:760px}
 .chap .tx p{margin:0 0 1.1em;font-size:clamp(16px,1.15vw,21px);line-height:1.7;font-weight:300;opacity:.92}
 .chap .tgh{font:700 clamp(20px,1.65vw,34px)/1.1 var(--f-c);color:var(--cyan);letter-spacing:.03em;text-transform:uppercase;margin:0 0 18px}
-.pq{margin:clamp(10px,2vw,40px) 0 0;padding:clamp(40px,4vw,80px) 0 0;border-top:1px solid #ffffff1f;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(30px,5vw,100px);align-items:end}
+.pq{margin:0;padding:0 0 clamp(40px,4vw,80px);border-bottom:1px solid #ffffff1f;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(30px,5vw,100px);align-items:end}
 .pq blockquote{margin:0;font-size:clamp(26px,3vw,64px);line-height:1;text-wrap:balance}
 .pq figcaption b{display:block;font:400 clamp(26px,1.9vw,38px)/1.05 var(--f-n);font-weight:400;white-space:nowrap}
 .pq figcaption small{display:block;font:600 12px var(--f-b);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-top:10px}
@@ -959,6 +959,7 @@ REEL = [('assets/brand/nba-store.jpg', 'NBA Store × Stephen A. Smith × Topps')
         ('assets/brand/big-bodega.jpg', 'Swish vs Big Bodega'), ('assets/brand/release-day.jpg', 'Release Day')]
 about = f'''{hero('assets/imgCrewPhoto.webp', 'About Swish', 'Built by Collectors.', 'For Collectors.', '',
  '<a class="btn" href="#story2">Our story</a><a class="btn" href="#careers2">See Open Roles</a>', ('SINCE 2020', 'NEW YORK'), 'center 30%')}
+<script>/* 12/17 Liz: remove trust bar on About. ?tb=on brings it back */if(/[?&]tb=on/.test(location.search))document.body.classList.add('tbon');/* 12/17 Liz: years in Tungsten (stand-in Bebas Neue, Tungsten not licensed here) ?yr=old = outlined; logo after timeline removed, ?tl=logo = back */if(/[?&]yr=old/.test(location.search))document.body.classList.add('yrold');if(/[?&]tl=logo/.test(location.search))document.body.classList.add('tllogo')</script><style>.ip-about:not(.tbon) #stats{{display:none}}</style>
 <section class="stats" id="stats" aria-label="Swish by the numbers">
   <div class="stat"><div class="n" data-v="2.9" data-s="M+">2.9M+</div><div class="l">Orders shipped</div></div>
   <div class="stat" style="--d:.1s"><div class="n" data-v="825" data-s="K+">825K+</div><div class="l">Followers</div></div>
