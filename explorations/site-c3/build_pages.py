@@ -871,6 +871,46 @@ F.addEventListener('submit',()=>{if(modal())setTimeout(close,400)});
 if(location.hash==='#reserve'&&modal())open();
 });
 """
+
+# 12/17 Liz "we need to do something here as well" (the ring on the Watch Breaks 101 CTA):
+# the rip clip plays inside giant BREAKS 101 letters. ?cta101=ring = the ring pin.
+MOCKCSS += r"""
+html.mock:not(.ctaring101) #pin-cta{display:none!important}
+html.ctaring101 #cta-vid{display:none!important}
+#cta-vid{position:relative;background:var(--char,#1b1b1d);padding:clamp(70px,8vw,140px) var(--pad);text-align:center;overflow:hidden}
+#cta-vid .kxc{position:relative;width:min(100%,1300px);margin:0 auto;transform:scale(var(--ks,1));opacity:var(--ko,1);will-change:transform}
+#cta-vid canvas{display:block;width:100%;height:auto}
+#cta-vid video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+#cta-vid .wr{display:inline-flex;align-items:center;gap:7px;margin:clamp(14px,1.6vw,26px) 0 0;padding:7px 12px;border-radius:999px;background:#0A0A0C;border:1px solid #ffffff1f;font:700 10px var(--f-b);letter-spacing:.16em;color:#fff;text-transform:uppercase}
+#cta-vid .wr i{width:7px;height:7px;border-radius:50%;background:var(--lime);animation:kxp 1.6s ease-in-out infinite}
+@keyframes kxp{50%{opacity:.25}}
+#cta-vid .kxt{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(16px,2vw,36px);margin-top:clamp(26px,3vw,48px)}
+#cta-vid .tg{font:ultra-condensed 700 clamp(18px,1.5vw,30px) var(--f-c);color:var(--cyan);letter-spacing:.03em;text-transform:uppercase;margin:0}
+#cta-vid .kxt p{margin:0;font-weight:300;color:#ffffffe6;font-size:max(14px,min(1.1vw,2vh,19px))}
+#cta-vid .hgo{white-space:nowrap}
+@media (max-width:760px){#cta-vid .kxt{flex-direction:column;gap:14px}}
+"""
+PIN2JS += r"""
+if(/[?&]cta101=ring/.test(location.search))document.documentElement.classList.add('ctaring101');
+addEventListener('DOMContentLoaded',()=>{const S=document.getElementById('cta-vid');if(!S)return;const C=S.querySelector('canvas'),V=S.querySelector('video'),W=S.querySelector('.kxc'),x=C.getContext('2d');
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;let fam='sans-serif',vis=false,raf=0,still=null,ready=false;
+const probe=document.querySelector('h2.d');if(probe)fam=getComputedStyle(probe).fontFamily;
+function size(){const w=W.clientWidth,dpr=Math.min(2,devicePixelRatio||1);const lines=['BREAKS','101'];
+ x.font='900 100px '+fam;const m=Math.max(...lines.map(l=>x.measureText(l).width));const fs=Math.floor(100*w*.98/m);const lh=fs*.86;
+ C.width=Math.round(w*dpr);C.height=Math.round((lh*2+fs*.06)*dpr);C.style.height=(C.height/dpr)+'px';C._fs=fs;C._lh=lh;C._dpr=dpr;draw()}
+function text(){const d=C._dpr,fs=C._fs,lh=C._lh;x.font='900 '+fs*d+'px '+fam;x.textAlign='center';x.textBaseline='alphabetic';x.fillText('BREAKS',C.width/2,lh*d*.98);x.fillText('101',C.width/2,lh*2*d*.99)}
+function cover(img,iw,ih){/* vertical clip: repeat it across at full height so the rip stays readable */const h=C.height,w=iw*h/ih;if(w>=C.width*.6){const r=Math.max(C.width/iw,C.height/ih);x.drawImage(img,(C.width-iw*r)/2,(C.height-ih*r)/2,iw*r,ih*r);return}const T=cover.t||(cover.t=document.createElement('canvas'));T.width=C.width;T.height=C.height;const t=T.getContext('2d');const n=Math.ceil(C.width/w)+1,o=(C.width-n*w)/2;for(let i=0;i<n;i++)t.drawImage(img,o+i*w,0,w,h);x.drawImage(T,0,0)}
+function draw(){if(!C._fs)return;x.globalCompositeOperation='source-over';x.clearRect(0,0,C.width,C.height);x.fillStyle='#fff';text();x.globalCompositeOperation='source-in';
+ if(V.readyState>=2)cover(V,V.videoWidth,V.videoHeight);else if(still&&still.complete)cover(still,still.naturalWidth,still.naturalHeight);
+ x.globalCompositeOperation='source-atop';const g=x.createLinearGradient(0,0,0,C.height);g.addColorStop(0,'rgba(2,240,248,.18)');g.addColorStop(1,'rgba(1,130,253,.28)');x.fillStyle=g;x.fillRect(0,0,C.width,C.height);
+ x.globalCompositeOperation='source-over';x.lineWidth=Math.max(1,C._dpr*1.2);x.strokeStyle='rgba(2,240,248,.55)';const d=C._dpr,fs=C._fs,lh=C._lh;x.font='900 '+fs*d+'px '+fam;x.textAlign='center';x.strokeText('BREAKS',C.width/2,lh*d*.98);x.strokeText('101',C.width/2,lh*2*d*.99)}
+function loop(){draw();if(vis&&!RM)raf=requestAnimationFrame(loop)}
+still=new Image();still.src=S.dataset.still;still.onload=draw;
+document.fonts.ready.then(()=>{size();ready=true});addEventListener('resize',()=>{if(ready)size()});
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;cancelAnimationFrame(raf);if(vis){if(!RM){if(!V.src)V.src=V.dataset.src;V.play().catch(()=>{});loop()}else draw()}else V.pause()},{threshold:.05}).observe(S);
+if(!RM){const f=()=>{const r=S.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight*.9)));const e=1-Math.pow(1-p,3);W.style.setProperty('--ks',(1.25-.25*e).toFixed(3));W.style.setProperty('--ko',Math.min(1,p*1.6).toFixed(3))};addEventListener('scroll',f,{passive:true});f()}
+});
+"""
 MI = '<style>' + open('mi.css').read() + open('cl.css').read() + PIN2CSS + MOCKCSS + '</style><script>' + PIN2JS + 'if(/[?&]cl=old/.test(location.search))document.body.classList.add("clold");if(/[?&]cl=v1/.test(location.search))document.body.classList.add("clv1");if(/[?&]rs=wide/.test(location.search))document.body.classList.add("rswide");if(/[?&]by=old/.test(location.search))document.body.classList.add("byold");if(/[?&]band=old/.test(location.search))document.body.classList.add("bandold");if(!/[?&]sub=old/.test(location.search))document.body.classList.add("subbebas");' + open('cl.js').read() + '</script><script>' + open('mi.js').read() + '</script>'
 def page(slug, title, body, extra_js='', cls=''):
     return f'''<!DOCTYPE html>
@@ -1731,6 +1771,13 @@ _ins('community.html', r'<section[^>]*id="reserve"',
     + '<section class="rsvx mock-only" id="rsv-glass" aria-label="Swish Reserve"><div class="bg"></div><div class="sh"></div>'
     + tag('MOCK 12/17 · Spotlight (default, Liz picked it 12/17; ?rsv=card = invitation card, ?rsv=ring = ring). Photo blurred; a spotlight follows the cursor (drifts on its own when idle) and shows it sharp. Photo = Fanatics Fest slab display.', 'left:var(--pad);top:30px')
     + _RTX + '</section>')
+_ins('watch.html', r'<div class="ctab-w">',
+    '<section class="mock-only" id="cta-vid" aria-label="Breaks 101" data-still="assets/hits/card-brunson.jpg">'
+    + tag('MOCK 12/17 · Liz: replace the ring here too. The Brunson rip clip plays inside the BREAKS 101 letters; letters settle in as you scroll. Same words + clip as before (doc bottom-of-page line + Breaks 101 button). ?cta101=ring = ring.', 'left:var(--pad);top:30px')
+    + '<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Breaks 101</h2>'
+    '<div class="kxc"><canvas aria-hidden="true"></canvas><video muted loop playsinline preload="none" data-src="assets/rips/brunson.mp4" aria-hidden="true"></video></div>'
+    '<span class="wr"><i></i>Watch the rip</span>'
+    '<div class="kxt"><div class="tg">What’s a break?</div><p>Learn how a break works before you jump in.</p><a class="hgo" href="learn.html#breaks-101"><span>Breaks 101</span><i aria-hidden="true">→</i></a></div></section>')
 _ins('watch.html', r'<div class="ctab-w">', pin2('pin-cta',
     '<h2 class="d">Breaks<br><span class="cy">101</span></h2><div class="tg">What’s a break?</div>',
     '<p>Learn how a break works before you jump in.</p><a class="hgo" href="learn.html#breaks-101"><span>Breaks 101</span><i aria-hidden="true">→</i></a>',
