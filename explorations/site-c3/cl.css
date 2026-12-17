@@ -207,3 +207,9 @@ html body.subbebas #story2 .chap .yr,html body.subbebas #story2 .chap li:last-ch
 html body.cl2.ip-community:not(.byold) #wall .wall .hit .by{row-gap:7px;column-gap:14px;border-top-color:#ffffff14}
 html body.cl2.ip-community:not(.byold) #wall .wall .hit .by em{font:400 1.08em/1 var(--f-e,"Bebas Neue"),Impact,sans-serif;letter-spacing:.14em;color:#ffffff73}
 html body.cl2.ip-community:not(.byold) #wall .wall .hit .by u{font:500 .95em/1 var(--f-b);font-style:normal;letter-spacing:.01em;color:var(--lime);opacity:.85}
+/* 12/17 Liz "big hits wall alignment": button lines up with the right edge of the cards; the rail shows whole cards only (5 / 3), no half card at the edge. ?wall=grid unaffected */
+body.wallrail #wall .wallhd{grid-template-columns:minmax(0,1fr)!important;column-gap:0!important}
+@media (min-width:761px){body.wallrail #wall .wallhd>div:first-child>.hgo{justify-self:end}}
+body.wallrail #wall .wall{--wg:clamp(16px,1.6vw,26px);column-gap:var(--wg)!important}
+@media (min-width:1100px){body.wallrail #wall .wall{grid-auto-columns:calc((100% - 4 * var(--wg)) / 5)!important}}
+@media (min-width:761px) and (max-width:1099px){body.wallrail #wall .wall{grid-auto-columns:calc((100% - 2 * var(--wg)) / 3)!important}}
