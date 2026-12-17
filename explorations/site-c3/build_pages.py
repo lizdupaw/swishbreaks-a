@@ -691,7 +691,7 @@ def _egg():
     assert egg.endswith('})();')
     return markup + '<script>{' + hits + 'window.SWISH_HITS=HITS;' + paths + 'let nuking=false;' + nuke + 'window.SWISH_NUKE4=nuke4;}\n' + egg + '</script>'
 EGG = _egg()
-MI = '<style>' + open('mi.css').read() + open('cl.css').read() + '</style><script>if(/[?&]cl=old/.test(location.search))document.body.classList.add("clold")</script><script>' + open('mi.js').read() + '</script>'
+MI = '<style>' + open('mi.css').read() + open('cl.css').read() + '</style><script>if(/[?&]cl=old/.test(location.search))document.body.classList.add("clold");if(/[?&]cl=v1/.test(location.search))document.body.classList.add("clv1");' + open('cl.js').read() + '</script><script>' + open('mi.js').read() + '</script>'
 def page(slug, title, body, extra_js='', cls=''):
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -1346,6 +1346,7 @@ learn = f'''{hero('assets/ff/ff-7183.jpg', 'New to breaks or new to Swish? Start
 </section>
 {mq([a for a, b in FMTS])}
 {band('assets/ff/ff-6430.jpg', f"""<div class="eye rv"><b>TEAM SHEETS</b></div><h2 class="d big rv">Team<br><span class="cy">sheets.</span></h2><p class="lead rv d1">Know what's in play before you grab a spot. Each team sheet shows the key cards for every team in the product we're breaking.</p><div class="row rv d2">{NEED('Team sheets needed')}</div>""", 'center 40%', 'team-sheets')}
+<section class="sec cp3 ts3" id="team-sheets-2"><div class="wrow rv"><figure class="wfr"><img src="assets/ff/ff-6430.jpg" alt="Swish at Fanatics Fest NYC" loading="lazy"></figure><div class="wtx"><div class="eye"><b>TEAM SHEETS</b></div><h2 class="d">Team<br><span class="cy">sheets.</span></h2><p>Know what's in play before you grab a spot. Each team sheet shows the key cards for every team in the product we're breaking.</p><div class="row">{NEED('Team sheets needed')}</div></div></div></section>
 <section class="sec" id="join">
  <div class="hd"><div><div class="eye rv"><b>HOW TO JOIN</b></div><h2 class="d rv">How to join<br><span class="cy">a Swish break.</span></h2></div></div>
  <div class="jtiles">{''.join(f'<a class="c cov" style="--cc:{cc}" href="join-{k}.html"><div class="im"><img src="assets/ch/cover/{cov}.webp" alt="" loading="lazy"></div><h3>{n}</h3><span class="jlink">How to join a Swish break on {n} <i>→</i></span></a>' for k, n, cov, cc in PLAT)}</div>

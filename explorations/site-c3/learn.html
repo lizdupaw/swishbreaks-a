@@ -1248,6 +1248,7 @@ if(B.classList.contains('hre')){const h=document.querySelector('.hero'),c=docume
 </section>
 <div class="mq" aria-hidden="true"><div class="mqt"><span><em>Team breaks</em><i></i></span><span><em>Player breaks</em><i></i></span><span><em>Random team breaks</em><i></i></span><span><em>Pokémon breaks</em><i></i></span><span><em>Team breaks</em><i></i></span><span><em>Player breaks</em><i></i></span><span><em>Random team breaks</em><i></i></span><span><em>Pokémon breaks</em><i></i></span></div></div>
 <section class="pband" id="team-sheets"><div class="band" style="background-image:url(assets/ff/ff-6430.jpg);background-position:center 40%"></div><div class="bwrap"><div class="eye rv"><b>TEAM SHEETS</b></div><h2 class="d big rv">Team<br><span class="cy">sheets.</span></h2><p class="lead rv d1">Know what's in play before you grab a spot. Each team sheet shows the key cards for every team in the product we're breaking.</p><div class="row rv d2"><span class="need">Team sheets needed</span></div></div></section>
+<section class="sec cp3 ts3" id="team-sheets-2"><div class="wrow rv"><figure class="wfr"><img src="assets/ff/ff-6430.jpg" alt="Swish at Fanatics Fest NYC" loading="lazy"></figure><div class="wtx"><div class="eye"><b>TEAM SHEETS</b></div><h2 class="d">Team<br><span class="cy">sheets.</span></h2><p>Know what's in play before you grab a spot. Each team sheet shows the key cards for every team in the product we're breaking.</p><div class="row"><span class="need">Team sheets needed</span></div></div></div></section>
 <section class="sec" id="join">
  <div class="hd"><div><div class="eye rv"><b>HOW TO JOIN</b></div><h2 class="d rv">How to join<br><span class="cy">a Swish break.</span></h2></div></div>
  <div class="jtiles"><a class="c cov" style="--cc:#04a5fe" href="join-whatnot.html"><div class="im"><img src="assets/ch/cover/breaks-wn.webp" alt="" loading="lazy"></div><h3>Whatnot</h3><span class="jlink">How to join a Swish break on Whatnot <i>→</i></span></a><a class="c cov" style="--cc:#57fc05" href="join-fanatics.html"><div class="im"><img src="assets/ch/cover/bats-fl.webp" alt="" loading="lazy"></div><h3>Fanatics Live</h3><span class="jlink">How to join a Swish break on Fanatics Live <i>→</i></span></a><a class="c cov" style="--cc:#04a5fe" href="join-tiktok.html"><div class="im"><img src="assets/ch/cover/breaks-tt.webp" alt="" loading="lazy"></div><h3>TikTok</h3><span class="jlink">How to join a Swish break on TikTok <i>→</i></span></a></div>
@@ -1502,7 +1503,64 @@ html body.ip-learn:not(.ip-join):not(.clold) #breaks-101 .fmts p,html body.ip-le
 html body.ip-learn:not(.ip-join):not(.clold) #breaks-101 .eye{margin-bottom:0}
 html body.ip-learn:not(.ip-join):not(.clold) section#join .jtiles .c .im{height:min(30vw,42vh)}
 }
-</style><script>if(/[?&]cl=old/.test(location.search))document.body.classList.add("clold")</script><script>/* 12/17 Liz asked for more micro-interactions + scroll effects. Preview only: all off until switched on in the Motion panel (bottom left) or with ?mi=all / ?mi=words,drift,... Choices are remembered across pages. Everything stays off under Reduce Motion. */
+/* ===== 12/17 v2 · Liz: "still not following" About. Same pieces as About: header photo (wide, blue wash, zoom on hover, notch arrow, no pin line), outline buttons, dark rounded cards, framed photos instead of full-bleed bands. body.cl2 is set by cl.js; ?cl=v1 = first pass ===== */
+.ahnotch .hero .par{--N:clamp(82px,6.6vw,118px);--R:22px}
+.ahn{position:absolute;top:0;right:0;width:var(--N);height:var(--N);background:var(--ink);border-bottom-left-radius:var(--R);z-index:3;pointer-events:auto}
+.ahn::before,.ahn::after{content:"";position:absolute;width:var(--R);height:var(--R);background:radial-gradient(circle at 0 100%,#0000 calc(var(--R) - .5px),var(--ink) var(--R))}
+.ahn::before{top:0;right:100%}.ahn::after{top:100%;right:0}
+.ahn a{position:absolute;right:0;top:0;width:calc(var(--N) - 12px);height:calc(var(--N) - 12px);display:grid;place-items:center;border-radius:calc(var(--R) - 4px);color:#fff;transition:transform .35s cubic-bezier(.3,1.5,.5,1);animation:ahNo .7s 1.1s cubic-bezier(.3,1.5,.5,1) both}
+.ahn a svg{width:56%;height:56%;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.ahn a:hover{color:var(--cyan)}.ahn a:hover svg{transform:translate(4px,-4px)}
+.ahn a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@keyframes ahNo{from{transform:scale(0) rotate(-45deg)}to{transform:none}}
+@media (max-width:760px){.ahnotch .hero .par{--N:66px;--R:16px}}
+@media (prefers-reduced-motion:reduce){.ahn a,.ahn a svg{animation:none;transition:none}}
+@media (min-width:761px){body.cl2.hra .hero .par{left:52%}body.cl2.hra .hero .cnt{right:50%}}
+body.cl2.hra .hero .par{pointer-events:auto}body.cl2.hra .hero .par .slides{transition:transform 1.2s cubic-bezier(.16,.8,.2,1)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){body.cl2.hra .hero .par:hover .slides{transform:scale(1.06)}}
+body.cl2.hra .hero::after{display:none}
+body.cl2.hra .hero .par::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,#0BA8FF00 0%,#0BA8FF00 46%,#0BA8FF8c 72%,#0182FD 88%,#1E3BFF 100%);mix-blend-mode:hard-light}
+/* outline buttons (About .btn) instead of the lime pills */
+body.cl2 #wall .hgo,body.cl2 #reserve .hgo{position:relative;isolation:isolate;overflow:hidden;height:56px;padding:0 30px 0 34px;gap:12px;background:none;color:#fff;border:1.5px solid var(--blue);box-shadow:inset 0 0 0 1px var(--blue);font:600 13px/1 var(--f-b);letter-spacing:.12em;transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .4s cubic-bezier(.16,1,.3,1),border-color .3s,color .3s}
+body.cl2 #wall .hgo::before,body.cl2 #reserve .hgo::before{content:"";position:absolute;inset:-2px;z-index:-1;background:linear-gradient(90deg,#0182FD 0%,#02F0F8 100%);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+body.cl2 #wall .hgo:hover,body.cl2 #reserve .hgo:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(1,130,253,.35);border-color:transparent;color:#fff;background:none}
+body.cl2 #wall .hgo:hover::before,body.cl2 #reserve .hgo:hover::before{transform:scaleX(1)}
+/* Big Hits: each hit sits in a dark rounded card like the About team cards */
+body.cl2 #wall .wall .hit{background:#0e0e10;border-radius:22px;padding:14px}
+body.cl2 #wall .wall .hit .m{border-radius:14px}
+@media (min-width:1100px){body.cl2 #wall .wall .hit .m{height:min(17vw,22vh)!important}body.cl2 #wall .wall{row-gap:min(1.6vw,2.4vh)!important}}
+@media (min-width:1100px) and (max-height:880px){body.cl2 #wall .wall .hit .m{height:min(17vw,19vh)!important}}
+/* Code of Conduct placeholders: same corner radius as the cards */
+body.cl2 .ccp>div{border-radius:22px}
+/* Swish Reserve: no full-bleed photo; copy left, form in a dark rounded card right (like the About quote card) */
+body.cl2 #reserve{background:none}
+body.cl2 #reserve .band{display:none}
+body.cl2 #reserve .rform{background:#0e0e10;border:0;border-radius:26px;box-shadow:inset 0 0 0 1px #ffffff0d;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* Learn: team sheets band swaps for the framed row (About Join the Team style) */
+body.cl2 #team-sheets{display:none}
+body:not(.cl2) .ts3{display:none}
+/* How to join: platform tiles become dark rounded cards with the About "Read Bio" row */
+body.cl2 section#join .jtiles .c{background:#0e0e10;border-radius:22px;padding:14px;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+body.cl2 section#join .jtiles .c:hover{transform:translateY(-4px)}
+body.cl2 section#join .jtiles .c .im{border-radius:14px;box-shadow:none!important}
+body.cl2 section#join .jtiles .c h3{margin:16px 6px 0!important}
+body.cl2 section#join .jtiles .jlink{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:14px 6px 0;border-top:1px solid #ffffff22;font:600 14px/1.3 var(--f-b);color:#fff;letter-spacing:0;text-transform:none}
+body.cl2 section#join .jtiles .jlink i{flex:none;display:grid;place-items:center;width:40px;height:40px;border:1px solid #ffffff55;border-radius:50%;font-style:normal;color:var(--cyan);transition:background .3s,border-color .3s,color .3s}
+body.cl2 section#join .jtiles .c:hover .jlink i{background:linear-gradient(90deg,#0182FD,#02F0F8);border-color:transparent;color:#fff}
+@media (min-width:1100px){body.cl2 section#join .jtiles .c .im{height:min(24vw,36vh)!important}}
+/* Breaks 101 format cards: same dark card + radius as About */
+body.cl2 #breaks-101 .fmts>div{background:#0e0e10!important;border-radius:22px!important;box-shadow:none!important}
+@media (min-width:1100px){body.cl2 #wall .wall .hit .m{height:min(15vw,19vh)!important}body.cl2 #wall .wall .hit p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}body.cl2 #wall .wall .hit .by{display:flex;flex-wrap:wrap;column-gap:10px;row-gap:2px}body.cl2 section#join .jtiles .c .im{height:min(22vw,33vh)!important}}
+@media (min-width:1100px) and (max-height:880px){body.cl2 #wall .wall .hit .m{height:min(15vw,16.5vh)!important}body.cl2 section#join .jtiles .c .im{height:min(22vw,30vh)!important}}
+body.cl2 #breaks-101 .fmts>div::before{display:none}
+/* phones/tablets too: the formats are the dark cards, not the old neon stack */
+body.cl2 #breaks-101 .hxstk{display:none!important}
+body.cl2 #breaks-101 .fmts{display:grid!important}
+@media (max-width:1099px){body.cl2 #breaks-101 .fmts{grid-template-columns:1fr 1fr;gap:12px!important}body.cl2 #breaks-101 .fmts>div{padding:20px!important;border:0!important}body.cl2 #breaks-101 .fmts .n{font:700 52px/.85 var(--f-b);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px var(--cyan);margin:0 0 14px}body.cl2 #breaks-101 .fmts h3{font-size:18px;line-height:1.05;margin:0 0 8px}body.cl2 .ccp .need{white-space:nowrap}}
+@media (max-width:560px){body.cl2 #breaks-101 .fmts{grid-template-columns:1fr}}
+</style><script>if(/[?&]cl=old/.test(location.search))document.body.classList.add("clold");if(/[?&]cl=v1/.test(location.search))document.body.classList.add("clv1");/* 12/17 Liz: Community + Learn follow About. Header photo gets the About notch + arrow (to the first section). ?cl=v1 = first pass, ?cl=old = before */
+(()=>{const B=document.body,pg=B.classList.contains('ip-community')?'#wall':(B.classList.contains('ip-learn')&&!B.classList.contains('ip-join')?'#breaks-101':null);if(!pg||B.classList.contains('clold')||B.classList.contains('clv1'))return;B.classList.add('cl2');const par=document.querySelector('.hero .par');if(!par)return;B.classList.add('ahnotch');const n=document.createElement('div');n.className='ahn';n.innerHTML='<a href="'+pg+'" aria-label="'+(pg==='#wall'?'The Big Hits Wall':'Breaks 101')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M6 18 16.2 7.8M8 6h10v10"/></svg></a>';par.appendChild(n)})();
+</script><script>/* 12/17 Liz asked for more micro-interactions + scroll effects. Preview only: all off until switched on in the Motion panel (bottom left) or with ?mi=all / ?mi=words,drift,... Choices are remembered across pages. Everything stays off under Reduce Motion. */
 (()=>{
 const R=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const FX=[['words','Headlines rise word by word'],['drift','Photos drift as you scroll'],['wipe','Photos wipe in'],['line','Timeline fills as you scroll (About)'],['mag','Buttons pull to the cursor, cards tilt'],['count','Numbers count up']];
