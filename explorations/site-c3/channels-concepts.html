@@ -2642,6 +2642,15 @@ html:not(.fqxold) #faq .fqcx{display:grid;grid-template-columns:minmax(0,.9fr) m
 html:not(.fqxold) #faq .fqcx b{font-size:clamp(20px,1.6vw,26px)}
 html:not(.fqxold) #faq .fqcx p{margin:0;max-width:none;font-size:15px;color:#fffb}
 @media (max-width:760px){html:not(.fqxold) #faq .fqcx{grid-template-columns:1fr}}
+/* 12/18 Liz: odd notch inside the "2" (Poppins' 2 has overlapping shapes, the outline traced the overlap). Outline now drawn behind a fill the same color as the tile, so only the outer edge shows. Stroke doubled since half sits under the fill */
+html body #conduct .cbk .no{color:#232327!important;-webkit-text-fill-color:#232327!important;paint-order:stroke fill;-webkit-text-stroke-width:5px!important}
+@media (hover:hover){html body #conduct .cbk:hover .no{-webkit-text-stroke-width:6px!important}}
+/* 12/18 Liz: still a notch in the 2 (sharp inner corner makes a spike; text outlines can't round corners). Numbers are now SVG text with rounded corners */
+html body #conduct .cbk svg.no{display:block;flex:none;height:clamp(40px,3.8vw,66px);width:auto;overflow:visible;-webkit-text-stroke:0!important;background:none!important;filter:none!important}
+html body #conduct .cbk svg.no text{font:700 100px var(--f-b,"Poppins"),sans-serif;letter-spacing:-2px;fill:none;stroke:#02f0f866;stroke-width:3.6px;stroke-linejoin:round;transition:stroke .35s,stroke-width .35s}
+@media (hover:hover){html body #conduct .cbk:hover svg.no text{stroke:var(--cyan);stroke-width:4.4px}}
+html body #conduct .cbk svg.no{align-self:flex-start;aspect-ratio:136/80}
+html body #conduct .cbk.r3 svg.no,html body #conduct .cbk.r4 svg.no{align-self:auto}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}

@@ -1922,7 +1922,7 @@ _see = re.search(r'<div class="cbs"><b>See Something\?</b><p>(.*?)</p>', s_bp).g
 _cb = ('<div class="cbento">' + tag('12/18 Liz picked the bento layout (from her reference), neutral colors. Copy word for word from the doc. ?coc=rows = open/close rows, ?coc=cards = cards.', 'right:var(--pad);top:30px')
   + f'<div class="cbx0 rv"><h2 class="d">Streamer Code<br><span class="cy">of Conduct.</span></h2><div class="tg">Every Swish stream should be the best seat in the hobby.</div><p class="cci">{_cci}</p>'
   + f'<div class="cbsee"><b>See Something?</b><p>{_see}</p><a class="cbbtn" href="mailto:info@swishbreaks.com"><span>Email info@swishbreaks.com</span><i aria-hidden="true">→</i></a></div></div>'
-  + ''.join(f'<div class="cbk r{k+1} rv d{k}"><span class="no" aria-hidden="true">0{k+1}</span><div class="tb"><h3><span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Rule 0{k+1}: </span>{t}</h3><ul>' + ''.join(f'<li>{x}</li>' for x in L) + '</ul></div></div>' for k, (t, L) in enumerate(_RULES))
+  + ''.join(f'<div class="cbk r{k+1} rv d{k}"><svg class="no" viewBox="0 0 136 80" aria-hidden="true" focusable="false"><text x="3" y="76">0{k+1}</text></svg><div class="tb"><h3><span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Rule 0{k+1}: </span>{t}</h3><ul>' + ''.join(f'<li>{x}</li>' for x in L) + '</ul></div></div>' for k, (t, L) in enumerate(_RULES))
   + '</div>')
 _ins('community.html', r'<section class="sec" id="conduct">', _cb, before=False)
 _FQ = [(g, q, a) for g, L in FAQ for q, a in L]
