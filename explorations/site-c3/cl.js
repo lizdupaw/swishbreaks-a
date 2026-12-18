@@ -67,3 +67,5 @@ let d=null;T.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')retur
 T.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x;if(Math.abs(dx)>4){d.m=1;T.classList.add('drag')}T.scrollLeft=d.s-dx});
 const up=()=>{if(!d)return;const m=d.m;d=null;if(!m)return;const s=step(),t=Math.round(T.scrollLeft/s)*s;T.classList.remove('drag');T.scrollTo({left:t,behavior:RM?'auto':'smooth'})};T.addEventListener('pointerup',up);T.addEventListener('pointercancel',up);
 };document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
+/* 12/18 Our Story layout options: ?st2=a|b|c */
+(function(){const m=location.search.match(/[?&]st2=([abc])/);if(m)document.documentElement.classList.add('st2'+m[1])})();

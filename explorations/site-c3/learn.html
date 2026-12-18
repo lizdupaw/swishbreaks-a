@@ -1896,6 +1896,27 @@ html.evon body.ip-community .evr{display:flex;flex-direction:column;position:abs
 .evb:disabled{opacity:.3;cursor:default;background:transparent;border-color:#0182fd}
 @media (max-width:760px){.evt{gap:10px}.evk{border-radius:14px}.evb{width:40px;height:40px}}
 @media (max-width:760px){.evr{gap:10px!important}.evn{display:none}.evc .need{white-space:nowrap;font-size:10px}}
+/* 12/18 Our Story options (?st2=a|b|c). Same copy, layout only */
+/* A: quote card lines up with the first chapter and stays in view while the timeline scrolls */
+@media (min-width:761px){
+html.st2a body.stv #story2 .pq{align-self:start!important;position:sticky;top:110px;margin-top:clamp(36px,3.4vw,64px)!important}
+/* B: editorial. Years big on the left of each chapter, quote closes the section full width */
+html.st2b body.stv #story2{display:block!important}
+html.st2b body.stv #story2 .chap{max-width:1180px}
+html.st2b body.stv #story2 .chap li{display:grid!important;grid-template-columns:clamp(140px,12vw,210px) minmax(0,1fr);column-gap:clamp(20px,2.4vw,48px);align-items:start}
+html.st2b body.stv.subbebas:not(.tlv):not(.stbig) #story2 .chap .yr{margin:0!important;font-size:clamp(64px,6.4vw,124px)!important;line-height:.82!important;letter-spacing:.01em!important}
+html.st2b body.stv #story2 .chap li:last-child .yr{display:none}html.st2b body.stv #story2 .chap li:last-child .tx{grid-column:2}
+html.st2b body.stv #story2 .pq{background:none!important;box-shadow:none!important;border-radius:0!important;padding:clamp(40px,4vw,80px) 0 0!important;margin:clamp(30px,3vw,60px) 0 0!important;border-top:1px solid #ffffff1f!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:clamp(40px,5vw,110px)}
+html.st2b body.stv #story2 .pq::before{display:none!important}
+html.st2b body.stv #story2 .pq blockquote{font-size:clamp(30px,3.3vw,64px)!important;line-height:1!important;max-width:22em!important}
+html.st2b body.stv #story2 .pq figcaption{margin:0!important;text-align:right}
+/* C: headline + quote on the left, the timeline runs down the right */
+html.st2c body.stv #story2{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;column-gap:clamp(40px,5vw,110px)!important;align-items:start!important}
+html.st2c body.stv #story2>.sthd{grid-column:1!important;grid-row:1}
+html.st2c body.stv #story2 .chap{grid-column:2!important;grid-row:1 / span 2!important;margin-top:0!important}
+html.st2c body.stv #story2 .pq{grid-column:1!important;grid-row:2!important;align-self:start!important;margin-top:clamp(30px,3vw,56px)!important}
+html.st2c body.stv #story2 .sthd h2.d{font-size:clamp(40px,4.2vw,80px)!important}html.st2c body.stv #story2 .sthd h2.d .cy{white-space:normal!important}
+}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -2156,6 +2177,8 @@ let d=null;T.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')retur
 T.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x;if(Math.abs(dx)>4){d.m=1;T.classList.add('drag')}T.scrollLeft=d.s-dx});
 const up=()=>{if(!d)return;const m=d.m;d=null;if(!m)return;const s=step(),t=Math.round(T.scrollLeft/s)*s;T.classList.remove('drag');T.scrollTo({left:t,behavior:RM?'auto':'smooth'})};T.addEventListener('pointerup',up);T.addEventListener('pointercancel',up);
 };document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
+/* 12/18 Our Story layout options: ?st2=a|b|c */
+(function(){const m=location.search.match(/[?&]st2=([abc])/);if(m)document.documentElement.classList.add('st2'+m[1])})();
 </script><script>/* 12/17 Liz asked for more micro-interactions + scroll effects. Preview only: all off until switched on in the Motion panel (bottom left) or with ?mi=all / ?mi=words,drift,... Choices are remembered across pages. Everything stays off under Reduce Motion. */
 (()=>{
 const R=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
