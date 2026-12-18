@@ -2446,6 +2446,40 @@ html.cocfx #conduct .cbg.act li:before{width:22px}
 /* 12/18 Liz "just do blue here like sliders": rule tracker bars = solid cyan like the slider track (.trk b), number cyan too */
 #conduct .cbt i.on{background:var(--cyan)!important}
 #conduct .cbn b{color:var(--cyan)!important}
+/* 12/18 Liz "these are all wonky": FAQ = sticky split like the Code of Conduct (heading + topic list left, questions right). Text Swish / Stay Connected = two matching panels, headings sized to fit their panel, no box inside a box */
+#faq .fqw{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,110px);align-items:start}
+#faq .fqh{position:sticky;top:clamp(100px,14vh,130px);display:block}
+html body #faq .fqh h2.d{font-size:clamp(30px,min(3.1vw,5.6vh),56px)!important;line-height:.95!important}
+#faq .fqh .tg{margin:clamp(14px,2vh,22px) 0 0}
+#faq .fqt{flex-direction:column;align-items:stretch;gap:0;margin:clamp(22px,3.4vh,36px) 0 0;border-top:1px solid #ffffff1a}
+#faq .fqt .tab{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid #ffffff1a;font:600 12px var(--f-b);letter-spacing:.16em;text-transform:uppercase;color:#fff9;transition:color .25s}
+#faq .fqt .tab:before{content:"";width:0;height:3px;border-radius:3px;background:var(--cyan);transition:width .35s cubic-bezier(.22,1,.36,1)}
+#faq .fqt .tab[aria-selected=true]{color:var(--cyan)}
+#faq .fqt .tab[aria-selected=true]:before{width:22px}
+#faq .fqt .tab:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media (hover:hover){#faq .fqt .tab:hover{color:#fff}}
+#faq .fql{max-width:none;margin-top:-6px}
+#faq .fq:first-child summary{padding-top:6px}
+@media (max-width:900px){#faq .fqw{grid-template-columns:1fr}#faq .fqh{position:static}
+ #faq .fqt{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:8px;border:0;margin-inline:calc(-1*var(--pad));padding:0 var(--pad) 4px;scrollbar-width:none}
+ #faq .fqt .tab{flex:none;padding:12px 18px;border:1px solid #ffffff40;border-radius:99px;color:#fff;font-size:11px}
+ #faq .fqt .tab:before{display:none}
+ #faq .fqt .tab[aria-selected=true]{background:var(--lime);border-color:var(--lime);color:#000}
+ #faq .fql{margin-top:10px}}
+#text-swish .cnw{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:stretch!important;gap:clamp(16px,2vw,28px)!important}
+#text-swish .cnl,#text-swish .cnr{container-type:inline-size;padding:clamp(24px,2.6vw,44px);border-radius:24px;background:var(--ink,#0a0a0c);box-shadow:inset 0 0 0 1px #ffffff14}
+html body #text-swish .cnl h2.d,html body #text-swish .cnr h2.d{font-size:clamp(24px,7.2cqi,52px)!important;line-height:.95!important}
+#text-swish .cnl>p,#text-swish .cnr>p{font-size:clamp(14px,1vw,16px)}
+#text-swish .smsf{padding:0!important;background:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;margin-top:clamp(20px,3vh,28px)!important}
+#text-swish .smsf input{height:52px}
+#text-swish .smsf .go{margin-top:6px}
+#text-swish .scl{margin-top:clamp(20px,3vh,28px)}
+@media (max-width:900px){#text-swish .cnw{grid-template-columns:1fr!important}}
+@media (max-width:760px){html body #text-swish .cnl h2.d,html body #text-swish .cnr h2.d{font-size:clamp(24px,8.6cqi,40px)!important}#text-swish .cnl,#text-swish .cnr{padding:22px}}
+#faq .fqw{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
+html body #faq .fqh h2.d{font-size:clamp(28px,min(2.6vw,5vh),50px)!important}
+@container (max-width:470px){#text-swish .scl a{grid-template-columns:1fr auto}#text-swish .scl span{grid-column:1;grid-row:2}#text-swish .scl i{grid-column:2;grid-row:1/3}}
+@media (max-width:900px){#faq .fqw{grid-template-columns:1fr}html body #faq .fqh h2.d{font-size:clamp(28px,8.4vw,44px)!important}}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}

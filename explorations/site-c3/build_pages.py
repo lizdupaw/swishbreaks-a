@@ -1891,12 +1891,12 @@ FAQ = [
 ]
 _faq = ('<section class="sec fqs" id="faq">'
   + tag('12/18 FAQ from the Page Copy doc, word for word. Doc notes, not shown: Giveaways may go (Nick: eGift card giveaways only going forward); contact template / help@ email not set up yet (Steve). Marketplace refund sentence unfinished in the doc. Tabs + open/close are layout.', 'right:var(--pad);top:30px')
-  + '<div class="fqh"><h2 class="d rv">Have questions?<br><span class="cy">We’ve Got You.</span></h2><div class="tg rv d1">Everything you need to know about breaks, shipping and your order.</div></div>'
-  + '<div class="fqt rv" role="tablist" aria-label="FAQ topics">' + ''.join(f'<button class="tab" type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}" data-f="{i}">{e(g)}</button>' for i, (g, L) in enumerate(FAQ)) + '</div>'
-  + '<div class="fql">' + ''.join(f'<div class="fqg" data-f="{i}"{"" if i == 0 else " hidden"}>' + ''.join(_q(q, a) for q, a in L) + '</div>' for i, (g, L) in enumerate(FAQ)) + '</div></section>')
+  + '<div class="fqw"><div class="fqh"><h2 class="d rv">Have questions?<br><span class="cy">We’ve Got You.</span></h2><div class="tg rv d1">Everything you need to know about breaks, shipping and your order.</div>'
+  + '<div class="fqt rv" role="tablist" aria-label="FAQ topics">' + ''.join(f'<button class="tab" type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}" data-f="{i}">{e(g)}</button>' for i, (g, L) in enumerate(FAQ)) + '</div></div>'
+  + '<div class="fql">' + ''.join(f'<div class="fqg" data-f="{i}"{"" if i == 0 else " hidden"}>' + ''.join(_q(q, a) for q, a in L) + '</div>' for i, (g, L) in enumerate(FAQ)) + '</div></div></section>')
 _sms = ('<section class="sec cnx" id="text-swish">'
-  + tag('12/18 Text Swish + Stay Connected from the Page Copy doc. Doc note “Text us with (need to work on onboarding flow)” shown as a NEED. Instagram + TikTok handles blank in the doc. “Sign me up” button label is ours (same as the footer). Form sends nothing.', 'right:var(--pad);top:30px')
-  + '<div class="cnw"><div class="cnl rv"><h2 class="d">Text Swish -<br><a class="cy" href="sms:+19179092245">(917) 909-2245</a></h2>'
+  + tag('12/18 Text Swish + Stay Connected from the Page Copy doc. Doc note “Text us with (need to work on onboarding flow)” shown as a NEED. Instagram + TikTok handles blank in the doc. “Sign me up” button label is ours (same as the footer). Heading: the doc’s “Text Swish - (917) 909-2245” set on two lines, the line break replaces the dash. Form sends nothing.', 'right:var(--pad);top:30px')
+  + '<div class="cnw"><div class="cnl rv"><h2 class="d">Text Swish<br><a class="cy" href="sms:+19179092245">(917) 909-2245</a></h2>'
   + f'<p>Know the second your favorite breaker goes live, when the newest releases hit the table and when something special is about to drop. No spam, just the stuff you’d want to know.</p><div class="row">{NEED("Text onboarding flow needed")}</div>'
   + '<form class="rform smsf" onsubmit="event.preventDefault()"><label>Phone number<input name="phone" type="tel" autocomplete="tel" required></label><label>First name<input name="fname" autocomplete="given-name" required></label><label class="w">What you collect (optional)<input name="collect"></label><div class="go"><button class="btn blue" type="submit">Sign me up</button></div></form></div>'
   + '<div class="cnr rv d1"><h2 class="d">Stay<br><span class="cy">Connected.</span></h2><p>Catch us live, follow along between streams and never miss a big night.</p><div class="scl">'
