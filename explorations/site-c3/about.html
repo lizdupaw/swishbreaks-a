@@ -2479,6 +2479,12 @@ html body #text-swish .cnl h2.d,html body #text-swish .cnr h2.d{font-size:clamp(
 html body #faq .fqh h2.d{font-size:clamp(28px,min(2.6vw,5vh),50px)!important}
 @container (max-width:470px){#text-swish .scl a{grid-template-columns:1fr auto}#text-swish .scl span{grid-column:1;grid-row:2}#text-swish .scl i{grid-column:2;grid-row:1/3}}
 @media (max-width:900px){#faq .fqw{grid-template-columns:1fr}html body #faq .fqh h2.d{font-size:clamp(28px,8.4vw,44px)!important}}
+/* 12/18 Liz "type needs love here" (Code of Conduct B): calmer rule titles, no one-word widows, tighter subhead leading */
+html body.ip-community #conduct .cbl .tg{line-height:1.12!important;text-wrap:balance;max-width:26ch}
+html body.ip-community #conduct .cbl .cci{text-wrap:pretty}
+html body.ip-community #conduct .cbg h3{font-size:clamp(18px,min(1.45vw,3vh),26px)!important;line-height:1.08!important;letter-spacing:.01em;text-wrap:balance;margin-bottom:16px}
+html body.ip-community #conduct .cbg li{text-wrap:pretty}
+html body.ip-community #conduct .cbs b{line-height:1.05}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
