@@ -247,7 +247,7 @@ html.zsnap .zr{scroll-snap-align:start;scroll-margin-top:76px;scroll-snap-stop:a
 }
 @media (prefers-reduced-motion:reduce){.zrail a{transition:none}}
 
-/* 12/18 Liz "these need some love": Break formats + After the Hit preview options. ?b101=list (editorial rows, card slides in on hover) | ?b101=cards (trading-card tiles with foil sheen). Both: After the Hit as a cyan subhead (same level as Break formats, per the doc) with the doc's three sentences as three steps */
+/* 12/18 Liz "these need some love": Break formats + After the Hit. Editorial list is the default (Liz 12/18); ?b101=cards (trading-card tiles with foil sheen). Both: After the Hit as a cyan subhead (same level as Break formats, per the doc) with the doc's three sentences as three steps */
 .b101-list,.b101-cards,.b101-any{display:none}
 html.b1list:not(#z) body:not(#z) #breaks-101 .fmts,html.b1cards:not(#z) body:not(#z) #breaks-101 .fmts,html.b1list:not(#z) body:not(#z) #breaks-101 .after,html.b1cards:not(#z) body:not(#z) #breaks-101 .after{display:none!important}
 html.b1list .b101-list{display:block}html.b1cards .b101-cards{display:grid}html.b1list .b101-any,html.b1cards .b101-any{display:block}

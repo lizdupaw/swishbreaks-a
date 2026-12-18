@@ -1964,7 +1964,7 @@ html.zsnap .zr{scroll-snap-align:start;scroll-margin-top:76px;scroll-snap-stop:a
 }
 @media (prefers-reduced-motion:reduce){.zrail a{transition:none}}
 
-/* 12/18 Liz "these need some love": Break formats + After the Hit preview options. ?b101=list (editorial rows, card slides in on hover) | ?b101=cards (trading-card tiles with foil sheen). Both: After the Hit as a cyan subhead (same level as Break formats, per the doc) with the doc's three sentences as three steps */
+/* 12/18 Liz "these need some love": Break formats + After the Hit. Editorial list is the default (Liz 12/18); ?b101=cards (trading-card tiles with foil sheen). Both: After the Hit as a cyan subhead (same level as Break formats, per the doc) with the doc's three sentences as three steps */
 .b101-list,.b101-cards,.b101-any{display:none}
 html.b1list:not(#z) body:not(#z) #breaks-101 .fmts,html.b1cards:not(#z) body:not(#z) #breaks-101 .fmts,html.b1list:not(#z) body:not(#z) #breaks-101 .after,html.b1cards:not(#z) body:not(#z) #breaks-101 .after{display:none!important}
 html.b1list .b101-list{display:block}html.b1cards .b101-cards{display:grid}html.b1list .b101-any,html.b1cards .b101-any{display:block}
@@ -2230,7 +2230,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)set(row
 new MutationObserver(()=>rows.forEach((r,i)=>{const li=links[i].parentNode;if(li.hidden!==r.hidden)li.hidden=r.hidden})).observe(zz,{subtree:true,attributes:true,attributeFilter:['hidden']})};
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})();
 
-/* 12/18 Break formats preview options (see cl.css) */(function(){const m=location.search.match(/[?&]b101=(list|cards)/);if(!m)return;document.documentElement.classList.add('b1'+m[1]);const go=()=>{const st=document.querySelector('.b1steps');if(!st)return;new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){st.classList.add('in');o.disconnect()}},{threshold:.4}).observe(st);document.querySelectorAll('.b1c').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--sx',(120-140*(e.clientX-r.left)/r.width)+'%')}))};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})();
+/* 12/18 Break formats preview options (see cl.css) */(function(){/* 12/18 Liz chose the editorial list: default. ?b101=cards = trading cards, ?b101=old = the previous boxes */const m=location.search.match(/[?&]b101=(list|cards|old)/);const v=m?m[1]:'list';if(v==='old')return;if(!document.getElementById('breaks-101'))return;document.documentElement.classList.add('b1'+v);const go=()=>{const st=document.querySelector('.b1steps');if(!st)return;new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){st.classList.add('in');o.disconnect()}},{threshold:.4}).observe(st);document.querySelectorAll('.b1c').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--sx',(120-140*(e.clientX-r.left)/r.width)+'%')}))};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})();
 </script><script>/* 12/17 Liz asked for more micro-interactions + scroll effects. Preview only: all off until switched on in the Motion panel (bottom left) or with ?mi=all / ?mi=words,drift,... Choices are remembered across pages. Everything stays off under Reduce Motion. */
 (()=>{
 const R=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
