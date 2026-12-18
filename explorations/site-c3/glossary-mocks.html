@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hobby Glossary: 2 directions (mock) · Swish Breaks Site C3</title><meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Science+Gothic:wdth,wght@50..100,700..900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<!-- 12/18 Liz "hobby glossary needs love". 22 terms + definitions from the Page Copy doc, word for word, doc order. Ours: "Term 01 / 22" counters, "Tap to flip", arrows. ?v=a|b shows one. -->
+<style>
+:root{--cyan:#02F0F8;--blue:#0182FD;--lime:#B5FF00;--ink:#0A0A0C;--bg:#1b1b1d;--f-b:"Poppins",system-ui,sans-serif;--f-d:"Science Gothic","Arial Black",sans-serif;--f-e:"Bebas Neue",Impact,sans-serif;--ease:cubic-bezier(.22,1,.36,1);--pad:clamp(24px,10.5vw,200px)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:#fff;font-family:var(--f-b)}
+.v{position:relative;min-height:100vh;padding:clamp(80px,12vh,130px) var(--pad) clamp(50px,8vh,90px);border-bottom:1px solid #ffffff10;overflow:hidden}
+.tagv{position:absolute;top:16px;right:20px;font:600 11px var(--f-b);letter-spacing:.2em;text-transform:uppercase;padding:6px 12px;border-radius:99px;background:#ffffff10;color:#fffa}
+.eye{display:inline-flex;align-items:center;gap:10px;font:400 clamp(18px,1.4vw,22px)/1 var(--f-e);letter-spacing:.14em;color:var(--lime)}
+.eye:before,.eye:after{content:"";width:7px;height:18px;border:3px solid var(--lime)}.eye:before{border-right:0}.eye:after{border-left:0}
+h2.d{font:900 clamp(30px,min(3.4vw,6.2vh),58px)/.95 var(--f-d);text-transform:uppercase;margin:14px 0 0}h2.d span{color:var(--cyan);display:block}
+button{font:inherit;color:inherit}
+/* A index */
+.A .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(36px,6vw,110px);margin-top:clamp(28px,5vh,52px);align-items:start}
+.A .idx{columns:3;column-gap:clamp(18px,2.4vw,40px);border-top:1px solid #ffffff1a;padding-top:8px}
+.A .t{all:unset;cursor:pointer;display:flex;align-items:center;gap:0;width:100%;padding:clamp(7px,1.05vh,11px) 0;break-inside:avoid;font:700 clamp(12px,.9vw,14px)/1.25 var(--f-b);letter-spacing:.08em;text-transform:uppercase;color:#fffb;transition:color .25s}
+.A .t:before{content:"";flex:none;width:0;height:3px;border-radius:3px;background:var(--cyan);transition:width .35s var(--ease)}
+.A .t:hover{color:#fff}.A .t.on{color:var(--cyan)}.A .t.on:before{width:18px;margin-right:12px}
+.A .def{position:sticky;top:120px;min-height:clamp(260px,40vh,380px);padding:clamp(28px,3vw,44px);border-radius:24px;background:var(--ink);box-shadow:inset 0 0 0 1px #ffffff14;display:flex;flex-direction:column;overflow:hidden}
+.A .def:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.A .def small{font:600 11px var(--f-b);letter-spacing:.22em;text-transform:uppercase;color:#fff8}
+.A .def h3{margin:auto 0 16px;font:900 clamp(28px,2.8vw,48px)/1 var(--f-d);text-transform:uppercase;color:var(--cyan)}
+.A .def p{margin:0;font-size:clamp(16px,1.25vw,20px);line-height:1.55;color:#fffd;min-height:3.1em}
+.A .def .sw{animation:sw .45s var(--ease)}
+@keyframes sw{from{opacity:0;transform:translateY(12px)}}
+.A .nav{display:flex;gap:8px;margin-top:22px}
+.A .nav button{all:unset;cursor:pointer;width:42px;height:42px;border-radius:50%;box-shadow:inset 0 0 0 1px #ffffff40;display:grid;place-items:center;transition:background .25s,color .25s}
+.A .nav button:hover{background:var(--cyan);color:#000}
+/* B flashcards */
+.B .hd{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.B .ctl{display:flex;align-items:center;gap:14px;font:600 12px var(--f-b);letter-spacing:.18em;text-transform:uppercase;color:#fff9}
+.B .ctl b{color:var(--cyan)}
+.B .ctl button{all:unset;cursor:pointer;width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1px #ffffff40;display:grid;place-items:center;font-size:18px;transition:background .25s,color .25s}
+.B .ctl button:hover{background:var(--cyan);color:#000}
+.B .deck{display:flex;gap:clamp(14px,1.4vw,22px);margin:clamp(30px,5vh,52px) calc(-1*var(--pad)) 0;padding:10px var(--pad) 30px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad);scrollbar-width:none}
+.B .deck::-webkit-scrollbar{display:none}
+.B .card{flex:none;width:clamp(220px,19vw,290px);aspect-ratio:5/7;perspective:1200px;scroll-snap-align:start;cursor:pointer}
+.B .in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s var(--ease)}
+.B .card.f .in{transform:rotateY(180deg)}
+.B .fa,.B .ba{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:22px;display:flex;flex-direction:column}
+.B .fa{background:linear-gradient(160deg,#0b2a4a 0%,#0a0a0c 55%);box-shadow:inset 0 0 0 1px #ffffff1f}
+.B .fa:before{content:"";position:absolute;inset:10px;border-radius:13px;box-shadow:inset 0 0 0 1px #02f0f833;pointer-events:none}
+.B .fa small,.B .ba small{font:600 10.5px var(--f-b);letter-spacing:.22em;text-transform:uppercase;color:#fff8}
+.B .fa h3{margin:auto 0 0;font:900 clamp(22px,1.9vw,32px)/1 var(--f-d);text-transform:uppercase;overflow-wrap:anywhere}
+.B .fa em{margin-top:16px;font:normal 600 10.5px var(--f-b);letter-spacing:.2em;text-transform:uppercase;color:var(--cyan)}
+.B .ba{transform:rotateY(180deg);background:var(--cyan);color:#000}
+.B .ba small{color:#0008}
+.B .ba b{margin-top:14px;font:900 clamp(15px,1.2vw,19px)/1.05 var(--f-d);text-transform:uppercase}
+.B .ba p{margin:auto 0 0;font-size:clamp(14px,1.05vw,16px);line-height:1.5;font-weight:500}
+@media (hover:hover){.B .card:hover .fa{box-shadow:inset 0 0 0 1px var(--cyan),0 24px 50px -20px #02f0f855}.B .card:not(.f):hover .in{transform:translateY(-6px) rotate(-1deg)}}
+@media (max-width:900px){.A .wrap{grid-template-columns:1fr}.A .idx{columns:2}.A .def{position:relative;top:0;order:-1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body.one .v{display:none}body.one .v.show{display:block}
+</style></head><body>
+<section class="v A" id="a"><span class="tagv">A · Index + definition</span>
+ <div class="eye">HOBBY GLOSSARY</div><h2 class="d">Speak<span>the Hobby.</span></h2>
+ <div class="wrap"><div class="idx" id="aidx"></div>
+  <div class="def" aria-live="polite"><small id="an"></small><div id="abody"></div><div class="nav"><button type="button" id="ap" aria-label="Previous term">←</button><button type="button" id="ax" aria-label="Next term">→</button></div></div></div>
+</section>
+<section class="v B" id="b"><span class="tagv">B · Flashcards</span>
+ <div class="hd"><div><div class="eye">HOBBY GLOSSARY</div><h2 class="d">Speak<span>the Hobby.</span></h2></div>
+ <div class="ctl"><span><b id="bn">01</b> / 22</span><button type="button" id="bp" aria-label="Previous">←</button><button type="button" id="bx" aria-label="Next">→</button></div></div>
+ <div class="deck" id="deck"></div>
+</section>
+<script>
+const G=[["Break", "When a breaker opens a sealed product live, and every card goes to whoever owns the matching spot."], ["Breaker", "The host who runs the break and opens the product on stream."], ["Spot", "What you buy into a break: a team, player, character or slot."], ["Rip", "To open a pack or box."], ["Base card", "The standard version of a card in a set, with no special finish or numbering."], ["Rookie card (RC)", "A player\u2019s first official card in a licensed set, usually marked with the RC logo."], ["Parallel", "A version of a base card with a different color or finish, often numbered."], ["1-of-1", "Only one copy exists. The rarest card in any product."], ["Auto", "A card signed by the player, either directly on the card or on a sticker."], ["Patch / Relic", "A card with a piece of game-worn or event-used material in it."], ["RPA", "Rookie Patch Auto. A rookie card with both a patch and an autograph."], ["Short print (SP / SSP)", "A card printed in smaller numbers than the rest of the set. SSP means super short print."], ["Insert", "A card from a special subset that\u2019s separate from the base set."], ["Checklist", "The full list of every card in a product."], ["Retail / Blaster", "Boxes sold at big-box stores. A blaster is the most common retail box."], ["Case", "A sealed package holding several boxes of the same product."], ["Raw", "A card that hasn\u2019t been graded."], ["Graded / Slab", "A card authenticated and graded by a company like PSA, BGS or SGC, then sealed in a hard plastic case called a slab."], ["Comps", "Recent sale prices of the same card, used to figure out what it\u2019s worth."], ["Floor", "The minimum value a spot or card is guaranteed, in breaks that have one."], ["PC", "Personal collection. The cards you\u2019re keeping."], ["Grail", "The card at the very top of your want list."]],p2=n=>String(n).padStart(2,'0');
+const v=(location.search.match(/[?&]v=([ab])/)||[])[1];if(v){document.body.classList.add('one');document.getElementById(v).classList.add('show')}
+/* A */
+(()=>{const I=document.getElementById('aidx'),B=document.getElementById('abody'),N=document.getElementById('an');let cur=0;
+const show=i=>{cur=(i+G.length)%G.length;I.querySelectorAll('.t').forEach((t,k)=>{t.classList.toggle('on',k===cur);t.setAttribute('aria-pressed',k===cur)});N.textContent='Term '+p2(cur+1)+' / 22';B.innerHTML=`<div class="sw"><h3>${G[cur][0]}</h3><p>${G[cur][1]}</p></div>`};
+G.forEach(([t],i)=>{const b=document.createElement('button');b.type='button';b.className='t';b.textContent=t;b.onclick=()=>show(i);b.onmouseenter=()=>matchMedia('(hover:hover)').matches&&show(i);I.append(b)});
+document.getElementById('ap').onclick=()=>show(cur-1);document.getElementById('ax').onclick=()=>show(cur+1);show(0)})();
+/* B */
+(()=>{const D=document.getElementById('deck'),n=document.getElementById('bn');
+G.forEach(([t,d],i)=>{const c=document.createElement('div');c.className='card';c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-label',t+': tap to flip');
+c.innerHTML=`<div class="in"><div class="fa"><small>${p2(i+1)} / 22</small><h3>${t}</h3><em>Tap to flip</em></div><div class="ba"><small>${p2(i+1)} / 22</small><b>${t}</b><p>${d}</p></div></div>`;
+const f=()=>c.classList.toggle('f');c.onclick=f;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}};D.append(c)});
+const step=()=>D.querySelector('.card').getBoundingClientRect().width+parseFloat(getComputedStyle(D).columnGap||20);
+document.getElementById('bp').onclick=()=>D.scrollBy({left:-step()*2,behavior:'smooth'});document.getElementById('bx').onclick=()=>D.scrollBy({left:step()*2,behavior:'smooth'});
+D.addEventListener('scroll',()=>{n.textContent=p2(Math.min(22,Math.round(D.scrollLeft/step())+1))},{passive:true})})();
+</script></body></html>
