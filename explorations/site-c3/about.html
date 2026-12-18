@@ -2554,6 +2554,38 @@ html.cocacc #conduct .cbg small{white-space:nowrap;width:5.6em}
 html.cocacc #conduct .cbg .cbx>ul{padding-left:calc(5.6em + 18px)}
 html.cocacc #conduct .cbg h3{text-wrap:wrap}
 @media (max-width:760px){html.cocacc #conduct .cbg .cbx>ul{padding-left:0}}
+/* 12/18 ?sms=band mock: slim Text Swish strip, Stay Connected dropped (footer has it) */
+html:not(.smsband) #text-swish-band{display:none}
+html.smsband #text-swish{display:none}
+#text-swish-band{position:relative;background:var(--ink,#0A0A0C);padding:clamp(34px,5vh,52px) var(--pad);border-top:1px solid #ffffff14;border-bottom:1px solid #ffffff14}
+#text-swish-band:before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:linear-gradient(90deg,var(--blue),var(--cyan));transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+#text-swish-band.on:before{transform:none}
+#text-swish-band .smsbw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:clamp(28px,5vw,90px);align-items:center}
+#text-swish-band h2{margin:0;font:900 clamp(22px,min(2.2vw,4.4vh),38px)/1 var(--f-d,"Science Gothic");text-transform:uppercase;letter-spacing:.01em}
+#text-swish-band h2 a{color:var(--cyan);text-decoration:none;white-space:nowrap;transition:text-shadow .3s}
+#text-swish-band h2 a:hover{text-shadow:0 0 24px #02f0f880}
+#text-swish-band p{margin:12px 0 0;max-width:62ch;font-size:clamp(14px,.98vw,15.5px);line-height:1.6;color:#fffb}
+#text-swish-band .smsbp{display:flex;align-items:center;gap:6px;padding:6px;border-radius:99px;background:#141418;box-shadow:inset 0 0 0 1px #ffffff26;transition:box-shadow .25s}
+#text-swish-band .smsbp:focus-within{box-shadow:inset 0 0 0 1px var(--cyan),0 0 0 4px #02f0f81f}
+#text-swish-band .smsbp input{all:unset;flex:1;min-width:0;height:50px;padding:0 18px;font:15px var(--f-b,"Poppins");color:#fff}
+#text-swish-band .smsbp input::placeholder{color:#fff8}
+#text-swish-band .smsbp>span{width:1px;height:24px;background:#ffffff26}
+#text-swish-band .smsbp .btn{flex:none;height:50px;margin:0}
+#text-swish-band .smsbr>.need,#text-swish-band .smsbr>span:last-child{margin-top:12px}
+@media (max-width:900px){#text-swish-band .smsbw{grid-template-columns:1fr}}
+@media (max-width:560px){#text-swish-band .smsbp{flex-wrap:wrap;border-radius:24px}#text-swish-band .smsbp>span{display:none}#text-swish-band .smsbp input{flex:1 1 100%;border-bottom:1px solid #ffffff1a}#text-swish-band .smsbp .btn{flex:1 1 100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){#text-swish-band:before{transition:none;transform:none}}
+html body #text-swish-band h2{font-size:clamp(20px,min(1.9vw,4vh),32px)!important;line-height:1.05!important;margin:0!important}
+@media (max-width:560px){html body #text-swish-band h2{font-size:clamp(18px,6vw,26px)!important}html body #text-swish-band h2 span{display:block}}
+html body.ip #page #text-swish-band h2{font-size:clamp(20px,min(1.9vw,4vh),32px)!important;line-height:1.05!important}
+@media (max-width:560px){html body.ip #page #text-swish-band h2{font-size:clamp(18px,6vw,26px)!important}}
+/* 12/18 Liz "viewport and alignment": FAQ fits one screen (topics closed), list runs to the page's right edge */
+html:not(.faqctr) #faq .fqlist{max-width:none}
+#faq.fqs{padding-top:clamp(96px,13vh,140px)!important;padding-bottom:clamp(56px,8vh,90px)!important}
+#faq .fqlh{margin-bottom:clamp(22px,3.6vh,40px)!important}
+#faq .fqlt{padding:clamp(14px,1.9vh,22px) 0!important;font-size:clamp(20px,min(1.6vw,3.2vh),28px)!important}
+#faq .fqlt i{width:30px;height:30px}
+html.smsband body #wall{padding-top:clamp(70px,10vh,110px)!important}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -2846,15 +2878,17 @@ addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});upd()})
 const f=document.getElementById('faq');if(f){const tabs=[...f.querySelectorAll('.fqt .tab')],gs=[...f.querySelectorAll('.fqg')];f.querySelector('.fqt').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;tabs.forEach(t=>t.setAttribute('aria-selected',t===b));gs.forEach(g=>g.hidden=g.dataset.f!==b.dataset.f);b.scrollIntoView({block:'nearest',inline:'nearest'})})}
 const g=document.getElementById('glossary');if(g){const inp=g.querySelector('input'),it=[...g.querySelectorAll('.gi')],ne=g.querySelector('.gne');const gm=g.querySelector('.gmore');if(gm)gm.onclick=()=>{g.classList.add('gall');gm.remove()};inp.addEventListener('input',()=>{const q=inp.value.trim().toLowerCase();let n=0;g.classList.toggle('gall',!!q||!gm.isConnected);it.forEach(x=>{const on=!q||x.textContent.toLowerCase().includes(q);x.hidden=!on;if(on)n++});ne.hidden=n>0})}})();
 /* 12/18 FAQ: ?faq=split shows the earlier tabbed split; default is the simple list. First question starts open. */
-(()=>{if(/[?&]faq=split/.test(location.search))document.documentElement.classList.add('faqsplit');const f=document.querySelector('#faq .fqlist .fq');if(f)f.open=true})();
+(()=>{if(/[?&]faq=split/.test(location.search))document.documentElement.classList.add('faqsplit');/* 12/18 Liz: keep accordions collapsed */})();
 /* ?faqgrp=open: every FAQ topic open */
 if(/[?&]faqgrp=open/.test(location.search))document.querySelectorAll('#faq .fqlg').forEach(d=>d.open=true);
 /* ?faqal=center: centered FAQ heading/list */
 if(/[?&]faqal=center/.test(location.search))document.documentElement.classList.add('faqctr');
 /* 12/18 Liz: Code of Conduct rules as open/close rows is the default (first open). ?coc=cards = the B card version */
 (()=>{if(/[?&]coc=(cards|v1|old)/.test(location.search))return;const c=document.querySelector('#conduct .cocb');if(!c)return;document.documentElement.classList.add('cocacc');
-c.querySelectorAll('.cbg').forEach((g,i)=>{const s=g.querySelector('small'),h=g.querySelector('h3'),u=g.querySelector('ul');const b=document.createElement('button');b.type='button';b.setAttribute('aria-expanded',i===0);b.append(s,h);b.insertAdjacentHTML('beforeend','<i aria-hidden="true"></i>');const x=document.createElement('div');x.className='cbx';x.append(u);g.prepend(b);g.append(x);if(i===0)g.classList.add('open');
+c.querySelectorAll('.cbg').forEach((g,i)=>{const s=g.querySelector('small'),h=g.querySelector('h3'),u=g.querySelector('ul');const b=document.createElement('button');b.type='button';b.setAttribute('aria-expanded',false);b.append(s,h);b.insertAdjacentHTML('beforeend','<i aria-hidden="true"></i>');const x=document.createElement('div');x.className='cbx';x.append(u);g.prepend(b);g.append(x);
 b.onclick=()=>{const on=!g.classList.contains('open');g.classList.toggle('open',on);b.setAttribute('aria-expanded',on)}})})();
+/* ?sms=band mock: slim Text Swish strip */
+(()=>{if(!/[?&]sms=band/.test(location.search))return;document.documentElement.classList.add('smsband');const b=document.getElementById('text-swish-band');if(b)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){b.classList.add('on');o.disconnect()}},{threshold:.3}).observe(b)})();
 </script><script>/* 12/17 Liz asked for more micro-interactions + scroll effects. Preview only: all off until switched on in the Motion panel (bottom left) or with ?mi=all / ?mi=words,drift,... Choices are remembered across pages. Everything stays off under Reduce Motion. */
 (()=>{
 const R=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
