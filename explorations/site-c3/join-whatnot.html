@@ -1782,6 +1782,46 @@ html.b1list .b1r .b1im{width:100%}
 .b1steps li:hover .b1ic svg,.b1steps li:focus-within .b1ic svg{filter:drop-shadow(0 0 6px #02f0f8) drop-shadow(0 0 16px #02f0f8aa);scale:1.12}
 .b1steps li:hover .b1ic svg path,.b1steps li:hover .b1ic svg circle{fill:#02f0f81f}
 @media (prefers-reduced-motion:reduce){.b1steps .b1ic svg{transition:none}}
+
+/* 12/18 Liz "can we add like a cool arrow from type of breaks to after the hit": an elbow arrow drops out of the format list and turns into the AFTER THE HIT eyebrow. Draws in on scroll, then a light pulse runs down it. ?arrow=off removes it */
+html:not(.noarw) .b1after{--g:clamp(56px,6vw,110px);--ax:min(1.3vw,2.2vh,26px);--aw:clamp(30px,3vw,54px);margin-top:var(--g)}
+html:not(.noarw) .b1after>.eye{position:relative;padding-left:calc(var(--ax) + var(--aw) + 16px)}
+.b1arw{display:none}
+html:not(.noarw) .b1arw{display:block;position:absolute;left:var(--ax);top:calc(-1*var(--g) + 1px);bottom:50%;width:var(--aw);pointer-events:none}
+.b1arw i{position:absolute;display:block;margin:0!important}
+.b1arw .v{left:0;top:0;bottom:0;width:2px;margin-left:-1px;background:linear-gradient(#02f0f800,var(--cyan) 35%);transform-origin:top;transform:scaleY(0);transition:transform .55s cubic-bezier(.6,0,.4,1);overflow:hidden;border-bottom-left-radius:2px}
+.b1arw .v::after{content:"";position:absolute;left:-1px;right:-1px;height:40%;top:-40%;background:linear-gradient(transparent,#fff,transparent);filter:drop-shadow(0 0 4px #02f0f8);opacity:0}
+.b1arw .h{left:-1px;bottom:-1px;height:2px;right:4px;background:var(--cyan);transform-origin:left;transform:scaleX(0);transition:transform .3s cubic-bezier(.2,.8,.2,1) .5s}
+.b1arw .ah{right:0;bottom:0;width:11px;height:11px;border-top:2px solid var(--cyan);border-right:2px solid var(--cyan);transform:translate(-12px,calc(50% - 1px)) rotate(45deg);opacity:0;transition:opacity .2s .75s,transform .35s cubic-bezier(.2,1.6,.4,1) .75s;margin-bottom:0}
+.b1arw.in .v{transform:none}.b1arw.in .h{transform:none}
+.b1arw.in .ah{opacity:1;transform:translate(-2px,calc(50% - 1px)) rotate(45deg)}
+.b1arw.in .v::after{animation:b1run 2.6s cubic-bezier(.5,0,.5,1) 1.2s infinite}
+@keyframes b1run{0%{top:-40%;opacity:0}15%{opacity:1}70%{top:100%;opacity:1}100%{top:100%;opacity:0}}
+.b1after:hover .b1arw .ah,.b1after:hover .b1arw .h{filter:drop-shadow(0 0 6px #02f0f8)}
+@media (prefers-reduced-motion:reduce){.b1arw i{transition:none!important;transform:none!important}.b1arw .ah{opacity:1;transform:translate(-2px,calc(50% - 1px)) rotate(45deg)!important}.b1arw .v::after{display:none}}
+
+/* 12/18 Liz "alignment on these are off" (Watch channels): rows were centred one by one, so each video and title moved with the text length. Now every video starts on the same left edge and every title on the same line */
+html:not(.zzalt) .zr,html:not(.zzalt) .zr.flip{grid-template-columns:auto minmax(0,1fr)!important;justify-content:start!important}
+@media (max-width:760px){html:not(.zzalt) .zr,html:not(.zzalt) .zr.flip{grid-template-columns:1fr!important}}
+
+/* 12/18 Liz "lets revisit platforms - maybe logos" + the three logos she sent: How to Join tiles show the platform logo instead of channel covers (Liz: "why are we showing channels here"), the repeated HOW TO JOIN eyebrow is dropped, the platform name lives in the logo (h3 kept for screen readers). Hover: glow in the platform colour. ?join=old = the previous cover tiles */
+.jlg{display:none}
+html:not(.joinold) body.ip-learn section#join .jeye{display:none}
+html:not(.joinold) body.ip-learn section#join .jtiles .c .im{display:none!important}
+html:not(.joinold) body.ip-learn section#join .jtiles .c h3{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0!important}
+html:not(.joinold) body.ip-learn section#join .jtiles .c{position:relative;text-decoration:none}
+html:not(.joinold) body.ip-learn section#join .jlg{display:grid;place-items:center;height:min(22vw,36vh);min-height:180px;border-radius:24px;background:radial-gradient(120% 90% at 50% 110%,color-mix(in srgb,var(--pg) 14%,transparent),transparent 60%),#111;border:1px solid #ffffff14;position:relative;overflow:hidden;transition:border-color .35s,box-shadow .35s,background .35s}
+html:not(.joinold) body.ip-learn section#join .jlg img{width:auto;height:auto;max-width:56%;max-height:58%;object-fit:contain;transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .35s}
+html:not(.joinold) body.ip-learn section#join .jtiles .c:hover .jlg,html:not(.joinold) body.ip-learn section#join .jtiles .c:focus-visible .jlg{border-color:color-mix(in srgb,var(--pg) 60%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--pg) 40%,transparent),0 18px 60px -18px color-mix(in srgb,var(--pg) 55%,transparent)}
+html:not(.joinold) body.ip-learn section#join .jtiles .c:hover .jlg img,html:not(.joinold) body.ip-learn section#join .jtiles .c:focus-visible .jlg img{transform:scale(1.06);filter:drop-shadow(0 0 18px color-mix(in srgb,var(--pg) 45%,transparent))}
+html:not(.joinold) body.ip-learn section#join .jtiles .jlink{display:inline-block;margin-top:min(1.4vw,2vh);transition:color .3s}
+html:not(.joinold) body.ip-learn section#join .jtiles .c:hover .jlink{color:#fff}
+html:not(.joinold) body.ip-learn section#join .jtiles .c:hover .jlink i{display:inline-block;transform:translateX(4px)}
+@media (max-width:760px){html:not(.joinold) body.ip-learn section#join .jlg{height:auto;min-height:0;aspect-ratio:16/9}}
+@media (prefers-reduced-motion:reduce){html body.ip-learn section#join .jlg,html body.ip-learn section#join .jlg img{transition:none!important}}
+html:not(.joinold) body.cl2.ip-learn section#join .jtiles .c{background:none;padding:0;border-radius:0}
+html:not(.joinold) body.ip-learn section#join .jlg img{position:absolute;inset:0;margin:auto}
+html:not(.joinold) body.ip-learn section#join .jtiles .c .jlink{display:flex!important;width:100%;box-sizing:border-box;margin:min(1.4vw,2vh) 0 0!important;font-size:max(13px,min(.95vw,1.7vh,16px))}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -2017,6 +2057,10 @@ const lo=cs[0],hi=cs[cs.length-1];const x=lo+(hi-lo)*p;st.style.setProperty('--x
 lis.forEach((li,i)=>li.classList.toggle('lit',x>=cs[i]-2&&p>0))};
 const req=()=>{raf||(raf=requestAnimationFrame(upd))};addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd();setInterval(()=>{trk.style.setProperty('--v',0)},200)}};
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})();
+
+/* 12/18 Breaks 101 to After the Hit arrow: draw on scroll. ?arrow=off removes it */(function(){if(/[?&]arrow=off/.test(location.search)){document.documentElement.classList.add('noarw');return}const go=()=>{const a=document.querySelector('.b1arw');if(!a)return;new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){a.classList.add('in');o.disconnect()}},{threshold:1,rootMargin:'0px 0px -12% 0px'}).observe(a)};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})();
+
+/* 12/18 How to Join logo tiles: ?join=old = previous cover tiles */(function(){if(/[?&]join=old/.test(location.search))document.documentElement.classList.add('joinold')})();
 </script><script>/* 12/17 Liz asked for more micro-interactions + scroll effects. Preview only: all off until switched on in the Motion panel (bottom left) or with ?mi=all / ?mi=words,drift,... Choices are remembered across pages. Everything stays off under Reduce Motion. */
 (()=>{
 const R=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;

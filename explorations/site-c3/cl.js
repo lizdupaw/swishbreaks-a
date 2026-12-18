@@ -42,3 +42,7 @@ const lo=cs[0],hi=cs[cs.length-1];const x=lo+(hi-lo)*p;st.style.setProperty('--x
 lis.forEach((li,i)=>li.classList.toggle('lit',x>=cs[i]-2&&p>0))};
 const req=()=>{raf||(raf=requestAnimationFrame(upd))};addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd();setInterval(()=>{trk.style.setProperty('--v',0)},200)}};
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})();
+
+/* 12/18 Breaks 101 to After the Hit arrow: draw on scroll. ?arrow=off removes it */(function(){if(/[?&]arrow=off/.test(location.search)){document.documentElement.classList.add('noarw');return}const go=()=>{const a=document.querySelector('.b1arw');if(!a)return;new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){a.classList.add('in');o.disconnect()}},{threshold:1,rootMargin:'0px 0px -12% 0px'}).observe(a)};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})();
+
+/* 12/18 How to Join logo tiles: ?join=old = previous cover tiles */(function(){if(/[?&]join=old/.test(location.search))document.documentElement.classList.add('joinold')})();

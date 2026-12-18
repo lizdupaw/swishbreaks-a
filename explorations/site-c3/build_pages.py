@@ -1624,6 +1624,8 @@ community = f'''{hero('assets/ff/ff-5786.jpg', 'Pulled live. Celebrated together
 community_js = '''<script>$('#rform').addEventListener('submit',e=>{e.preventDefault();const s=$('#soon');s.textContent='Request sent · prototype (nothing is submitted)';s.classList.add('on');setTimeout(()=>s.classList.remove('on'),2200)});</script>'''
 
 # ---------------- LEARN ----------------
+PLC = {'whatnot':'#fef04a','fanatics':'#e8402f','tiktok':'#fe2c55'}  # glow colours sampled from the supplied logos
+PLG = {'whatnot':'whatnot','fanatics':'fanatics-live','tiktok':'tiktok'}
 PLAT = [('whatnot', 'Whatnot', 'breaks-wn', '#04a5fe'), ('fanatics', 'Fanatics Live', 'bats-fl', '#57fc05'), ('tiktok', 'TikTok', 'breaks-tt', '#04a5fe')]
 FMTS = [('Team breaks', 'Buy a team and get every card of that team pulled in the break.'), ('Player breaks', 'Buy a player and get every card of that player.'),
         ('Random team breaks', 'Teams are assigned at random once every spot is filled.'), ('Pokémon breaks', 'Buy a character or type and get every card of that character or type pulled in the break.')]
@@ -1643,8 +1645,8 @@ learn = f'''{hero('assets/ff/ff-7183.jpg', 'New to breaks or new to Swish? Start
 {band('assets/ff/ff-6430.jpg', f"""<div class="eye rv"><b>TEAM SHEETS</b></div><h2 class="d big rv">Team<br><span class="cy">sheets.</span></h2><p class="lead rv d1">Know what's in play before you grab a spot. Each team sheet shows the key cards for every team in the product we're breaking.</p><div class="row rv d2">{NEED('Team sheets needed')}</div>""", 'center 40%', 'team-sheets')}
 <section class="sec cp3 ts3" id="team-sheets-2"><div class="wrow rv"><figure class="wfr"><img src="assets/ff/ff-6430.jpg" alt="Swish at Fanatics Fest NYC" loading="lazy"></figure><div class="wtx"><div class="eye"><b>TEAM SHEETS</b></div><h2 class="d">Team<br><span class="cy">sheets.</span></h2><p>Know what's in play before you grab a spot. Each team sheet shows the key cards for every team in the product we're breaking.</p><div class="row">{NEED('Team sheets needed')}</div></div></div></section>
 <section class="sec" id="join">
- <div class="hd"><div><div class="eye rv"><b>HOW TO JOIN</b></div><h2 class="d rv">How to join<br><span class="cy">a Swish break.</span></h2></div></div>
- <div class="jtiles">{''.join(f'<a class="c cov" style="--cc:{cc}" href="join-{k}.html"><div class="im"><img src="assets/ch/cover/{cov}.webp" alt="" loading="lazy"></div><h3>{n}</h3><span class="jlink">How to join a Swish break on {n} <i>→</i></span></a>' for k, n, cov, cc in PLAT)}</div>
+ <div class="hd"><div><div class="eye rv jeye"><b>HOW TO JOIN</b></div><h2 class="d rv">How to join<br><span class="cy">a Swish break.</span></h2></div></div>
+ <div class="jtiles">{''.join(f'<a class="c cov" style="--cc:{cc};--pg:{PLC[k]}" href="join-{k}.html"><div class="im"><img src="assets/ch/cover/{cov}.webp" alt="" loading="lazy"></div><div class="jlg" aria-hidden="true"><img src="assets/platforms/{PLG[k]}.png" alt="" loading="lazy"></div><h3>{n}</h3><span class="jlink">How to join a Swish break on {n} <i>→</i></span></a>' for k, n, cov, cc in PLAT)}</div>
 </section>'''
 
 def join(k, n, cov, cc):
@@ -1795,7 +1797,7 @@ _ins('watch.html', r'<div class="ctab-w">', pin2('pin-cta',
 _B101IMG = ['assets/hits/card-brunson.jpg', 'assets/hits/card-wemby.jpg', 'assets/hits/card-flagg.jpg', 'assets/ch/cover/poke-wn.webp']
 _b_list = '<div class="b1list b101-list">' + ''.join(f'<div class="b1r" tabindex="0" style="--i:{i}"><span class="b1n">0{i+1}</span><h3>{e(a)}</h3><p>{e(b)}</p><span class="b1slot" aria-hidden="true"><img class="b1im" src="{_B101IMG[i]}" alt="" loading="lazy"></span></div>' for i, (a, b) in enumerate(FMTS)) + '</div>'
 _b_cards = '<div class="b1cards b101-cards">' + ''.join(f'<article class="b1c" style="--i:{i}"><div class="b1f"><img src="{_B101IMG[i]}" alt="" loading="lazy"><span class="b1n">0{i+1}</span><i class="b1sh"></i></div><h3>{e(a)}</h3><p>{e(b)}</p></article>' for i, (a, b) in enumerate(FMTS)) + '</div>'
-_b_after = ('<div class="b1after b101-any"><div class="eye"><b>AFTER THE HIT</b></div><ol class="b1steps">'
+_b_after = ('<div class="b1after b101-any"><div class="eye"><span class="b1arw" aria-hidden="true"><i class="v"></i><i class="h"></i><i class="ah"></i></span><b>AFTER THE HIT</b></div><ol class="b1steps">'
   '<li><span class="b1big">3–5</span><p>Your cards ship within <em class="b1d">3-5</em> business days.</p></li>'
   '<li><span class="b1ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 40s-14-8.4-14-19a8 8 0 0 1 14-5.3A8 8 0 0 1 38 21c0 10.6-14 19-14 19z"/></svg></span><p>When base cards don&#x27;t ship, we donate them.</p></li>'
   '<li><span class="b1ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16"/><path d="M19 19.5a5 5 0 1 1 6.6 4.7c-1 .4-1.6 1.3-1.6 2.3V28"/><path d="M24 33.5h.01"/></svg></span><p>Questions about an order? Head to <a href="#" data-soon>Help</a>.</p></li>'
