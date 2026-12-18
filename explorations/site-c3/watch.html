@@ -2851,6 +2851,10 @@ html body.ip #page #text-swish-band .sphl h2{margin:0!important;text-align:left}
 @keyframes sphin{to{opacity:1;transform:none}}}
 @media (max-width:760px){#text-swish-band .smsph{grid-template-columns:1fr;gap:28px}#text-swish-band .sphl{padding-bottom:0}#text-swish-band .sphd{width:100%;height:440px}}
 @media (max-width:760px){#text-swish-band .sphd{height:auto}#text-swish-band .sphs{height:auto}#text-swish-band .sphm{flex:none;padding-bottom:16px}}
+/* 12/18 Liz: "spacing" under the Text Swish phone. The Big Hits Wall's fit-to-screen rule zeroed its top padding on desktop; give it room again */
+html.smsphone body.ip-community:not(.clold) #wall,html.smsmini body.ip-community:not(.clold) #wall{padding-top:clamp(56px,8vh,96px)!important}
+/* 12/18 Liz: right-align the Text Swish heading, number + pill and anchor them to the phone */
+@media (min-width:761px){#text-swish-band .smsph{grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(40px,4.4vw,80px)}#text-swish-band .sphl{justify-self:end;display:flex;flex-direction:column;align-items:flex-end;text-align:right}html body.ip #page #text-swish-band .sphl h2{text-align:right}#text-swish-band .sphd{width:360px}}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
