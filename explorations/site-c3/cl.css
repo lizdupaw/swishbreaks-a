@@ -431,3 +431,6 @@ html.atl .b1steps li:nth-child(2),html.atl .b1steps li:nth-child(3){flex-directi
 html.atl .b1steps li:nth-child(2) p,html.atl .b1steps li:nth-child(3) p{font-size:max(14px,min(1vw,1.9vh,18px));opacity:.85}
 html.atl .b1ic{width:clamp(24px,1.7vw,32px)!important;height:clamp(24px,1.7vw,32px)!important}
 @media (max-width:760px){html.atl .b1steps li:nth-child(2),html.atl .b1steps li:nth-child(3){flex:0 0 100%}}
+/* 12/18 Liz "hover buttons have a weird bounce now": the How to Join tiles inherited a springy lift (overshoot easing). No lift now; hover is the cyan edge + logo zoom + filled arrow, all on a smooth ease */
+html:not(.joinold) body.cl2.ip-learn section#join .jtiles .c,html:not(.joinold) body.cl2.ip-learn section#join .jtiles .c:hover{transform:none!important;transition:none!important}
+html:not(.joinold) body.ip-learn section#join .jlg img{transition:transform .4s cubic-bezier(.2,.8,.2,1)!important}

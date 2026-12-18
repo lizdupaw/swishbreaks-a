@@ -22,7 +22,7 @@ html.mi-line.mi-lineok body.stv #story2 .chap li .yr,html.mi-line.mi-lineok body
 html.mi-line.mi-lineok body.stv #story2 .chap li:not(.mion) .yr,html.mi-line.mi-lineok body.stv #story2 .chap li:not(.mion) .tgh{opacity:.3}
 html.mi-line.mi-lineok body.stv #story2 .chap li:not(.mion) .tx{opacity:.45}
 
-html.mi-mag #page .btn,html.mi-mag nav.top .live{transition:translate .35s cubic-bezier(.2,.9,.3,1.3),background .25s,color .25s,border-color .25s,box-shadow .25s}
+html.mi-mag #page .btn,html.mi-mag nav.top .live{transition:translate .45s cubic-bezier(.22,1,.36,1),background .25s,color .25s,border-color .25s,box-shadow .25s}
 html.mi-mag .tcard,html.mi-mag #chs .c,html.mi-mag .wfr{transition:rotate .5s cubic-bezier(.2,.8,.2,1);transform-style:flat}
 
 #mip{position:fixed;left:16px;bottom:16px;z-index:9000;font:500 13px/1.35 Poppins,system-ui,sans-serif;color:#fff}

@@ -35,7 +35,7 @@ const line={on(){ch=document.querySelector('body.stv #story2 .chap');if(!ch)retu
 
 /* 5 magnetic buttons + card tilt */
 const MB='#page .btn,nav.top .live',TC='.tcard,#chs .c,.wfr';
-const mm=e=>{const b=e.currentTarget,r=b.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);b.style.translate=(dx*.22).toFixed(1)+'px '+(dy*.32).toFixed(1)+'px'};
+const mm=e=>{const b=e.currentTarget,r=b.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);b.style.translate=(dx*.12).toFixed(1)+'px '+(dy*.16).toFixed(1)+'px'/* 12/18 Liz "weird bounce": softer pull, no overshoot on release */};
 const ml=e=>{e.currentTarget.style.translate=''};
 const tm=e=>{const c=e.currentTarget;if(c.classList.contains('open'))return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.rotate=(-y).toFixed(3)+' '+x.toFixed(3)+' 0 '+(Math.hypot(x,y)*9).toFixed(2)+'deg';c.style.setProperty('--mx',(x+.5)*100+'%');c.style.setProperty('--my',(y+.5)*100+'%')};
 const tl=e=>{e.currentTarget.style.rotate=''};

@@ -1448,7 +1448,7 @@ html.mi-line.mi-lineok body.stv #story2 .chap li .yr,html.mi-line.mi-lineok body
 html.mi-line.mi-lineok body.stv #story2 .chap li:not(.mion) .yr,html.mi-line.mi-lineok body.stv #story2 .chap li:not(.mion) .tgh{opacity:.3}
 html.mi-line.mi-lineok body.stv #story2 .chap li:not(.mion) .tx{opacity:.45}
 
-html.mi-mag #page .btn,html.mi-mag nav.top .live{transition:translate .35s cubic-bezier(.2,.9,.3,1.3),background .25s,color .25s,border-color .25s,box-shadow .25s}
+html.mi-mag #page .btn,html.mi-mag nav.top .live{transition:translate .45s cubic-bezier(.22,1,.36,1),background .25s,color .25s,border-color .25s,box-shadow .25s}
 html.mi-mag .tcard,html.mi-mag #chs .c,html.mi-mag .wfr{transition:rotate .5s cubic-bezier(.2,.8,.2,1);transform-style:flat}
 
 #mip{position:fixed;left:16px;bottom:16px;z-index:9000;font:500 13px/1.35 Poppins,system-ui,sans-serif;color:#fff}
@@ -1908,6 +1908,9 @@ html.atl .b1steps li:nth-child(2),html.atl .b1steps li:nth-child(3){flex-directi
 html.atl .b1steps li:nth-child(2) p,html.atl .b1steps li:nth-child(3) p{font-size:max(14px,min(1vw,1.9vh,18px));opacity:.85}
 html.atl .b1ic{width:clamp(24px,1.7vw,32px)!important;height:clamp(24px,1.7vw,32px)!important}
 @media (max-width:760px){html.atl .b1steps li:nth-child(2),html.atl .b1steps li:nth-child(3){flex:0 0 100%}}
+/* 12/18 Liz "hover buttons have a weird bounce now": the How to Join tiles inherited a springy lift (overshoot easing). No lift now; hover is the cyan edge + logo zoom + filled arrow, all on a smooth ease */
+html:not(.joinold) body.cl2.ip-learn section#join .jtiles .c,html:not(.joinold) body.cl2.ip-learn section#join .jtiles .c:hover{transform:none!important;transition:none!important}
+html:not(.joinold) body.ip-learn section#join .jlg img{transition:transform .4s cubic-bezier(.2,.8,.2,1)!important}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -2188,7 +2191,7 @@ const line={on(){ch=document.querySelector('body.stv #story2 .chap');if(!ch)retu
 
 /* 5 magnetic buttons + card tilt */
 const MB='#page .btn,nav.top .live',TC='.tcard,#chs .c,.wfr';
-const mm=e=>{const b=e.currentTarget,r=b.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);b.style.translate=(dx*.22).toFixed(1)+'px '+(dy*.32).toFixed(1)+'px'};
+const mm=e=>{const b=e.currentTarget,r=b.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);b.style.translate=(dx*.12).toFixed(1)+'px '+(dy*.16).toFixed(1)+'px'/* 12/18 Liz "weird bounce": softer pull, no overshoot on release */};
 const ml=e=>{e.currentTarget.style.translate=''};
 const tm=e=>{const c=e.currentTarget;if(c.classList.contains('open'))return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.rotate=(-y).toFixed(3)+' '+x.toFixed(3)+' 0 '+(Math.hypot(x,y)*9).toFixed(2)+'deg';c.style.setProperty('--mx',(x+.5)*100+'%');c.style.setProperty('--my',(y+.5)*100+'%')};
 const tl=e=>{e.currentTarget.style.rotate=''};
