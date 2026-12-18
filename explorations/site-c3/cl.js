@@ -104,8 +104,8 @@ const g=document.getElementById('glossary');if(g){const inp=g.querySelector('inp
 if(/[?&]faqgrp=open/.test(location.search))document.querySelectorAll('#faq .fqlg').forEach(d=>d.open=true);
 /* ?faqal=center: centered FAQ heading/list */
 if(/[?&]faqal=center/.test(location.search))document.documentElement.classList.add('faqctr');
-/* 12/18 Liz: Code of Conduct rules as open/close rows is the default (first open). ?coc=cards = the B card version */
-(()=>{if(/[?&]coc=(cards|v1|old)/.test(location.search))return;const c=document.querySelector('#conduct .cocb');if(!c)return;document.documentElement.classList.add('cocacc');
+/* 12/18 Liz: Code of Conduct open/close rows, now ?coc=rows (bento is the default). ?coc=cards = the B card version */
+(()=>{if(!/[?&]coc=rows/.test(location.search))return;const c=document.querySelector('#conduct .cocb');if(!c)return;document.documentElement.classList.add('cocacc');
 c.querySelectorAll('.cbg').forEach((g,i)=>{const s=g.querySelector('small'),h=g.querySelector('h3'),u=g.querySelector('ul');const b=document.createElement('button');b.type='button';b.setAttribute('aria-expanded',false);b.append(s,h);b.insertAdjacentHTML('beforeend','<i aria-hidden="true"></i>');const x=document.createElement('div');x.className='cbx';x.append(u);g.prepend(b);g.append(x);
 b.onclick=()=>{const on=!g.classList.contains('open');g.classList.toggle('open',on);b.setAttribute('aria-expanded',on)}})})();
 /* ?sms=band mock: slim Text Swish strip */
@@ -119,3 +119,7 @@ if(tap&&matchMedia('(max-width:900px)').matches){const r=P.getBoundingClientRect
 const hov=matchMedia('(hover:hover)').matches;T.forEach((t,i)=>{t.onclick=()=>show(i,1);if(hov)t.onmouseenter=()=>show(i)});
 g.querySelector('.glp').onclick=()=>show(cur-1);g.querySelector('.gln').onclick=()=>show(cur+1)})();
 if(/[?&]faqcol=1/.test(location.search))document.documentElement.classList.add('faqone');
+
+/* 12/18 Liz: bento Code of Conduct + FAQ cards are the default on Community. ?coc=rows|cards = older versions, ?faq=list = topic list. FAQ cards start closed */
+(()=>{const q=location.search,h=document.documentElement;if(/[?&]coc=(rows|cards|v1|old)/.test(q))h.classList.add('cocalt');if(/[?&]faq=list/.test(q))h.classList.add('faqlist');
+document.querySelectorAll('#faq .fqcq>button').forEach(b=>b.addEventListener('click',()=>{const c=b.parentElement,on=!c.classList.contains('open');c.classList.toggle('open',on);b.setAttribute('aria-expanded',on)}))})();

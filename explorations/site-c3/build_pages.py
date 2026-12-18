@@ -1,4 +1,4 @@
-import json
+import json, os
 # C3 12/16: builds the inner pages (watch, about, community, learn, join-*) from template.html's
 # shared parts (head fonts, the whole homepage <style>, nav, footer) + page bodies below.
 # Copy source: Google Doc "Page Copy: Watch, About, Community, Learn" (12/16). Anything the doc leaves
@@ -1891,7 +1891,7 @@ FAQ = [
   ('I have another question, how do I contact you?', '<p>The easiest way to get in contact with us is to send a direct message on the platform that you purchased on! We will get back to you within one business day.</p>')]),
 ]
 _faq = ('<section class="sec fqs" id="faq">'
-  + tag('12/18 FAQ from the Page Copy doc, word for word. Doc notes, not shown: Giveaways may go (Nick: eGift card giveaways only going forward); contact template / help@ email not set up yet (Steve). Marketplace refund sentence unfinished in the doc. 12/18 Liz picked the simple one-column list (faq-mocks D), then asked for each topic to open and close; all start closed (Liz: keep accordions collapsed). Two columns, 4 + 3 topics, doc order down then across (?faqcol=1 = one column). “N questions” count is ours. ?faqgrp=open = every topic open. ?faq=split = the earlier tabbed split.', 'right:var(--pad);top:30px')
+  + tag('12/18 FAQ from the Page Copy doc, word for word. Doc notes, not shown: Giveaways may go (Nick: eGift card giveaways only going forward); contact template / help@ email not set up yet (Steve). Marketplace refund sentence unfinished in the doc. 12/18 Liz picked the simple one-column list (faq-mocks D), then asked for each topic to open and close; all start closed (Liz: keep accordions collapsed). Two columns, 4 + 3 topics, doc order down then across (?faqcol=1 = one column). “N questions” count is ours. ?faqgrp=open = every topic open. ?faq=split = the earlier tabbed split. 12/18 Liz: two-column FAQ cards are now the default (her reference layout, our take; topic labels on cards are ours; the box at the end is the doc’s own contact Q&amp;A). The list above is ?faq=list.', 'right:var(--pad);top:30px')
   + '<div class="fqlist"><div class="fqlh"><h2 class="d rv">Have questions?<br><span class="cy">We’ve Got You.</span></h2><div class="tg rv d1">Everything you need to know about breaks, shipping and your order.</div></div>'
   + '<div class="fqlc">' + ''.join('<div class="fqlcol">' + ''.join(f'<details class="fqlg rv"><summary class="fqlt"><span>{e(g)}</span><small>{len(L)} questions</small><i aria-hidden="true"></i></summary><div class="fqlb">' + ''.join(_q(q, a) for q, a in L) + '</div></details>' for i, (g, L) in C) + '</div>' for C in (list(enumerate(FAQ))[:4], list(enumerate(FAQ))[4:])) + '</div></div>'
   + '<div class="fqw"><div class="fqh"><h2 class="d rv">Have questions?<br><span class="cy">We’ve Got You.</span></h2><div class="tg rv d1">Everything you need to know about breaks, shipping and your order.</div>'
@@ -1913,6 +1913,26 @@ _smsb = ('<section class="smsb" id="text-swish-band">'
   + f'<div class="smsbr"><form class="smsbp" onsubmit="event.preventDefault()"><input type="tel" name="phone" placeholder="Phone number" aria-label="Phone number" autocomplete="tel" required><span aria-hidden="true"></span><input name="fname" placeholder="First name" aria-label="First name" autocomplete="given-name"><button class="btn blue" type="submit">Sign me up</button></form>{NEED("Text onboarding flow needed")}</div></div></section>')
 _ins('community.html', r'<section class="sec" id="wall">', _smsb)
 _ins('community.html', r'<section class="sec" id="conduct">', _faq)
+# 12/18 Liz picked the bento Code of Conduct + FAQ card grid (bento-mocks.html, neutral pass) after sending two layout references. Copy word for word from the doc.
+# Defaults now. ?coc=rows = open/close rows, ?coc=cards = B cards. ?faq=list = two-column topic list, ?faq=split = tabbed split.
+_CI = re.search(r"for i,\(t,L\) in enumerate\((\[.*?'\]\)\])\)\)\}", s_bp := open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_pages.py")).read(), re.S)
+_RULES = eval(_CI.group(1))
+_cci = re.search(r'<p class="cci">(.*?)</p>', s_bp).group(1)
+_see = re.search(r'<div class="cbs"><b>See Something\?</b><p>(.*?)</p>', s_bp).group(1)
+_cb = ('<div class="cbento">' + tag('12/18 Liz picked the bento layout (from her reference), neutral colors. Copy word for word from the doc. ?coc=rows = open/close rows, ?coc=cards = cards.', 'right:var(--pad);top:30px')
+  + f'<div class="cbx0 rv"><h2 class="d">Streamer Code<br><span class="cy">of Conduct.</span></h2><div class="tg">Every Swish stream should be the best seat in the hobby.</div><p class="cci">{_cci}</p>'
+  + f'<div class="cbsee"><b>See Something?</b><p>{_see}</p><a class="cbbtn" href="mailto:info@swishbreaks.com"><span>Email info@swishbreaks.com</span><i aria-hidden="true">→</i></a></div></div>'
+  + ''.join(f'<div class="cbk r{k+1} rv d{k}"><span class="no" aria-hidden="true">0{k+1}</span><div class="tb"><h3><span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Rule 0{k+1}: </span>{t}</h3><ul>' + ''.join(f'<li>{x}</li>' for x in L) + '</ul></div></div>' for k, (t, L) in enumerate(_RULES))
+  + '</div>')
+_ins('community.html', r'<section class="sec" id="conduct">', _cb, before=False)
+_FQ = [(g, q, a) for g, L in FAQ for q, a in L]
+_FC = [x for x in _FQ if x[1].startswith('I have another question')]
+assert len(_FC) == 1
+_FQ = [x for x in _FQ if x is not _FC[0]]
+_fqc = ('<div class="fqc"><div class="fqch"><h2 class="d rv">Have questions?<br><span class="cy">We’ve Got You.</span></h2><div class="tg rv d1">Everything you need to know about breaks, shipping and your order.</div></div>'
+  + '<div class="fqcg">' + ''.join(f'<div class="fqcq rv"><button type="button" aria-expanded="false"><span><small>{e(g)}</small>{q}</span><i aria-hidden="true"></i></button><div class="fqca"><div>{a}</div></div></div>' for g, q, a in _FQ) + '</div>'
+  + f'<div class="fqcx rv"><b>{_FC[0][1]}</b>{_FC[0][2]}</div></div>')
+_ins('community.html', r'<div class="fqlist">', _fqc)
 GLOSS = [('Break', 'When a breaker opens a sealed product live, and every card goes to whoever owns the matching spot.'), ('Breaker', 'The host who runs the break and opens the product on stream.'), ('Spot', 'What you buy into a break: a team, player, character or slot.'), ('Rip', 'To open a pack or box.'), ('Base card', 'The standard version of a card in a set, with no special finish or numbering.'), ('Rookie card (RC)', 'A player’s first official card in a licensed set, usually marked with the RC logo.'), ('Parallel', 'A version of a base card with a different color or finish, often numbered.'), ('1-of-1', 'Only one copy exists. The rarest card in any product.'), ('Auto', 'A card signed by the player, either directly on the card or on a sticker.'), ('Patch / Relic', 'A card with a piece of game-worn or event-used material in it.'), ('RPA', 'Rookie Patch Auto. A rookie card with both a patch and an autograph.'), ('Short print (SP / SSP)', 'A card printed in smaller numbers than the rest of the set. SSP means super short print.'), ('Insert', 'A card from a special subset that’s separate from the base set.'), ('Checklist', 'The full list of every card in a product.'), ('Retail / Blaster', 'Boxes sold at big-box stores. A blaster is the most common retail box.'), ('Case', 'A sealed package holding several boxes of the same product.'), ('Raw', 'A card that hasn’t been graded.'), ('Graded / Slab', 'A card authenticated and graded by a company like PSA, BGS or SGC, then sealed in a hard plastic case called a slab.'), ('Comps', 'Recent sale prices of the same card, used to figure out what it’s worth.'), ('Floor', 'The minimum value a spot or card is guaranteed, in breaks that have one.'), ('PC', 'Personal collection. The cards you’re keeping.'), ('Grail', 'The card at the very top of your want list.')]
 _gl = ('<section class="sec gls" id="glossary">'
   + tag('12/18 Hobby Glossary from the Page Copy doc, word for word (22 terms, doc order). 12/18 Liz picked mock A (index + definition, glossary-mocks.html); ?gl=grid = the card grid with search. Ours: “Term 01 / 22” counter, arrows; grid version: search box, “Search terms”, “No matching terms.”, phone-only “Show all 22 terms”. Team Sheets is no longer in the doc: hidden, ?ts=on brings it back.', 'right:var(--pad);top:30px')

@@ -2622,6 +2622,54 @@ html:not(.smspanels) body #wall{padding-top:clamp(70px,10vh,110px)!important}
 html.faqone #faq .fqlc{grid-template-columns:1fr}
 #faq .fqlcol .fqlg:last-child{border-bottom:1px solid #ffffff26}
 @media (max-width:900px){#faq .fqlc{grid-template-columns:1fr}#faq .fqlcol+.fqlcol .fqlg:first-child{border-top:0}}
+/* 12/18 Liz: "Use both on Community". Code of Conduct = bento grid, FAQ = two-column cards, neutral colors (her reference layouts, our take). Accordions start closed. ?coc=rows = open/close rows, ?coc=cards = card version, ?faq=list = topic list, ?faq=split = tabbed split */
+html:not(.cocalt) #conduct>div:not(.cbento){display:none!important}html.cocalt #conduct .cbento{display:none!important}
+html:not(.faqlist):not(.faqsplit) #faq .fqlist{display:none!important}html.faqlist #faq .fqc,html.faqsplit #faq .fqc{display:none!important}
+#conduct .cbento{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1fr);grid-template-areas:"lead r1 r2" "lead r3 r3" "lead r4 r4";gap:14px}
+#conduct .cbx0{grid-area:lead;display:flex;flex-direction:column;align-items:flex-start;padding:clamp(26px,2.6vw,40px);border-radius:28px;background:#232327}
+html body.ip #page #conduct .cbento h2.d{font-size:clamp(24px,min(2.2vw,4.6vh),40px)!important;line-height:.95!important;margin:0!important;text-align:left}
+#conduct .cbento .tg{font-family:var(--f-e,"Bebas Neue"),Impact,sans-serif;font-size:clamp(19px,1.5vw,25px);line-height:1.1;letter-spacing:.04em;color:#fffc!important;margin:14px 0 0;max-width:none}
+html body #conduct .cbento .cci{margin:18px 0 0;max-width:none;font-size:clamp(14px,1vw,16px);line-height:1.65;color:#fffb}
+#conduct .cbsee{margin-top:auto;padding-top:28px}
+#conduct .cbsee b{display:block;font:400 clamp(20px,1.6vw,26px)/1 var(--f-e,"Bebas Neue"),Impact,sans-serif;letter-spacing:.05em;margin-bottom:8px}
+#conduct .cbsee p{font-size:14px;line-height:1.55;color:#fffb;margin:0 0 18px}
+#conduct .cbbtn{display:inline-flex;align-items:center;gap:14px;height:54px;padding:0 8px 0 20px;border-radius:99px;color:#fff;text-decoration:none;white-space:nowrap;font:600 11px var(--f-b,"Poppins"),sans-serif;letter-spacing:.1em;text-transform:uppercase;box-shadow:inset 0 0 0 1px #ffffff55;transition:box-shadow .25s}
+#conduct .cbbtn:hover{box-shadow:inset 0 0 0 1px #fff}
+#conduct .cbbtn i{width:40px;height:40px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-style:normal;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+#conduct .cbbtn:hover i{transform:rotate(-45deg)}
+#conduct .cbk{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:26px;min-height:clamp(230px,30vh,300px);padding:clamp(22px,2.2vw,32px);border-radius:28px;background:#232327;overflow:hidden;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+#conduct .cbk.r1{grid-area:r1}#conduct .cbk.r2{grid-area:r2}
+#conduct .cbk.r3{grid-area:r3;flex-direction:row;align-items:flex-end;min-height:clamp(170px,21vh,220px)}#conduct .cbk.r3 .tb{max-width:60%}
+#conduct .cbk.r4{grid-area:r4;flex-direction:row;align-items:center;gap:28px;min-height:0}
+@media (hover:hover){#conduct .cbk:hover{transform:translateY(-4px)}#conduct .cbk:hover .no{-webkit-text-stroke-color:#ffffffb0}}
+#conduct .cbk .no{font:900 clamp(48px,4.6vw,80px)/.8 var(--f-d,"Science Gothic"),sans-serif;color:transparent;-webkit-text-stroke:1.5px #ffffff40;transition:-webkit-text-stroke-color .4s}
+#conduct .cbk.r3 .no{font-size:clamp(80px,8vw,140px)}#conduct .cbk.r4 .no{font-size:clamp(36px,3vw,52px)}
+html body.ip #page #conduct .cbk h3{margin:0 0 10px!important;font:900 clamp(16px,1.25vw,21px)/1.1 var(--f-d,"Science Gothic"),sans-serif!important;text-transform:uppercase;letter-spacing:0;text-align:left}
+#conduct .cbk ul{margin:0;padding:0;list-style:none}
+#conduct .cbk li{font-size:clamp(13px,.9vw,14.5px);line-height:1.5;color:#fff9;margin:6px 0 0;padding:0}#conduct .cbk li::before{content:none}
+#conduct .cbk li:first-child{color:#fffd}
+@media (max-width:1000px){#conduct .cbento{grid-template-columns:1fr 1fr;grid-template-areas:"lead lead" "r1 r2" "r3 r3" "r4 r4"}}
+@media (max-width:700px){#conduct .cbento{grid-template-columns:1fr;grid-template-areas:"lead" "r1" "r2" "r3" "r4"}#conduct .cbk.r3,#conduct .cbk.r4{flex-direction:column;align-items:flex-start}#conduct .cbk.r3 .tb{max-width:none}#conduct .cbk{min-height:0}#conduct .cbbtn{gap:10px;padding-left:16px;font-size:10px;letter-spacing:.06em}}
+#faq .fqch{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 60px;flex-wrap:wrap;margin-bottom:clamp(28px,4.5vh,48px)}
+html body.ip #page #faq .fqc h2{text-align:left;margin:0!important}
+#faq .fqch .tg{color:#fffc!important;margin:0}
+#faq .fqcg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+#faq .fqcq{border-radius:18px;background:#232327;transition:background .3s,box-shadow .3s}
+#faq .fqcq>button{all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:18px 22px;font:600 clamp(14px,1vw,16px)/1.35 var(--f-b,"Poppins"),sans-serif;color:#fff;text-align:left}
+#faq .fqcq>button:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:18px}
+#faq .fqcq small{display:block;margin-bottom:5px;font:400 14px/1 var(--f-e,"Bebas Neue"),Impact,sans-serif;letter-spacing:.08em;color:#fff8;text-transform:none}
+#faq .fqcq i{flex:none;width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1px #ffffff33;position:relative;color:#fff;transition:transform .4s cubic-bezier(.22,1,.36,1),background .3s}
+#faq .fqcq i::before{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-5px 0 0 -3.5px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#faq .fqca{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.22,1,.36,1)}
+#faq .fqca>div{overflow:hidden;padding:0 22px;font-size:14px;line-height:1.65;color:#fffc}#faq .fqca p{margin:0 0 10px;font-size:inherit;line-height:inherit;max-width:none}
+#faq .fqcq.open{box-shadow:inset 0 0 0 1px #ffffff33}#faq .fqcq.open .fqca{grid-template-rows:1fr}#faq .fqcq.open .fqca>div{padding-bottom:12px}
+#faq .fqcq.open i{transform:rotate(180deg);background:#fff;color:#000;box-shadow:none}
+@media (hover:hover){#faq .fqcq:not(.open):hover{background:#2a2a2f}}
+#faq .fqcx{margin-top:16px;padding:clamp(24px,2.6vw,36px) clamp(24px,3vw,44px);border-radius:22px;background:#232327}
+#faq .fqcx b{display:block;font:400 clamp(22px,1.8vw,30px)/1 var(--f-e,"Bebas Neue"),Impact,sans-serif;letter-spacing:.05em}
+#faq .fqcx p{margin:8px 0 0;font-size:14.5px;line-height:1.6;color:#fffc;max-width:60ch}
+@media (max-width:700px){#faq .fqcg{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){#conduct .cbk,#faq .fqca,#faq .fqcq i{transition:none}}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -2919,8 +2967,8 @@ const g=document.getElementById('glossary');if(g){const inp=g.querySelector('inp
 if(/[?&]faqgrp=open/.test(location.search))document.querySelectorAll('#faq .fqlg').forEach(d=>d.open=true);
 /* ?faqal=center: centered FAQ heading/list */
 if(/[?&]faqal=center/.test(location.search))document.documentElement.classList.add('faqctr');
-/* 12/18 Liz: Code of Conduct rules as open/close rows is the default (first open). ?coc=cards = the B card version */
-(()=>{if(/[?&]coc=(cards|v1|old)/.test(location.search))return;const c=document.querySelector('#conduct .cocb');if(!c)return;document.documentElement.classList.add('cocacc');
+/* 12/18 Liz: Code of Conduct open/close rows, now ?coc=rows (bento is the default). ?coc=cards = the B card version */
+(()=>{if(!/[?&]coc=rows/.test(location.search))return;const c=document.querySelector('#conduct .cocb');if(!c)return;document.documentElement.classList.add('cocacc');
 c.querySelectorAll('.cbg').forEach((g,i)=>{const s=g.querySelector('small'),h=g.querySelector('h3'),u=g.querySelector('ul');const b=document.createElement('button');b.type='button';b.setAttribute('aria-expanded',false);b.append(s,h);b.insertAdjacentHTML('beforeend','<i aria-hidden="true"></i>');const x=document.createElement('div');x.className='cbx';x.append(u);g.prepend(b);g.append(x);
 b.onclick=()=>{const on=!g.classList.contains('open');g.classList.toggle('open',on);b.setAttribute('aria-expanded',on)}})})();
 /* ?sms=band mock: slim Text Swish strip */
@@ -2934,6 +2982,10 @@ if(tap&&matchMedia('(max-width:900px)').matches){const r=P.getBoundingClientRect
 const hov=matchMedia('(hover:hover)').matches;T.forEach((t,i)=>{t.onclick=()=>show(i,1);if(hov)t.onmouseenter=()=>show(i)});
 g.querySelector('.glp').onclick=()=>show(cur-1);g.querySelector('.gln').onclick=()=>show(cur+1)})();
 if(/[?&]faqcol=1/.test(location.search))document.documentElement.classList.add('faqone');
+
+/* 12/18 Liz: bento Code of Conduct + FAQ cards are the default on Community. ?coc=rows|cards = older versions, ?faq=list = topic list. FAQ cards start closed */
+(()=>{const q=location.search,h=document.documentElement;if(/[?&]coc=(rows|cards|v1|old)/.test(q))h.classList.add('cocalt');if(/[?&]faq=list/.test(q))h.classList.add('faqlist');
+document.querySelectorAll('#faq .fqcq>button').forEach(b=>b.addEventListener('click',()=>{const c=b.parentElement,on=!c.classList.contains('open');c.classList.toggle('open',on);b.setAttribute('aria-expanded',on)}))})();
 </script><script>/* 12/17 Liz asked for more micro-interactions + scroll effects. Preview only: all off until switched on in the Motion panel (bottom left) or with ?mi=all / ?mi=words,drift,... Choices are remembered across pages. Everything stays off under Reduce Motion. */
 (()=>{
 const R=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
