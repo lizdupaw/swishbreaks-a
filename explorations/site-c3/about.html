@@ -2500,7 +2500,7 @@ T.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x;if(Math
 const up=()=>{if(!d)return;const m=d.m;d=null;if(!m)return;const s=step(),t=Math.round(T.scrollLeft/s)*s;T.classList.remove('drag');T.scrollTo({left:t,behavior:RM?'auto':'smooth'})};T.addEventListener('pointerup',up);T.addEventListener('pointercancel',up);
 };document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 /* 12/18 Our Story layout options: ?st2=a|b|c */
-(function(){const m=location.search.match(/[?&]st2=([abcd])/);if(m)document.documentElement.classList.add('st2'+m[1])})();
+/* 12/18 Liz: orbit (d) is the default; ?st2=old = the vertical timeline, ?st2=a|b|c the other layouts */(function(){const m=location.search.match(/[?&]st2=(\w+)/),v=m?m[1]:'d';if(/^[abcd]$/.test(v))document.documentElement.classList.add('st2'+v)})();
 
 /* 12/18 Our Story ?st2=d: orbit carousel */
 (function(){const go=()=>{const O=document.querySelector('.orb');if(!O||!document.documentElement.classList.contains('st2d'))return;const C=[...O.querySelectorAll('.oc')],n=C.length,N=O.querySelector('.evn b'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let cur=0,rot=0,tgt=0,raf=0;
