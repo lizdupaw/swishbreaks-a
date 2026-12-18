@@ -2703,6 +2703,10 @@ html.faqgrid #faq .fqcq.act i::before{border-color:#000}
 @media (hover:none){html body #conduct .cbk .no{background:none}}
 /* 12/18 Liz: number size consistent. All four rule numbers match 01 / 02 */
 html body #conduct .cbk.r3 .no,html body #conduct .cbk.r4 .no{font-size:clamp(48px,4.6vw,80px)}
+/* 12/18 Liz sent a cyan outlined "01" as the look for the rule numbers: rounded Poppins outline, cyan stroke, no fill, no glow. Replaces the gradient fill on hover. Resting = soft cyan outline, hover = full cyan, slightly thicker */
+html body #conduct .cbk .no{font-family:var(--f-b,"Poppins"),sans-serif!important;font-weight:700!important;letter-spacing:-.02em;line-height:.85;background:none!important;color:#0000!important;-webkit-text-fill-color:#0000!important;-webkit-text-stroke:2px #02f0f866!important;filter:none!important;transition:-webkit-text-stroke-color .35s,-webkit-text-stroke-width .35s}
+@media (hover:hover){html body #conduct .cbk:hover .no{-webkit-text-stroke:2.5px var(--cyan)!important}}
+html body #conduct .cbk .no{-webkit-text-stroke-width:2.5px!important}@media (hover:hover){html body #conduct .cbk:hover .no{-webkit-text-stroke-width:3px!important}}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
