@@ -100,3 +100,11 @@ const f=document.getElementById('faq');if(f){const tabs=[...f.querySelectorAll('
 const g=document.getElementById('glossary');if(g){const inp=g.querySelector('input'),it=[...g.querySelectorAll('.gi')],ne=g.querySelector('.gne');const gm=g.querySelector('.gmore');if(gm)gm.onclick=()=>{g.classList.add('gall');gm.remove()};inp.addEventListener('input',()=>{const q=inp.value.trim().toLowerCase();let n=0;g.classList.toggle('gall',!!q||!gm.isConnected);it.forEach(x=>{const on=!q||x.textContent.toLowerCase().includes(q);x.hidden=!on;if(on)n++});ne.hidden=n>0})}})();
 /* 12/18 FAQ: ?faq=split shows the earlier tabbed split; default is the simple list. First question starts open. */
 (()=>{if(/[?&]faq=split/.test(location.search))document.documentElement.classList.add('faqsplit');const f=document.querySelector('#faq .fqlist .fq');if(f)f.open=true})();
+/* ?faqgrp=open: every FAQ topic open */
+if(/[?&]faqgrp=open/.test(location.search))document.querySelectorAll('#faq .fqlg').forEach(d=>d.open=true);
+/* ?faqal=center: centered FAQ heading/list */
+if(/[?&]faqal=center/.test(location.search))document.documentElement.classList.add('faqctr');
+/* ?coc=acc mock: Code of Conduct rules as open/close rows (first open). Runs before nothing else depends on .cbg layout. */
+(()=>{if(!/[?&]coc=acc/.test(location.search))return;const c=document.querySelector('#conduct .cocb');if(!c)return;document.documentElement.classList.add('cocacc');
+c.querySelectorAll('.cbg').forEach((g,i)=>{const s=g.querySelector('small'),h=g.querySelector('h3'),u=g.querySelector('ul');const b=document.createElement('button');b.type='button';b.setAttribute('aria-expanded',i===0);b.append(s,h);b.insertAdjacentHTML('beforeend','<i aria-hidden="true"></i>');const x=document.createElement('div');x.className='cbx';x.append(u);g.prepend(b);g.append(x);if(i===0)g.classList.add('open');
+b.onclick=()=>{const on=!g.classList.contains('open');g.classList.toggle('open',on);b.setAttribute('aria-expanded',on)}})})();

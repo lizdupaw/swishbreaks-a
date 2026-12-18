@@ -2502,6 +2502,59 @@ html body #faq .fqlh h2.d{font-size:clamp(28px,min(3.1vw,5.6vh),56px)!important;
 #faq .fqlist .fq[open] summary i:after{transform:rotate(0)}
 #faq .fqlist .fqa{padding:0 0 clamp(18px,2.4vh,22px);max-width:68ch}
 @media (max-width:760px){#faq .fqlh{text-align:left}#faq .fqlh .tg{margin-left:0}html body #faq .fqlh h2.d{font-size:clamp(28px,8.4vw,44px)!important}}
+/* 12/18 Liz "accordion each section": FAQ topics open/close. ?faqgrp=open = all open */
+#faq .fqlg{border-top:1px solid #ffffff26}
+#faq .fqlg:last-child{border-bottom:1px solid #ffffff26}
+#faq .fqlg+.fqlg{margin-top:0}
+#faq .fqlt{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;margin:0;padding:clamp(20px,2.6vh,28px) 0;font:400 clamp(22px,1.8vw,30px)/1 var(--f-e,"Bebas Neue");letter-spacing:.05em;color:#fff;transition:color .25s}
+#faq .fqlt::-webkit-details-marker{display:none}
+#faq .fqlt span{flex:1}
+#faq .fqlt small{font:600 11px var(--f-b);letter-spacing:.18em;text-transform:uppercase;color:#fff8;white-space:nowrap}
+#faq .fqlt i{flex:none;width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1px #ffffff33;position:relative;transition:transform .4s cubic-bezier(.22,1,.36,1),background .3s,box-shadow .3s}
+#faq .fqlt i:before{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-6px 0 0 -4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#faq .fqlg[open]>.fqlt{color:var(--cyan)}
+#faq .fqlg[open]>.fqlt small{color:var(--cyan)}
+#faq .fqlg[open]>.fqlt i{transform:rotate(180deg);background:var(--cyan);color:#000;box-shadow:none}
+@media (hover:hover){#faq .fqlt:hover{color:var(--cyan)}#faq .fqlt:hover i{box-shadow:inset 0 0 0 1px var(--cyan)}}
+#faq .fqlg[open] .fqlb{animation:fqin .45s cubic-bezier(.22,1,.36,1);padding-bottom:clamp(10px,1.6vh,18px)}
+#faq .fqlb .fq:last-child{border-bottom:0}
+#faq .fqlb .fq summary{padding-left:clamp(0px,1.6vw,24px)}
+#faq .fqlb .fqa{padding-left:clamp(0px,1.6vw,24px)}
+@media (max-width:760px){#faq .fqlt small{display:none}}
+@media (prefers-reduced-motion:reduce){#faq .fqlg[open] .fqlb{animation:none}}
+/* 12/18 Liz "we haven't centered anything": FAQ left-aligned like the other sections. ?faqal=center = centered */
+html:not(.faqctr) #faq .fqlist{max-width:1100px;margin:0}
+html:not(.faqctr) #faq .fqlh{text-align:left}
+html:not(.faqctr) #faq .fqlh .tg{margin-left:0}
+/* 12/18 Liz "code of conduct still is a lot": ?coc=acc mock = rules as open/close rows, no cards, See Something as a plain line */
+html.cocacc #conduct .cbp{display:none}
+html.cocacc #conduct .cbr{gap:0!important;display:block}
+html.cocacc #conduct .cbg{background:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important;border-top:1px solid #ffffff26;opacity:1!important;transform:none!important}
+html.cocacc #conduct .cbg:last-child{border-bottom:1px solid #ffffff26}
+html.cocacc #conduct .cbg:after{display:none!important}
+html.cocacc #conduct .cbg>button{all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:18px;padding:clamp(20px,2.8vh,28px) 0;transition:color .25s}
+html.cocacc #conduct .cbg small{margin:0;color:#fff8!important;flex:none;width:4.5em}
+html.cocacc #conduct .cbg h3{flex:1;margin:0!important;font-size:clamp(17px,min(1.3vw,2.8vh),22px)!important}
+html.cocacc #conduct .cbg>button i{flex:none;width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1px #ffffff33;position:relative;transition:transform .4s cubic-bezier(.22,1,.36,1),background .3s}
+html.cocacc #conduct .cbg>button i:before{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-6px 0 0 -4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+html.cocacc #conduct .cbg .cbx{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.22,1,.36,1)}
+html.cocacc #conduct .cbg .cbx>ul{overflow:hidden;margin:0;padding:0 0 0 calc(4.5em + 18px)}
+html.cocacc #conduct .cbg.open .cbx{grid-template-rows:1fr}
+html.cocacc #conduct .cbg.open .cbx>ul{padding-bottom:clamp(18px,2.6vh,26px)}
+html.cocacc #conduct .cbg.open h3,html.cocacc #conduct .cbg.open small{color:var(--cyan)!important}
+html.cocacc #conduct .cbg.open>button i{transform:rotate(180deg);background:var(--cyan);color:#000;box-shadow:none}
+@media (hover:hover){html.cocacc #conduct .cbg>button:hover h3{color:var(--cyan)}html.cocacc #conduct .cbg>button:hover i{box-shadow:inset 0 0 0 1px var(--cyan)}}
+html.cocacc #conduct .cbs{background:none!important;box-shadow:none!important;padding:0!important;margin-top:clamp(22px,3vh,32px);border-left:3px solid var(--cyan);padding-left:18px!important;border-radius:0!important}
+html.cocacc #conduct .cbs b{font-size:clamp(18px,1.4vw,22px)!important;margin-bottom:6px}
+html.cocacc #conduct .cbs p{margin:0 0 10px!important}
+html.cocacc #conduct .cbs .hgo{all:unset;cursor:pointer;display:inline-flex;gap:10px;align-items:center;font:600 12px var(--f-b);letter-spacing:.16em;text-transform:uppercase;color:var(--lime)}
+@media (max-width:760px){html.cocacc #conduct .cbg small{display:none}html.cocacc #conduct .cbg .cbx>ul{padding-left:0}}
+@media (prefers-reduced-motion:reduce){html.cocacc #conduct .cbg .cbx{transition:none}}
+html.cocacc body #conduct .cbg,html.cocacc.cocfx body #conduct .cbg.in.act,html.cocacc.cocfx body #conduct .cbg.in{box-shadow:none!important;background:none!important}
+html.cocacc #conduct .cbg small{white-space:nowrap;width:5.6em}
+html.cocacc #conduct .cbg .cbx>ul{padding-left:calc(5.6em + 18px)}
+html.cocacc #conduct .cbg h3{text-wrap:wrap}
+@media (max-width:760px){html.cocacc #conduct .cbg .cbx>ul{padding-left:0}}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -2795,6 +2848,14 @@ const f=document.getElementById('faq');if(f){const tabs=[...f.querySelectorAll('
 const g=document.getElementById('glossary');if(g){const inp=g.querySelector('input'),it=[...g.querySelectorAll('.gi')],ne=g.querySelector('.gne');const gm=g.querySelector('.gmore');if(gm)gm.onclick=()=>{g.classList.add('gall');gm.remove()};inp.addEventListener('input',()=>{const q=inp.value.trim().toLowerCase();let n=0;g.classList.toggle('gall',!!q||!gm.isConnected);it.forEach(x=>{const on=!q||x.textContent.toLowerCase().includes(q);x.hidden=!on;if(on)n++});ne.hidden=n>0})}})();
 /* 12/18 FAQ: ?faq=split shows the earlier tabbed split; default is the simple list. First question starts open. */
 (()=>{if(/[?&]faq=split/.test(location.search))document.documentElement.classList.add('faqsplit');const f=document.querySelector('#faq .fqlist .fq');if(f)f.open=true})();
+/* ?faqgrp=open: every FAQ topic open */
+if(/[?&]faqgrp=open/.test(location.search))document.querySelectorAll('#faq .fqlg').forEach(d=>d.open=true);
+/* ?faqal=center: centered FAQ heading/list */
+if(/[?&]faqal=center/.test(location.search))document.documentElement.classList.add('faqctr');
+/* ?coc=acc mock: Code of Conduct rules as open/close rows (first open). Runs before nothing else depends on .cbg layout. */
+(()=>{if(!/[?&]coc=acc/.test(location.search))return;const c=document.querySelector('#conduct .cocb');if(!c)return;document.documentElement.classList.add('cocacc');
+c.querySelectorAll('.cbg').forEach((g,i)=>{const s=g.querySelector('small'),h=g.querySelector('h3'),u=g.querySelector('ul');const b=document.createElement('button');b.type='button';b.setAttribute('aria-expanded',i===0);b.append(s,h);b.insertAdjacentHTML('beforeend','<i aria-hidden="true"></i>');const x=document.createElement('div');x.className='cbx';x.append(u);g.prepend(b);g.append(x);if(i===0)g.classList.add('open');
+b.onclick=()=>{const on=!g.classList.contains('open');g.classList.toggle('open',on);b.setAttribute('aria-expanded',on)}})})();
 </script><script>/* 12/17 Liz asked for more micro-interactions + scroll effects. Preview only: all off until switched on in the Motion panel (bottom left) or with ?mi=all / ?mi=words,drift,... Choices are remembered across pages. Everything stays off under Reduce Motion. */
 (()=>{
 const R=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
