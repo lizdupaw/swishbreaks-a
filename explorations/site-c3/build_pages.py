@@ -919,10 +919,13 @@ if(!RM){const f=()=>{const r=S.getBoundingClientRect(),p=Math.min(1,Math.max(0,(
 });
 """
 MI = '<style>' + open('mi.css').read() + open('cl.css').read() + PIN2CSS + MOCKCSS + '</style><script>' + PIN2JS + 'if(/[?&]cl=old/.test(location.search))document.body.classList.add("clold");if(/[?&]cl=v1/.test(location.search))document.body.classList.add("clv1");if(/[?&]rs=wide/.test(location.search))document.body.classList.add("rswide");if(/[?&]by=old/.test(location.search))document.body.classList.add("byold");if(!/[?&]fmt=old/.test(location.search))document.body.classList.add("fmth");if(/[?&]band=old/.test(location.search))document.body.classList.add("bandold");if(!/[?&]sub=old/.test(location.search))document.body.classList.add("subbebas");' + open('cl.js').read() + '</script><script>' + open('mi.js').read() + '</script>'
+_t=open('template.html').read();LAZYFIX=_t[_t.index('<head>')+6:_t.index('</script>',_t.index('<head>'))+9]  # 12/18: viewer lazy-image fix, same as homepage
+assert 'no longer loads lazy' in LAZYFIX
 def page(slug, title, body, extra_js='', cls=''):
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
+{LAZYFIX}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)} · Swish Breaks Site C3</title>{icons}

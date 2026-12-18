@@ -544,3 +544,21 @@ body.ip-about #tmrail .tcard>h3{font-size:var(--nf,clamp(28px,2.1vw,46px))!impor
 body.ip-about #tmrail .tcard>p.h{height:calc(clamp(28px,2.1vw,46px) * .5755);margin:0 8px 22px!important;display:flex;align-items:center;white-space:nowrap;overflow:hidden}
 body.ip-about #tmrail .tcard>p.h .need{font-size:9px;padding:2px 8px}
 }
+/* 12/18 Liz: "sizing is still wonky" on shorter/smaller windows. Orbit now scales with window HEIGHT as well as width: smaller photos tucked on the card corners, smaller side cards, text sized to fit. ?osz=old = previous sizing */
+@media (min-width:761px){
+html.st2d.osz body.stv #story2{padding-top:clamp(56px,min(6vw,9vh),110px)!important;padding-bottom:clamp(24px,min(4vw,5vh),70px)!important}
+html.st2d.osz .orb{height:clamp(380px,calc(100vh - 280px),720px)!important}
+html.st2d.osz .oc{top:46%!important;width:min(520px,34vw,calc((100vh - 250px) * 1.05))!important;min-width:300px}
+html.st2d.osz .ocb{padding:clamp(18px,min(2.2vw,3.6vh),40px)!important}
+html.st2d.osz .ocb p{font-size:clamp(12px,min(.95vw,1.75vh),16px)!important;line-height:1.5!important}
+html.st2d.osz body #story2 .ocb .olb{font-size:clamp(30px,min(3.4vw,6vh),64px)!important;margin-bottom:clamp(8px,1.4vh,18px)!important}
+html.st2d.osz body #story2 .ocb h3.olb{font-size:clamp(22px,min(2.4vw,4.4vh),44px)!important}
+html.st2d.osz .ocb .oq{font-size:clamp(16px,min(1.6vw,3vh),30px)}
+html.st2d.osz .ophs{--pw:clamp(68px,min(7.2vw,13vh),138px)}
+html.st2d.osz .oph{border-radius:10px}
+html.st2d.osz .oph:nth-child(1){left:calc(var(--pw) * -.93);top:calc(var(--pw) * -.3)}
+html.st2d.osz .oph:nth-child(2){right:calc(var(--pw) * -.93);top:calc(var(--pw) * -.18)}
+html.st2d.osz .oph:nth-child(3){left:calc(var(--pw) * -.9);bottom:calc(var(--pw) * -.22)}
+html.st2d.osz .oph:nth-child(4){right:calc(var(--pw) * -.9);bottom:calc(var(--pw) * -.3)}
+html.st2d.osz .ophn .need{font-size:8px;padding:2px 6px}
+}
