@@ -2409,7 +2409,7 @@ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go)
 /* 12/18 Community header: vertical event clips, swipe/drag, snap, arrows; only clips on screen play. ?hero=old keeps the photo */
 (function(){const go=()=>{const R=document.querySelector('body.ip-community .evr');if(!R||/[?&]hero=old/.test(location.search))return;const H=R.closest('.hero'),P=H.querySelector('.par'),T=R.querySelector('.evt'),K=[...T.children],N=R.querySelector('.evn b'),bp=R.querySelector('.evp'),bx=R.querySelector('.evx');document.documentElement.classList.add('evon');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fit=()=>{const h=H.getBoundingClientRect(),p=P.getBoundingClientRect();Object.assign(R.style,{left:(p.left-h.left)+'px',top:(p.top-h.top)+'px',height:p.height+'px',right:'0px'})};
+const fit=()=>{const h=H.getBoundingClientRect(),p=P.getBoundingClientRect();const nx=innerWidth>760?Math.min(80,Math.max(32,innerWidth*.04)):0/* 12/18 Liz: nudge left */;Object.assign(R.style,{left:(p.left-h.left-nx)+'px',top:(p.top-h.top)+'px',height:p.height+'px',right:'0px'})};
 fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);addEventListener('load',fit);
 const io=new IntersectionObserver(es=>es.forEach(x=>{const f=x.target,v=f.querySelector('video'),inn=x.intersectionRatio>.75;f.classList.toggle('on',inn);if(inn&&!RM){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{root:T,threshold:[0,.75,1]});K.forEach(k=>io.observe(k));
 const step=()=>K[0].getBoundingClientRect().width+parseFloat(getComputedStyle(T).columnGap||14);
