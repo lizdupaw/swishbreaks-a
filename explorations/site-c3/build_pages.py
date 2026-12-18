@@ -743,7 +743,7 @@ html body.ip #page .pin2 .p2l h2{margin:0;font-size:clamp(30px,min(3.4vw,6vh),68
 @media (prefers-reduced-motion:reduce){.pin2 .p2ring svg{animation:none}.pin2 .p2i{transition:none}}
 """
 PIN2JS = r"""/* 12/17 Liz "im not seeing them" (the artifact viewer drops ?mock=on): mockups now show by default; switch in the Motion preview panel, or ?mock=off */
-(()=>{let m=!/[?&]mock=off/.test(location.search);try{if(!/[?&]mock=on/.test(location.search)&&localStorage.getItem('swmock')==='0')m=false}catch(e){}if(m)document.documentElement.classList.add('mock')})();
+(()=>{let m=!/[?&]mock=off/.test(location.search);/* 12/18 Liz kept these; panel switch removed, so a saved 'off' no longer applies */if(m)document.documentElement.classList.add('mock')})();
 addEventListener('DOMContentLoaded',()=>{const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,PH=()=>matchMedia('(max-width:760px)').matches;
 document.querySelectorAll('.pin2').forEach(s=>{const v=s.querySelector('video');
  const fl=on=>{if(on===s.classList.contains('flip'))return;s.classList.toggle('flip',on);if(v){if(on){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}};
