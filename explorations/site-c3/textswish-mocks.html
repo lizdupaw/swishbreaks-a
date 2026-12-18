@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Text Swish + Stay Connected: 2 directions (mock) · Swish Breaks Site C3</title><meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Science+Gothic:wdth,wght@50..100,700..900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<!-- 12/18 Liz: current two-panel version is "very claude design". Two directions. Paragraphs + headings + number are the Page Copy doc's. Ours: the three text bubbles in A (built from the doc paragraph), "Swish" sender name, "now"/"2m" times, form labels, "Sign me up". Platform icons = the files Liz sent (assets/platforms). No Instagram logo file, so Instagram is text. ?v=a|b shows one. -->
+<style>
+:root{--cyan:#02F0F8;--blue:#0182FD;--lime:#B5FF00;--ink:#0A0A0C;--bg:#1b1b1d;--f-b:"Poppins",system-ui,sans-serif;--f-d:"Science Gothic","Arial Black",sans-serif;--f-e:"Bebas Neue",Impact,sans-serif;--ease:cubic-bezier(.22,1,.36,1);--pad:clamp(24px,10.5vw,200px)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:#fff;font-family:var(--f-b)}
+.v{position:relative;padding:clamp(80px,12vh,140px) var(--pad);border-bottom:1px solid #ffffff10;overflow:hidden}
+.tagv{position:absolute;top:16px;right:20px;font:600 11px var(--f-b);letter-spacing:.2em;text-transform:uppercase;padding:6px 12px;border-radius:99px;background:#ffffff10;color:#fffa}
+h2.d{font:900 clamp(30px,min(3.4vw,6.2vh),58px)/.95 var(--f-d);text-transform:uppercase;margin:0}h2.d .cy{color:var(--cyan)}
+p{margin:0}a{color:inherit;text-decoration:none}
+.lead{font-size:clamp(15px,1.1vw,18px);line-height:1.65;color:#fffc;max-width:46ch;margin-top:18px}
+.need{display:inline-flex;font:600 10px var(--f-b);letter-spacing:.14em;text-transform:uppercase;color:var(--lime);border:1px dashed var(--lime);border-radius:99px;padding:4px 10px}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 30px;border-radius:99px;background:var(--blue);font:600 13px var(--f-b);letter-spacing:.16em;text-transform:uppercase;transition:background .25s,color .25s,transform .25s var(--ease)}
+.btn:hover{background:var(--cyan);color:#000}
+/* inline pill form */
+.pill{display:flex;align-items:center;gap:6px;padding:6px;border-radius:99px;background:#0a0a0c;box-shadow:inset 0 0 0 1px #ffffff26;max-width:560px;margin-top:28px;transition:box-shadow .25s}
+.pill:focus-within{box-shadow:inset 0 0 0 1px var(--cyan),0 0 0 4px #02f0f81f}
+.pill input{all:unset;flex:1;min-width:0;padding:0 18px;height:52px;font:15px var(--f-b);color:#fff}
+.pill input::placeholder{color:#fff8}
+.pill .sep{width:1px;height:26px;background:#ffffff26}
+.pill .btn{height:52px;padding:0 24px}
+.fine{margin-top:14px;font-size:12px;color:#fff8;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+/* A */
+.A .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(40px,6vw,120px);align-items:center}
+.A .num{display:inline-block;margin-top:6px;font:900 clamp(30px,min(3.4vw,6.2vh),58px)/.95 var(--f-d);color:var(--cyan);transition:text-shadow .3s}
+.A .num:hover{text-shadow:0 0 30px #02f0f880}
+.ph{position:relative;justify-self:center;width:min(320px,80vw);aspect-ratio:9/13;border-radius:46px;background:#060608;box-shadow:inset 0 0 0 2px #ffffff1f,0 60px 120px -40px #0182fd66;padding:64px 18px 24px;transform:rotate(-4deg);transition:transform .6s var(--ease)}
+.ph:hover{transform:rotate(0)}
+.ph:before{content:"";position:absolute;top:16px;left:50%;width:96px;height:28px;margin-left:-48px;border-radius:99px;background:#000;box-shadow:inset 0 0 0 1px #ffffff14}
+.ph .who{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:22px;font:600 12px var(--f-b);color:#fffa}
+.ph .who span{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center}
+.ph .who svg{width:20px}
+.bub{max-width:86%;padding:12px 15px;border-radius:20px;border-bottom-left-radius:6px;background:#26262b;font-size:13.5px;line-height:1.45;margin-bottom:10px;opacity:0;transform:translateY(14px) scale(.96);transform-origin:left bottom}
+.bub small{display:block;margin-top:4px;font-size:10.5px;color:#fff7}
+.ph.go .bub{animation:bin .6s var(--ease) forwards}.ph.go .bub:nth-of-type(2){animation-delay:.9s}.ph.go .bub:nth-of-type(3){animation-delay:1.8s}
+@keyframes bin{to{opacity:1;transform:none}}
+.typing{display:inline-flex;gap:4px;padding:14px 16px;border-radius:20px;background:#26262b;opacity:0}.typing i{width:6px;height:6px;border-radius:50%;background:#fff8;animation:ty 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.ph.go .typing{animation:bin .4s 2.7s var(--ease) forwards}
+@keyframes ty{50%{transform:translateY(-3px);opacity:.4}}
+.soc{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,max-content);align-items:center;gap:clamp(16px,2.6vw,48px);margin-top:clamp(56px,9vh,96px);padding-top:clamp(24px,4vh,36px);border-top:1px solid #ffffff1a}
+.soc .lb{font:400 clamp(22px,1.8vw,30px)/1 var(--f-e);letter-spacing:.05em;color:var(--cyan)}
+.soc .lb small{display:block;margin-top:6px;font:400 14px/1.5 var(--f-b);letter-spacing:0;color:#fffb;text-transform:none}
+.soc a{display:grid;grid-template-columns:auto auto;align-items:center;column-gap:12px;row-gap:6px;white-space:nowrap;font:900 clamp(13px,1vw,16px) var(--f-d);text-transform:uppercase;letter-spacing:.04em;transition:color .25s,transform .3s var(--ease)}
+.soc .need{font-size:9px;padding:3px 8px;justify-self:start}.soc a img{height:30px;width:auto;transition:transform .35s var(--ease),filter .3s}
+.soc a:hover{color:var(--cyan);transform:translateY(-2px)}.soc a:hover img{transform:scale(1.12) rotate(-6deg);filter:drop-shadow(0 0 12px #02f0f8aa)}
+/* B */
+.B .eyeb{font:400 clamp(22px,1.8vw,30px)/1 var(--f-e);letter-spacing:.05em;color:var(--cyan)}
+.B .big{display:block;margin:14px 0 0;font:900 clamp(30px,7.4vw,150px)/.9 var(--f-d);letter-spacing:-.01em;white-space:nowrap;background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;transition:background-position .8s var(--ease)}
+.B .big:hover{background-position:100% 0}
+.B .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,90px);align-items:end;margin-top:clamp(24px,4vh,40px)}
+.B .row .lead{margin:0}
+.B .row .pill{margin:0;max-width:none}
+.B .conn{margin-top:clamp(70px,11vh,120px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,90px);align-items:start}
+.B .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #ffffff26;border-bottom:1px solid #ffffff26}
+.B .tiles a{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:clamp(150px,20vh,200px);padding:22px 20px;border-left:1px solid #ffffff1a;overflow:hidden;transition:color .3s}
+.B .tiles a:first-child{border-left:0}
+.B .tiles a:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0182fd33,#02f0f810);transform:translateY(101%);transition:transform .5s var(--ease);z-index:-1}
+.B .tiles a:hover:before{transform:none}
+.B .tiles img{height:40px;width:auto;align-self:flex-start;transition:transform .4s var(--ease)}
+.B .tiles a:hover img{transform:translateY(-4px) scale(1.06)}
+.B .tiles .ig{font:600 34px/1 var(--f-b);color:#fff6;height:40px}
+.B .tiles b{font:900 clamp(13px,1vw,16px)/1.1 var(--f-d);text-transform:uppercase;letter-spacing:.03em;display:flex;justify-content:space-between;align-items:end;gap:8px}.B .tiles .need{font-size:9px;padding:3px 8px;white-space:nowrap}
+.B .tiles b i{font-style:normal;color:var(--cyan);transition:transform .3s var(--ease)}.B .tiles a:hover b i{transform:translateX(4px)}
+.B .tiles .h{display:block;margin-top:6px}
+@media (max-width:1100px){.soc{grid-template-columns:repeat(2,max-content)}.soc .lb{grid-column:1/-1}}@media (max-width:900px){.A .wrap,.B .row,.B .conn{grid-template-columns:1fr}.B .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.B .tiles a:nth-child(3){border-left:0}.B .tiles a:nth-child(n+3){border-top:1px solid #ffffff1a}.ph{transform:none}}
+@media (max-width:560px){.pill{flex-wrap:wrap;border-radius:26px}.pill .sep{display:none}.pill input{flex:1 1 100%;border-bottom:1px solid #ffffff1a}.pill .btn{flex:1 1 100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bub,.typing{opacity:1;transform:none}}
+body.one .v{display:none}body.one .v.show{display:block}
+</style></head><body>
+<section class="v A" id="a"><span class="tagv">A · Phone</span>
+ <div class="wrap"><div>
+  <h2 class="d">Text Swish</h2><a class="num" href="sms:+19179092245">(917) 909-2245</a>
+  <p class="lead">Know the second your favorite breaker goes live, when the newest releases hit the table and when something special is about to drop. No spam, just the stuff you’d want to know.</p>
+  <form class="pill" onsubmit="event.preventDefault()"><input type="tel" placeholder="Phone number" aria-label="Phone number" autocomplete="tel"><span class="sep"></span><input placeholder="First name" aria-label="First name" autocomplete="given-name"><button class="btn" type="submit">Sign me up</button></form>
+  <div class="fine"><span class="need">Text onboarding flow needed</span></div>
+ </div>
+ <div class="ph" id="ph"><div class="who"><span><svg  viewBox="0 0 59.2376 65.4703" width="59" height="65" aria-hidden="true">                  <path class="logo-top" d="M41.3567 0L58.286 17.667V22.4059H40.8516V14.6747C40.8516 13.5619 39.9467 12.6594 38.8311 12.6594H20.6664C19.5803 12.6594 18.6999 13.5374 18.6999 14.6208V22.2883L0.00170455 7.50232V0H41.3567Z" fill="#000"/>         <path class="logo-bot" d="M18.3876 43.0632V50.7943C18.3877 51.9071 19.2925 52.8098 20.4081 52.8098H38.5728C39.6591 52.8098 40.5394 51.9316 40.5394 50.8481V43.1805L59.2376 57.9666V65.4703H17.8825L0.953377 47.8018V43.0632H18.3876Z" fill="#000"/>         <g class="logo-word">         <path d="M1.9701 37.8765C1.6109 37.8765 1.28357 37.7872 0.985665 37.6074C0.687758 37.4289 0.449923 37.1903 0.269709 36.8931C0.0907203 36.596 0 36.2696 0 35.9113V35.1335H1.86958V35.8256C1.86958 35.8734 1.88551 35.9124 1.91861 35.9455C1.95171 35.9786 1.99217 35.9945 2.03876 35.9945H8.14522C8.1918 35.9945 8.23225 35.9786 8.26537 35.9455C8.29846 35.9124 8.3144 35.8722 8.3144 35.8256V33.8899C8.3144 33.8433 8.29723 33.8054 8.26537 33.7774C8.23225 33.7493 8.1918 33.7345 8.14522 33.7345H1.9701C1.6109 33.7345 1.28357 33.6453 0.985665 33.4655C0.687758 33.287 0.449923 33.0484 0.269709 32.7512C0.0907203 32.4541 0 32.1226 0 31.7546V29.6635C0 29.3052 0.0894943 28.9788 0.269709 28.6816C0.448698 28.3845 0.687758 28.147 0.985665 27.9674C1.28357 27.7887 1.6109 27.6983 1.9701 27.6983H8.23225C8.59146 27.6983 8.91879 27.7875 9.21671 27.9674C9.51461 28.1458 9.75243 28.3845 9.93265 28.6816C10.1116 28.9788 10.2024 29.3052 10.2024 29.6635V30.4413H8.31807V29.7492C8.31807 29.7025 8.30091 29.6623 8.26903 29.6293C8.23594 29.5962 8.19549 29.5803 8.14888 29.5803H2.04121C1.9934 29.5803 1.95417 29.5974 1.92107 29.6293C1.88796 29.6623 1.87203 29.7025 1.87203 29.7492V31.6849C1.87203 31.7327 1.88796 31.7693 1.92107 31.7974C1.95417 31.8255 1.99462 31.8402 2.04121 31.8402H8.23225C8.59146 31.8402 8.91879 31.9295 9.21671 32.1093C9.51461 32.2878 9.75243 32.5264 9.93265 32.8236C10.1116 33.1207 10.2024 33.4521 10.2024 33.8202V35.9113C10.2024 36.2696 10.1129 36.596 9.93265 36.8931C9.75367 37.1903 9.51461 37.4277 9.21671 37.6074C8.91879 37.786 8.59146 37.8765 8.23225 37.8765H1.9701Z" fill="#000"/>         <path d="M15.9951 37.8763L12.283 27.7017H14.2665L16.7319 34.4144L19.1973 27.7017H21.0252L23.4906 34.4144L25.9412 27.7017H27.9383L24.2261 37.8763H22.7526L20.1033 30.6686L17.4687 37.8763H15.9951Z" fill="#000"/>         <path d="M30.3614 37.8763V27.7017H32.2174V37.8763H30.3614Z" fill="#000"/>         <path d="M36.7935 37.8765C36.4343 37.8765 36.1069 37.7872 35.809 37.6074C35.5112 37.4289 35.2732 37.1903 35.0931 36.8931C34.914 36.596 34.8233 36.2696 34.8233 35.9113V35.1335H36.6929V35.8256C36.6929 35.8734 36.7088 35.9124 36.7419 35.9455C36.775 35.9786 36.8154 35.9945 36.8621 35.9945H42.9685C43.0151 35.9945 43.0556 35.9786 43.0886 35.9455C43.1219 35.9124 43.1379 35.8722 43.1379 35.8256V33.8899C43.1379 33.8433 43.1205 33.8054 43.0886 33.7774C43.0556 33.7493 43.0151 33.7345 42.9685 33.7345H36.7924C36.4331 33.7345 36.1057 33.6453 35.8079 33.4655C35.51 33.287 35.2721 33.0484 35.092 32.7512C34.9128 32.4541 34.8222 32.1226 34.8222 31.7546V29.6635C34.8222 29.3052 34.9116 28.9788 35.092 28.6816C35.2709 28.3845 35.51 28.147 35.8079 27.9674C36.1057 27.7887 36.4331 27.6983 36.7924 27.6983H43.0544C43.4136 27.6983 43.741 27.7875 44.0389 27.9674C44.3367 28.1458 44.5747 28.3845 44.7548 28.6816C44.9337 28.9788 45.0246 29.3052 45.0246 29.6635V30.4413H43.1403V29.7492C43.1403 29.7025 43.1231 29.6623 43.0912 29.6293C43.0582 29.5962 43.0177 29.5803 42.9711 29.5803H36.8647C36.8169 29.5803 36.7776 29.5974 36.7445 29.6293C36.7112 29.6623 36.6953 29.7025 36.6953 29.7492V31.6849C36.6953 31.7327 36.7112 31.7693 36.7445 31.7974C36.7776 31.8255 36.8181 31.8402 36.8647 31.8402H43.0556C43.4148 31.8402 43.7422 31.9295 44.0401 32.1093C44.3379 32.2878 44.5759 32.5264 44.756 32.8236C44.9351 33.1207 45.0258 33.4521 45.0258 33.8202V35.9113C45.0258 36.2696 44.9363 36.596 44.756 36.8931C44.577 37.1903 44.3379 37.4277 44.0401 37.6074C43.7422 37.786 43.4148 37.8765 43.0556 37.8765H36.7935Z" fill="#000"/>         <path d="M47.8585 37.8763V27.7017H49.7281V31.8425H56.4157V27.7017H58.2853V37.8763H56.4157V33.7356H49.7281V37.8763H47.8585Z" fill="#000"/>         </g>       </svg></span>Swish</div>
+  <div class="bub">Your favorite breaker just went live.<small>now</small></div>
+  <div class="bub">The newest releases just hit the table.<small>now</small></div>
+  <div class="bub">Something special is about to drop.<small>now</small></div>
+  <div class="typing"><i></i><i></i><i></i></div>
+ </div></div>
+ <div class="soc"><div class="lb">Stay Connected.<small>Catch us live, follow along between streams and never miss a big night.</small></div>
+  <a href="#"><span></span><span>Instagram</span><span></span><span class="need">Handle needed</span></a>
+  <a href="#"><img src="assets/platforms/tiktok.png" alt=""><span>TikTok</span><span></span><span class="need">Handle needed</span></a>
+  <a href="watch.html"><img src="assets/platforms/whatnot.png" alt="">Whatnot</a>
+  <a href="watch.html"><img src="assets/platforms/fanatics-live.png" alt="">Fanatics Live</a></div>
+</section>
+<section class="v B" id="b"><span class="tagv">B · Big number</span>
+ <div class="eyeb">Text Swish</div>
+ <a class="big" href="sms:+19179092245">(917) 909-2245</a>
+ <div class="row"><p class="lead">Know the second your favorite breaker goes live, when the newest releases hit the table and when something special is about to drop. No spam, just the stuff you’d want to know.</p>
+  <div><form class="pill" onsubmit="event.preventDefault()"><input type="tel" placeholder="Phone number" aria-label="Phone number" autocomplete="tel"><span class="sep"></span><input placeholder="First name" aria-label="First name" autocomplete="given-name"><button class="btn" type="submit">Sign me up</button></form><div class="fine"><span class="need">Text onboarding flow needed</span></div></div></div>
+ <div class="conn"><div><h2 class="d">Stay<br><span class="cy">Connected.</span></h2><p class="lead">Catch us live, follow along between streams and never miss a big night.</p></div>
+  <div class="tiles">
+   <a href="#"><span class="ig" aria-hidden="true">@</span><b><span>Instagram<span class="h"><span class="need">Handle needed</span></span></span><i>→</i></b></a>
+   <a href="#"><img src="assets/platforms/tiktok.png" alt=""><b><span>TikTok<span class="h"><span class="need">Handle needed</span></span></span><i>→</i></b></a>
+   <a href="watch.html"><img src="assets/platforms/whatnot.png" alt=""><b><span>Whatnot</span><i>→</i></b></a>
+   <a href="watch.html"><img src="assets/platforms/fanatics-live.png" alt=""><b><span>Fanatics Live</span><i>→</i></b></a>
+  </div></div>
+</section>
+<script>
+const v=(location.search.match(/[?&]v=([ab])/)||[])[1];if(v){document.body.classList.add('one');document.getElementById(v).classList.add('show')}
+const ph=document.getElementById('ph');new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){ph.classList.add('go');o.disconnect()}},{threshold:.4}).observe(ph);
+</script></body></html>
