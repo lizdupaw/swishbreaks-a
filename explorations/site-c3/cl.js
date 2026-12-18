@@ -137,12 +137,15 @@ cards.forEach((c,i)=>{const b=c.querySelector('button');b.addEventListener('clic
  cards[end].after(pan);cur=c;c.classList.add('act');b.setAttribute('aria-expanded','true')},true)});
 const x=document.querySelector('#faq .fqcx');if(x){x.classList.add('ingrid');g.appendChild(x)}let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;close()}})})();
 /* 12/18 Liz: FAQ one column with topic pills (All first, questions start closed). ?faqv=cols = 3 columns */
-(()=>{if(/[?&](faqv|faqcol)=/.test(location.search))return;const g=document.querySelector('#faq .fqcg');if(!g)return;document.documentElement.classList.add('faqpills');
+(()=>{if(/[?&](faqv=(?!pills)|faqcol=)/.test(location.search))return;const g=document.querySelector('#faq .fqcg');if(!g)return;document.documentElement.classList.add('faqpills');
 const cards=[...g.querySelectorAll('.fqcq')];g.innerHTML='';cards.forEach(c=>g.appendChild(c));
 const tops=[];cards.forEach(c=>{const t=c.querySelector('small').textContent;if(!tops.includes(t))tops.push(t)});
 const bar=document.createElement('div');bar.className='fqpl';bar.setAttribute('role','group');bar.setAttribute('aria-label','Filter questions by topic');
 const mk=(t,n)=>{const b=document.createElement('button');b.type='button';b.innerHTML=t+' <small>'+n+'</small>';b.setAttribute('aria-pressed',t==='All'?'true':'false');b.onclick=()=>{bar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));cards.forEach(c=>{c.hidden=!(t==='All'||c.querySelector('small').textContent===t)})};bar.appendChild(b)};
-mk('All',cards.length);tops.forEach(t=>mk(t,cards.filter(c=>c.querySelector('small').textContent===t).length));g.before(bar)})();
+mk('All',cards.length);tops.forEach(t=>mk(t,cards.filter(c=>c.querySelector('small').textContent===t).length));g.before(bar)
+/* 12/18 Liz reference: topic tabs stacked on the left with the contact box under them, questions on the right. ?faqv=pills = pills row above */
+if(!/[?&]faqv=pills/.test(location.search)){document.documentElement.classList.add('faqtabs');const lay=document.createElement('div');lay.className='fqlay';const side=document.createElement('div');side.className='fqside';g.before(lay);side.appendChild(bar);const x=document.querySelector('#faq .fqcx');if(x)side.appendChild(x);lay.appendChild(side);lay.appendChild(g);bar.setAttribute('aria-orientation','vertical')}
+})();
 /* 12/18 Text Swish mocks: ?smsv=card | ?smsv=line */
 /* 12/18 Liz: thin Text Swish strip is the default. ?smsv=band = earlier band */
 (()=>{const m=(location.search.match(/[?&]smsv=(card|line|band)/)||[])[1];if(m!=='band')document.documentElement.classList.add('sms'+(m||'mini'))})();
