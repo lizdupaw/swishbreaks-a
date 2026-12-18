@@ -1,3 +1,4 @@
+if(/[?&]coc=v1/.test(location.search))document.documentElement.classList.add('cocv1');
 if(/[?&]coc=old/.test(location.search))document.documentElement.classList.add('cocold');
 /* 12/18 Liz: Our Story orbit sizes to window height too; ?osz=old = previous sizing */
 if(!/[?&]osz=old/.test(location.search))document.documentElement.classList.add('osz');
