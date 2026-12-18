@@ -1912,13 +1912,13 @@ _smsb = ('<section class="smsb" id="text-swish-band">'
   + '<p>Know the second your favorite breaker goes live, when the newest releases hit the table and when something special is about to drop. No spam, just the stuff you’d want to know.</p></div>'
   + f'<div class="smsbr"><form class="smsbp" onsubmit="event.preventDefault()"><input type="tel" name="phone" placeholder="Phone number" aria-label="Phone number" autocomplete="tel" required><span aria-hidden="true"></span><input name="fname" placeholder="First name" aria-label="First name" autocomplete="given-name"><button class="btn blue" type="submit">Sign me up</button></form>{NEED("Text onboarding flow needed")}</div></div></section>')
 _ins('community.html', r'<section class="sec" id="wall">', _smsb)
-# 12/18 Liz: "can we put this in a phone" / "like a text". Number not repeated in the phone header (Andrew: no repeating text). Text Swish as a text conversation on a phone: the doc's line arrives as texts from the Swish number, the reply bar is the sign-up. Generic phone (no device brand). Contact name "Swish", the split into two bubbles, "Text Message · Now" and the placeholders are ours; words are the doc's. ?smsv=mini = the slim strip
+# 12/18 Liz: "can we put this in a phone" / "like a text". Number not repeated in the phone header (Andrew: no repeating text). 12/18 Liz: no “Swish” name under the logo; bigger logo, horizontal wordmark (client file Logo/Main/wordmark — white.svg). Text Swish as a text conversation on a phone: the doc's line arrives as texts from the Swish number, the reply bar is the sign-up. Generic phone (no device brand). Contact name "Swish", the split into two bubbles, "Text Message · Now" and the placeholders are ours; words are the doc's. ?smsv=mini = the slim strip
 _LOGOS = re.sub(r'class="logo-svg"', 'class="sphav"', re.sub(r'id="nav-logo-grad"', 'id="sph-grad"', LOGO.replace('url(#nav-logo-grad)', 'url(#sph-grad)')), count=1)
 _sph = ('<div class="smsph"><div class="sphl rv"><h2 class="d">Text<br><span class="cy">Swish.</span></h2>'
   + '<a class="sphnum" href="sms:+19179092245">(917) 909-2245<i aria-hidden="true">→</i></a>'
   + NEED("Text onboarding flow needed") + '</div>'
   + '<div class="sphd rv d1" role="group" aria-label="Text Swish sign up"><div class="sphs">'
-  + '<div class="spht"><span class="sphavw">' + _LOGOS + '</span><b>Swish</b></div>'
+  + '<div class="spht"><img class="sphwm" src="assets/swish-wordmark-white.svg" alt="Swish" width="350" height="160"></div>'
   + '<div class="sphm"><small class="sphts">Text Message · Now</small>'
   + '<div class="sphty" aria-hidden="true"><i></i><i></i><i></i></div>'
   + '<p class="sphb b1">Know the second your favorite breaker goes live, when the newest releases hit the table and when something special is about to drop.</p>'
