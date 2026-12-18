@@ -1806,6 +1806,28 @@ _ins('learn.html', r'<div class="after rv">', _b_list + _b_cards)
 _ins('learn.html', r'(?s)<div class="after rv">.*?</p></div></div>', _b_after, before=False)
 # 12/18 Liz: Community header = vertical event clips you swipe through (FlyFish folder footage). ?hero=old = the photo header
 _ins('community.html', r'<div class="cnt">', '<div class="evr" role="region" aria-label="Event footage, swipe for more"><div class="evt" tabindex="0"><figure class="evk"><video muted loop playsinline preload="none" poster="assets/evt/ff-1073.jpg" data-src="assets/evt/ff-1073.mp4"></video></figure><figure class="evk"><video muted loop playsinline preload="none" poster="assets/evt/ff-1058.jpg" data-src="assets/evt/ff-1058.mp4"></video></figure><figure class="evk"><video muted loop playsinline preload="none" poster="assets/evt/ff-1061.jpg" data-src="assets/evt/ff-1061.mp4"></video></figure><figure class="evk"><video muted loop playsinline preload="none" poster="assets/evt/ff-1054.jpg" data-src="assets/evt/ff-1054.mp4"></video></figure><figure class="evk"><video muted loop playsinline preload="none" poster="assets/evt/ff-1077.jpg" data-src="assets/evt/ff-1077.mp4"></video></figure><figure class="evk"><video muted loop playsinline preload="none" poster="assets/evt/ff-1042.jpg" data-src="assets/evt/ff-1042.mp4"></video></figure><figure class="evk"><video muted loop playsinline preload="none" poster="assets/evt/ff-1065.jpg" data-src="assets/evt/ff-1065.mp4"></video></figure><figure class="evk"><video muted loop playsinline preload="none" poster="assets/evt/ff-1046.jpg" data-src="assets/evt/ff-1046.mp4"></video></figure><figure class="evk"><video muted loop playsinline preload="none" poster="assets/evt/ff-1050.jpg" data-src="assets/evt/ff-1050.mp4"></video></figure><figure class="evk"><video muted loop playsinline preload="none" poster="assets/evt/ff-1039.jpg" data-src="assets/evt/ff-1039.mp4"></video></figure></div><div class="evc"><span class="need">Event names needed</span><span class="evn" aria-hidden="true"><b>01</b> / 10</span><button type="button" class="evb evp" aria-label="Previous clip"><i aria-hidden="true">←</i></button><button type="button" class="evb evx" aria-label="Next clip"><i aria-hidden="true">→</i></button></div></div>')
+# 12/18 Liz whiteboard sketch: Our Story as cards on an orbit you click through; photos pop up around the open card. ?st2=d
+def _orb():
+    import re as _re
+    a = PAGES['about.html']
+    s = a[a.index('<section class="sec st2" id="story2"'):]
+    lis = _re.findall(r'<li class="rv">(.*?)</li>', s[:s.index('</ol>')], _re.S)
+    q = _re.search(r'<figure class="pq rv">(.*?)</figure>', s, _re.S).group(1)
+    def tx(li): return _re.search(r'<div class="tx">(.*)</div>\s*$', li, _re.S).group(1)
+    def need(t): return f'<figure class="oph ophn"><span class="need">{t}</span></figure>'
+    def ph(k): return f'<figure class="oph"><img src="assets/story/st-{k}.jpg" alt="" loading="lazy"></figure>'
+    cards = [
+        ('2006', f'<div class="olb">2006</div>{tx(lis[0])}', [need('2006 photo needed')] * 3),
+        ('2020', f'<div class="olb">2020</div>{tx(lis[1])}', [need('2020 photo needed')] * 3),
+        ('A place for every collector', tx(lis[2]).replace('<h3 class="tgh">', '<h3 class="tgh olb">'), [ph(k) for k in ('1071', '1058', '1061', '1050')]),
+        ('See you on stream', q.replace('<blockquote class="d">', '<blockquote class="d oq">'), [ph(k) for k in ('1073', '1065', '1054', '1039')]),
+    ]
+    out = '<div class="orb" aria-roledescription="carousel" aria-label="Our story"><svg class="orl" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="orbg" x1="0" x2="1"><stop stop-color="#0182FD"/><stop offset=".5" stop-color="#02F0F8"/><stop offset="1" stop-color="#0182FD"/></linearGradient></defs><ellipse cx="500" cy="150" rx="496" ry="146"/></svg><div class="ost">'
+    for i, (lab, body, phs) in enumerate(cards):
+        out += f'<article class="oc" data-i="{i}" aria-label="{lab}, {i+1} of {len(cards)}"><div class="ocb">{body}</div><div class="ophs" aria-hidden="true">{"".join(phs)}</div></article>'
+    out += f'</div><div class="ocn"><button type="button" class="evb orp" aria-label="Previous chapter"><i aria-hidden="true">←</i></button><span class="evn" aria-live="polite"><b>01</b> / {len(cards):02d}</span><button type="button" class="evb orx" aria-label="Next chapter"><i aria-hidden="true">→</i></button></div></div>'
+    return out
+_ins('about.html', r'<figure class="pq rv">', _orb())
 _ins('about.html', r'<section class="sec tm2" id="team2"[^>]*>', '<div class="tmband mock-only" aria-hidden="true"></div>', before=False)
 PAGES.update(PAGES_EXTRA)
 for f, h in PAGES.items():

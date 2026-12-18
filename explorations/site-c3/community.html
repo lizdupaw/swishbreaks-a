@@ -1954,6 +1954,43 @@ html.st2c body.stv #story2 .chap{grid-column:2!important;grid-row:1 / span 2!imp
 html.st2c body.stv #story2 .pq{grid-column:1!important;grid-row:2!important;align-self:start!important;margin-top:clamp(30px,3vw,56px)!important}
 html.st2c body.stv #story2 .sthd h2.d{font-size:clamp(40px,4.2vw,80px)!important}html.st2c body.stv #story2 .sthd h2.d .cy{white-space:normal!important}
 }
+
+/* 12/18 Our Story ?st2=d (Liz whiteboard): chapter cards ride an orbit, click through, photos pop up around the open card */
+.orb{display:none}
+html.st2d body.stv #story2{display:block!important}
+html.st2d body.stv #story2 .chap,html.st2d body.stv #story2 .pq{display:none!important}
+html.st2d .orb{display:block;position:relative;height:clamp(640px,80vh,800px);margin-top:0}
+.orl{position:absolute;left:0;width:100%;top:40%;height:40%;overflow:visible;pointer-events:none}
+.orl ellipse{fill:none;stroke:url(#orbg);stroke-width:1.5;stroke-dasharray:3 9;vector-effect:non-scaling-stroke;opacity:.6}
+.ost{position:absolute;inset:0}
+.oc{position:absolute;left:50%;top:50%;width:min(520px,36vw);margin:0;will-change:transform,opacity;cursor:pointer}
+.oc.on{cursor:default}
+.ocb{background:var(--ink,#0d0d0d);border-radius:clamp(20px,1.8vw,32px);box-shadow:inset 0 0 0 1px #ffffff14,0 30px 80px #0009;padding:clamp(28px,2.8vw,52px);position:relative;z-index:2}
+.oc.on .ocb{box-shadow:inset 0 0 0 1.5px #02f0f855,0 30px 90px #000b,0 0 60px #0182fd22}
+.ocb p{font-size:clamp(14px,1.02vw,17px);line-height:1.6;margin:0 0 .9em;color:#fffd}.ocb p:last-child{margin:0}
+html body #story2 .ocb .olb{font-family:var(--f-e,"Bebas Neue"),Impact,sans-serif!important;font-weight:400!important;font-size:clamp(40px,3.6vw,68px)!important;line-height:.9!important;letter-spacing:.02em!important;color:var(--cyan);margin:0 0 clamp(12px,1.2vw,22px)!important;text-transform:uppercase}
+html body #story2 .ocb h3.olb{font-size:clamp(30px,2.6vw,48px)!important}
+.ocb .oq{margin:0;font-size:clamp(20px,1.7vw,32px);line-height:1.12;letter-spacing:.02em}
+.ocb figcaption{margin-top:clamp(18px,1.8vw,32px)}
+.ocb figcaption b{display:block;font:900 clamp(14px,1.05vw,20px)/1.15 var(--f-d);letter-spacing:.03em;text-transform:uppercase}
+.ocb figcaption .an{display:block;color:var(--cyan)}
+.ocb figcaption small{display:block;font:600 12px var(--f-b);letter-spacing:.22em;text-transform:uppercase;margin-top:12px}
+.ophs{position:absolute;inset:0;pointer-events:none;z-index:3}
+.oph{position:absolute;margin:0;width:clamp(110px,10vw,180px);aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:#121214;box-shadow:0 18px 40px #000a,0 0 0 3px #1a1a1a;transform:scale(0) rotate(0deg);opacity:0;transition:transform .35s cubic-bezier(.5,0,.75,0),opacity .25s}
+.oph img{width:100%;height:100%;object-fit:cover;display:block}
+.ophn{display:grid;place-items:center;border:1.5px dashed #ffffff40;box-shadow:0 18px 40px #000a}
+.ophn .need{font-size:9px;white-space:normal;text-align:center;max-width:85%}
+.ophs{--pw:clamp(96px,8.4vw,150px)}.oph{width:var(--pw)!important}
+.oph:nth-child(1){left:-6%;top:calc(var(--pw) * -1.2);--r:-8deg}
+.oph:nth-child(2){right:-2%;top:calc(var(--pw) * -1.05);--r:7deg}
+.oph:nth-child(3){left:8%;bottom:calc(var(--pw) * -1.15);--r:6deg}
+.oph:nth-child(4){right:6%;bottom:calc(var(--pw) * -1.2);--r:-6deg}
+.oc.on .oph{transform:scale(1) rotate(var(--r));opacity:1;transition:transform .6s cubic-bezier(.34,1.56,.64,1),opacity .3s}
+.oc.on .oph:nth-child(1){transition-delay:.25s}.oc.on .oph:nth-child(2){transition-delay:.35s}.oc.on .oph:nth-child(3){transition-delay:.45s}.oc.on .oph:nth-child(4){transition-delay:.55s}
+.ocn{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex;align-items:center;gap:16px;z-index:5}
+@media (max-width:760px){html.st2d .orb{height:auto;min-height:640px}.oc{width:calc(100vw - 2*var(--pad,20px));top:44%}.oph{width:96px}.oph:nth-child(3),.oph:nth-child(4){display:none}.oph:nth-child(1){left:-4%;top:-120px}.oph:nth-child(2){right:-4%;top:-100px}.orl{display:none}}
+@media (prefers-reduced-motion:reduce){.oph,.oc.on .oph{transition:none!important}}
+@media (max-width:760px){html.st2d .orb{min-height:800px}html.st2d .oc{top:54%}html.st2d .ophs{--pw:84px}html.st2d .oph:nth-child(1){left:2%;top:-96px}html.st2d .oph:nth-child(2){right:2%;top:-84px}html.st2d .ocn{bottom:6px}}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -2215,7 +2252,19 @@ T.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x;if(Math
 const up=()=>{if(!d)return;const m=d.m;d=null;if(!m)return;const s=step(),t=Math.round(T.scrollLeft/s)*s;T.classList.remove('drag');T.scrollTo({left:t,behavior:RM?'auto':'smooth'})};T.addEventListener('pointerup',up);T.addEventListener('pointercancel',up);
 };document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 /* 12/18 Our Story layout options: ?st2=a|b|c */
-(function(){const m=location.search.match(/[?&]st2=([abc])/);if(m)document.documentElement.classList.add('st2'+m[1])})();
+(function(){const m=location.search.match(/[?&]st2=([abcd])/);if(m)document.documentElement.classList.add('st2'+m[1])})();
+
+/* 12/18 Our Story ?st2=d: orbit carousel */
+(function(){const go=()=>{const O=document.querySelector('.orb');if(!O||!document.documentElement.classList.contains('st2d'))return;const C=[...O.querySelectorAll('.oc')],n=C.length,N=O.querySelector('.evn b'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let cur=0,rot=0,tgt=0,raf=0;
+const lay=()=>{const W=O.clientWidth,ph=innerWidth<=760,cw=C[0].offsetWidth,SS=.72,Rx=ph?W*1.1:cw*.5+cw*SS*.5+Math.min(60,W*.03),Ry=ph?0:26;C.forEach((c,i)=>{let a=((i-rot)%n+n)%n;if(a>n/2)a-=n;const th=a*2*Math.PI/n,z=Math.cos(th),x=Math.sin(th)*Rx,y=(z-1)*Ry,s=SS+(1-SS)*Math.max(z,0)-.2*Math.max(-z,0),op=z<-.2?0:Math.max(0,.25+.75*(z+1)/2-(ph&&Math.abs(a)>.3?1:0));c.style.transform=`translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(3)})`;c.style.opacity=Math.abs(a)<.02?1:op.toFixed(3);c.style.zIndex=Math.round((z+1)*10);c.style.pointerEvents=op<.1?'none':'';c.querySelector('.ocb').style.filter=Math.abs(a)<.5?'':'brightness(.6)'})};
+const anim=()=>{const d=tgt-rot;if(Math.abs(d)<.002){rot=tgt;lay();raf=0;return}rot+=d*.12;lay();raf=requestAnimationFrame(anim)};
+const set=i=>{const k=((i%n)+n)%n;let d=k-((Math.round(tgt)%n)+n)%n;if(d>n/2)d-=n;if(d<-n/2)d+=n;tgt=Math.round(tgt)+d;cur=k;C.forEach((c,j)=>{c.classList.toggle('on',j===k);c.setAttribute('aria-hidden',j===k?'false':'true')});N.textContent=String(k+1).padStart(2,'0');if(RM){rot=tgt;lay()}else if(!raf)raf=requestAnimationFrame(anim)};
+C.forEach((c,i)=>c.addEventListener('click',()=>{if(i!==cur)set(i)}));
+O.querySelector('.orp').onclick=()=>set(cur-1);O.querySelector('.orx').onclick=()=>set(cur+1);
+O.addEventListener('keydown',e=>{if(e.key==='ArrowRight')set(cur+1);if(e.key==='ArrowLeft')set(cur-1)});
+addEventListener('resize',lay);lay();
+const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();set(0)}},{threshold:.35});io.observe(O);
+};document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 </script><script>/* 12/17 Liz asked for more micro-interactions + scroll effects. Preview only: all off until switched on in the Motion panel (bottom left) or with ?mi=all / ?mi=words,drift,... Choices are remembered across pages. Everything stays off under Reduce Motion. */
 (()=>{
 const R=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;

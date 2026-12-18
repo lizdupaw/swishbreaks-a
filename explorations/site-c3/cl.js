@@ -68,4 +68,16 @@ T.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x;if(Math
 const up=()=>{if(!d)return;const m=d.m;d=null;if(!m)return;const s=step(),t=Math.round(T.scrollLeft/s)*s;T.classList.remove('drag');T.scrollTo({left:t,behavior:RM?'auto':'smooth'})};T.addEventListener('pointerup',up);T.addEventListener('pointercancel',up);
 };document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 /* 12/18 Our Story layout options: ?st2=a|b|c */
-(function(){const m=location.search.match(/[?&]st2=([abc])/);if(m)document.documentElement.classList.add('st2'+m[1])})();
+(function(){const m=location.search.match(/[?&]st2=([abcd])/);if(m)document.documentElement.classList.add('st2'+m[1])})();
+
+/* 12/18 Our Story ?st2=d: orbit carousel */
+(function(){const go=()=>{const O=document.querySelector('.orb');if(!O||!document.documentElement.classList.contains('st2d'))return;const C=[...O.querySelectorAll('.oc')],n=C.length,N=O.querySelector('.evn b'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let cur=0,rot=0,tgt=0,raf=0;
+const lay=()=>{const W=O.clientWidth,ph=innerWidth<=760,cw=C[0].offsetWidth,SS=.72,Rx=ph?W*1.1:cw*.5+cw*SS*.5+Math.min(60,W*.03),Ry=ph?0:26;C.forEach((c,i)=>{let a=((i-rot)%n+n)%n;if(a>n/2)a-=n;const th=a*2*Math.PI/n,z=Math.cos(th),x=Math.sin(th)*Rx,y=(z-1)*Ry,s=SS+(1-SS)*Math.max(z,0)-.2*Math.max(-z,0),op=z<-.2?0:Math.max(0,.25+.75*(z+1)/2-(ph&&Math.abs(a)>.3?1:0));c.style.transform=`translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(3)})`;c.style.opacity=Math.abs(a)<.02?1:op.toFixed(3);c.style.zIndex=Math.round((z+1)*10);c.style.pointerEvents=op<.1?'none':'';c.querySelector('.ocb').style.filter=Math.abs(a)<.5?'':'brightness(.6)'})};
+const anim=()=>{const d=tgt-rot;if(Math.abs(d)<.002){rot=tgt;lay();raf=0;return}rot+=d*.12;lay();raf=requestAnimationFrame(anim)};
+const set=i=>{const k=((i%n)+n)%n;let d=k-((Math.round(tgt)%n)+n)%n;if(d>n/2)d-=n;if(d<-n/2)d+=n;tgt=Math.round(tgt)+d;cur=k;C.forEach((c,j)=>{c.classList.toggle('on',j===k);c.setAttribute('aria-hidden',j===k?'false':'true')});N.textContent=String(k+1).padStart(2,'0');if(RM){rot=tgt;lay()}else if(!raf)raf=requestAnimationFrame(anim)};
+C.forEach((c,i)=>c.addEventListener('click',()=>{if(i!==cur)set(i)}));
+O.querySelector('.orp').onclick=()=>set(cur-1);O.querySelector('.orx').onclick=()=>set(cur+1);
+O.addEventListener('keydown',e=>{if(e.key==='ArrowRight')set(cur+1);if(e.key==='ArrowLeft')set(cur-1)});
+addEventListener('resize',lay);lay();
+const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();set(0)}},{threshold:.35});io.observe(O);
+};document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
