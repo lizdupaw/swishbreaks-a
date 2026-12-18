@@ -2744,6 +2744,28 @@ html:not(.cbbtnold) body #conduct .cbbtn i{width:auto;height:auto;border-radius:
 html:not(.cbbtnold) body #conduct .cbbtn:hover i{transform:translateX(5px)}
 @media (max-width:760px){html:not(.cbbtnold) body #conduct .cbbtn{height:auto;min-height:52px;padding:14px 22px;font-size:11.5px;letter-spacing:.1em;white-space:normal}}
 @media (prefers-reduced-motion:reduce){html:not(.cbbtnold) body #conduct .cbbtn,html:not(.cbbtnold) body #conduct .cbbtn::before{transition:none}}
+/* ===== 12/18 Liz: "clean this up - consistent, alignment, button styles, type sizes and styles, spacing, responsiveness". Sitewide subpage pass. ?clean=old = before. ===== */
+/* Type: every section h2 on the same scale (Text Swish was 27px, Reserve 49px) */
+html:not(.cleanold) body.ip:not(.hsold) #page #text-swish-band h2,html:not(.cleanold) body.ip:not(.hsold) #page #rsv-glass h2{font-size:clamp(30px,3.6vw,72px)!important;line-height:.96!important}
+@media (max-width:760px){html:not(.cleanold) body.ip:not(.hsold) #page #text-swish-band h2,html:not(.cleanold) body.ip:not(.hsold) #page #rsv-glass h2{font-size:clamp(28px,8.4vw,36px)!important}}
+/* Type: subhead lines (.tg) all Bebas Neue, like the Code of Conduct one (FAQ, Reserve, Watch strip were Science Gothic) */
+html:not(.cleanold) body.ip #page .tg{font-family:"Bebas Neue",Impact,sans-serif!important;font-weight:400!important;letter-spacing:.04em!important;text-transform:uppercase}
+/* Type: section intro paragraphs on one size (Join "First break?", About careers/partners were 14px) */
+html:not(.cleanold) body.ip #page .pband p.lead,html:not(.cleanold) body.ip-about #page .cp3 p{font-size:clamp(15px,1.2vw,18px)!important;line-height:1.6!important}
+/* Buttons: secondary buttons are all the blue outline (About "Reach out to careers" was grey/white) */
+html:not(.cleanold) body.ip #page .btn{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+/* Responsive: hero headlines the same size on every page on mobile (long lines wrap instead of shrinking the whole headline) */
+@media (max-width:760px){html:not(.cleanold) body.ip:not(.hsold) .hero h1.d{font-size:clamp(21px,7.4vw,30px)!important;overflow-wrap:normal}}
+/* Responsive: Learn break formats - "Player/Character breaks" was cut off on phones */
+@media (max-width:760px){html:not(.cleanold) body.ip #page #breaks-101 h3{font-size:clamp(17px,5.2vw,22px)!important}}
+/* Responsive: Join pages - step photo was a narrow sliver on phones */
+@media (max-width:760px){html:not(.cleanold) body.ip-join #steps .jwrap>.c{width:100%!important;max-width:none!important;aspect-ratio:4/3!important;height:auto!important}html:not(.cleanold) body.ip-join #steps .jwrap>.c img{width:100%;height:100%;object-fit:cover}}
+/* Spacing: FAQ top space matches the other sections */
+html:not(.cleanold) body.ip-community:not(.clold) #faq{padding-top:clamp(64px,7vw,110px)!important}
+@media (max-width:760px){html:not(.cleanold) body.ip:not(.hsold) #page #conduct .cbento h2.d{font-size:clamp(28px,8.4vw,36px)!important}}
+@media (max-width:760px){html:not(.cleanold) body.ip:not(.hsold) .hero h1.d span{white-space:normal!important}}
+/* Responsive: About "Leadership & Management" ran to the screen edge on phones */
+@media (max-width:760px){html:not(.cleanold) body.ip:not(.hsold) #page #team2 h2{font-size:clamp(26px,7.4vw,36px)!important}}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -3090,6 +3112,7 @@ if(!/[?&]faqv=pills/.test(location.search)){document.documentElement.classList.a
 if(/[?&]fqx=old/.test(location.search))document.documentElement.classList.add('fqxold');
 (()=>{const b=document.getElementById('text-swish-band');if(!b||!document.documentElement.classList.contains('smsphone'))return;b.classList.add('js-sph');if(!('IntersectionObserver' in window)){b.classList.add('on');return}const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){b.classList.add('on');o.disconnect()}}),{threshold:.35});o.observe(b)})();
 (()=>{if(/[?&]cbbtn=old/.test(location.search))document.documentElement.classList.add('cbbtnold')})();
+(()=>{if(/[?&]clean=old/.test(location.search))document.documentElement.classList.add('cleanold')})();
 </script><script>/* 12/17 Liz asked for more micro-interactions + scroll effects. Preview only: all off until switched on in the Motion panel (bottom left) or with ?mi=all / ?mi=words,drift,... Choices are remembered across pages. Everything stays off under Reduce Motion. */
 (()=>{
 const R=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;

@@ -153,3 +153,4 @@ if(!/[?&]faqv=pills/.test(location.search)){document.documentElement.classList.a
 if(/[?&]fqx=old/.test(location.search))document.documentElement.classList.add('fqxold');
 (()=>{const b=document.getElementById('text-swish-band');if(!b||!document.documentElement.classList.contains('smsphone'))return;b.classList.add('js-sph');if(!('IntersectionObserver' in window)){b.classList.add('on');return}const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){b.classList.add('on');o.disconnect()}}),{threshold:.35});o.observe(b)})();
 (()=>{if(/[?&]cbbtn=old/.test(location.search))document.documentElement.classList.add('cbbtnold')})();
+(()=>{if(/[?&]clean=old/.test(location.search))document.documentElement.classList.add('cleanold')})();

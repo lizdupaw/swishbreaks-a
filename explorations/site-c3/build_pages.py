@@ -1980,6 +1980,8 @@ REPJS = '<script>/* 12/18 ?rep=old = photos before the no-repeat pass */if(/[?&]
 for f in list(PAGES):
     if 'data-rep=' in PAGES[f]:
         PAGES[f] = PAGES[f].replace('</body>', REPJS + '</body>', 1)
+# 12/18 cleanup: let "Player/Character" break after the slash on phones (text unchanged)
+PAGES['learn.html'] = PAGES['learn.html'].replace('<h3>Player/Character breaks</h3>', '<h3>Player/<wbr>Character breaks</h3>')
 for f, h in PAGES.items():
     open(f, 'w').write(h)
 print('pages:', ', '.join(PAGES))
