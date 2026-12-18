@@ -482,9 +482,17 @@ html.st2c body.stv #story2 .sthd h2.d{font-size:clamp(40px,4.2vw,80px)!important
 .orb{display:none}
 html.st2d body.stv #story2{display:block!important}
 html.st2d body.stv #story2 .chap,html.st2d body.stv #story2 .pq{display:none!important}
-html.st2d .orb{display:block;position:relative;height:clamp(640px,80vh,800px);margin-top:0}
+html.st2d .orb{display:block;position:relative;height:clamp(760px,96vh,940px);margin-top:0}
 .orl{position:absolute;left:0;width:100%;top:40%;height:40%;overflow:visible;pointer-events:none}
-.orl ellipse{fill:none;stroke:url(#orbg);stroke-width:1.5;stroke-dasharray:3 9;vector-effect:non-scaling-stroke;opacity:.6}
+.orl ellipse{fill:none}
+/* 12/18 Liz: orbit line moves like the After the Hit arrow: gradient line draws in, then a white glowing pulse runs around it */
+.orl .ob{stroke:#ffffff0d;stroke-width:1.5}
+.orl .ln{stroke:url(#orbg);stroke-width:2;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s cubic-bezier(.6,0,.3,1)}
+.orl .run{stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-dasharray:.05 .95;stroke-dashoffset:0;opacity:0;filter:drop-shadow(0 0 5px #02f0f8)}
+.orb.in .orl .ln{stroke-dashoffset:0}
+.orb.in .orl .run{animation:orbrun 7s linear 1.6s infinite}.orb.in .orl .r2{animation-delay:5.1s}
+@keyframes orbrun{0%{stroke-dashoffset:0;opacity:0}6%{opacity:1}94%{opacity:1}100%{stroke-dashoffset:-1;opacity:0}}
+@media (prefers-reduced-motion:reduce){.orl .ln{transition:none;stroke-dashoffset:0}.orl .run{display:none}}
 .ost{position:absolute;inset:0}
 .oc{position:absolute;left:50%;top:50%;width:min(520px,36vw);margin:0;will-change:transform,opacity;cursor:pointer}
 .oc.on{cursor:default}
@@ -503,9 +511,9 @@ html body #story2 .ocb h3.olb{font-size:clamp(30px,2.6vw,48px)!important}
 .oph img{width:100%;height:100%;object-fit:cover;display:block}
 .ophn{display:grid;place-items:center;border:1.5px dashed #ffffff40;box-shadow:0 18px 40px #000a}
 .ophn .need{font-size:9px;white-space:normal;text-align:center;max-width:85%}
-.ophs{--pw:clamp(96px,8.4vw,150px)}.oph{width:var(--pw)!important}
+.ophs{--pw:clamp(130px,11.5vw,210px)}.oph{width:var(--pw)!important}
 .oph:nth-child(1){left:-6%;top:calc(var(--pw) * -1.2);--r:-8deg}
-.oph:nth-child(2){right:-2%;top:calc(var(--pw) * -1.05);--r:7deg}
+.oph:nth-child(2){right:-9%;top:calc(var(--pw) * -1.1);--r:7deg}
 .oph:nth-child(3){left:8%;bottom:calc(var(--pw) * -1.15);--r:6deg}
 .oph:nth-child(4){right:6%;bottom:calc(var(--pw) * -1.2);--r:-6deg}
 .oc.on .oph{transform:scale(1) rotate(var(--r));opacity:1;transition:transform .6s cubic-bezier(.34,1.56,.64,1),opacity .3s}
@@ -513,4 +521,4 @@ html body #story2 .ocb h3.olb{font-size:clamp(30px,2.6vw,48px)!important}
 .ocn{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex;align-items:center;gap:16px;z-index:5}
 @media (max-width:760px){html.st2d .orb{height:auto;min-height:640px}.oc{width:calc(100vw - 2*var(--pad,20px));top:44%}.oph{width:96px}.oph:nth-child(3),.oph:nth-child(4){display:none}.oph:nth-child(1){left:-4%;top:-120px}.oph:nth-child(2){right:-4%;top:-100px}.orl{display:none}}
 @media (prefers-reduced-motion:reduce){.oph,.oc.on .oph{transition:none!important}}
-@media (max-width:760px){html.st2d .orb{min-height:800px}html.st2d .oc{top:54%}html.st2d .ophs{--pw:84px}html.st2d .oph:nth-child(1){left:2%;top:-96px}html.st2d .oph:nth-child(2){right:2%;top:-84px}html.st2d .ocn{bottom:6px}}
+@media (max-width:760px){html.st2d .orb{min-height:840px}html.st2d .oc{top:54%}html.st2d .ophs{--pw:104px}html.st2d .oph:nth-child(1){left:2%;top:-118px}html.st2d .oph:nth-child(2){right:2%;top:-104px}html.st2d .ocn{bottom:6px}}
