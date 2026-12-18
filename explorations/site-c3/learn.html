@@ -1864,7 +1864,7 @@ cards.forEach(c=>c.classList.add('in'));upd()})();
 </script><script>/* 12/17 Liz asked for more micro-interactions + scroll effects. Preview only: all off until switched on in the Motion panel (bottom left) or with ?mi=all / ?mi=words,drift,... Choices are remembered across pages. Everything stays off under Reduce Motion. */
 (()=>{
 const R=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
-const FX=[['words','Headlines rise word by word'],['drift','Photos drift as you scroll'],['wipe','Photos wipe in'],['line','Timeline fills as you scroll (About)'],['mag','Buttons pull to the cursor, cards tilt'],['count','Numbers count up']];
+const FX=[['words','Headlines rise word by word'],['drift','Photos drift as you scroll'],['wipe','Photos wipe in'],['line','Timeline fills as you scroll (About)'],['mag','Buttons pull to the cursor'],['count','Numbers count up']];
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 /* 12/17 Liz: 4, 5 and 6 on by default (closest to the homepage: scroll-driven fill like the globe, tilt like Big Hits, count-up like the trust bar). 1-3 stay switchable. ?mi=off = none */
 /* 12/17 Liz "i like all the motion stuff": all six on by default (new storage key so earlier saved picks don't hold them back). Panel still switches each one */
@@ -1902,7 +1902,7 @@ const mm=e=>{const b=e.currentTarget,r=b.getBoundingClientRect(),dx=e.clientX-(r
 const ml=e=>{e.currentTarget.style.translate=''};
 const tm=e=>{const c=e.currentTarget;if(c.classList.contains('open'))return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.rotate=(-y).toFixed(3)+' '+x.toFixed(3)+' 0 '+(Math.hypot(x,y)*9).toFixed(2)+'deg';c.style.setProperty('--mx',(x+.5)*100+'%');c.style.setProperty('--my',(y+.5)*100+'%')};
 const tl=e=>{e.currentTarget.style.rotate=''};
-const mag={on(){if(!FINE)return;$$(MB).forEach(b=>{b.addEventListener('pointermove',mm);b.addEventListener('pointerleave',ml)});$$(TC).forEach(c=>{c.parentNode.style.perspective='1100px';c.addEventListener('pointermove',tm);c.addEventListener('pointerleave',tl)})},off(){$$(MB).forEach(b=>{b.removeEventListener('pointermove',mm);b.removeEventListener('pointerleave',ml);b.style.translate=''});$$(TC).forEach(c=>{c.removeEventListener('pointermove',tm);c.removeEventListener('pointerleave',tl);c.style.rotate='';c.parentNode.style.perspective=''})}};
+const mag={on(){if(!FINE)return;$$(MB).forEach(b=>{b.addEventListener('pointermove',mm);b.addEventListener('pointerleave',ml)});/* 12/18 Liz: remove the tilt on hover photos. ?tilt=on brings it back */if(/[?&]tilt=on/.test(location.search))$$(TC).forEach(c=>{c.parentNode.style.perspective='1100px';c.addEventListener('pointermove',tm);c.addEventListener('pointerleave',tl)})},off(){$$(MB).forEach(b=>{b.removeEventListener('pointermove',mm);b.removeEventListener('pointerleave',ml);b.style.translate=''});$$(TC).forEach(c=>{c.removeEventListener('pointermove',tm);c.removeEventListener('pointerleave',tl);c.style.rotate='';c.parentNode.style.perspective=''})}};
 
 /* 6 count up */
 const run=(el,from,to,pad,ms)=>{if(!el.dataset.mio)el.dataset.mio=el.textContent;const t0=performance.now(),f=t=>{const k=Math.min(1,(t-t0)/ms),v=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));el.textContent=String(v).padStart(pad,'0');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
