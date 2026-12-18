@@ -2543,6 +2543,13 @@ html body #conduct .cbk svg.no text{font:700 100px var(--f-b,"Poppins"),sans-ser
 @media (hover:hover){html body #conduct .cbk:hover svg.no text{stroke:var(--cyan);stroke-width:4.4px}}
 html body #conduct .cbk svg.no{align-self:flex-start;aspect-ratio:136/80}
 html body #conduct .cbk.r3 svg.no,html body #conduct .cbk.r4 svg.no{align-self:auto}
+/* 12/18 Liz: spacing / alignment on the rule tiles. Every number top-left at the same spot; text starts a fixed gap below it (01 and 02 headings line up); in the wide 03 / 04 tiles the number sits top-left and the text starts on the same line as the 02 column, top-aligned */
+html body #conduct .cbk{--P:clamp(22px,2.2vw,32px);padding:var(--P);justify-content:flex-start;gap:clamp(20px,2.4vh,28px)}
+html body #conduct .cbk.r3,html body #conduct .cbk.r4{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(14px + 2 * var(--P));align-items:start;min-height:0}
+html body #conduct .cbk.r3 .tb,html body #conduct .cbk.r4 .tb{max-width:none}
+html body #conduct .cbk.r3 svg.no,html body #conduct .cbk.r4 svg.no{align-self:start}
+@media (max-width:700px){html body #conduct .cbk.r3,html body #conduct .cbk.r4{display:flex;flex-direction:column;align-items:flex-start}}
+@media (max-width:700px){html body #conduct .cbk.r3,html body #conduct .cbk.r4{gap:clamp(20px,2.4vh,28px)}}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
