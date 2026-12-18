@@ -32,7 +32,7 @@ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go)
 
 /* 12/18 After the Hit strip preview options (see cl.css) */(function(){const m=location.search.match(/[?&]ath=([abc])/);if(m)document.documentElement.classList.add('ath'+m[1])})();
 
-/* 12/18 After the Hit animated options d (route) + e (odometer), see cl.css */(function(){const m=location.search.match(/[?&]ath=([de])/);if(!m)return;const R=document.documentElement;R.classList.add(m[1]==='d'?'athb':'athc','ath'+m[1]);
+/* 12/18 After the Hit animated options d (route) + e (odometer), see cl.css */(function(){/* 12/18 Liz chose E (odometer): default. ?ath=d route, ?ath=a|b|c stills, ?ath=old = the first three-column strip */const q=location.search.match(/[?&]ath=(\w+)/);const v=q?q[1]:'e';if(v!=='d'&&v!=='e')return;if(!document.querySelector('.b1steps'))return;const m=[0,v];const R=document.documentElement;R.classList.add(m[1]==='d'?'athb':'athc','ath'+m[1]);
 const go=()=>{const st=document.querySelector('.b1steps');if(!st)return;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const lis=[...st.children];
 if(m[1]==='e'){const em=st.querySelector('.b1d');if(em){const t=em.textContent;const roll=(d,dl)=>{const n=+d;let h='';for(let i=0;i<=n;i++)h+='<span>'+i+'</span>';return '<span class="odo" aria-hidden="true"><span class="odc" style="--n:'+n+';--dl:'+dl+'s">'+h+'</span></span>'};let k=0;em.innerHTML='<span class="b1vh">'+t+'</span>'+[...t].map(c=>/\d/.test(c)?roll(c,(k++)*0.2):'<span aria-hidden="true">'+c+'</span>').join('')}}
 if(m[1]==='d'){const trk=document.createElement('i');trk.className='b1trk';trk.innerHTML='<i class="b1fill"></i><i class="b1car"></i>';st.appendChild(trk);

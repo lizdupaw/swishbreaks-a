@@ -315,7 +315,7 @@ html.athc .b1d{color:var(--cyan)}
 html.athc .b1ic{flex:none;width:clamp(36px,2.6vw,48px);height:clamp(36px,2.6vw,48px)}
 @media (max-width:760px){html.athb .b1steps li,html.athb .b1steps li:first-child{padding-bottom:0}html.athc .b1steps{grid-template-columns:1fr}html.athc .b1steps li:nth-child(3){border-left:0;padding-left:0}}
 
-/* 12/18 Liz "is there something animated we can do" (After the Hit). ?ath=d route: compact badges + a card travels the cyan line as you scroll, each step lights as it arrives | ?ath=e lead line: 3 and 5 roll up like an odometer, then the heart beats and the ? pops */
+/* 12/18 Liz "is there something animated we can do" (After the Hit). E (odometer) is the default (Liz 12/18). ?ath=d route: compact badges + a card travels the cyan line as you scroll, each step lights as it arrives | ?ath=e lead line: 3 and 5 roll up like an odometer, then the heart beats and the ? pops */
 html.athd .b1steps{position:relative}
 html.athd .b1steps li::before{display:none}
 .b1trk{position:absolute;left:0;right:0;top:-1px;height:2px;pointer-events:none}

@@ -1745,7 +1745,7 @@ html.athc .b1d{color:var(--cyan)}
 html.athc .b1ic{flex:none;width:clamp(36px,2.6vw,48px);height:clamp(36px,2.6vw,48px)}
 @media (max-width:760px){html.athb .b1steps li,html.athb .b1steps li:first-child{padding-bottom:0}html.athc .b1steps{grid-template-columns:1fr}html.athc .b1steps li:nth-child(3){border-left:0;padding-left:0}}
 
-/* 12/18 Liz "is there something animated we can do" (After the Hit). ?ath=d route: compact badges + a card travels the cyan line as you scroll, each step lights as it arrives | ?ath=e lead line: 3 and 5 roll up like an odometer, then the heart beats and the ? pops */
+/* 12/18 Liz "is there something animated we can do" (After the Hit). E (odometer) is the default (Liz 12/18). ?ath=d route: compact badges + a card travels the cyan line as you scroll, each step lights as it arrives | ?ath=e lead line: 3 and 5 roll up like an odometer, then the heart beats and the ? pops */
 html.athd .b1steps{position:relative}
 html.athd .b1steps li::before{display:none}
 .b1trk{position:absolute;left:0;right:0;top:-1px;height:2px;pointer-events:none}
@@ -1990,7 +1990,7 @@ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go)
 
 /* 12/18 After the Hit strip preview options (see cl.css) */(function(){const m=location.search.match(/[?&]ath=([abc])/);if(m)document.documentElement.classList.add('ath'+m[1])})();
 
-/* 12/18 After the Hit animated options d (route) + e (odometer), see cl.css */(function(){const m=location.search.match(/[?&]ath=([de])/);if(!m)return;const R=document.documentElement;R.classList.add(m[1]==='d'?'athb':'athc','ath'+m[1]);
+/* 12/18 After the Hit animated options d (route) + e (odometer), see cl.css */(function(){/* 12/18 Liz chose E (odometer): default. ?ath=d route, ?ath=a|b|c stills, ?ath=old = the first three-column strip */const q=location.search.match(/[?&]ath=(\w+)/);const v=q?q[1]:'e';if(v!=='d'&&v!=='e')return;if(!document.querySelector('.b1steps'))return;const m=[0,v];const R=document.documentElement;R.classList.add(m[1]==='d'?'athb':'athc','ath'+m[1]);
 const go=()=>{const st=document.querySelector('.b1steps');if(!st)return;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const lis=[...st.children];
 if(m[1]==='e'){const em=st.querySelector('.b1d');if(em){const t=em.textContent;const roll=(d,dl)=>{const n=+d;let h='';for(let i=0;i<=n;i++)h+='<span>'+i+'</span>';return '<span class="odo" aria-hidden="true"><span class="odc" style="--n:'+n+';--dl:'+dl+'s">'+h+'</span></span>'};let k=0;em.innerHTML='<span class="b1vh">'+t+'</span>'+[...t].map(c=>/\d/.test(c)?roll(c,(k++)*0.2):'<span aria-hidden="true">'+c+'</span>').join('')}}
 if(m[1]==='d'){const trk=document.createElement('i');trk.className='b1trk';trk.innerHTML='<i class="b1fill"></i><i class="b1car"></i>';st.appendChild(trk);
