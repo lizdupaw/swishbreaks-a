@@ -1869,6 +1869,14 @@ html:not(.joinold) body.ip-learn section#join .jtiles .c:hover .jlink i{display:
 html:not(.joinold) body.cl2.ip-learn section#join .jtiles .c{background:none;padding:0;border-radius:0}
 html:not(.joinold) body.ip-learn section#join .jlg img{position:absolute;inset:0;margin:auto}
 html:not(.joinold) body.ip-learn section#join .jtiles .c .jlink{display:flex!important;width:100%;box-sizing:border-box;margin:min(1.4vw,2vh) 0 0!important;font-size:max(13px,min(.95vw,1.7vh,16px))}
+/* 12/18 Liz "hover colors are weird - the tiles are also huge": smaller tiles, no platform-colour tints; hover uses the site's own cyan (same as the other cards), arrow circle stays centred */
+html:not(.joinold) body.ip-learn section#join .jlg{height:min(12vw,20vh);min-height:140px;background:#121214;border-radius:18px}
+html:not(.joinold) body.ip-learn section#join .jlg img{max-width:44%;max-height:52%}
+html:not(.joinold) body.ip-learn section#join .jtiles .c:hover .jlg,html:not(.joinold) body.ip-learn section#join .jtiles .c:focus-visible .jlg{border-color:#02f0f8aa;box-shadow:0 0 0 1px #02f0f855,0 0 34px -8px #02f0f8;background:#121214}
+html:not(.joinold) body.ip-learn section#join .jtiles .c:hover .jlg img,html:not(.joinold) body.ip-learn section#join .jtiles .c:focus-visible .jlg img{transform:scale(1.05);filter:none}
+html:not(.joinold) body.ip-learn section#join .jtiles .c:hover .jlink i{display:grid;transform:none}
+html:not(.joinold) body.cl2.ip-learn section#join .jtiles .c:hover{transform:translateY(-3px)}
+@media (max-width:760px){html:not(.joinold) body.ip-learn section#join .jlg{height:120px;min-height:0;aspect-ratio:auto}}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
