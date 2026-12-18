@@ -621,3 +621,82 @@ html.cocfx #conduct .cbg.in.act small{color:var(--cyan)}
 @media (max-width:900px){#conduct .cbp{display:none}html.cocfx #conduct .cbg{transform:translateY(30px)}}
 html:not(.cocfx) #conduct .cbp{display:none}
 @media (prefers-reduced-motion:reduce){html.cocfx #conduct .cbg,html.cocfx #conduct .cbg:after{opacity:1;transform:none;transition:none}}
+/* 12/18 Page Copy doc update: Text Swish + Stay Connected, FAQ, Hobby Glossary */
+#text-swish .cnw{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(30px,5vw,90px);align-items:start}
+#text-swish h2.d a{color:var(--cyan);text-decoration:none}
+#text-swish .cnl>p,#text-swish .cnr>p{max-width:560px;margin:18px 0 0;font-size:clamp(15px,1.05vw,17px);line-height:1.6;color:#fffd}
+#text-swish .cnl .row{margin:16px 0 0}
+#text-swish .smsf{max-width:none;justify-self:stretch;margin-top:clamp(22px,3vh,32px)}
+#text-swish .cnr{padding:clamp(24px,2.4vw,40px);border-radius:24px;background:var(--ink,#0a0a0c);box-shadow:inset 0 0 0 1px #ffffff14}
+#text-swish .scl{display:grid;gap:10px;margin-top:22px}
+#text-swish .scl a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:16px 20px;border-radius:16px;background:#ffffff08;box-shadow:inset 0 0 0 1px #ffffff14;color:#fff;text-decoration:none;transition:background .25s,box-shadow .25s,transform .3s cubic-bezier(.22,1,.36,1)}
+#text-swish .scl b{font:900 clamp(14px,1vw,17px)/1 var(--f-d);text-transform:uppercase;letter-spacing:.04em}
+#text-swish .scl span{font-size:13px;color:#fffb;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#text-swish .scl i{font-style:normal;color:var(--cyan);transition:transform .25s}
+@media (hover:hover){#text-swish .scl a:hover{background:#02f0f80f;box-shadow:inset 0 0 0 1px #02f0f855;transform:translateX(4px)}#text-swish .scl a:hover i{transform:translateX(3px)}}
+#faq .fqh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 40px}
+#faq .fqh .tg{margin:0}
+#faq .fqt{display:flex;gap:8px;flex-wrap:wrap;margin:clamp(24px,4vh,40px) 0 clamp(16px,2vh,24px)}
+#faq .fqt .tab{white-space:nowrap}
+#faq .fql{max-width:1100px}
+#faq .fq{border-bottom:1px solid #ffffff1a}
+#faq .fq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(18px,2.2vh,24px) 0;font:600 clamp(16px,1.2vw,20px)/1.35 var(--f-b);transition:color .2s}
+#faq .fq summary::-webkit-details-marker{display:none}
+#faq .fq summary i{flex:none;width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1px #ffffff33;position:relative;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .25s,background .25s}
+#faq .fq summary i:before,#faq .fq summary i:after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;background:currentColor;border-radius:2px}
+#faq .fq summary i:after{transform:rotate(90deg);transition:opacity .25s}
+#faq .fq[open] summary{color:var(--cyan)}
+#faq .fq[open] summary i{transform:rotate(180deg);background:var(--cyan);color:#000;box-shadow:none}
+#faq .fq[open] summary i:after{opacity:0}
+@media (hover:hover){#faq .fq summary:hover{color:var(--cyan)}#faq .fq summary:hover i{box-shadow:inset 0 0 0 1px var(--cyan)}}
+#faq .fqa{padding:0 60px clamp(18px,2.4vh,26px) 0;max-width:860px}
+#faq .fqa p{margin:0 0 12px;font-size:clamp(14px,1vw,16px);line-height:1.65;color:#fffc}
+#faq .fq[open] .fqa{animation:fqin .45s cubic-bezier(.22,1,.36,1)}
+@keyframes fqin{from{opacity:0;transform:translateY(-6px)}}
+#faq .fqg:not([hidden]){animation:fqin .4s cubic-bezier(.22,1,.36,1)}
+#glossary .glh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 40px;margin-bottom:clamp(26px,4vh,44px)}
+#glossary .gsr input{height:56px;width:min(340px,100%);border-radius:99px;border:1px solid #ffffff40;background:#141418;color:#fff;padding:0 24px;font:15px var(--f-b)}
+#glossary .gsr input:focus{outline:none;border-color:var(--cyan)}
+#glossary .gsr{display:block;width:min(340px,100%)}
+#glossary .gll{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#glossary .gi{padding:clamp(18px,1.6vw,24px);border-radius:18px;background:var(--ink,#0a0a0c);box-shadow:inset 0 0 0 1px #ffffff12;transition:box-shadow .25s,transform .3s cubic-bezier(.22,1,.36,1)}
+#glossary .gi[hidden]{display:none}
+#glossary dt{font:900 clamp(15px,1.1vw,18px)/1.1 var(--f-d);text-transform:uppercase;color:var(--cyan);margin-bottom:8px}
+#glossary dd{margin:0;font-size:clamp(14px,.95vw,15.5px);line-height:1.55;color:#fffc}
+@media (hover:hover){#glossary .gi:hover{box-shadow:inset 0 0 0 1px #02f0f855;transform:translateY(-3px)}}
+#glossary .gne{opacity:.7;margin-top:12px}
+body.ip-learn:not(.tson) #team-sheets,body.ip-learn:not(.tson) #team-sheets-2{display:none!important}
+@media (max-width:1024px){#glossary .gll{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){#text-swish .cnw{grid-template-columns:1fr}}
+@media (max-width:760px){#glossary .gll{grid-template-columns:1fr}#faq .fqt{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*var(--pad));padding-inline:var(--pad);scrollbar-width:none}#faq .fqt::-webkit-scrollbar{display:none}#faq .fqa{padding-right:0}#text-swish .smsf{grid-template-columns:1fr}#text-swish .smsf label.w2{grid-column:1}}
+@media (prefers-reduced-motion:reduce){#faq .fq[open] .fqa,#faq .fqg:not([hidden]){animation:none}}
+/* 12/18 doc-copy fixes: Stay Connected heading fits its card, Community intro stays clear of the clips, long team titles wrap, FAQ tabs match the site's uppercase tabs */
+#text-swish .cnr h2.d{font-size:clamp(30px,min(3vw,5.4vh),54px)!important}
+body.ip-community #top .cnt .sub{max-width:min(520px,100%)}
+.tcard p.h{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.35}
+#faq .fqt .tab{text-transform:uppercase}
+@media (max-width:760px){
+#faq .fqt .tab{flex:none}
+#text-swish .cnr h2.d{font-size:clamp(26px,8.4vw,40px)!important}
+#text-swish .cnl h2.d{font-size:clamp(28px,9vw,44px)!important}
+#text-swish .scl a{grid-template-columns:1fr auto;padding:14px 16px}
+#text-swish .scl span{grid-column:1;grid-row:2}#text-swish .scl i{grid-column:2;grid-row:1/3}
+#glossary .gi{padding:16px 18px}
+#glossary:not(.gall) .gi:nth-child(n+7):not(.hit){display:none}
+#glossary .gmore{display:inline-flex;margin-top:18px}
+}
+#glossary .gmore{display:none}
+/* 12/18 Liz (screenshot of Rule 01): no green in the rule card's edge gradient, no outline on hover or on the rule in view (soft glow stays on the rule in view) */
+#conduct .cbg:after{background:linear-gradient(180deg,var(--blue),var(--cyan))!important}
+@media (hover:hover){#conduct .cbg:hover,html.cocfx #conduct .cbg.in:hover{box-shadow:inset 0 0 0 1px #ffffff12,0 20px 50px #0008!important}}
+html.cocfx #conduct .cbg.in.act{box-shadow:inset 0 0 0 1px #ffffff12,0 30px 70px -30px #02f0f866!important}
+/* 12/18 Liz "can we do a better bullet": diamond -> short blue-to-cyan dash (matches the card's edge); stretches when its rule comes into view */
+#conduct .cbg li{padding-left:30px}
+#conduct .cbg li:before{width:16px;height:3px;border-radius:3px;top:.72em;transform:none;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .5s cubic-bezier(.22,1,.36,1)}
+html.cocfx #conduct .cbg.act li:before{width:22px}
+@media (prefers-reduced-motion:reduce){#conduct .cbg li:before{transition:none}}
+@media (max-width:760px){#glossary .gmore{display:inline-flex}html body #text-swish .cnr h2.d{font-size:clamp(26px,8.4vw,40px)!important}html body #text-swish .cnl h2.d{font-size:clamp(28px,9vw,44px)!important}}
+@media (max-width:760px){html body #text-swish .cnr h2.d{font-size:clamp(24px,7vw,34px)!important}}
+/* 12/18 Liz "just do blue here like sliders": rule tracker bars = solid cyan like the slider track (.trk b), number cyan too */
+#conduct .cbt i.on{background:var(--cyan)!important}
+#conduct .cbn b{color:var(--cyan)!important}
