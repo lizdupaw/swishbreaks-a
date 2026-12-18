@@ -2110,6 +2110,20 @@ html body #story2 .ocb h3.olb{font-size:clamp(30px,2.6vw,48px)!important}
 @media (max-width:760px){html.st2d .orb{height:auto;min-height:640px}.oc{width:calc(100vw - 2*var(--pad,20px));top:44%}.oph{width:96px}.oph:nth-child(3),.oph:nth-child(4){display:none}.oph:nth-child(1){left:-4%;top:-120px}.oph:nth-child(2){right:-4%;top:-100px}.orl{display:none}}
 @media (prefers-reduced-motion:reduce){.oph,.oc.on .oph{transition:none!important}}
 @media (max-width:760px){html.st2d .orb{min-height:840px}html.st2d .oc{top:54%}html.st2d .ophs{--pw:104px}html.st2d .oph:nth-child(1){left:2%;top:-118px}html.st2d .oph:nth-child(2){right:2%;top:-104px}html.st2d .ocn{bottom:6px}}
+/* 12/18 Liz "viewport - photos are over the tile way too much": orbit fits one screen; photos sit off the card corners, only their edges overlap */
+@media (min-width:761px){
+html.st2d body.stv #story2{padding-top:clamp(70px,6vw,110px)!important;padding-bottom:clamp(40px,4vw,70px)!important;min-height:0!important}
+html.st2d .orb{height:clamp(520px,calc(100vh - 270px),740px)!important}
+html.st2d .oc{top:47%!important;width:min(540px,37vw)!important}
+html.st2d .ocb{padding:clamp(24px,2.2vw,40px)!important}
+html.st2d .ocb p{font-size:clamp(13px,.95vw,16px)!important;line-height:1.55!important}
+html.st2d .ophs{--pw:clamp(120px,10vw,180px)}
+html.st2d .oph:nth-child(1){left:calc(var(--pw) * -.97);right:auto;top:calc(var(--pw) * -.5);bottom:auto}
+html.st2d .oph:nth-child(2){right:calc(var(--pw) * -.97);left:auto;top:calc(var(--pw) * -.3);bottom:auto}
+html.st2d .oph:nth-child(3){left:calc(var(--pw) * -.92);right:auto;bottom:calc(var(--pw) * -.55);top:auto}
+html.st2d .oph:nth-child(4){right:calc(var(--pw) * -.93);left:auto;bottom:calc(var(--pw) * -.45);top:auto}
+html.st2d .orl{top:34%;height:42%}
+}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -2375,7 +2389,7 @@ const up=()=>{if(!d)return;const m=d.m;d=null;if(!m)return;const s=step(),t=Math
 
 /* 12/18 Our Story ?st2=d: orbit carousel */
 (function(){const go=()=>{const O=document.querySelector('.orb');if(!O||!document.documentElement.classList.contains('st2d'))return;const C=[...O.querySelectorAll('.oc')],n=C.length,N=O.querySelector('.evn b'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let cur=0,rot=0,tgt=0,raf=0;
-const lay=()=>{const W=O.clientWidth,ph=innerWidth<=760,cw=C[0].offsetWidth,SS=.72,Rx=ph?W*1.1:cw*.5+cw*SS*.5+Math.min(60,W*.03),Ry=ph?0:26;C.forEach((c,i)=>{let a=((i-rot)%n+n)%n;if(a>n/2)a-=n;const th=a*2*Math.PI/n,z=Math.cos(th),x=Math.sin(th)*Rx,y=(z-1)*Ry,s=SS+(1-SS)*Math.max(z,0)-.2*Math.max(-z,0),op=z<-.2?0:(ph&&Math.abs(a)>.3?0:Math.min(1,(z+.2)*6));c.style.transform=`translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(3)})`;c.style.opacity=Math.abs(a)<.02?1:op.toFixed(3);c.style.zIndex=Math.round((z+1)*10);c.style.pointerEvents=op<.1?'none':'';c.querySelector('.ocb').style.filter=Math.abs(a)<.5?'':'brightness(.42)'})};
+const lay=()=>{const W=O.clientWidth,ph=innerWidth<=760,cw=C[0].offsetWidth,SS=.72,Rx=ph?W*1.1:Math.min(cw*.5+cw*SS*.5+Math.min(60,W*.03),innerWidth/2-cw*SS*.5-24),Ry=ph?0:26;C.forEach((c,i)=>{let a=((i-rot)%n+n)%n;if(a>n/2)a-=n;const th=a*2*Math.PI/n,z=Math.cos(th),x=Math.sin(th)*Rx,y=(z-1)*Ry,s=SS+(1-SS)*Math.max(z,0)-.2*Math.max(-z,0),op=z<-.2?0:(ph&&Math.abs(a)>.3?0:Math.min(1,(z+.2)*6));c.style.transform=`translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(3)})`;c.style.opacity=Math.abs(a)<.02?1:op.toFixed(3);c.style.zIndex=Math.round((z+1)*10);c.style.pointerEvents=op<.1?'none':'';c.querySelector('.ocb').style.filter=Math.abs(a)<.5?'':'brightness(.42)'})};
 const anim=()=>{const d=tgt-rot;if(Math.abs(d)<.002){rot=tgt;lay();raf=0;return}rot+=d*.12;lay();raf=requestAnimationFrame(anim)};
 const set=i=>{const k=((i%n)+n)%n;let d=k-((Math.round(tgt)%n)+n)%n;if(d>n/2)d-=n;if(d<-n/2)d+=n;tgt=Math.round(tgt)+d;cur=k;C.forEach((c,j)=>{c.classList.toggle('on',j===k);c.setAttribute('aria-hidden',j===k?'false':'true')});N.textContent=String(k+1).padStart(2,'0');if(RM){rot=tgt;lay()}else if(!raf)raf=requestAnimationFrame(anim)};
 C.forEach((c,i)=>c.addEventListener('click',()=>{if(i!==cur)set(i)}));

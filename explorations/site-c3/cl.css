@@ -522,3 +522,17 @@ html body #story2 .ocb h3.olb{font-size:clamp(30px,2.6vw,48px)!important}
 @media (max-width:760px){html.st2d .orb{height:auto;min-height:640px}.oc{width:calc(100vw - 2*var(--pad,20px));top:44%}.oph{width:96px}.oph:nth-child(3),.oph:nth-child(4){display:none}.oph:nth-child(1){left:-4%;top:-120px}.oph:nth-child(2){right:-4%;top:-100px}.orl{display:none}}
 @media (prefers-reduced-motion:reduce){.oph,.oc.on .oph{transition:none!important}}
 @media (max-width:760px){html.st2d .orb{min-height:840px}html.st2d .oc{top:54%}html.st2d .ophs{--pw:104px}html.st2d .oph:nth-child(1){left:2%;top:-118px}html.st2d .oph:nth-child(2){right:2%;top:-104px}html.st2d .ocn{bottom:6px}}
+/* 12/18 Liz "viewport - photos are over the tile way too much": orbit fits one screen; photos sit off the card corners, only their edges overlap */
+@media (min-width:761px){
+html.st2d body.stv #story2{padding-top:clamp(70px,6vw,110px)!important;padding-bottom:clamp(40px,4vw,70px)!important;min-height:0!important}
+html.st2d .orb{height:clamp(520px,calc(100vh - 270px),740px)!important}
+html.st2d .oc{top:47%!important;width:min(540px,37vw)!important}
+html.st2d .ocb{padding:clamp(24px,2.2vw,40px)!important}
+html.st2d .ocb p{font-size:clamp(13px,.95vw,16px)!important;line-height:1.55!important}
+html.st2d .ophs{--pw:clamp(120px,10vw,180px)}
+html.st2d .oph:nth-child(1){left:calc(var(--pw) * -.97);right:auto;top:calc(var(--pw) * -.5);bottom:auto}
+html.st2d .oph:nth-child(2){right:calc(var(--pw) * -.97);left:auto;top:calc(var(--pw) * -.3);bottom:auto}
+html.st2d .oph:nth-child(3){left:calc(var(--pw) * -.92);right:auto;bottom:calc(var(--pw) * -.55);top:auto}
+html.st2d .oph:nth-child(4){right:calc(var(--pw) * -.93);left:auto;bottom:calc(var(--pw) * -.45);top:auto}
+html.st2d .orl{top:34%;height:42%}
+}
