@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code of Conduct: 3 directions (mock) · Swish Breaks Site C3</title><meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Science+Gothic:wdth,wght@50..100,700..900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<!-- 12/18 Liz: "this needs a redesign" (Community > Code of Conduct numbered cards). Three directions; copy = Page Copy doc, word for word. -->
+<style>
+:root{--cyan:#02F0F8;--blue:#0182FD;--lime:#B5FF00;--ink:#0A0A0C;--bg:#1b1b1d;--f-b:"Poppins",system-ui,sans-serif;--f-d:"Science Gothic","Arial Black",sans-serif;--f-e:"Bebas Neue",Impact,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:#fff;font-family:var(--f-b)}
+.v{position:relative;min-height:100vh;padding:clamp(56px,8vh,100px) clamp(24px,10.5vw,200px);border-bottom:1px solid #ffffff10}
+.tagv{position:absolute;top:16px;right:20px;font:600 11px var(--f-b);letter-spacing:.2em;text-transform:uppercase;padding:6px 12px;border-radius:99px;background:#ffffff10;color:#fffa}
+.eye{font:400 clamp(18px,1.4vw,22px)/1 var(--f-e);letter-spacing:.06em;color:var(--lime);display:flex;align-items:center;gap:10px;margin-bottom:14px}.eye:before,.eye:after{content:"";width:7px;height:20px;border:3px solid var(--lime);border-right:0}.eye:after{border-right:3px solid var(--lime);border-left:0}
+h2.d{font:900 clamp(30px,min(3.4vw,6.2vh),58px)/.95 var(--f-d);text-transform:uppercase;margin:0}h2.d span{color:var(--cyan);display:block}
+.sub{font:400 clamp(20px,1.6vw,26px)/1.1 var(--f-e);letter-spacing:.04em;color:var(--cyan);margin:clamp(16px,2vh,24px) 0 12px}
+.intro{margin:0;max-width:60ch;font-size:clamp(14px,1vw,17px);line-height:1.65;color:#fffc}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 12px var(--f-b);letter-spacing:.18em;text-transform:uppercase;color:#0a0a0c;background:var(--lime);border-radius:99px;padding:16px 26px;text-decoration:none;transition:transform .25s,box-shadow .25s}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px #b5ff0033}
+.btn.o{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff55}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .8s var(--ease)}.rv.in{opacity:1;transform:none}
+li{line-height:1.55}
+
+/* A · RULEBOOK ROWS (editorial) */
+.A .hd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,90px);align-items:end;margin-bottom:clamp(30px,5vh,56px)}
+.A .row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,90px);padding:clamp(20px,3vh,32px) 0;border-top:1px solid #ffffff1c;position:relative;transition:background .3s}
+.A .row:last-of-type{border-bottom:1px solid #ffffff1c}
+.A .row:before{content:"";position:absolute;left:0;top:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--lime),var(--blue),var(--cyan));transition:width .7s var(--ease)}
+.A .row:hover:before{width:100%}
+.A .row h3{margin:0;font:900 clamp(20px,min(2vw,3.6vh),34px)/1 var(--f-d);text-transform:uppercase;transition:color .3s}.A .row:hover h3{color:var(--cyan)}
+.A ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}.A li{font-size:clamp(14px,1vw,16.5px);color:#fffc;padding-left:22px;position:relative}.A li:before{content:"→";position:absolute;left:0;color:var(--lime)}
+.A .ss{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:clamp(28px,4vh,44px)}
+.A .ss p{margin:0;font-size:clamp(14px,1vw,17px);color:#fffc}.A .ss b{display:block;font:400 clamp(22px,1.8vw,30px)/1 var(--f-e);letter-spacing:.04em;color:#fff;margin-bottom:6px}
+
+/* B · STICKY SPLIT, HEADLINE + CTA LEFT, RULES RIGHT */
+.B{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,6vw,110px)}
+.B .l{position:sticky;top:clamp(80px,12vh,120px);align-self:start}
+.B .cta{margin-top:clamp(26px,4vh,40px);padding:clamp(20px,2vw,28px);border-radius:22px;background:var(--ink);box-shadow:inset 0 0 0 1px #ffffff14}
+.B .cta b{display:block;font:400 clamp(22px,1.8vw,30px)/1 var(--f-e);letter-spacing:.04em;margin-bottom:8px}.B .cta p{margin:0 0 18px;font-size:14.5px;line-height:1.55;color:#fffc}
+.B .r{display:grid;gap:clamp(12px,1.4vw,18px)}
+.B .g{position:relative;padding:clamp(22px,2.2vw,34px);border-radius:24px;background:var(--ink);overflow:hidden;box-shadow:inset 0 0 0 1px #ffffff12;transition:box-shadow .3s,transform .35s var(--ease)}
+.B .g:hover{transform:translateX(-6px);box-shadow:inset 0 0 0 1.5px #02f0f855,0 20px 50px #0008}
+.B .g:after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--lime),var(--blue),var(--cyan))}
+.B .g small{display:block;font:600 11px var(--f-b);letter-spacing:.22em;text-transform:uppercase;color:var(--lime);margin-bottom:10px}
+.B .g h3{margin:0 0 14px;font:900 clamp(20px,min(1.9vw,3.4vh),32px)/1 var(--f-d);text-transform:uppercase}
+.B ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}.B li{font-size:clamp(14px,.98vw,16px);color:#fffc;padding-left:18px;position:relative}.B li:before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--cyan);transform:rotate(45deg)}
+
+/* C · CHECKLIST TABS: four pill tabs, one panel; checks tick in */
+.C .hd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,90px);align-items:end}
+.C .tabs{display:flex;gap:10px;flex-wrap:wrap;margin:clamp(28px,4vh,44px) 0 clamp(16px,2vh,22px)}
+.C .tabs button{font:600 12px var(--f-b);letter-spacing:.16em;text-transform:uppercase;color:#fffc;background:none;border:1.5px solid #ffffff2e;border-radius:99px;padding:12px 18px;cursor:pointer;transition:.25s}
+.C .tabs button:hover{border-color:#fff}.C .tabs button.on{background:var(--lime);border-color:var(--lime);color:#0a0a0c}
+.C .panel{position:relative;border-radius:28px;background:var(--ink);box-shadow:inset 0 0 0 1px #ffffff14;padding:clamp(28px,3vw,52px);min-height:clamp(260px,36vh,340px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,70px);align-items:start;overflow:hidden}
+.C .panel:before{content:"";position:absolute;right:-12%;top:-40%;width:60%;aspect-ratio:1;background:radial-gradient(circle,#0182fd33,transparent 65%);pointer-events:none}
+.C .pt h3{margin:0;font:900 clamp(22px,min(2vw,3.8vh),36px)/1 var(--f-d);text-transform:uppercase}.C .pt h3 span{color:var(--cyan);display:block}
+.C .pt small{display:block;margin-top:16px;font:600 11px var(--f-b);letter-spacing:.22em;text-transform:uppercase;color:#fff8}
+.C ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.C li{display:grid;grid-template-columns:28px 1fr;gap:14px;font-size:clamp(14.5px,1.05vw,17px);color:#fffd;opacity:0;transform:translateX(16px);transition:opacity .4s,transform .5s var(--ease)}
+.C li.in{opacity:1;transform:none}
+.C li i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#b5ff0018;box-shadow:inset 0 0 0 1.5px var(--lime)}
+.C li i svg{width:14px;height:14px;stroke:var(--lime);stroke-width:3;fill:none;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .45s .15s}
+.C li.in i svg{stroke-dashoffset:0}
+.C .ss{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:clamp(18px,2.4vh,28px);padding:clamp(16px,1.6vw,22px) clamp(18px,2vw,30px);border-radius:99px;box-shadow:inset 0 0 0 1px #ffffff1c}
+.C .ss b{font:400 22px/1 var(--f-e);letter-spacing:.05em;color:var(--lime)}.C .ss p{margin:0;flex:1;min-width:260px;font-size:15px;color:#fffc}.C .ss a.lk{color:#fff;font-weight:600}
+@media (max-width:760px){.C .hd,.A .hd,.A .row,.B,.C .panel{grid-template-columns:1fr}.B .l{position:static}}
+</style></head><body>
+<script>
+const G=[['Run Every Break Clean',['Open product on camera and keep every pack, card and hit in frame from rip to sleeve.','Run giveaways and promotions exactly as advertised.']],
+['Respect Everyone in the Room',['Zero tolerance for hate speech, discrimination or harassment, from you or in your chat. Remove it the moment it shows up.','Never mock, call out or pile on a buyer, including after a rough break.','Keep disagreements calm and take them to DMs or support, not the stream.']],
+['Protect Our Collectors',['Never share a buyer’s name, address, order details or personal information on stream.','Every sale goes through the platform.']],
+['Represent Swish Everywhere',['This code follows you off stream: on social, in DMs and at events.']]];
+const H=`<div class="eye">SWISH COMMUNITY</div><h2 class="d">Streamer Code<span>of Conduct.</span></h2>`;
+const SUB=`<div class="sub">Every Swish stream should be the best seat in the hobby.</div>`;
+const IN=`<p class="intro">Our breakers are the face of Swish. When they’re live, they’re holding the trust of you and every collector who bought a spot. This code applies to every Swish streamer on Whatnot, Fanatics Live and TikTok: on stream, in chat, in DMs, on social and at events.</p>`;
+const SSP=`If something on a Swish stream didn’t sit right, tell us at info@swishbreaks.com. Every email gets reviewed.`;
+const MAIL=`<a class="btn" href="mailto:info@swishbreaks.com">Email info@swishbreaks.com <span>→</span></a>`;
+const ul=L=>`<ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+document.write(`
+<section class="v A" id="A"><span class="tagv">A · Rulebook rows</span>
+ <div class="hd rv"><div>${H}</div><div>${SUB}${IN}</div></div>
+ ${G.map(([t,L],i)=>`<div class="row rv"><h3>${t}</h3>${ul(L)}</div>`).join('')}
+ <div class="ss rv"><div><b>See Something?</b><p>${SSP}</p></div>${MAIL}</div></section>
+
+<section class="v B" id="B"><span class="tagv">B · Sticky split</span>
+ <div class="l rv">${H}${SUB}${IN}<div class="cta"><b>See Something?</b><p>${SSP}</p>${MAIL}</div></div>
+ <div class="r">${G.map(([t,L],i)=>`<div class="g rv"><small>Rule 0${i+1}</small><h3>${t}</h3>${ul(L)}</div>`).join('')}</div></section>
+
+<section class="v C" id="C"><span class="tagv">C · Checklist tabs</span>
+ <div class="hd rv"><div>${H}${SUB}</div><div style="max-width:560px">${IN}</div></div>
+ <div class="tabs rv">${G.map(([t],i)=>`<button data-i="${i}">${t}</button>`).join('')}</div>
+ <div class="panel rv"><div class="pt"></div><ul></ul></div>
+ <div class="ss rv"><b>See Something?</b><p>If something on a Swish stream didn’t sit right, tell us at <a class="lk" href="mailto:info@swishbreaks.com">info@swishbreaks.com</a>. Every email gets reviewed.</p></div></section>`);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%5)*.08+'s';io.observe(el)});
+(()=>{const s=document.getElementById('C'),tb=[...s.querySelectorAll('.tabs button')],pt=s.querySelector('.pt'),u=s.querySelector('.panel ul');
+ const CK='<i><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></i>';
+ const go=i=>{tb.forEach((b,j)=>b.classList.toggle('on',j===i));const [t,L]=G[i],w=t.split(' ');pt.innerHTML=`<h3>${w.slice(0,-1).join(' ')}<span>${w.slice(-1)}</span></h3><small>${String(i+1).padStart(2,'0')} / 04 · ${L.length} ${L.length>1?'rules':'rule'}</small>`;
+  u.innerHTML=L.map(x=>`<li>${CK}<span>${x}</span></li>`).join('');[...u.children].forEach((li,k)=>setTimeout(()=>li.classList.add('in'),80+k*140))};
+ tb.forEach(b=>b.onclick=()=>go(+b.dataset.i));go(1)})();
+const v=(location.search.match(/[?&]v=([abc])/i)||[])[1];if(v)document.querySelectorAll('.v').forEach(x=>{if(x.id!==v.toUpperCase())x.style.display='none'});
+</script></body></html>
