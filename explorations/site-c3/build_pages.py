@@ -1676,7 +1676,7 @@ def join(k, n, cov, cc):
 <section class="sec" id="steps">
  {tag(f'C3 12/16 v2 · How to Join on {n}. Copy from the client doc (one page per platform). The Swish handle is blank in the doc. Tile = the {n} channel cover. The “The 5 steps” and “Watch Swish Live” button labels are ours. FX pass 12/16, rejected, kept as ?fx=on: the step in the middle of the screen lights up.', 'right:var(--pad);top:30px')}
  <a class="crumb" href="learn.html#join">← Learn</a>
- <div class="jwrap"><div class="c cov in" style="--cc:{cc}"><div class="im"><img src="assets/ch/cover/{cov}.webp" alt="Swish, live on {n}"></div></div>
+ <div class="jwrap"><div class="c cov in" style="--cc:{cc}"><div class="im"><img src="assets/ch/cover/{cov}.webp" alt="Swish at Fanatics Fest NYC"></div></div>
  <ol class="jsteps">{''.join(f'<li class="rv"><div class="n">0{i+1}</div><span>{s}</span></li>' for i, s in enumerate(steps))}</ol></div>
 </section>
 {band('assets/ff/ff-6789.jpg', '''<div class="eye rv"><b>HOW TO JOIN</b></div><h2 class="d big rv">First<br><span class="cy">break?</span></h2><p class="lead rv d1">Say hi in chat and let us know. We’ll answer your questions.</p><div class="row rv d2"><a class="hgo" href="watch.html"><span>Watch Swish Live</span><i aria-hidden="true">→</i></a></div>''')}'''
@@ -1814,8 +1814,12 @@ _ins('watch.html', r'<div class="ctab-w">', pin2('pin-cta',
 
 # 12/18 Liz "these need some love" (Learn: Break formats + After the Hit). Preview options, not default yet: ?b101=list | ?b101=cards. Copy is the doc's, word for word; card images are Swish hits already on the site, Pokémon uses the Swish Poke cover (no Pokémon card art supplied).
 _B101IMG = ['assets/hits/card-brunson.jpg', 'assets/hits/card-wemby.jpg', 'assets/hits/card-flagg.jpg', 'assets/ch/cover/poke-wn.webp']
-_b_list = '<div class="b1list b101-list">' + ''.join(f'<div class="b1r" tabindex="0" style="--i:{i}"><span class="b1n">0{i+1}</span><h3>{e(a)}</h3><p>{e(b)}</p><span class="b1slot" aria-hidden="true"><img class="b1im" src="{_B101IMG[i]}" alt="" loading="lazy"></span></div>' for i, (a, b) in enumerate(FMTS)) + '</div>'
-_b_cards = '<div class="b1cards b101-cards">' + ''.join(f'<article class="b1c" style="--i:{i}"><div class="b1f"><img src="{_B101IMG[i]}" alt="" loading="lazy"><span class="b1n">0{i+1}</span><i class="b1sh"></i></div><h3>{e(a)}</h3><p>{e(b)}</p></article>' for i, (a, b) in enumerate(FMTS)) + '</div>'
+# 12/18 Liz "resolve any repeating photos": Brunson/Wemby/Flagg are on the homepage + Community wall, the Poke cover is on the homepage + Watch. Swapped for the Flawless cards in assets/cards (not shown anywhere else by default). No Pokémon card art supplied, so that slot is a NEED placeholder. ?rep=old = previous images
+_B101OLD = list(_B101IMG)
+_B101IMG = ['assets/cards/haliburton.jpg', 'assets/cards/curry.jpg', 'assets/cards/giannis.jpg', '']
+_b1img = lambda i, cls='': (f'<img{cls} src="{_B101IMG[i]}" data-rep="{_B101OLD[i]}" alt="" loading="lazy">' if _B101IMG[i] else f'<span class="b1ph" data-rep="{_B101OLD[i]}">{NEED("Pokémon card image needed")}</span>')
+_b_list = '<div class="b1list b101-list">' + ''.join(f'<div class="b1r" tabindex="0" style="--i:{i}"><span class="b1n">0{i+1}</span><h3>{e(a)}</h3><p>{e(b)}</p><span class="b1slot" aria-hidden="true">{_b1img(i, ' class="b1im"')}</span></div>' for i, (a, b) in enumerate(FMTS)) + '</div>'
+_b_cards = '<div class="b1cards b101-cards">' + ''.join(f'<article class="b1c" style="--i:{i}"><div class="b1f">{_b1img(i)}<span class="b1n">0{i+1}</span><i class="b1sh"></i></div><h3>{e(a)}</h3><p>{e(b)}</p></article>' for i, (a, b) in enumerate(FMTS)) + '</div>'
 _b_after = ('<div class="b1after b101-any"><div class="eye"><span class="b1arw" aria-hidden="true"><i class="v"></i><i class="h"></i><i class="ah"></i></span><b>AFTER THE HIT</b></div><ol class="b1steps">'
   '<li><span class="b1big">3–5</span><p>Your cards ship within <em class="b1d">3-5</em> business days.</p></li>'
   '<li><span class="b1ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 40s-14-8.4-14-19a8 8 0 0 1 14-5.3A8 8 0 0 1 38 21c0 10.6-14 19-14 19z"/></svg></span><p>When base cards don&#x27;t ship, we donate them.</p></li>'
@@ -1849,6 +1853,28 @@ def _orb():
 _ins('about.html', r'<figure class="pq rv">', _orb())
 _ins('about.html', r'<section class="sec tm2" id="team2"[^>]*>', '<div class="tmband mock-only" aria-hidden="true"></div>', before=False)
 PAGES.update(PAGES_EXTRA)
+# 12/18 Liz "can we resolve any repeating photos": subpage photos that repeat the homepage or another subpage are swapped for Fanatics Fest NYC shots not shown elsewhere by default.
+# Join pages: each platform page gets its own hero, tile and band photo (tile was the channel cover, also on the homepage + Watch). Learn hero was the Community Reserve photo.
+# ?rep=old = previous photos. Watch channel clips/covers, About "Swish IRL" event photos and the homepage itself are not changed (see notes).
+REP = {
+ 'learn.html': [('<div class="ph" style="background-image:url(assets/ff/ff-7183.jpg)', 'assets/ff/ff-7183.jpg', 'assets/ff/ff-5786.jpg')],
+ 'join-whatnot.html': [('<div class="im"><img src="assets/ch/cover/breaks-wn.webp"', 'assets/ch/cover/breaks-wn.webp', 'assets/ff/ff-8167.jpg')],
+ 'join-tiktok.html': [('<div class="ph" style="background-image:url(assets/ff/ff-6062.jpg)', 'assets/ff/ff-6062.jpg', 'assets/ff/ff-6139.jpg'),
+                      ('<div class="im"><img src="assets/ch/cover/breaks-tt.webp"', 'assets/ch/cover/breaks-tt.webp', 'assets/ff/ff-6102.jpg'),
+                      ('<div class="band" style="background-image:url(assets/ff/ff-6789.jpg)', 'assets/ff/ff-6789.jpg', 'assets/ff/ff-7686.jpg')],
+ 'join-fanatics.html': [('<div class="ph" style="background-image:url(assets/ff/ff-6062.jpg)', 'assets/ff/ff-6062.jpg', 'assets/ff/ff-6217.jpg'),
+                        ('<div class="im"><img src="assets/ch/cover/bats-fl.webp"', 'assets/ch/cover/bats-fl.webp', 'assets/ff/ff-5874.jpg'),
+                        ('<div class="band" style="background-image:url(assets/ff/ff-6789.jpg)', 'assets/ff/ff-6789.jpg', 'assets/ff/ff-7183.jpg')],
+}
+for f, L in REP.items():
+    for ctx, o, n in L:
+        assert PAGES[f].count(ctx) == 1, (f, ctx)
+        k = ctx.index(o)
+        PAGES[f] = PAGES[f].replace(ctx, ctx[:k].replace('<div class=', '<div data-rep="' + o + '" class=').replace('<img src=', '<img data-rep="' + o + '" src=') + n + ctx[k + len(o):])
+REPJS = '<script>/* 12/18 ?rep=old = photos before the no-repeat pass */if(/[?&]rep=old/.test(location.search))addEventListener("DOMContentLoaded",()=>document.querySelectorAll("[data-rep]").forEach(el=>{const o=el.dataset.rep;if(el.tagName==="IMG")el.src=o;else if(el.classList.contains("b1ph")){const i=document.createElement("img");i.src=o;i.alt="";if(el.parentNode.classList.contains("b1slot"))i.className="b1im";el.replaceWith(i)}else el.style.backgroundImage="url("+o+")"}))</script>'
+for f in list(PAGES):
+    if 'data-rep=' in PAGES[f]:
+        PAGES[f] = PAGES[f].replace('</body>', REPJS + '</body>', 1)
 for f, h in PAGES.items():
     open(f, 'w').write(h)
 print('pages:', ', '.join(PAGES))

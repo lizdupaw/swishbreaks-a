@@ -1245,7 +1245,7 @@ if(B.classList.contains('hre')){const h=document.querySelector('.hero'),c=docume
 <section class="sec" id="steps">
  <div class="tag" style="right:var(--pad);top:30px">C3 12/16 v2 · How to Join on Whatnot. Copy from the client doc (one page per platform). The Swish handle is blank in the doc. Tile = the Whatnot channel cover. The “The 5 steps” and “Watch Swish Live” button labels are ours. FX pass 12/16, rejected, kept as ?fx=on: the step in the middle of the screen lights up.</div>
  <a class="crumb" href="learn.html#join">← Learn</a>
- <div class="jwrap"><div class="c cov in" style="--cc:#04a5fe"><div class="im"><img src="assets/ch/cover/breaks-wn.webp" alt="Swish, live on Whatnot"></div></div>
+ <div class="jwrap"><div class="c cov in" style="--cc:#04a5fe"><div data-rep="assets/ch/cover/breaks-wn.webp" class="im"><img data-rep="assets/ch/cover/breaks-wn.webp" src="assets/ff/ff-8167.jpg" alt="Swish at Fanatics Fest NYC"></div></div>
  <ol class="jsteps"><li class="rv"><div class="n">01</div><span>Download Whatnot and create an account.</span></li><li class="rv"><div class="n">02</div><span>Follow Swish: @ <span class="need">Handle needed</span></span></li><li class="rv"><div class="n">03</div><span>Turn on notifications so you know when we go live.</span></li><li class="rv"><div class="n">04</div><span>Join the stream, pick your spot and check out.</span></li><li class="rv"><div class="n">05</div><span>Watch your cards get opened live.</span></li></ol></div>
 </section>
 <section class="pband"><div class="band" style="background-image:url(assets/ff/ff-6789.jpg);background-position:center 30%"></div><div class="bwrap"><div class="eye rv"><b>HOW TO JOIN</b></div><h2 class="d big rv">First<br><span class="cy">break?</span></h2><p class="lead rv d1">Say hi in chat and let us know. We’ll answer your questions.</p><div class="row rv d2"><a class="hgo" href="watch.html"><span>Watch Swish Live</span><i aria-hidden="true">→</i></a></div></div></section>
@@ -2032,6 +2032,9 @@ html.cocv1 #conduct .cocv1{display:block}html.cocv1 #conduct .cocb,html.cocold #
 html body.ip-community #conduct .cbl h2.d{font-size:clamp(30px,min(3.1vw,5.6vh),56px)!important;line-height:.95!important}
 #conduct .cbs .hgo{max-width:100%;height:auto;min-height:56px;padding:14px 24px 14px 28px;text-align:left}
 @media (max-width:760px){#conduct .cbs .hgo{width:100%;justify-content:space-between;font-size:11.5px;letter-spacing:.1em;padding:14px 20px}}
+/* 12/18 no-repeat pass: Pokémon slot has no card art yet, placeholder card instead of the homepage Poke cover */
+.b1f .b1ph{display:grid;place-items:center;width:100%;height:100%;border-radius:calc(clamp(12px,1vw,18px) - 5px);background:radial-gradient(120% 80% at 50% 0%,#0b2a4a,#05070c 70%);text-align:center;padding:10px}
+.b1r .b1slot .b1ph{display:none}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -2370,5 +2373,5 @@ const start=[...on];on.clear();
 if(document.readyState==='complete')start.forEach(k=>set(k,1));else addEventListener('load',()=>start.forEach(k=>set(k,1)));
 })();
 </script>
-</body>
+<script>/* 12/18 ?rep=old = photos before the no-repeat pass */if(/[?&]rep=old/.test(location.search))addEventListener("DOMContentLoaded",()=>document.querySelectorAll("[data-rep]").forEach(el=>{const o=el.dataset.rep;if(el.tagName==="IMG")el.src=o;else if(el.classList.contains("b1ph")){const i=document.createElement("img");i.src=o;i.alt="";if(el.parentNode.classList.contains("b1slot"))i.className="b1im";el.replaceWith(i)}else el.style.backgroundImage="url("+o+")"}))</script></body>
 </html>
