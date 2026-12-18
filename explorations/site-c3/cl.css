@@ -962,3 +962,14 @@ html body #conduct .cbk.r3 .no,html body #conduct .cbk.r4 .no{font-size:clamp(48
 html body #conduct .cbk .no{font-family:var(--f-b,"Poppins"),sans-serif!important;font-weight:700!important;letter-spacing:-.02em;line-height:.85;background:none!important;color:#0000!important;-webkit-text-fill-color:#0000!important;-webkit-text-stroke:2px #02f0f866!important;filter:none!important;transition:-webkit-text-stroke-color .35s,-webkit-text-stroke-width .35s}
 @media (hover:hover){html body #conduct .cbk:hover .no{-webkit-text-stroke:2.5px var(--cyan)!important}}
 html body #conduct .cbk .no{-webkit-text-stroke-width:2.5px!important}@media (hover:hover){html body #conduct .cbk:hover .no{-webkit-text-stroke-width:3px!important}}
+/* 12/18 Liz: FAQ = one column with a pill per topic (All first). Older versions: ?faqv=cols (3 columns), ?faqv=grid, ?faqv=lines, ?faqcol=2 */
+html.faqpills #faq .fqcg{display:flex;flex-direction:column;gap:10px}
+html.faqpills #faq .fqcq[hidden]{display:none}
+#faq .fqpl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 clamp(20px,3vh,32px)}
+#faq .fqpl button{all:unset;cursor:pointer;box-sizing:border-box;height:40px;padding:0 18px;border-radius:99px;display:inline-flex;align-items:center;gap:8px;font:600 12px var(--f-b,"Poppins"),sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fffc;box-shadow:inset 0 0 0 1px #ffffff33;transition:background .25s,color .25s,box-shadow .25s}
+#faq .fqpl button small{font:inherit;font-weight:500;opacity:.55}
+#faq .fqpl button:hover{box-shadow:inset 0 0 0 1px #fff}
+#faq .fqpl button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#faq .fqpl button[aria-pressed=true]{background:#fff;color:#000;box-shadow:none}
+@media (max-width:700px){#faq .fqpl{flex-wrap:nowrap;overflow-x:auto;margin-right:calc(-1 * var(--pad,24px));padding-right:var(--pad,24px);scrollbar-width:none}#faq .fqpl::-webkit-scrollbar{display:none}#faq .fqpl button{flex:none}}
+html.faqpills #faq .fqcg>.fqcq{width:100%;max-width:none;align-self:stretch}

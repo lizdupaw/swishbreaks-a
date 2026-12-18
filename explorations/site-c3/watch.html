@@ -2708,6 +2708,17 @@ html body #conduct .cbk.r3 .no,html body #conduct .cbk.r4 .no{font-size:clamp(48
 html body #conduct .cbk .no{font-family:var(--f-b,"Poppins"),sans-serif!important;font-weight:700!important;letter-spacing:-.02em;line-height:.85;background:none!important;color:#0000!important;-webkit-text-fill-color:#0000!important;-webkit-text-stroke:2px #02f0f866!important;filter:none!important;transition:-webkit-text-stroke-color .35s,-webkit-text-stroke-width .35s}
 @media (hover:hover){html body #conduct .cbk:hover .no{-webkit-text-stroke:2.5px var(--cyan)!important}}
 html body #conduct .cbk .no{-webkit-text-stroke-width:2.5px!important}@media (hover:hover){html body #conduct .cbk:hover .no{-webkit-text-stroke-width:3px!important}}
+/* 12/18 Liz: FAQ = one column with a pill per topic (All first). Older versions: ?faqv=cols (3 columns), ?faqv=grid, ?faqv=lines, ?faqcol=2 */
+html.faqpills #faq .fqcg{display:flex;flex-direction:column;gap:10px}
+html.faqpills #faq .fqcq[hidden]{display:none}
+#faq .fqpl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 clamp(20px,3vh,32px)}
+#faq .fqpl button{all:unset;cursor:pointer;box-sizing:border-box;height:40px;padding:0 18px;border-radius:99px;display:inline-flex;align-items:center;gap:8px;font:600 12px var(--f-b,"Poppins"),sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fffc;box-shadow:inset 0 0 0 1px #ffffff33;transition:background .25s,color .25s,box-shadow .25s}
+#faq .fqpl button small{font:inherit;font-weight:500;opacity:.55}
+#faq .fqpl button:hover{box-shadow:inset 0 0 0 1px #fff}
+#faq .fqpl button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#faq .fqpl button[aria-pressed=true]{background:#fff;color:#000;box-shadow:none}
+@media (max-width:700px){#faq .fqpl{flex-wrap:nowrap;overflow-x:auto;margin-right:calc(-1 * var(--pad,24px));padding-right:var(--pad,24px);scrollbar-width:none}#faq .fqpl::-webkit-scrollbar{display:none}#faq .fqpl button{flex:none}}
+html.faqpills #faq .fqcg>.fqcq{width:100%;max-width:none;align-self:stretch}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -3037,6 +3048,13 @@ cards.forEach((c,i)=>{const b=c.querySelector('button');b.addEventListener('clic
  pan=document.createElement('div');pan.className='fqcp';pan.setAttribute('role','region');pan.innerHTML='<small>'+c.querySelector('small').textContent+'</small><b>'+b.querySelector('span').lastChild.textContent+'</b>'+c.querySelector('.fqca>div').innerHTML;
  cards[end].after(pan);cur=c;c.classList.add('act');b.setAttribute('aria-expanded','true')},true)});
 const x=document.querySelector('#faq .fqcx');if(x){x.classList.add('ingrid');g.appendChild(x)}let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;close()}})})();
+/* 12/18 Liz: FAQ one column with topic pills (All first, questions start closed). ?faqv=cols = 3 columns */
+(()=>{if(/[?&](faqv|faqcol)=/.test(location.search))return;const g=document.querySelector('#faq .fqcg');if(!g)return;document.documentElement.classList.add('faqpills');
+const cards=[...g.querySelectorAll('.fqcq')];g.innerHTML='';cards.forEach(c=>g.appendChild(c));
+const tops=[];cards.forEach(c=>{const t=c.querySelector('small').textContent;if(!tops.includes(t))tops.push(t)});
+const bar=document.createElement('div');bar.className='fqpl';bar.setAttribute('role','group');bar.setAttribute('aria-label','Filter questions by topic');
+const mk=(t,n)=>{const b=document.createElement('button');b.type='button';b.innerHTML=t+' <small>'+n+'</small>';b.setAttribute('aria-pressed',t==='All'?'true':'false');b.onclick=()=>{bar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));cards.forEach(c=>{c.hidden=!(t==='All'||c.querySelector('small').textContent===t)})};bar.appendChild(b)};
+mk('All',cards.length);tops.forEach(t=>mk(t,cards.filter(c=>c.querySelector('small').textContent===t).length));g.before(bar)})();
 </script><script>/* 12/17 Liz asked for more micro-interactions + scroll effects. Preview only: all off until switched on in the Motion panel (bottom left) or with ?mi=all / ?mi=words,drift,... Choices are remembered across pages. Everything stays off under Reduce Motion. */
 (()=>{
 const R=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;

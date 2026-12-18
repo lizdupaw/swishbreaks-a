@@ -136,3 +136,10 @@ cards.forEach((c,i)=>{const b=c.querySelector('button');b.addEventListener('clic
  pan=document.createElement('div');pan.className='fqcp';pan.setAttribute('role','region');pan.innerHTML='<small>'+c.querySelector('small').textContent+'</small><b>'+b.querySelector('span').lastChild.textContent+'</b>'+c.querySelector('.fqca>div').innerHTML;
  cards[end].after(pan);cur=c;c.classList.add('act');b.setAttribute('aria-expanded','true')},true)});
 const x=document.querySelector('#faq .fqcx');if(x){x.classList.add('ingrid');g.appendChild(x)}let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;close()}})})();
+/* 12/18 Liz: FAQ one column with topic pills (All first, questions start closed). ?faqv=cols = 3 columns */
+(()=>{if(/[?&](faqv|faqcol)=/.test(location.search))return;const g=document.querySelector('#faq .fqcg');if(!g)return;document.documentElement.classList.add('faqpills');
+const cards=[...g.querySelectorAll('.fqcq')];g.innerHTML='';cards.forEach(c=>g.appendChild(c));
+const tops=[];cards.forEach(c=>{const t=c.querySelector('small').textContent;if(!tops.includes(t))tops.push(t)});
+const bar=document.createElement('div');bar.className='fqpl';bar.setAttribute('role','group');bar.setAttribute('aria-label','Filter questions by topic');
+const mk=(t,n)=>{const b=document.createElement('button');b.type='button';b.innerHTML=t+' <small>'+n+'</small>';b.setAttribute('aria-pressed',t==='All'?'true':'false');b.onclick=()=>{bar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));cards.forEach(c=>{c.hidden=!(t==='All'||c.querySelector('small').textContent===t)})};bar.appendChild(b)};
+mk('All',cards.length);tops.forEach(t=>mk(t,cards.filter(c=>c.querySelector('small').textContent===t).length));g.before(bar)})();
