@@ -2122,6 +2122,19 @@ html:not(.joinold) body.ip-learn section#join{min-height:0!important;justify-con
 html:not(.joinold) body.ip-learn section#join#join{padding-top:0!important}
 /* 12/18 Liz "fill is wrong" (arrow button hover): the gradient was painted inside a transparent border, so it repeated and left a lighter sliver on each edge. Paint it edge to edge */
 body.cl2 section#join .jtiles .c:hover .jlink i{background:linear-gradient(90deg,#0182FD,#02F0F8) border-box!important;border-color:transparent!important}
+
+/* 12/18 Liz "messsy" (arrow corner): rebuilt as one continuous drawn line with a rounded elbow and a joined arrowhead, sized from the real space so it never stretches */
+.b1arw.svg i{display:none!important}
+.b1arw svg{position:absolute;left:-1px;top:0;overflow:visible;display:block}
+.b1arw svg path{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.b1arw .ln{stroke:url(#b1ag);stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset .9s cubic-bezier(.6,0,.3,1)}
+.b1arw .tip{stroke:var(--cyan);stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset .3s ease-out .85s}
+.b1arw .run{stroke:#fff;stroke-width:2.5;stroke-dasharray:.1 1.2;stroke-dashoffset:.1;opacity:0;filter:drop-shadow(0 0 4px #02f0f8)}
+.b1arw.in .ln,.b1arw.in .tip{stroke-dashoffset:0}
+.b1arw.in .run{animation:b1run2 2.8s cubic-bezier(.5,0,.5,1) 1.4s infinite}
+@keyframes b1run2{0%{stroke-dashoffset:.1;opacity:0}12%{opacity:1}80%{stroke-dashoffset:-1;opacity:1}100%{stroke-dashoffset:-1;opacity:0}}
+.b1after:hover .b1arw svg{filter:drop-shadow(0 0 5px #02f0f8aa)}
+@media (prefers-reduced-motion:reduce){.b1arw .ln,.b1arw .tip{transition:none!important;stroke-dashoffset:0!important}.b1arw .run{display:none}}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -2361,6 +2374,8 @@ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go)
 /* 12/18 Breaks 101 to After the Hit arrow: draw on scroll. ?arrow=off removes it */(function(){if(/[?&]arrow=off/.test(location.search)){document.documentElement.classList.add('noarw');return}const go=()=>{const a=document.querySelector('.b1arw');if(!a)return;new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){a.classList.add('in');o.disconnect()}},{threshold:1,rootMargin:'0px 0px -12% 0px'}).observe(a)};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})();
 
 /* 12/18 How to Join logo tiles: ?join=old = previous cover tiles */(function(){if(/[?&]join=old/.test(location.search))document.documentElement.classList.add('joinold')})();
+
+/* 12/18 arrow v2: one SVG path built from the arrow box's real size (redrawn on resize) */(function(){const go=()=>{const a=document.querySelector('.b1arw');if(!a)return;a.classList.add('svg');const NS='http://www.w3.org/2000/svg';const draw=()=>{const w=Math.round(a.offsetWidth),h=Math.round(a.offsetHeight);if(!w||!h)return;const r=Math.min(14,h/3),x=1,hx=w-1;const d=`M${x} 0 V${h-r} Q${x} ${h} ${x+r} ${h} H${hx}`;const t=`M${hx-7} ${h-7} L${hx} ${h} L${hx-7} ${h+7}`;a.querySelector('svg')?.remove();const s=document.createElementNS(NS,'svg');s.setAttribute('width',w+2);s.setAttribute('height',h);s.setAttribute('aria-hidden','true');s.innerHTML=`<defs><linearGradient id="b1ag" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${Math.round(h*.45)}"><stop offset="0" stop-color="#02f0f8" stop-opacity="0"/><stop offset="1" stop-color="#02f0f8"/></linearGradient></defs><path class="ln" pathLength="1" d="${d}"/><path class="run" pathLength="1" d="${d}"/><path class="tip" pathLength="1" d="${t}"/>`;a.appendChild(s)};draw();let tm;addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(draw,120)})};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})();
 </script><script>/* 12/17 Liz asked for more micro-interactions + scroll effects. Preview only: all off until switched on in the Motion panel (bottom left) or with ?mi=all / ?mi=words,drift,... Choices are remembered across pages. Everything stays off under Reduce Motion. */
 (()=>{
 const R=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;

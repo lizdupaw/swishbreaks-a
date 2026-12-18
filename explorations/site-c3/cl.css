@@ -405,3 +405,16 @@ html:not(.joinold) body.ip-learn section#join{min-height:0!important;justify-con
 html:not(.joinold) body.ip-learn section#join#join{padding-top:0!important}
 /* 12/18 Liz "fill is wrong" (arrow button hover): the gradient was painted inside a transparent border, so it repeated and left a lighter sliver on each edge. Paint it edge to edge */
 body.cl2 section#join .jtiles .c:hover .jlink i{background:linear-gradient(90deg,#0182FD,#02F0F8) border-box!important;border-color:transparent!important}
+
+/* 12/18 Liz "messsy" (arrow corner): rebuilt as one continuous drawn line with a rounded elbow and a joined arrowhead, sized from the real space so it never stretches */
+.b1arw.svg i{display:none!important}
+.b1arw svg{position:absolute;left:-1px;top:0;overflow:visible;display:block}
+.b1arw svg path{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.b1arw .ln{stroke:url(#b1ag);stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset .9s cubic-bezier(.6,0,.3,1)}
+.b1arw .tip{stroke:var(--cyan);stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset .3s ease-out .85s}
+.b1arw .run{stroke:#fff;stroke-width:2.5;stroke-dasharray:.1 1.2;stroke-dashoffset:.1;opacity:0;filter:drop-shadow(0 0 4px #02f0f8)}
+.b1arw.in .ln,.b1arw.in .tip{stroke-dashoffset:0}
+.b1arw.in .run{animation:b1run2 2.8s cubic-bezier(.5,0,.5,1) 1.4s infinite}
+@keyframes b1run2{0%{stroke-dashoffset:.1;opacity:0}12%{opacity:1}80%{stroke-dashoffset:-1;opacity:1}100%{stroke-dashoffset:-1;opacity:0}}
+.b1after:hover .b1arw svg{filter:drop-shadow(0 0 5px #02f0f8aa)}
+@media (prefers-reduced-motion:reduce){.b1arw .ln,.b1arw .tip{transition:none!important;stroke-dashoffset:0!important}.b1arw .run{display:none}}
