@@ -31,3 +31,14 @@ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go)
 /* 12/18 Break formats preview options (see cl.css) */(function(){/* 12/18 Liz chose the editorial list: default. ?b101=cards = trading cards, ?b101=old = the previous boxes */const m=location.search.match(/[?&]b101=(list|cards|old)/);const v=m?m[1]:'list';if(v==='old')return;if(!document.getElementById('breaks-101'))return;document.documentElement.classList.add('b1'+v);const go=()=>{const st=document.querySelector('.b1steps');if(!st)return;new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){st.classList.add('in');o.disconnect()}},{threshold:.4}).observe(st);document.querySelectorAll('.b1c').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--sx',(120-140*(e.clientX-r.left)/r.width)+'%')}))};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})();
 
 /* 12/18 After the Hit strip preview options (see cl.css) */(function(){const m=location.search.match(/[?&]ath=([abc])/);if(m)document.documentElement.classList.add('ath'+m[1])})();
+
+/* 12/18 After the Hit animated options d (route) + e (odometer), see cl.css */(function(){const m=location.search.match(/[?&]ath=([de])/);if(!m)return;const R=document.documentElement;R.classList.add(m[1]==='d'?'athb':'athc','ath'+m[1]);
+const go=()=>{const st=document.querySelector('.b1steps');if(!st)return;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const lis=[...st.children];
+if(m[1]==='e'){const em=st.querySelector('.b1d');if(em){const t=em.textContent;const roll=(d,dl)=>{const n=+d;let h='';for(let i=0;i<=n;i++)h+='<span>'+i+'</span>';return '<span class="odo" aria-hidden="true"><span class="odc" style="--n:'+n+';--dl:'+dl+'s">'+h+'</span></span>'};let k=0;em.innerHTML='<span class="b1vh">'+t+'</span>'+[...t].map(c=>/\d/.test(c)?roll(c,(k++)*0.2):'<span aria-hidden="true">'+c+'</span>').join('')}}
+if(m[1]==='d'){const trk=document.createElement('i');trk.className='b1trk';trk.innerHTML='<i class="b1fill"></i><i class="b1car"></i>';st.appendChild(trk);
+let last=0,raf=0;const upd=()=>{raf=0;const r=st.getBoundingClientRect(),vh=innerHeight;let p=RM?1:Math.min(1,Math.max(0,(vh*.85-r.top)/(vh*.45)));
+const cs=lis.map(li=>{const v=li.querySelector('.b1big,.b1ic');const b=v.getBoundingClientRect();return b.left+b.width/2-r.left});
+const lo=cs[0],hi=cs[cs.length-1];const x=lo+(hi-lo)*p;st.style.setProperty('--x',x+'px');const v=(x-last);last=x;trk.style.setProperty('--v',Math.max(-14,Math.min(14,v*.6)));
+lis.forEach((li,i)=>li.classList.toggle('lit',x>=cs[i]-2&&p>0))};
+const req=()=>{raf||(raf=requestAnimationFrame(upd))};addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd();setInterval(()=>{trk.style.setProperty('--v',0)},200)}};
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})();
