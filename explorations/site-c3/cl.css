@@ -562,3 +562,18 @@ html.st2d.osz .oph:nth-child(3){left:calc(var(--pw) * -.9);bottom:calc(var(--pw)
 html.st2d.osz .oph:nth-child(4){right:calc(var(--pw) * -.9);bottom:calc(var(--pw) * -.3)}
 html.st2d.osz .ophn .need{font-size:8px;padding:2px 6px}
 }
+/* 12/18 Liz: Code of Conduct real copy (Page Copy doc). ?coc=old = placeholders */
+#conduct .cocnew{display:block}#conduct .cocold{display:none}
+html.cocold #conduct .cocnew{display:none}html.cocold #conduct .cocold{display:block}
+#conduct .cocnew .cocd .tg{margin-bottom:clamp(10px,1vw,16px)}
+#conduct .cci{margin:0;max-width:58ch;font-size:clamp(14px,1vw,17px);line-height:1.6;color:#fffc}
+#conduct .ccr>div{border-style:solid;border-color:#ffffff14;background:#ffffff05}
+#conduct .ccr span{opacity:1;color:#fff}
+#conduct .ccr ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+#conduct .ccr li{position:relative;padding-left:16px;font-size:clamp(13px,.92vw,15px);line-height:1.5;color:#fffc}
+#conduct .ccr li:before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--lime,#b6ff00)}
+#conduct .ccs{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-top:clamp(16px,1.6vw,26px);padding:clamp(16px,1.4vw,22px) clamp(18px,1.8vw,30px);border-radius:18px;background:linear-gradient(90deg,#0182fd22,#02f0f80d);box-shadow:inset 0 0 0 1px #02f0f833}
+#conduct .ccs b{font:ultra-condensed 700 clamp(14px,1vw,17px) var(--f-c);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan,#02f0f8)}
+#conduct .ccs p{margin:0;font-size:clamp(14px,1vw,16px);color:#fffd}
+#conduct .ccs a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){#conduct .ccr{grid-template-columns:1fr}}

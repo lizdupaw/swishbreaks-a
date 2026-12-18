@@ -1613,7 +1613,15 @@ community = f'''{hero('assets/ff/ff-5786.jpg', 'Pulled live. Celebrated together
  <div class="wall">{''.join(hit(h) for h in HITS)}</div>
 </section>
 {mq(['Pulled live', 'Celebrated together'])}
-<section class="sec" id="conduct"><div class="cocd rv"><h2 class="d">Code of<br><span class="cy">Conduct.</span></h2><div>{NEED()}</div></div><div class="ccp" aria-label="Code of Conduct, placeholders">{''.join(f'<div class="rv d{i}"><b>0{i+1}</b><span>Guideline</span>{NEED()}</div>' for i in range(4))}</div></section>
+<section class="sec" id="conduct"><div class="cocold"><div class="cocd rv"><h2 class="d">Code of<br><span class="cy">Conduct.</span></h2><div>{NEED()}</div></div><div class="ccp" aria-label="Code of Conduct, placeholders">{''.join(f'<div class="rv d{i}"><b>0{i+1}</b><span>Guideline</span>{NEED()}</div>' for i in range(4))}</div></div>
+<!-- 12/18 Liz: Code of Conduct copy from the Page Copy doc (Swish Community > Code of Conduct), word for word. ?coc=old = placeholder version -->
+<div class="cocnew"><div class="cocd rv"><h2 class="d">Streamer Code<br><span class="cy">of Conduct.</span></h2><div><div class="tg">Every Swish stream should be the best seat in the hobby.</div><p class="cci">Our breakers are the face of Swish. When they’re live, they’re holding the trust of you and every collector who bought a spot. This code applies to every Swish streamer on Whatnot, Fanatics Live and TikTok: on stream, in chat, in DMs, on social and at events.</p></div></div>
+<div class="ccp ccr">{''.join(f'<div class="rv d{i}"><b>0{i+1}</b><span>{t}</span><ul>{"".join(f"<li>{x}</li>" for x in L)}</ul></div>' for i,(t,L) in enumerate([
+ ('Run Every Break Clean',['Open product on camera and keep every pack, card and hit in frame from rip to sleeve.','Run giveaways and promotions exactly as advertised.']),
+ ('Respect Everyone in the Room',['Zero tolerance for hate speech, discrimination or harassment, from you or in your chat. Remove it the moment it shows up.','Never mock, call out or pile on a buyer, including after a rough break.','Keep disagreements calm and take them to DMs or support, not the stream.']),
+ ('Protect Our Collectors',['Never share a buyer’s name, address, order details or personal information on stream.','Every sale goes through the platform.']),
+ ('Represent Swish Everywhere',['This code follows you off stream: on social, in DMs and at events.'])]))}</div>
+<div class="ccs rv"><b>See Something?</b><p>If something on a Swish stream didn’t sit right, tell us at <a href="mailto:info@swishbreaks.com">info@swishbreaks.com</a>. Every email gets reviewed.</p></div></div></section>
 {band('assets/ff/ff-7686.jpg', f"""<div class="rtx"><div class="eye rv"><b>SWISH COMMUNITY</b></div><h2 class="d big rv">Swish<br><span class="cy">Reserve.</span></h2><div class="tg rv d1">By invitation only.</div><p class="lead rv d1">{NEED()}</p></div>
 <form class="rform rv d2" id="rform">
 <label>Name<input name="name" autocomplete="name" required></label>

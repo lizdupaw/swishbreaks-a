@@ -1,3 +1,4 @@
+if(/[?&]coc=old/.test(location.search))document.documentElement.classList.add('cocold');
 /* 12/18 Liz: Our Story orbit sizes to window height too; ?osz=old = previous sizing */
 if(!/[?&]osz=old/.test(location.search))document.documentElement.classList.add('osz');
 /* 12/17 Liz: Community + Learn follow About. Header photo gets the About notch + arrow (to the first section). ?cl=v1 = first pass, ?cl=old = before */
