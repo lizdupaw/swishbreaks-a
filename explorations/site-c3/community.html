@@ -2486,6 +2486,25 @@ html.faqpills #faq .fqcq[hidden]{display:none}
 #faq .fqpl button[aria-pressed=true]{background:#fff;color:#000;box-shadow:none}
 @media (max-width:700px){#faq .fqpl{flex-wrap:nowrap;overflow-x:auto;margin-right:calc(-1 * var(--pad,24px));padding-right:var(--pad,24px);scrollbar-width:none}#faq .fqpl::-webkit-scrollbar{display:none}#faq .fqpl button{flex:none}}
 html.faqpills #faq .fqcg>.fqcq{width:100%;max-width:none;align-self:stretch}
+/* 12/18 Liz: Text Swish band "yuck". Two mocks in the neutral Code of Conduct / FAQ style. ?smsv=card = rounded grey card, white outline button. ?smsv=line = no box, thin divider lines, underline fields */
+html.smscard body #text-swish-band,html.smsline body #text-swish-band{background:none;border:0;padding:clamp(40px,6vh,64px) var(--pad) clamp(16px,3vh,28px)}
+html.smscard body #text-swish-band:before,html.smsline body #text-swish-band:before{display:none}
+html.smscard body #text-swish-band .smsbw{padding:clamp(26px,2.6vw,40px) clamp(26px,3vw,48px);border-radius:28px;background:#232327;grid-template-columns:minmax(0,1fr) minmax(0,520px)}
+html.smscard body #text-swish-band h2,html.smsline body #text-swish-band h2{font-size:clamp(20px,min(1.8vw,3.8vh),30px)!important}
+html.smscard body #text-swish-band .smsbp{background:none;box-shadow:none;padding:0;gap:10px;border-radius:0;flex-wrap:nowrap}
+html.smscard body #text-swish-band .smsbp>span{display:none}
+html.smscard body #text-swish-band .smsbp input{flex:1;height:54px;padding:0 20px;border-radius:99px;background:#1b1b1d;box-shadow:inset 0 0 0 1px #ffffff1f;border:0;transition:box-shadow .25s}
+html.smscard body #text-swish-band .smsbp input:focus{box-shadow:inset 0 0 0 1px #fff}
+html.smscard body #text-swish-band .smsbp .btn,html.smsline body #text-swish-band .smsbp .btn{all:unset;cursor:pointer;box-sizing:border-box;flex:none;height:54px;padding:0 24px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;font:600 12px var(--f-b,"Poppins"),sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#000;background:#fff;transition:background .25s}
+html.smscard body #text-swish-band .smsbp .btn:hover,html.smsline body #text-swish-band .smsbp .btn:hover{background:#ffffffd9}
+html.smsline body #text-swish-band .smsbw{padding:clamp(24px,3.4vh,36px) 0;border-top:1px solid #ffffff1f;border-bottom:1px solid #ffffff1f;grid-template-columns:minmax(0,1fr) minmax(0,520px)}
+html.smsline body #text-swish-band .smsbp{background:none;box-shadow:none!important;padding:0;gap:22px;border-radius:0;flex-wrap:nowrap;align-items:flex-end}
+html.smsline body #text-swish-band .smsbp>span{display:none}
+html.smsline body #text-swish-band .smsbp input{flex:1;height:48px;padding:0;border-radius:0;background:none;border:0;border-bottom:1px solid #ffffff40;transition:border-color .25s}
+html.smsline body #text-swish-band .smsbp input:focus{border-bottom-color:#fff}
+html.smsline body #text-swish-band .smsbp .btn{height:48px}
+html.smscard body #wall,html.smsline body #wall{padding-top:clamp(80px,11vh,120px)!important}
+@media (max-width:900px){html.smscard body #text-swish-band .smsbw,html.smsline body #text-swish-band .smsbw{grid-template-columns:1fr}html.smscard body #text-swish-band .smsbp,html.smsline body #text-swish-band .smsbp{flex-wrap:wrap}html.smscard body #text-swish-band .smsbp input,html.smsline body #text-swish-band .smsbp input{flex:1 1 100%}html.smscard body #text-swish-band .smsbp .btn,html.smsline body #text-swish-band .smsbp .btn{flex:1 1 100%}}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -2822,6 +2841,8 @@ const tops=[];cards.forEach(c=>{const t=c.querySelector('small').textContent;if(
 const bar=document.createElement('div');bar.className='fqpl';bar.setAttribute('role','group');bar.setAttribute('aria-label','Filter questions by topic');
 const mk=(t,n)=>{const b=document.createElement('button');b.type='button';b.innerHTML=t+' <small>'+n+'</small>';b.setAttribute('aria-pressed',t==='All'?'true':'false');b.onclick=()=>{bar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));cards.forEach(c=>{c.hidden=!(t==='All'||c.querySelector('small').textContent===t)})};bar.appendChild(b)};
 mk('All',cards.length);tops.forEach(t=>mk(t,cards.filter(c=>c.querySelector('small').textContent===t).length));g.before(bar)})();
+/* 12/18 Text Swish mocks: ?smsv=card | ?smsv=line */
+(()=>{const m=(location.search.match(/[?&]smsv=(card|line)/)||[])[1];if(m)document.documentElement.classList.add('sms'+m)})();
 </script><script>/* 12/17 Liz asked for more micro-interactions + scroll effects. Preview only: all off until switched on in the Motion panel (bottom left) or with ?mi=all / ?mi=words,drift,... Choices are remembered across pages. Everything stays off under Reduce Motion. */
 (()=>{
 const R=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
