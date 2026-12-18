@@ -434,3 +434,25 @@ html.atl .b1ic{width:clamp(24px,1.7vw,32px)!important;height:clamp(24px,1.7vw,32
 /* 12/18 Liz "hover buttons have a weird bounce now": the How to Join tiles inherited a springy lift (overshoot easing). No lift now; hover is the cyan edge + logo zoom + filled arrow, all on a smooth ease */
 html:not(.joinold) body.cl2.ip-learn section#join .jtiles .c,html:not(.joinold) body.cl2.ip-learn section#join .jtiles .c:hover{transform:none!important;transition:none!important}
 html:not(.joinold) body.ip-learn section#join .jlg img{transition:transform .4s cubic-bezier(.2,.8,.2,1)!important}
+
+/* 12/18 Community header: swipeable vertical event clips replace the photo panel (?hero=old restores it) */
+.evr{display:none}
+html.evon body.ip-community .hero .par{visibility:hidden}
+html.evon body.ip-community .evr{display:flex;flex-direction:column;position:absolute;z-index:4;gap:16px}
+.evt{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;flex:1;min-height:0;padding-right:var(--pad,40px);cursor:grab;outline:none;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 70px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 70px),transparent)}
+.evt::-webkit-scrollbar{display:none}
+.evt.drag{cursor:grabbing;scroll-snap-type:none}
+.evt.drag video{pointer-events:none}
+.evk{flex:0 0 auto;height:100%;aspect-ratio:9/16;margin:0;border-radius:18px;overflow:hidden;position:relative;background:#121214;scroll-snap-align:start;opacity:.45;transition:opacity .5s ease}
+.evk.on{opacity:1}
+.evk video{width:100%;height:100%;object-fit:cover;display:block}
+.evk::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(180deg,transparent,rgba(1,130,253,.55));pointer-events:none}
+.evc{display:flex;align-items:center;gap:12px;padding-right:var(--pad,40px)}
+.evc .need{margin-right:auto}
+.evn{font:600 13px/1 Poppins,sans-serif;letter-spacing:.14em;color:rgba(255,255,255,.55)}
+.evn b{color:#fff;font-weight:600}
+.evb{width:46px;height:46px;border-radius:50%;border:1.5px solid #0182fd;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;font:500 18px/1 Poppins,sans-serif;transition:background .3s,border-color .3s}
+.evb:hover{background:linear-gradient(90deg,#0182FD,#02F0F8) border-box;border-color:transparent}
+.evb:disabled{opacity:.3;cursor:default;background:transparent;border-color:#0182fd}
+@media (max-width:760px){.evt{gap:10px}.evk{border-radius:14px}.evb{width:40px;height:40px}}
+@media (max-width:760px){.evr{gap:10px!important}.evn{display:none}.evc .need{white-space:nowrap;font-size:10px}}
