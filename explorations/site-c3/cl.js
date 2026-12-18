@@ -144,4 +144,6 @@ const bar=document.createElement('div');bar.className='fqpl';bar.setAttribute('r
 const mk=(t,n)=>{const b=document.createElement('button');b.type='button';b.innerHTML=t+' <small>'+n+'</small>';b.setAttribute('aria-pressed',t==='All'?'true':'false');b.onclick=()=>{bar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));cards.forEach(c=>{c.hidden=!(t==='All'||c.querySelector('small').textContent===t)})};bar.appendChild(b)};
 mk('All',cards.length);tops.forEach(t=>mk(t,cards.filter(c=>c.querySelector('small').textContent===t).length));g.before(bar)})();
 /* 12/18 Text Swish mocks: ?smsv=card | ?smsv=line */
-(()=>{const m=(location.search.match(/[?&]smsv=(card|line)/)||[])[1];if(m)document.documentElement.classList.add('sms'+m)})();
+/* 12/18 Liz: thin Text Swish strip is the default. ?smsv=band = earlier band */
+(()=>{const m=(location.search.match(/[?&]smsv=(card|line|band)/)||[])[1];if(m!=='band')document.documentElement.classList.add('sms'+(m||'mini'))})();
+if(/[?&]fqx=old/.test(location.search))document.documentElement.classList.add('fqxold');

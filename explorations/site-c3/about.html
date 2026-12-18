@@ -2737,6 +2737,35 @@ html.smsline body #text-swish-band .smsbp input:focus{border-bottom-color:#fff}
 html.smsline body #text-swish-band .smsbp .btn{height:48px}
 html.smscard body #wall,html.smsline body #wall{padding-top:clamp(80px,11vh,120px)!important}
 @media (max-width:900px){html.smscard body #text-swish-band .smsbw,html.smsline body #text-swish-band .smsbw{grid-template-columns:1fr}html.smscard body #text-swish-band .smsbp,html.smsline body #text-swish-band .smsbp{flex-wrap:wrap}html.smscard body #text-swish-band .smsbp input,html.smsline body #text-swish-band .smsbp input{flex:1 1 100%}html.smscard body #text-swish-band .smsbp .btn,html.smsline body #text-swish-band .smsbp .btn{flex:1 1 100%}}
+/* 12/18 Liz: card + line mocks "just a massive section". Default now a thin strip: heading + number, the doc line small, phone field + button inline. First name field dropped here (it was ours, not the doc's). ?smsv=band = the earlier band, ?smsv=card / ?smsv=line = the mocks */
+html.smsmini body #text-swish-band{background:none;border:0;padding:clamp(18px,2.6vh,28px) var(--pad) 0}
+html.smsmini body #text-swish-band:before{display:none}
+html.smsmini body #text-swish-band .smsbw{display:flex;align-items:center;gap:clamp(18px,2.4vw,40px);padding:14px 14px 14px clamp(20px,2vw,28px);border-radius:99px;background:#232327}
+html.smsmini body #text-swish-band .smsbl{display:flex;align-items:center;gap:clamp(16px,2vw,32px);flex:1;min-width:0}
+html.smsmini body #text-swish-band h2{flex:none;font-size:clamp(14px,1.1vw,17px)!important;line-height:1!important;white-space:nowrap}
+html.smsmini body #text-swish-band h2 span{display:inline!important}
+html.smsmini body #text-swish-band p{margin:0;font-size:13px;line-height:1.45;color:#fff9;max-width:none}
+html.smsmini body #text-swish-band .smsbr{flex:none;position:relative}
+html.smsmini body #text-swish-band .smsbp{background:#1b1b1d;box-shadow:inset 0 0 0 1px #ffffff1f!important;padding:4px;gap:4px;border-radius:99px;flex-wrap:nowrap;width:340px}
+html.smsmini body #text-swish-band .smsbp>span,html.smsmini body #text-swish-band .smsbp input[name=fname]{display:none}
+html.smsmini body #text-swish-band .smsbp input{flex:1;height:40px;padding:0 16px;border:0;font-size:14px}
+html.smsmini body #text-swish-band .smsbp .btn{all:unset;cursor:pointer;flex:none;height:40px;padding:0 18px;border-radius:99px;display:inline-flex;align-items:center;font:600 11px var(--f-b,"Poppins"),sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#000;background:#fff}
+html.smsmini body #text-swish-band .smsbr>.need{position:absolute;right:0;top:calc(100% + 18px);margin:0;white-space:nowrap}
+html.smsmini body #wall{padding-top:clamp(80px,11vh,120px)!important}
+@media (max-width:1100px){html.smsmini body #text-swish-band p{display:none}}
+@media (max-width:760px){html.smsmini body #text-swish-band .smsbw{flex-direction:column;align-items:stretch;border-radius:24px;padding:18px;gap:12px}html.smsmini body #text-swish-band .smsbp{width:auto}html.smsmini body #text-swish-band .smsbr>.need{position:static;display:inline-flex;margin-top:10px}}
+html.smsmini body #text-swish-band .smsbl{flex-direction:column;align-items:flex-start;gap:6px}
+html.smsmini body #text-swish-band .smsbw{border-radius:24px;padding:18px 18px 18px clamp(22px,2.2vw,32px)}
+html.smsmini body.ip #page #text-swish-band h2{font-size:clamp(15px,1.15vw,18px)!important;line-height:1.1!important;margin:0!important}
+html.smsmini body #text-swish-band p{max-width:110ch}
+@media (max-width:1100px){html.smsmini body #text-swish-band p{display:block}}
+@media (max-width:760px){html.smsmini body.ip #page #text-swish-band h2{white-space:normal}html.smsmini body.ip #page #text-swish-band h2 span{display:block!important}}
+@media (min-width:761px){html.smsmini body #text-swish-band .smsbr>.need{top:auto;bottom:calc(100% + 12px)}html.smsmini body #text-swish-band{padding-top:clamp(40px,5vh,56px)}}
+/* 12/18 Liz: FAQ contact box "styled differently". Slim: no grey box, divider line above, question left, answer right. ?fqx=old = the box */
+html:not(.fqxold) #faq .fqcx{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:12px clamp(28px,4vw,72px);align-items:baseline;margin-top:clamp(28px,4vh,44px);padding:clamp(22px,3vh,30px) 0 0;border-radius:0;background:none;border-top:1px solid #ffffff1f}
+html:not(.fqxold) #faq .fqcx b{font-size:clamp(20px,1.6vw,26px)}
+html:not(.fqxold) #faq .fqcx p{margin:0;max-width:none;font-size:15px;color:#fffb}
+@media (max-width:760px){html:not(.fqxold) #faq .fqcx{grid-template-columns:1fr}}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -3074,7 +3103,9 @@ const bar=document.createElement('div');bar.className='fqpl';bar.setAttribute('r
 const mk=(t,n)=>{const b=document.createElement('button');b.type='button';b.innerHTML=t+' <small>'+n+'</small>';b.setAttribute('aria-pressed',t==='All'?'true':'false');b.onclick=()=>{bar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));cards.forEach(c=>{c.hidden=!(t==='All'||c.querySelector('small').textContent===t)})};bar.appendChild(b)};
 mk('All',cards.length);tops.forEach(t=>mk(t,cards.filter(c=>c.querySelector('small').textContent===t).length));g.before(bar)})();
 /* 12/18 Text Swish mocks: ?smsv=card | ?smsv=line */
-(()=>{const m=(location.search.match(/[?&]smsv=(card|line)/)||[])[1];if(m)document.documentElement.classList.add('sms'+m)})();
+/* 12/18 Liz: thin Text Swish strip is the default. ?smsv=band = earlier band */
+(()=>{const m=(location.search.match(/[?&]smsv=(card|line|band)/)||[])[1];if(m!=='band')document.documentElement.classList.add('sms'+(m||'mini'))})();
+if(/[?&]fqx=old/.test(location.search))document.documentElement.classList.add('fqxold');
 </script><script>/* 12/17 Liz asked for more micro-interactions + scroll effects. Preview only: all off until switched on in the Motion panel (bottom left) or with ?mi=all / ?mi=words,drift,... Choices are remembered across pages. Everything stays off under Reduce Motion. */
 (()=>{
 const R=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
