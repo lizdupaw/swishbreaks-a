@@ -1858,6 +1858,19 @@ body.cl2 section#join .jtiles .c:hover .jlink i{background:linear-gradient(90deg
 @keyframes b1run2{0%{stroke-dashoffset:.1;opacity:0}12%{opacity:1}80%{stroke-dashoffset:-1;opacity:1}100%{stroke-dashoffset:-1;opacity:0}}
 .b1after:hover .b1arw svg{filter:drop-shadow(0 0 5px #02f0f8aa)}
 @media (prefers-reduced-motion:reduce){.b1arw .ln,.b1arw .tip{transition:none!important;stroke-dashoffset:0!important}.b1arw .run{display:none}}
+
+/* 12/18 Liz "is this layout weird" -> "do it up": eyebrow back on the left edge, the arrow drops in the left gutter and lands on the 3-5 headline, no cyan rules boxing the headline, the two notes sit on one quiet line underneath. ?atl=old = the previous layout */
+html.atl .b1after{position:relative;--go:clamp(24px,3.2vw,60px)}
+html.atl .b1after>.eye{position:static!important;padding-left:0!important}
+html.atl .b1arw{left:calc(-1*var(--go))!important;width:calc(var(--go) - 10px)!important;bottom:auto!important}
+html.atl .b1steps{display:flex!important;flex-wrap:wrap;align-items:center;column-gap:clamp(28px,3.4vw,64px);row-gap:14px;border-top:0!important;margin-top:0!important}
+html.atl .b1steps li{border:0!important;padding:0!important}
+html.atl .b1steps li::before{display:none!important}
+html.atl .b1steps li:first-child{flex:0 0 100%;padding:clamp(10px,1.2vw,20px) 0 clamp(16px,1.8vw,30px)!important}
+html.atl .b1steps li:nth-child(2),html.atl .b1steps li:nth-child(3){flex-direction:row;align-items:center;gap:12px}
+html.atl .b1steps li:nth-child(2) p,html.atl .b1steps li:nth-child(3) p{font-size:max(14px,min(1vw,1.9vh,18px));opacity:.85}
+html.atl .b1ic{width:clamp(24px,1.7vw,32px)!important;height:clamp(24px,1.7vw,32px)!important}
+@media (max-width:760px){html.atl .b1steps li:nth-child(2),html.atl .b1steps li:nth-child(3){flex:0 0 100%}}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -2098,7 +2111,7 @@ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go)
 
 /* 12/18 How to Join logo tiles: ?join=old = previous cover tiles */(function(){if(/[?&]join=old/.test(location.search))document.documentElement.classList.add('joinold')})();
 
-/* 12/18 arrow v2: one SVG path built from the arrow box's real size (redrawn on resize) */(function(){const go=()=>{const a=document.querySelector('.b1arw');if(!a)return;a.classList.add('svg');const NS='http://www.w3.org/2000/svg';const draw=()=>{const w=Math.round(a.offsetWidth),h=Math.round(a.offsetHeight);if(!w||!h)return;const r=Math.min(14,h/3),x=1,hx=w-1;const d=`M${x} 0 V${h-r} Q${x} ${h} ${x+r} ${h} H${hx}`;const t=`M${hx-7} ${h-7} L${hx} ${h} L${hx-7} ${h+7}`;a.querySelector('svg')?.remove();const s=document.createElementNS(NS,'svg');s.setAttribute('width',w+2);s.setAttribute('height',h);s.setAttribute('aria-hidden','true');s.innerHTML=`<defs><linearGradient id="b1ag" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${Math.round(h*.45)}"><stop offset="0" stop-color="#02f0f8" stop-opacity="0"/><stop offset="1" stop-color="#02f0f8"/></linearGradient></defs><path class="ln" pathLength="1" d="${d}"/><path class="run" pathLength="1" d="${d}"/><path class="tip" pathLength="1" d="${t}"/>`;a.appendChild(s)};draw();let tm;addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(draw,120)})};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})();
+/* 12/18 arrow v2: one SVG path built from the arrow box's real size (redrawn on resize) */(function(){if(!/[?&]atl=old/.test(location.search))document.documentElement.classList.add('atl');const go=()=>{const a=document.querySelector('.b1arw');if(!a)return;a.classList.add('svg');const NS='http://www.w3.org/2000/svg';const draw=()=>{if(document.documentElement.classList.contains('atl')){const af=a.closest('.b1after'),p=af&&af.querySelector('.b1steps li:first-child p');if(p){const g=parseFloat(getComputedStyle(af).marginTop)||0,lh=parseFloat(getComputedStyle(p).lineHeight)||p.offsetHeight;a.style.top=(-g+1)+'px';a.style.height=Math.round(p.getBoundingClientRect().top-af.getBoundingClientRect().top+g-1+lh/2)+'px'}}const w=Math.round(a.offsetWidth),h=Math.round(a.offsetHeight);if(!w||!h)return;const r=Math.min(14,h/3),x=1,hx=w-1;const d=`M${x} 0 V${h-r} Q${x} ${h} ${x+r} ${h} H${hx}`;const t=`M${hx-7} ${h-7} L${hx} ${h} L${hx-7} ${h+7}`;a.querySelector('svg')?.remove();const s=document.createElementNS(NS,'svg');s.setAttribute('width',w+2);s.setAttribute('height',h);s.setAttribute('aria-hidden','true');s.innerHTML=`<defs><linearGradient id="b1ag" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${Math.round(h*.45)}"><stop offset="0" stop-color="#02f0f8" stop-opacity="0"/><stop offset="1" stop-color="#02f0f8"/></linearGradient></defs><path class="ln" pathLength="1" d="${d}"/><path class="run" pathLength="1" d="${d}"/><path class="tip" pathLength="1" d="${t}"/>`;a.appendChild(s)};draw();document.fonts&&document.fonts.ready.then(draw);addEventListener('load',draw);let tm;addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(draw,120)})};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})();
 </script><script>/* 12/17 Liz asked for more micro-interactions + scroll effects. Preview only: all off until switched on in the Motion panel (bottom left) or with ?mi=all / ?mi=words,drift,... Choices are remembered across pages. Everything stays off under Reduce Motion. */
 (()=>{
 const R=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;

@@ -418,3 +418,16 @@ body.cl2 section#join .jtiles .c:hover .jlink i{background:linear-gradient(90deg
 @keyframes b1run2{0%{stroke-dashoffset:.1;opacity:0}12%{opacity:1}80%{stroke-dashoffset:-1;opacity:1}100%{stroke-dashoffset:-1;opacity:0}}
 .b1after:hover .b1arw svg{filter:drop-shadow(0 0 5px #02f0f8aa)}
 @media (prefers-reduced-motion:reduce){.b1arw .ln,.b1arw .tip{transition:none!important;stroke-dashoffset:0!important}.b1arw .run{display:none}}
+
+/* 12/18 Liz "is this layout weird" -> "do it up": eyebrow back on the left edge, the arrow drops in the left gutter and lands on the 3-5 headline, no cyan rules boxing the headline, the two notes sit on one quiet line underneath. ?atl=old = the previous layout */
+html.atl .b1after{position:relative;--go:clamp(24px,3.2vw,60px)}
+html.atl .b1after>.eye{position:static!important;padding-left:0!important}
+html.atl .b1arw{left:calc(-1*var(--go))!important;width:calc(var(--go) - 10px)!important;bottom:auto!important}
+html.atl .b1steps{display:flex!important;flex-wrap:wrap;align-items:center;column-gap:clamp(28px,3.4vw,64px);row-gap:14px;border-top:0!important;margin-top:0!important}
+html.atl .b1steps li{border:0!important;padding:0!important}
+html.atl .b1steps li::before{display:none!important}
+html.atl .b1steps li:first-child{flex:0 0 100%;padding:clamp(10px,1.2vw,20px) 0 clamp(16px,1.8vw,30px)!important}
+html.atl .b1steps li:nth-child(2),html.atl .b1steps li:nth-child(3){flex-direction:row;align-items:center;gap:12px}
+html.atl .b1steps li:nth-child(2) p,html.atl .b1steps li:nth-child(3) p{font-size:max(14px,min(1vw,1.9vh,18px));opacity:.85}
+html.atl .b1ic{width:clamp(24px,1.7vw,32px)!important;height:clamp(24px,1.7vw,32px)!important}
+@media (max-width:760px){html.atl .b1steps li:nth-child(2),html.atl .b1steps li:nth-child(3){flex:0 0 100%}}
