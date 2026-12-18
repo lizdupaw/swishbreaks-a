@@ -1796,7 +1796,7 @@ _B101IMG = ['assets/hits/card-brunson.jpg', 'assets/hits/card-wemby.jpg', 'asset
 _b_list = '<div class="b1list b101-list">' + ''.join(f'<div class="b1r" tabindex="0" style="--i:{i}"><span class="b1n">0{i+1}</span><h3>{e(a)}</h3><p>{e(b)}</p><span class="b1slot" aria-hidden="true"><img class="b1im" src="{_B101IMG[i]}" alt="" loading="lazy"></span></div>' for i, (a, b) in enumerate(FMTS)) + '</div>'
 _b_cards = '<div class="b1cards b101-cards">' + ''.join(f'<article class="b1c" style="--i:{i}"><div class="b1f"><img src="{_B101IMG[i]}" alt="" loading="lazy"><span class="b1n">0{i+1}</span><i class="b1sh"></i></div><h3>{e(a)}</h3><p>{e(b)}</p></article>' for i, (a, b) in enumerate(FMTS)) + '</div>'
 _b_after = ('<div class="b1after b101-any"><div class="eye"><b>AFTER THE HIT</b></div><ol class="b1steps">'
-  '<li><span class="b1big">3–5</span><p>Your cards ship within 3-5 business days.</p></li>'
+  '<li><span class="b1big">3–5</span><p>Your cards ship within <em class="b1d">3-5</em> business days.</p></li>'
   '<li><span class="b1ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 40s-14-8.4-14-19a8 8 0 0 1 14-5.3A8 8 0 0 1 38 21c0 10.6-14 19-14 19z"/></svg></span><p>When base cards don&#x27;t ship, we donate them.</p></li>'
   '<li><span class="b1ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16"/><path d="M19 19.5a5 5 0 1 1 6.6 4.7c-1 .4-1.6 1.3-1.6 2.3V28"/><path d="M24 33.5h.01"/></svg></span><p>Questions about an order? Head to <a href="#" data-soon>Help</a>.</p></li>'
   '</ol></div>')

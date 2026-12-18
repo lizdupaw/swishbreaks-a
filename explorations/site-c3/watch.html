@@ -1998,6 +1998,28 @@ html body.fmth .b1after>.eye b::before,html body.fmth .b1after>.eye b::after{dis
 .b1steps a{color:var(--cyan)}
 @media (max-width:760px){.b1steps{grid-template-columns:1fr}.b1steps li,.b1steps li:first-child{padding:24px 0 0}.b1steps li+li{border-left:0;border-top:1px solid #ffffff1f}}
 @media (prefers-reduced-motion:reduce){.b1r,.b1r *,.b1f img,.b1sh,.b1steps li::before{transition:none!important}}
+
+/* 12/18 Liz "lets look at this" (After the Hit strip). Preview options: ?ath=a aligned (visuals one height, text on one line) | ?ath=b compact rows (icon badge left, text right) | ?ath=c lead line (3-5 highlighted in the sentence, no repeated number) */
+.b1d{font-style:normal;white-space:nowrap}
+html.atha .b1steps{--vh:calc(clamp(44px,4.4vw,96px)*.82)}
+html.atha .b1steps li{display:grid;grid-template-rows:var(--vh) auto;align-content:start;row-gap:clamp(16px,1.6vw,28px)}
+html.atha .b1big{line-height:var(--vh);height:var(--vh);font-size:clamp(44px,4.4vw,96px);display:flex;align-items:center}
+html.atha .b1ic{width:var(--vh);height:var(--vh)}html.atha .b1ic svg{stroke-width:2.6}
+html.athb .b1steps li{flex-direction:row;align-items:center;gap:clamp(16px,1.4vw,26px);padding-bottom:clamp(22px,2.4vw,44px)}
+html.athb .b1big,html.athb .b1ic{flex:none;box-sizing:border-box;width:clamp(64px,5vw,92px);height:clamp(64px,5vw,92px);border-radius:50%;border:1.5px solid var(--cyan);display:grid;place-items:center;background:#02f0f80f}
+html.athb .b1big{font:400 clamp(22px,1.9vw,34px)/1 var(--f-e,"Bebas Neue"),sans-serif;letter-spacing:.04em}
+html.athb .b1ic svg{width:52%;height:52%;stroke-width:2.8}html.athb .b1ic circle{display:none}
+html.athb .b1ic svg path:first-child{}
+html.athc .b1steps{grid-template-columns:1fr 1fr}
+html.athc .b1steps li:first-child{grid-column:1/-1;padding:clamp(26px,2.6vw,48px) 0 clamp(26px,2.6vw,48px)}
+html.athc .b1steps li:nth-child(2){padding-left:0;border-left:0}
+html.athc .b1steps li:nth-child(2),html.athc .b1steps li:nth-child(3){flex-direction:row;align-items:center;gap:18px;border-top:1px solid #ffffff1f;padding-top:clamp(20px,2vw,36px)}
+html.athc .b1steps li:nth-child(2)::before,html.athc .b1steps li:nth-child(3)::before{top:-1px}
+html.athc .b1big{display:none}
+html.athc .b1steps li:first-child p{font:600 clamp(24px,2.6vw,50px)/1.15 var(--f-b,Poppins),sans-serif;letter-spacing:-.01em}
+html.athc .b1d{color:var(--cyan)}
+html.athc .b1ic{flex:none;width:clamp(36px,2.6vw,48px);height:clamp(36px,2.6vw,48px)}
+@media (max-width:760px){html.athb .b1steps li,html.athb .b1steps li:first-child{padding-bottom:0}html.athc .b1steps{grid-template-columns:1fr}html.athc .b1steps li:nth-child(3){border-left:0;padding-left:0}}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -2220,6 +2242,8 @@ new MutationObserver(()=>rows.forEach((r,i)=>{const li=links[i].parentNode;if(li
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})();
 
 /* 12/18 Break formats preview options (see cl.css) */(function(){/* 12/18 Liz chose the editorial list: default. ?b101=cards = trading cards, ?b101=old = the previous boxes */const m=location.search.match(/[?&]b101=(list|cards|old)/);const v=m?m[1]:'list';if(v==='old')return;if(!document.getElementById('breaks-101'))return;document.documentElement.classList.add('b1'+v);const go=()=>{const st=document.querySelector('.b1steps');if(!st)return;new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){st.classList.add('in');o.disconnect()}},{threshold:.4}).observe(st);document.querySelectorAll('.b1c').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--sx',(120-140*(e.clientX-r.left)/r.width)+'%')}))};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})();
+
+/* 12/18 After the Hit strip preview options (see cl.css) */(function(){const m=location.search.match(/[?&]ath=([abc])/);if(m)document.documentElement.classList.add('ath'+m[1])})();
 </script><script>/* 12/17 Liz asked for more micro-interactions + scroll effects. Preview only: all off until switched on in the Motion panel (bottom left) or with ?mi=all / ?mi=words,drift,... Choices are remembered across pages. Everything stays off under Reduce Motion. */
 (()=>{
 const R=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
