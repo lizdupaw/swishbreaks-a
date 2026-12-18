@@ -2253,6 +2253,8 @@ html.st2d .oph:nth-child(3){left:calc(var(--pw) * -.92);right:auto;bottom:calc(v
 html.st2d .oph:nth-child(4){right:calc(var(--pw) * -.93);left:auto;bottom:calc(var(--pw) * -.45);top:auto}
 html.st2d .orl{top:34%;height:42%}
 }
+/* 12/18 Liz: team cards = homepage streamer card size at every width (homepage .crew .rail rule) */
+@media (min-width:901px) and (min-height:501px),(min-width:901px) and (pointer:fine){body.ip-about .tmcrew .rail{grid-auto-columns:min(calc((100% - 4*clamp(12px,1.5vw,34px))/5),calc((100svh - var(--crewfix,430px))*.62))!important}}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
