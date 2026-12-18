@@ -2851,8 +2851,8 @@ const g=document.getElementById('glossary');if(g){const inp=g.querySelector('inp
 if(/[?&]faqgrp=open/.test(location.search))document.querySelectorAll('#faq .fqlg').forEach(d=>d.open=true);
 /* ?faqal=center: centered FAQ heading/list */
 if(/[?&]faqal=center/.test(location.search))document.documentElement.classList.add('faqctr');
-/* ?coc=acc mock: Code of Conduct rules as open/close rows (first open). Runs before nothing else depends on .cbg layout. */
-(()=>{if(!/[?&]coc=acc/.test(location.search))return;const c=document.querySelector('#conduct .cocb');if(!c)return;document.documentElement.classList.add('cocacc');
+/* 12/18 Liz: Code of Conduct rules as open/close rows is the default (first open). ?coc=cards = the B card version */
+(()=>{if(/[?&]coc=(cards|v1|old)/.test(location.search))return;const c=document.querySelector('#conduct .cocb');if(!c)return;document.documentElement.classList.add('cocacc');
 c.querySelectorAll('.cbg').forEach((g,i)=>{const s=g.querySelector('small'),h=g.querySelector('h3'),u=g.querySelector('ul');const b=document.createElement('button');b.type='button';b.setAttribute('aria-expanded',i===0);b.append(s,h);b.insertAdjacentHTML('beforeend','<i aria-hidden="true"></i>');const x=document.createElement('div');x.className='cbx';x.append(u);g.prepend(b);g.append(x);if(i===0)g.classList.add('open');
 b.onclick=()=>{const on=!g.classList.contains('open');g.classList.toggle('open',on);b.setAttribute('aria-expanded',on)}})})();
 </script><script>/* 12/17 Liz asked for more micro-interactions + scroll effects. Preview only: all off until switched on in the Motion panel (bottom left) or with ?mi=all / ?mi=words,drift,... Choices are remembered across pages. Everything stays off under Reduce Motion. */
