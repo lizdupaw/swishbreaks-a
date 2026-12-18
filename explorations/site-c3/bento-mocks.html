@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Code of Conduct bento + FAQ cards (mock) · Swish Breaks Site C3</title><meta name="robots" content="noindex,nofollow">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Science+Gothic:wdth,wght@50..100,700..900&family=Bebas+Neue&display=swap" rel="stylesheet">
-<!-- 12/18 Liz sent two layouts she likes (a bento grid; a two-column FAQ card grid with a "didn't find it" box). Our take, not copies. All copy = Page Copy doc, word for word. The FAQ box uses the doc's own "I have another question, how do I contact you?" Q&A. Ours: topic labels on cards. Code of Conduct email button label is the current page's. ?v=a|b shows one. -->
+<!-- 12/18 Liz "too much color" on the first pass: tiles all neutral, no lime/blue, cyan only on the headline. 12/18 Liz sent two layouts she likes (a bento grid; a two-column FAQ card grid with a "didn't find it" box). Our take, not copies. All copy = Page Copy doc, word for word. The FAQ box uses the doc's own "I have another question, how do I contact you?" Q&A. Ours: topic labels on cards. Code of Conduct email button label is the current page's. ?v=a|b shows one. -->
 <style>
 :root{--cyan:#02F0F8;--blue:#0182FD;--lime:#B5FF00;--ink:#0A0A0C;--bg:#1b1b1d;--f-b:"Poppins",system-ui,sans-serif;--f-d:"Science Gothic","Arial Black",sans-serif;--f-e:"Bebas Neue",Impact,sans-serif;--ease:cubic-bezier(.22,1,.36,1);--pad:clamp(24px,10.5vw,200px)}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:#fff;font-family:var(--f-b)}
@@ -60,6 +60,16 @@ p{margin:0}
 @media (max-width:700px){.A .bento{grid-template-columns:1fr;grid-template-areas:"lead" "r1" "r2" "r3" "r4"}.A .r2,.A .r4{flex-direction:column;align-items:flex-start}.A .r3 .tb{max-width:none}.B .grid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 body.one .v{display:none}body.one .v.show{display:block}
+/* 12/18 Liz "too much color": neutral pass. Cyan only on the headline's second line. */
+.A .r3{background:#232327!important}.A .r3 .no{-webkit-text-stroke-color:#ffffff40!important}.A .r3 li{color:#fff9!important}.A .r3 li:first-child{color:#fffd!important}
+.A .tile:hover .no{color:transparent!important;-webkit-text-stroke-color:#ffffffb0!important}
+.A .lead{background:#232327}
+.tg{color:#fffc!important}
+.btn{background:none!important;color:#fff!important;box-shadow:inset 0 0 0 1px #ffffff55;transition:box-shadow .25s}.btn:hover{box-shadow:inset 0 0 0 1px #fff}
+.btn i{background:#fff!important;color:#000!important}
+.B .q small{color:#fff8!important}
+.B .q.open{background:#232327!important;box-shadow:inset 0 0 0 1px #ffffff33!important}.B .q.open button{color:#fff!important}.B .q.open i{background:#fff!important}
+.B .cta{background:#232327!important;box-shadow:none!important}
 </style></head><body>
 <section class="v A" id="a"><span class="tagv">A · Code of Conduct bento</span>
  <div class="bento"><div class="lead"><h2 class="d">Streamer Code<span>of Conduct.</span></h2><div class="tg">Every Swish stream should be the best seat in the hobby.</div><p class="cci">Our breakers are the face of Swish. When they’re live, they’re holding the trust of you and every collector who bought a spot. This code applies to every Swish streamer on Whatnot, Fanatics Live and TikTok: on stream, in chat, in DMs, on social and at events.</p>
