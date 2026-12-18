@@ -1988,6 +1988,11 @@ html:not(.joinold) body.ip-learn section#join .jtiles .c:hover .jlg img,html:not
 html:not(.joinold) body.ip-learn section#join .jtiles .c:hover .jlink i{display:grid;transform:none}
 html:not(.joinold) body.cl2.ip-learn section#join .jtiles .c:hover{transform:translateY(-3px)}
 @media (max-width:760px){html:not(.joinold) body.ip-learn section#join .jlg{height:120px;min-height:0;aspect-ratio:auto}}
+/* 12/18 Liz "spacing" (Team sheets to How to Join): the join section was stretched to a full screen with its now-shorter tiles centred, leaving a big empty band above. It now sizes to its content */
+html:not(.joinold) body.ip-learn section#join{min-height:0!important;justify-content:flex-start!important;padding-top:clamp(40px,4vw,72px)!important;padding-bottom:clamp(80px,8vw,140px)!important}
+html:not(.joinold) body.ip-learn section#join#join{padding-top:0!important}
+/* 12/18 Liz "fill is wrong" (arrow button hover): the gradient was painted inside a transparent border, so it repeated and left a lighter sliver on each edge. Paint it edge to edge */
+body.cl2 section#join .jtiles .c:hover .jlink i{background:linear-gradient(90deg,#0182FD,#02F0F8) border-box!important;border-color:transparent!important}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
