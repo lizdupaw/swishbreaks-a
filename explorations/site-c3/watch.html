@@ -1922,6 +1922,36 @@ body.wallrail #wall .wall{--wg:clamp(16px,1.6vw,26px);column-gap:var(--wg)!impor
 /* 12/17 Liz "there is two eyebrows?": Break formats as a subhead (doc has it as a subhead, same level as What Is a Card Break? / After the Hit). Default (Liz chose 12/17); ?fmt=old restores the eyebrow */
 html body.fmth #breaks-101>.eye b{font:400 max(22px,min(2vw,3.4vh,36px))/1 var(--f-e,"Bebas Neue"),Impact,sans-serif!important;letter-spacing:.05em!important;color:var(--cyan)!important;text-transform:uppercase}
 html body.fmth #breaks-101>.eye b::before,html body.fmth #breaks-101>.eye b::after{display:none!important}
+
+/* 12/18 Liz (Watch channels): "the can all be then left video right info" = every row photo/video left, info right (?zz=alt = the old flip-flop).
+   "left breadcrumb thats clickable and each channel snaps to view port" = sticky rail on the left (?rail=off hides) + scroll snap per channel (?snap=soft = gentle, ?snap=off = none) */
+.zrail{display:none}
+@media (min-width:761px){
+html:not(.zzalt) .zr,html:not(.zzalt) .zr.flip{grid-template-columns:auto fit-content(560px)!important}
+html:not(.zzalt) .zr .zph{order:-1}
+html.zsnap{scroll-snap-type:y mandatory}
+html.zsnap.zsoft{scroll-snap-type:y proximity}
+html.zsnap #top.hero,html.zsnap #channels~section,html.zsnap #channels~footer{scroll-snap-align:start}html.zsnap #channels~section{scroll-margin-top:76px}
+html.zsnap #channels>.hd{scroll-snap-align:start;scroll-margin-top:var(--zhd,160px)}
+html.zsnap .zr{scroll-snap-align:start;scroll-margin-top:76px;scroll-snap-stop:always}
+.zr{scroll-margin-top:76px}
+}
+@media (min-width:1100px){
+.zz.hasrail{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(24px,3vw,56px)}
+.zz.hasrail>.zr{grid-column:2}
+.zz.hasrail>.zrail+.zr{border-top:0}
+.zrail{display:flex;align-items:center;grid-column:1;grid-row:1/span 9;align-self:start;position:sticky;top:76px;height:calc(100vh - 76px);height:calc(100svh - 76px)}
+.zrail ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;border-left:1px solid rgba(255,255,255,.12)}
+.zrail li[hidden]{display:none}
+.zrail a{display:flex;align-items:flex-start;gap:12px;padding:8px 0 8px 16px;margin-left:-1px;border-left:2px solid transparent;color:#fff;text-decoration:none;opacity:.42;transition:opacity .25s,border-color .25s}
+.zrail a:hover,.zrail a:focus-visible{opacity:.85;outline:none}
+.zrail a:focus-visible span{text-decoration:underline}
+.zrail a[aria-current]{opacity:1;border-left-color:var(--cc)}
+.zrail b{font:400 13px/1.3 var(--f-e,"Bebas Neue"),sans-serif;letter-spacing:.1em;color:var(--cc);font-weight:400}
+.zrail span{display:flex;flex-direction:column;gap:4px;font:400 18px/1.05 var(--f-e,"Bebas Neue"),sans-serif;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.zrail small{font:500 10px/1 Poppins,sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+}
+@media (prefers-reduced-motion:reduce){.zrail a{transition:none}}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -2127,6 +2157,21 @@ pv.onclick=()=>step(-1);nx.onclick=()=>step(1);rail.addEventListener('scroll',()
 rail.tabIndex=0;rail.setAttribute('aria-label','Big hits');rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
 /* mouse drag, like the homepage channel row */let dn=null;rail.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dn={x:e.clientX,s:rail.scrollLeft,m:0}});addEventListener('pointermove',e=>{if(!dn)return;const dx=e.clientX-dn.x;if(Math.abs(dx)>4){dn.m=1;rail.classList.add('drag')}rail.scrollLeft=dn.s-dx});addEventListener('pointerup',()=>{if(dn&&dn.m)setTimeout(()=>rail.classList.remove('drag'),0);dn=null});
 cards.forEach(c=>c.classList.add('in'));upd()})();
+
+/* 12/18 Liz: Watch channels left rail + snap + video-left rows (see cl.css) */(function(){const go=()=>{const zz=document.querySelector('.zz');if(!zz||zz.querySelector('.zrail'))return;const R=document.documentElement,q=location.search;
+if(/[?&]zz=alt/.test(q))R.classList.add('zzalt');
+if(!/[?&]snap=off/.test(q)){R.classList.add('zsnap');if(/[?&]snap=soft/.test(q))R.classList.add('zsoft');const sec=document.getElementById('channels'),hd=sec&&sec.querySelector(':scope>.hd');if(hd){const pad=hd.getBoundingClientRect().top-sec.getBoundingClientRect().top;R.style.setProperty('--zhd',(76+Math.max(0,pad))+'px')}}
+if(/[?&]rail=off/.test(q))return;
+const rows=[...zz.querySelectorAll(':scope>.zr')];if(!rows.length)return;
+const nav=document.createElement('nav');nav.className='zrail';nav.setAttribute('aria-label','Channels');
+nav.innerHTML='<ol>'+rows.map((r,i)=>{r.id=r.id||'ch-'+(i+1);const h=r.querySelector('h2');const nm=h?[...h.childNodes].map(n=>n.textContent.trim()).filter(Boolean).join(' '):'';const ey=r.querySelector('.zey'),zn=ey&&ey.querySelector('.zn');const num=zn?zn.textContent.trim():String(i+1).padStart(2,'0');const pf=ey?ey.textContent.replace(num,'').trim():'';const cc=getComputedStyle(r).getPropertyValue('--cc').trim();return '<li style="--cc:'+cc+'"'+(r.hidden?' hidden':'')+'><a href="#'+r.id+'"><b>'+num+'</b><span>'+nm+'<small>'+pf+'</small></span></a></li>'}).join('')+'</ol>';
+zz.prepend(nav);zz.classList.add('hasrail');
+const links=[...nav.querySelectorAll('a')];const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+links.forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();rows[i].scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}));
+const set=i=>links.forEach((a,j)=>j===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)set(rows.indexOf(x.target))}),{rootMargin:'-45% 0px -45% 0px'});rows.forEach(r=>io.observe(r));
+new MutationObserver(()=>rows.forEach((r,i)=>{const li=links[i].parentNode;if(li.hidden!==r.hidden)li.hidden=r.hidden})).observe(zz,{subtree:true,attributes:true,attributeFilter:['hidden']})};
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})();
 </script><script>/* 12/17 Liz asked for more micro-interactions + scroll effects. Preview only: all off until switched on in the Motion panel (bottom left) or with ?mi=all / ?mi=words,drift,... Choices are remembered across pages. Everything stays off under Reduce Motion. */
 (()=>{
 const R=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;

@@ -12,3 +12,18 @@ pv.onclick=()=>step(-1);nx.onclick=()=>step(1);rail.addEventListener('scroll',()
 rail.tabIndex=0;rail.setAttribute('aria-label','Big hits');rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
 /* mouse drag, like the homepage channel row */let dn=null;rail.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dn={x:e.clientX,s:rail.scrollLeft,m:0}});addEventListener('pointermove',e=>{if(!dn)return;const dx=e.clientX-dn.x;if(Math.abs(dx)>4){dn.m=1;rail.classList.add('drag')}rail.scrollLeft=dn.s-dx});addEventListener('pointerup',()=>{if(dn&&dn.m)setTimeout(()=>rail.classList.remove('drag'),0);dn=null});
 cards.forEach(c=>c.classList.add('in'));upd()})();
+
+/* 12/18 Liz: Watch channels left rail + snap + video-left rows (see cl.css) */(function(){const go=()=>{const zz=document.querySelector('.zz');if(!zz||zz.querySelector('.zrail'))return;const R=document.documentElement,q=location.search;
+if(/[?&]zz=alt/.test(q))R.classList.add('zzalt');
+if(!/[?&]snap=off/.test(q)){R.classList.add('zsnap');if(/[?&]snap=soft/.test(q))R.classList.add('zsoft');const sec=document.getElementById('channels'),hd=sec&&sec.querySelector(':scope>.hd');if(hd){const pad=hd.getBoundingClientRect().top-sec.getBoundingClientRect().top;R.style.setProperty('--zhd',(76+Math.max(0,pad))+'px')}}
+if(/[?&]rail=off/.test(q))return;
+const rows=[...zz.querySelectorAll(':scope>.zr')];if(!rows.length)return;
+const nav=document.createElement('nav');nav.className='zrail';nav.setAttribute('aria-label','Channels');
+nav.innerHTML='<ol>'+rows.map((r,i)=>{r.id=r.id||'ch-'+(i+1);const h=r.querySelector('h2');const nm=h?[...h.childNodes].map(n=>n.textContent.trim()).filter(Boolean).join(' '):'';const ey=r.querySelector('.zey'),zn=ey&&ey.querySelector('.zn');const num=zn?zn.textContent.trim():String(i+1).padStart(2,'0');const pf=ey?ey.textContent.replace(num,'').trim():'';const cc=getComputedStyle(r).getPropertyValue('--cc').trim();return '<li style="--cc:'+cc+'"'+(r.hidden?' hidden':'')+'><a href="#'+r.id+'"><b>'+num+'</b><span>'+nm+'<small>'+pf+'</small></span></a></li>'}).join('')+'</ol>';
+zz.prepend(nav);zz.classList.add('hasrail');
+const links=[...nav.querySelectorAll('a')];const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+links.forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();rows[i].scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}));
+const set=i=>links.forEach((a,j)=>j===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)set(rows.indexOf(x.target))}),{rootMargin:'-45% 0px -45% 0px'});rows.forEach(r=>io.observe(r));
+new MutationObserver(()=>rows.forEach((r,i)=>{const li=links[i].parentNode;if(li.hidden!==r.hidden)li.hidden=r.hidden})).observe(zz,{subtree:true,attributes:true,attributeFilter:['hidden']})};
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})();
