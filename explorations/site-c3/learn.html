@@ -1978,6 +1978,12 @@ html.st2d .orl{top:34%;height:42%}
 }
 /* 12/18 Liz: team cards = homepage streamer card size at every width (homepage .crew .rail rule) */
 @media (min-width:901px) and (min-height:501px),(min-width:901px) and (pointer:fine){body.ip-about .tmcrew .rail{grid-auto-columns:min(calc((100% - 4*clamp(12px,1.5vw,34px))/5),calc((100svh - var(--crewfix,430px))*.62))!important}}
+/* 12/18 Liz "match height too": full names take two lines, so tighten the spacing around them to land on the homepage card height */
+@media (min-width:901px){
+body.ip-about #tmrail .tcard>h3{font-size:var(--nf,clamp(28px,2.1vw,46px))!important;line-height:1!important;height:clamp(28px,2.1vw,46px);display:flex;align-items:flex-end;white-space:nowrap;overflow:hidden;margin:20px 8px 6px!important}
+body.ip-about #tmrail .tcard>p.h{height:calc(clamp(28px,2.1vw,46px) * .5755);margin:0 8px 22px!important;display:flex;align-items:center;white-space:nowrap;overflow:hidden}
+body.ip-about #tmrail .tcard>p.h .need{font-size:9px;padding:2px 8px}
+}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -2252,6 +2258,9 @@ O.addEventListener('keydown',e=>{if(e.key==='ArrowRight')set(cur+1);if(e.key==='
 addEventListener('resize',lay);lay();
 const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();O.classList.add('in');set(0)}},{threshold:.35});io.observe(O);
 };document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
+
+/* 12/18 team names on one line like the streamer cards: shrink a name only if it doesn't fit */
+(function(){const fit=()=>{if(innerWidth<901)return;document.querySelectorAll('body.ip-about #tmrail .tcard>h3').forEach(h=>{h.style.removeProperty('--nf');const b=parseFloat(getComputedStyle(h).fontSize),w=h.clientWidth,s=h.scrollWidth;if(s>w+1)h.style.setProperty('--nf',Math.max(12,b*w/s*.98).toFixed(2)+'px')})};const go=()=>{fit();document.fonts&&document.fonts.ready.then(fit);addEventListener('resize',fit)};document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 </script><script>/* 12/17 Liz asked for more micro-interactions + scroll effects. Preview only: all off until switched on in the Motion panel (bottom left) or with ?mi=all / ?mi=words,drift,... Choices are remembered across pages. Everything stays off under Reduce Motion. */
 (()=>{
 const R=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;

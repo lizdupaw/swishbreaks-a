@@ -538,3 +538,9 @@ html.st2d .orl{top:34%;height:42%}
 }
 /* 12/18 Liz: team cards = homepage streamer card size at every width (homepage .crew .rail rule) */
 @media (min-width:901px) and (min-height:501px),(min-width:901px) and (pointer:fine){body.ip-about .tmcrew .rail{grid-auto-columns:min(calc((100% - 4*clamp(12px,1.5vw,34px))/5),calc((100svh - var(--crewfix,430px))*.62))!important}}
+/* 12/18 Liz "match height too": full names take two lines, so tighten the spacing around them to land on the homepage card height */
+@media (min-width:901px){
+body.ip-about #tmrail .tcard>h3{font-size:var(--nf,clamp(28px,2.1vw,46px))!important;line-height:1!important;height:clamp(28px,2.1vw,46px);display:flex;align-items:flex-end;white-space:nowrap;overflow:hidden;margin:20px 8px 6px!important}
+body.ip-about #tmrail .tcard>p.h{height:calc(clamp(28px,2.1vw,46px) * .5755);margin:0 8px 22px!important;display:flex;align-items:center;white-space:nowrap;overflow:hidden}
+body.ip-about #tmrail .tcard>p.h .need{font-size:9px;padding:2px 8px}
+}
