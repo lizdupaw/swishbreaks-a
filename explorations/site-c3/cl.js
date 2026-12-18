@@ -109,4 +109,13 @@ if(/[?&]faqal=center/.test(location.search))document.documentElement.classList.a
 c.querySelectorAll('.cbg').forEach((g,i)=>{const s=g.querySelector('small'),h=g.querySelector('h3'),u=g.querySelector('ul');const b=document.createElement('button');b.type='button';b.setAttribute('aria-expanded',false);b.append(s,h);b.insertAdjacentHTML('beforeend','<i aria-hidden="true"></i>');const x=document.createElement('div');x.className='cbx';x.append(u);g.prepend(b);g.append(x);
 b.onclick=()=>{const on=!g.classList.contains('open');g.classList.toggle('open',on);b.setAttribute('aria-expanded',on)}})})();
 /* ?sms=band mock: slim Text Swish strip */
-(()=>{if(!/[?&]sms=band/.test(location.search))return;document.documentElement.classList.add('smsband');const b=document.getElementById('text-swish-band');if(b)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){b.classList.add('on');o.disconnect()}},{threshold:.3}).observe(b)})();
+(()=>{if(/[?&]sms=panels/.test(location.search)){document.documentElement.classList.add('smspanels');return}document.documentElement.classList.add('smsband');const b=document.getElementById('text-swish-band');if(b)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){b.classList.add('on');o.disconnect()}},{threshold:.3}).observe(b)})();
+
+/* 12/18 Glossary A: index + definition panel. ?gl=grid = card grid */
+(()=>{const g=document.getElementById('glossary');if(!g)return;if(/[?&]gl=grid/.test(location.search)){document.documentElement.classList.add('glgrid');return}
+const D=JSON.parse(document.getElementById('gldata').textContent),T=[...g.querySelectorAll('.glt')],P=g.querySelector('.gld'),B=g.querySelector('.gldb'),N=P.querySelector('small b');let cur=0;
+const show=(i,tap)=>{cur=(i+D.length)%D.length;T.forEach((t,k)=>t.setAttribute('aria-pressed',k===cur));N.textContent=String(cur+1).padStart(2,'0');B.innerHTML='';const h=document.createElement('h3'),p=document.createElement('p');h.textContent=D[cur][0];p.textContent=D[cur][1];B.append(h,p);B.classList.remove('sw');void B.offsetWidth;B.classList.add('sw');
+if(tap&&matchMedia('(max-width:900px)').matches){const r=P.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight)P.scrollIntoView({block:'start',behavior:'smooth'})}};
+const hov=matchMedia('(hover:hover)').matches;T.forEach((t,i)=>{t.onclick=()=>show(i,1);if(hov)t.onmouseenter=()=>show(i)});
+g.querySelector('.glp').onclick=()=>show(cur-1);g.querySelector('.gln').onclick=()=>show(cur+1)})();
+if(/[?&]faqcol=1/.test(location.search))document.documentElement.classList.add('faqone');

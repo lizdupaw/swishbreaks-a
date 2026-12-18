@@ -2462,6 +2462,42 @@ html:not(.faqctr) #faq .fqlist{max-width:none}
 #faq .fqlt{padding:clamp(14px,1.9vh,22px) 0!important;font-size:clamp(20px,min(1.6vw,3.2vh),28px)!important}
 #faq .fqlt i{width:30px;height:30px}
 html.smsband body #wall{padding-top:clamp(70px,10vh,110px)!important}
+/* 12/18 Liz picked Glossary A: term index + definition panel. ?gl=grid = card grid with search */
+html:not(.glgrid) #glossary .gsr,html:not(.glgrid) #glossary .gll,html:not(.glgrid) #glossary .gne,html:not(.glgrid) #glossary .gmore{display:none!important}
+html.glgrid #glossary .gla{display:none}
+#glossary .gla{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(36px,6vw,110px);margin-top:clamp(28px,5vh,52px);align-items:start}
+#glossary .glx{columns:3;column-gap:clamp(18px,2.4vw,40px);border-top:1px solid #ffffff1a;padding-top:8px}
+#glossary .glt{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;width:100%;padding:clamp(7px,1.05vh,11px) 0;break-inside:avoid;font:700 clamp(12px,.9vw,14px)/1.25 var(--f-b,"Poppins");letter-spacing:.08em;text-transform:uppercase;color:#fffb;transition:color .25s}
+#glossary .glt:before{content:"";flex:none;width:0;height:3px;border-radius:3px;background:var(--cyan);transition:width .35s cubic-bezier(.22,1,.36,1),margin .35s cubic-bezier(.22,1,.36,1)}
+#glossary .glt:hover{color:#fff}
+#glossary .glt[aria-pressed=true]{color:var(--cyan)}
+#glossary .glt[aria-pressed=true]:before{width:18px;margin-right:12px}
+#glossary .glt:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+#glossary .gld{position:sticky;top:120px;min-height:clamp(260px,40vh,380px);padding:clamp(28px,3vw,44px);border-radius:24px;background:var(--ink,#0A0A0C);box-shadow:inset 0 0 0 1px #ffffff14;display:flex;flex-direction:column;overflow:hidden}
+#glossary .gld:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+#glossary .gld small{font:600 11px var(--f-b,"Poppins");letter-spacing:.22em;text-transform:uppercase;color:#fff8}
+#glossary .gld small b{color:var(--cyan)}
+#glossary .gldb{margin-top:auto}
+html body #glossary .gld h3{margin:0 0 16px;font:900 clamp(28px,2.8vw,48px)/1 var(--f-d,"Science Gothic");text-transform:uppercase;color:var(--cyan);overflow-wrap:anywhere}
+#glossary .gld p{margin:0;font-size:clamp(16px,1.25vw,20px);line-height:1.55;color:#fffd;min-height:3.1em}
+#glossary .gldb.sw{animation:glsw .45s cubic-bezier(.22,1,.36,1)}
+@keyframes glsw{from{opacity:0;transform:translateY(12px)}}
+#glossary .glnav{display:flex;gap:8px;margin-top:22px}
+#glossary .glnav button{all:unset;cursor:pointer;width:42px;height:42px;border-radius:50%;box-shadow:inset 0 0 0 1px #ffffff40;display:grid;place-items:center;transition:background .25s,color .25s}
+#glossary .glnav button:hover{background:var(--cyan);color:#000}
+#glossary .glnav button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media (max-width:900px){#glossary .gla{grid-template-columns:1fr}#glossary .glx{columns:2}#glossary .gld{position:relative;top:0;order:-1;min-height:0}#glossary .gldb{margin-top:40px}}
+@media (prefers-reduced-motion:reduce){#glossary .gldb.sw{animation:none}}
+/* 12/18 Liz picked the slim Text Swish band: default now. ?sms=panels = the two panels (Text Swish + Stay Connected) */
+html:not(.smspanels) #text-swish{display:none!important}
+html:not(.smspanels) #text-swish-band{display:block!important}
+html.smspanels #text-swish-band{display:none!important}
+html:not(.smspanels) body #wall{padding-top:clamp(70px,10vh,110px)!important}
+/* 12/18 Liz "can we make sections column": FAQ topics in two columns (4 + 3). ?faqcol=1 = one column */
+#faq .fqlc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,4vw,72px);align-items:start}
+html.faqone #faq .fqlc{grid-template-columns:1fr}
+#faq .fqlcol .fqlg:last-child{border-bottom:1px solid #ffffff26}
+@media (max-width:900px){#faq .fqlc{grid-template-columns:1fr}#faq .fqlcol+.fqlcol .fqlg:first-child{border-top:0}}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -2764,7 +2800,16 @@ if(/[?&]faqal=center/.test(location.search))document.documentElement.classList.a
 c.querySelectorAll('.cbg').forEach((g,i)=>{const s=g.querySelector('small'),h=g.querySelector('h3'),u=g.querySelector('ul');const b=document.createElement('button');b.type='button';b.setAttribute('aria-expanded',false);b.append(s,h);b.insertAdjacentHTML('beforeend','<i aria-hidden="true"></i>');const x=document.createElement('div');x.className='cbx';x.append(u);g.prepend(b);g.append(x);
 b.onclick=()=>{const on=!g.classList.contains('open');g.classList.toggle('open',on);b.setAttribute('aria-expanded',on)}})})();
 /* ?sms=band mock: slim Text Swish strip */
-(()=>{if(!/[?&]sms=band/.test(location.search))return;document.documentElement.classList.add('smsband');const b=document.getElementById('text-swish-band');if(b)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){b.classList.add('on');o.disconnect()}},{threshold:.3}).observe(b)})();
+(()=>{if(/[?&]sms=panels/.test(location.search)){document.documentElement.classList.add('smspanels');return}document.documentElement.classList.add('smsband');const b=document.getElementById('text-swish-band');if(b)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){b.classList.add('on');o.disconnect()}},{threshold:.3}).observe(b)})();
+
+/* 12/18 Glossary A: index + definition panel. ?gl=grid = card grid */
+(()=>{const g=document.getElementById('glossary');if(!g)return;if(/[?&]gl=grid/.test(location.search)){document.documentElement.classList.add('glgrid');return}
+const D=JSON.parse(document.getElementById('gldata').textContent),T=[...g.querySelectorAll('.glt')],P=g.querySelector('.gld'),B=g.querySelector('.gldb'),N=P.querySelector('small b');let cur=0;
+const show=(i,tap)=>{cur=(i+D.length)%D.length;T.forEach((t,k)=>t.setAttribute('aria-pressed',k===cur));N.textContent=String(cur+1).padStart(2,'0');B.innerHTML='';const h=document.createElement('h3'),p=document.createElement('p');h.textContent=D[cur][0];p.textContent=D[cur][1];B.append(h,p);B.classList.remove('sw');void B.offsetWidth;B.classList.add('sw');
+if(tap&&matchMedia('(max-width:900px)').matches){const r=P.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight)P.scrollIntoView({block:'start',behavior:'smooth'})}};
+const hov=matchMedia('(hover:hover)').matches;T.forEach((t,i)=>{t.onclick=()=>show(i,1);if(hov)t.onmouseenter=()=>show(i)});
+g.querySelector('.glp').onclick=()=>show(cur-1);g.querySelector('.gln').onclick=()=>show(cur+1)})();
+if(/[?&]faqcol=1/.test(location.search))document.documentElement.classList.add('faqone');
 </script><script>/* 12/17 Liz asked for more micro-interactions + scroll effects. Preview only: all off until switched on in the Motion panel (bottom left) or with ?mi=all / ?mi=words,drift,... Choices are remembered across pages. Everything stays off under Reduce Motion. */
 (()=>{
 const R=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
