@@ -123,3 +123,6 @@ if(/[?&]faqcol=1/.test(location.search))document.documentElement.classList.add('
 /* 12/18 Liz: bento Code of Conduct + FAQ cards are the default on Community. ?coc=rows|cards = older versions, ?faq=list = topic list. FAQ cards start closed */
 (()=>{const q=location.search,h=document.documentElement;if(/[?&]coc=(rows|cards|v1|old)/.test(q))h.classList.add('cocalt');if(/[?&]faq=list/.test(q))h.classList.add('faqlist');
 document.querySelectorAll('#faq .fqcq>button').forEach(b=>b.addEventListener('click',()=>{const c=b.parentElement,on=!c.classList.contains('open');c.classList.toggle('open',on);b.setAttribute('aria-expanded',on)}))})();
+
+/* 12/18 Liz: FAQ cards in 3 columns. ?faqcol=2 = the two-column version (8 + 8, doc order down then across) */
+(()=>{if(!/[?&]faqcol=2/.test(location.search))return;const g=document.querySelector('#faq .fqcg');if(!g)return;document.documentElement.classList.add('faqc2');const cards=[...g.querySelectorAll('.fqcq')],h=Math.ceil(cards.length/2);g.innerHTML='';[cards.slice(0,h),cards.slice(h)].forEach(L=>{const c=document.createElement('div');c.className='fqccol';L.forEach(x=>c.appendChild(x));g.appendChild(c)})})();

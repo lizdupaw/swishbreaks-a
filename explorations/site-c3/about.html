@@ -2670,6 +2670,12 @@ html body.ip #page #faq .fqc h2{text-align:left;margin:0!important}
 #faq .fqcx p{margin:8px 0 0;font-size:14.5px;line-height:1.6;color:#fffc;max-width:60ch}
 @media (max-width:700px){#faq .fqcg{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){#conduct .cbk,#faq .fqca,#faq .fqcq i{transition:none}}
+
+/* 12/18 Liz: FAQ card spacing felt weird (row-mates had different heights). Two independent columns, same 12px gap under every card */
+#faq .fqccol{display:flex;flex-direction:column;gap:12px;min-width:0}
+/* 12/18 Liz: 3 columns. ?faqcol=2 = two. Under 1000px one column */
+#faq .fqcg{grid-template-columns:repeat(3,minmax(0,1fr))}html.faqc2 #faq .fqcg{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:1000px){#faq .fqcg,html.faqc2 #faq .fqcg{grid-template-columns:1fr}}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -2986,6 +2992,9 @@ if(/[?&]faqcol=1/.test(location.search))document.documentElement.classList.add('
 /* 12/18 Liz: bento Code of Conduct + FAQ cards are the default on Community. ?coc=rows|cards = older versions, ?faq=list = topic list. FAQ cards start closed */
 (()=>{const q=location.search,h=document.documentElement;if(/[?&]coc=(rows|cards|v1|old)/.test(q))h.classList.add('cocalt');if(/[?&]faq=list/.test(q))h.classList.add('faqlist');
 document.querySelectorAll('#faq .fqcq>button').forEach(b=>b.addEventListener('click',()=>{const c=b.parentElement,on=!c.classList.contains('open');c.classList.toggle('open',on);b.setAttribute('aria-expanded',on)}))})();
+
+/* 12/18 Liz: FAQ cards in 3 columns. ?faqcol=2 = the two-column version (8 + 8, doc order down then across) */
+(()=>{if(!/[?&]faqcol=2/.test(location.search))return;const g=document.querySelector('#faq .fqcg');if(!g)return;document.documentElement.classList.add('faqc2');const cards=[...g.querySelectorAll('.fqcq')],h=Math.ceil(cards.length/2);g.innerHTML='';[cards.slice(0,h),cards.slice(h)].forEach(L=>{const c=document.createElement('div');c.className='fqccol';L.forEach(x=>c.appendChild(x));g.appendChild(c)})})();
 </script><script>/* 12/17 Liz asked for more micro-interactions + scroll effects. Preview only: all off until switched on in the Motion panel (bottom left) or with ?mi=all / ?mi=words,drift,... Choices are remembered across pages. Everything stays off under Reduce Motion. */
 (()=>{
 const R=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;

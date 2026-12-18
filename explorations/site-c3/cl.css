@@ -925,3 +925,9 @@ html body.ip #page #faq .fqc h2{text-align:left;margin:0!important}
 #faq .fqcx p{margin:8px 0 0;font-size:14.5px;line-height:1.6;color:#fffc;max-width:60ch}
 @media (max-width:700px){#faq .fqcg{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){#conduct .cbk,#faq .fqca,#faq .fqcq i{transition:none}}
+
+/* 12/18 Liz: FAQ card spacing felt weird (row-mates had different heights). Two independent columns, same 12px gap under every card */
+#faq .fqccol{display:flex;flex-direction:column;gap:12px;min-width:0}
+/* 12/18 Liz: 3 columns. ?faqcol=2 = two. Under 1000px one column */
+#faq .fqcg{grid-template-columns:repeat(3,minmax(0,1fr))}html.faqc2 #faq .fqcg{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:1000px){#faq .fqcg,html.faqc2 #faq .fqcg{grid-template-columns:1fr}}
