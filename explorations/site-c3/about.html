@@ -2806,6 +2806,50 @@ html.faqtabs #faq .fqside .fqcx p{margin-top:10px;font-size:13.5px;line-height:1
 /* 12/18 Liz: 03 / 04 text "so far away" from the number. Text now sits right after the number */
 html body #conduct .cbk.r3,html body #conduct .cbk.r4{grid-template-columns:auto minmax(0,1fr);column-gap:clamp(28px,3vw,52px)}
 html body #conduct .cbk.r3 .tb,html body #conduct .cbk.r4 .tb{max-width:64ch}
+/* 12/18 Liz: Text Swish "in a phone, like a text". Default; ?smsv=mini = strip */
+html:not(.smsphone) #text-swish-band .smsph{display:none}
+html.smsphone body #text-swish-band{background:none;border:0;padding:clamp(56px,8vh,90px) var(--pad) 0;overflow:hidden}
+html.smsphone body #text-swish-band:before,html.smsphone body #text-swish-band .smsbw{display:none}
+html.smsphone body #wall{padding-top:clamp(80px,11vh,120px)!important}
+#text-swish-band .smsph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,96px);align-items:end;border-bottom:1px solid #ffffff1f}
+#text-swish-band .sphl{align-self:center;padding-bottom:clamp(40px,6vh,64px)}
+html body.ip #page #text-swish-band .sphl h2{margin:0!important;text-align:left}
+#text-swish-band .sphnum{display:inline-flex;align-items:center;gap:14px;margin:clamp(18px,2.4vh,26px) 0 18px;font:900 clamp(20px,1.8vw,30px)/1 var(--f-d,"Science Gothic"),sans-serif;color:#fff;text-decoration:none;letter-spacing:.01em}
+#text-swish-band .sphnum i{width:40px;height:40px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font:600 16px var(--f-b,"Poppins");font-style:normal;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+#text-swish-band .sphnum:hover i{transform:rotate(-45deg)}
+#text-swish-band .sphl .need{display:flex;width:max-content}
+/* the phone: sits on the section's bottom line, cropped at the bottom so it stays short */
+#text-swish-band .sphd{justify-self:start;width:min(100%,360px);height:clamp(400px,52vh,470px);padding:12px 12px 0;border-radius:48px 48px 0 0;background:#0A0A0C;box-shadow:inset 0 0 0 1px #ffffff1f,0 -30px 80px -40px #02f0f833}
+#text-swish-band .sphs{position:relative;height:100%;display:flex;flex-direction:column;border-radius:38px 38px 0 0;background:#161618;overflow:hidden}
+#text-swish-band .sphs:before{content:"";position:absolute;left:50%;top:10px;width:92px;height:24px;margin-left:-46px;border-radius:99px;background:#0A0A0C}
+#text-swish-band .spht{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:48px 22px 14px;border-bottom:1px solid #ffffff12}
+#text-swish-band .sphavw{width:40px;height:40px;border-radius:50%;background:#232327;display:grid;place-items:center;margin-bottom:6px}
+#text-swish-band .sphav{width:18px;height:auto}
+#text-swish-band .spht b{font:600 15px var(--f-b,"Poppins");color:#fff}
+#text-swish-band .spht small{font:400 12px var(--f-b,"Poppins");color:#fff8}
+#text-swish-band .sphm{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px 16px 12px;min-height:0}
+#text-swish-band .sphts{align-self:stretch;font:500 11px var(--f-b,"Poppins");color:#fff6;margin-bottom:4px}
+#text-swish-band .sphb{margin:0;max-width:84%;padding:10px 14px;border-radius:18px 18px 18px 6px;background:#2c2c31;color:#fff;font:400 13.5px/1.45 var(--f-b,"Poppins")}
+#text-swish-band .sphty{display:none;gap:4px;padding:12px 14px;border-radius:18px 18px 18px 6px;background:#2c2c31}
+#text-swish-band .sphty i{width:7px;height:7px;border-radius:50%;background:#fff9;animation:sphdot 1s infinite}
+#text-swish-band .sphty i:nth-child(2){animation-delay:.15s}#text-swish-band .sphty i:nth-child(3){animation-delay:.3s}
+@keyframes sphdot{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+#text-swish-band .sphf{display:flex;align-items:center;gap:6px;margin:0 12px 14px;padding:5px 5px 5px 16px;border-radius:99px;background:#0A0A0C;box-shadow:inset 0 0 0 1px #ffffff1f;transition:box-shadow .25s}
+#text-swish-band .sphf:focus-within{box-shadow:inset 0 0 0 1px #fff}
+#text-swish-band .sphf input{all:unset;flex:1;min-width:0;height:36px;font:14px var(--f-b,"Poppins");color:#fff}
+#text-swish-band .sphf input::placeholder{color:#fff8}
+#text-swish-band .sphf button{all:unset;cursor:pointer;flex:none;height:36px;padding:0 14px;border-radius:99px;background:var(--cyan);color:#000;font:600 11px var(--f-b,"Poppins");letter-spacing:.08em;text-transform:uppercase}
+#text-swish-band .sphf button:hover{background:#fff}
+/* texts arrive when the section comes into view: typing dots, then each bubble */
+@media (prefers-reduced-motion:no-preference){
+#text-swish-band.js-sph .sphb{opacity:0;transform:translateY(10px) scale(.96);transform-origin:left bottom}
+#text-swish-band.js-sph.on .sphty{display:flex;animation:sphty 1.5s steps(1,end) forwards}
+@keyframes sphty{0%{display:flex}99%{display:flex}100%{display:none}}
+#text-swish-band.js-sph.on .sphb{animation:sphin .5s cubic-bezier(.22,1,.36,1) forwards}
+#text-swish-band.js-sph.on .sphb.b1{animation-delay:1.5s}#text-swish-band.js-sph.on .sphb.b2{animation-delay:2.4s}
+@keyframes sphin{to{opacity:1;transform:none}}}
+@media (max-width:760px){#text-swish-band .smsph{grid-template-columns:1fr;gap:28px}#text-swish-band .sphl{padding-bottom:0}#text-swish-band .sphd{width:100%;height:440px}}
+@media (max-width:760px){#text-swish-band .sphd{height:auto}#text-swish-band .sphs{height:auto}#text-swish-band .sphm{flex:none;padding-bottom:16px}}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -3147,8 +3191,10 @@ if(!/[?&]faqv=pills/.test(location.search)){document.documentElement.classList.a
 })();
 /* 12/18 Text Swish mocks: ?smsv=card | ?smsv=line */
 /* 12/18 Liz: thin Text Swish strip is the default. ?smsv=band = earlier band */
-(()=>{const m=(location.search.match(/[?&]smsv=(card|line|band)/)||[])[1];if(m!=='band')document.documentElement.classList.add('sms'+(m||'mini'))})();
+/* 12/18 Liz: Text Swish as a text on a phone is the default. ?smsv=mini = slim strip */
+(()=>{const m=(location.search.match(/[?&]smsv=(card|line|band|mini)/)||[])[1];if(m!=='band')document.documentElement.classList.add('sms'+(m||'phone'))})();
 if(/[?&]fqx=old/.test(location.search))document.documentElement.classList.add('fqxold');
+(()=>{const b=document.getElementById('text-swish-band');if(!b||!document.documentElement.classList.contains('smsphone'))return;b.classList.add('js-sph');if(!('IntersectionObserver' in window)){b.classList.add('on');return}const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){b.classList.add('on');o.disconnect()}}),{threshold:.35});o.observe(b)})();
 </script><script>/* 12/17 Liz asked for more micro-interactions + scroll effects. Preview only: all off until switched on in the Motion panel (bottom left) or with ?mi=all / ?mi=words,drift,... Choices are remembered across pages. Everything stays off under Reduce Motion. */
 (()=>{
 const R=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
