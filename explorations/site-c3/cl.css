@@ -604,3 +604,20 @@ html body.ip-community #conduct .cbl h2.d{font-size:clamp(30px,min(3.1vw,5.6vh),
 /* 12/18 no-repeat pass: Pokémon slot has no card art yet, placeholder card instead of the homepage Poke cover */
 .b1f .b1ph{display:grid;place-items:center;width:100%;height:100%;border-radius:calc(clamp(12px,1vw,18px) - 5px);background:radial-gradient(120% 80% at 50% 0%,#0b2a4a,#05070c 70%);text-align:center;padding:10px}
 .b1r .b1slot .b1ph{display:none}
+/* 12/18 Liz "code of conduct isnt finished": finishing pass. Sticky side tracks which rule you're on (Rule 01 / 04 + 4-step bar), rules slide in as you scroll, the gradient edge draws down, the rule in view lights up. ?cocfx=off = previous static version; off under Reduce Motion */
+#conduct .cbp{display:flex;align-items:center;gap:16px;margin-top:clamp(20px,3vh,30px)}
+#conduct .cbn{font:600 11px var(--f-b);letter-spacing:.22em;text-transform:uppercase;color:#fff9;white-space:nowrap}
+#conduct .cbn b{color:var(--lime);font-weight:700;display:inline-block;min-width:2ch}
+#conduct .cbt{display:flex;gap:6px;flex:1;max-width:220px}
+#conduct .cbt i{flex:1;height:3px;border-radius:3px;background:#ffffff1f;transition:background .4s}
+#conduct .cbt i.on{background:linear-gradient(90deg,var(--lime),var(--cyan))}
+html.cocfx #conduct .cbg{opacity:0;transform:translateX(40px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1),box-shadow .4s}
+html.cocfx #conduct .cbg.in{opacity:1;transform:none}
+html.cocfx #conduct .cbg:after{transform:scaleY(0);transform-origin:top;transition:transform 1s .25s cubic-bezier(.22,1,.36,1)}
+html.cocfx #conduct .cbg.in:after{transform:none}
+html.cocfx #conduct .cbg.in.act{box-shadow:inset 0 0 0 1.5px #02f0f840,0 30px 70px -30px #02f0f866}
+html.cocfx #conduct .cbg.in.act small{color:var(--cyan)}
+@media (hover:hover){html.cocfx #conduct .cbg.in:hover{transform:translateX(-6px)}}
+@media (max-width:900px){#conduct .cbp{display:none}html.cocfx #conduct .cbg{transform:translateY(30px)}}
+html:not(.cocfx) #conduct .cbp{display:none}
+@media (prefers-reduced-motion:reduce){html.cocfx #conduct .cbg,html.cocfx #conduct .cbg:after{opacity:1;transform:none;transition:none}}
