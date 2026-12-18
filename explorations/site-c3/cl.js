@@ -126,3 +126,13 @@ document.querySelectorAll('#faq .fqcq>button').forEach(b=>b.addEventListener('cl
 
 /* 12/18 Liz: FAQ cards in 3 columns. ?faqcol=2 = the two-column version (8 + 8, doc order down then across) */
 (()=>{if(!/[?&]faqcol=2/.test(location.search))return;const g=document.querySelector('#faq .fqcg');if(!g)return;document.documentElement.classList.add('faqc2');const cards=[...g.querySelectorAll('.fqcq')],h=Math.ceil(cards.length/2);g.innerHTML='';[cards.slice(0,h),cards.slice(h)].forEach(L=>{const c=document.createElement('div');c.className='fqccol';L.forEach(x=>c.appendChild(x));g.appendChild(c)})})();
+/* 12/18 FAQ mocks: ?faqv=grid (even grid, answer panel under the row), ?faqv=lines (plain divider rows) */
+(()=>{const m=(location.search.match(/[?&]faqv=(grid|lines)/)||[])[1];if(!m)return;const h=document.documentElement,g=document.querySelector('#faq .fqcg');if(!g)return;
+if(m==='lines'){h.classList.add('faqlines');return}
+h.classList.add('faqgrid');const cards=[...g.querySelectorAll('.fqcq')];g.innerHTML='';cards.forEach(c=>g.appendChild(c));let pan=null,cur=null;
+const close=()=>{if(pan)pan.remove();pan=null;if(cur){cur.classList.remove('act');cur.querySelector('button').setAttribute('aria-expanded','false')}cur=null};
+cards.forEach((c,i)=>{const b=c.querySelector('button');b.addEventListener('click',e=>{e.stopImmediatePropagation();c.classList.remove('open');const same=cur===c;close();if(same)return;
+ const n=getComputedStyle(g).gridTemplateColumns.split(' ').length,end=Math.min(Math.ceil((i+1)/n)*n,cards.length)-1;
+ pan=document.createElement('div');pan.className='fqcp';pan.setAttribute('role','region');pan.innerHTML='<small>'+c.querySelector('small').textContent+'</small><b>'+b.querySelector('span').lastChild.textContent+'</b>'+c.querySelector('.fqca>div').innerHTML;
+ cards[end].after(pan);cur=c;c.classList.add('act');b.setAttribute('aria-expanded','true')},true)});
+const x=document.querySelector('#faq .fqcx');if(x){x.classList.add('ingrid');g.appendChild(x)}let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;close()}})})();

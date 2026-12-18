@@ -2444,6 +2444,33 @@ html body.ip #page #faq .fqc h2{text-align:left;margin:0!important}
 /* 12/18 Liz: 3 columns. ?faqcol=2 = two. Under 1000px one column */
 #faq .fqcg{grid-template-columns:repeat(3,minmax(0,1fr))}html.faqc2 #faq .fqcg{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:1000px){#faq .fqcg,html.faqc2 #faq .fqcg{grid-template-columns:1fr}}
+/* 12/18 Liz: 3 stacked columns "not great". Two mocks: ?faqv=grid = even card grid, answer opens in a full-width panel under its row. ?faqv=lines = 3 columns of plain rows with divider lines, no card boxes */
+html.faqgrid #faq .fqcg{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+html.faqgrid #faq .fqcq{display:flex}html.faqgrid #faq .fqcq>button{align-items:center;min-height:100px}html.faqgrid #faq .fqcq .fqca{display:none}
+html.faqgrid #faq .fqcq.act{box-shadow:inset 0 0 0 1px #ffffff55}html.faqgrid #faq .fqcq.act i{transform:rotate(180deg);background:#fff;color:#000;box-shadow:none}
+#faq .fqcp{grid-column:1/-1;padding:clamp(22px,2.2vw,32px) clamp(24px,2.6vw,40px);border-radius:18px;background:#232327;animation:fqcpin .4s cubic-bezier(.22,1,.36,1)}
+#faq .fqcp small{display:block;margin-bottom:6px;font:400 14px/1 var(--f-e,"Bebas Neue"),Impact,sans-serif;letter-spacing:.08em;color:#fff8}
+#faq .fqcp b{display:block;font:600 clamp(15px,1.1vw,18px)/1.35 var(--f-b,"Poppins"),sans-serif;margin-bottom:10px}
+#faq .fqcp p{margin:0 0 10px;font-size:14.5px;line-height:1.65;color:#fffc;max-width:90ch}
+@keyframes fqcpin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (max-width:1000px){html.faqgrid #faq .fqcg{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){#faq .fqcp{animation:none}}
+html.faqlines #faq .fqcg{column-gap:clamp(28px,3.4vw,60px)}html.faqlines #faq .fqccol{gap:0}
+html.faqlines #faq .fqcq{background:none!important;border-radius:0;box-shadow:none!important;border-top:1px solid #ffffff1f}html.faqlines #faq .fqccol .fqcq:last-child{border-bottom:1px solid #ffffff1f}
+html.faqlines #faq .fqcq>button{padding:18px 0}html.faqlines #faq .fqca>div{padding-left:0;padding-right:0}
+@media (max-width:1000px){html.faqlines #faq .fqcg{row-gap:0}html.faqlines #faq .fqccol:not(:last-child) .fqcq:last-child{border-bottom:0}}
+html.faqgrid #faq .fqcx.ingrid{margin:0;grid-column:span 2;display:flex;flex-direction:column;justify-content:center;border-radius:18px}
+@media (max-width:1000px){html.faqgrid #faq .fqcx.ingrid{grid-column:auto}}
+html.faqgrid #faq .fqcq.act i::before{border-color:#000}
+/* 12/18 Liz: on hover highlight the rule numbers. Number fills with the blue to cyan gradient (no green, per her earlier rule-card note) */
+#conduct .cbk .no{background:linear-gradient(120deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;background-size:100% 100%;transition:-webkit-text-stroke-color .4s,color .4s,filter .4s}
+#conduct .cbk .no{color:#0000}
+@media (hover:hover){html body #conduct .cbk:hover .no{-webkit-text-stroke-color:#0000;color:#0000;-webkit-text-fill-color:#0000;filter:drop-shadow(0 0 18px #02f0f855)}}
+#conduct .cbk .no{-webkit-text-fill-color:#23232700}
+@media (hover:hover){html body #conduct .cbk:not(:hover) .no{background:none}}
+@media (hover:none){html body #conduct .cbk .no{background:none}}
+/* 12/18 Liz: number size consistent. All four rule numbers match 01 / 02 */
+html body #conduct .cbk.r3 .no,html body #conduct .cbk.r4 .no{font-size:clamp(48px,4.6vw,80px)}
 html:not(.mock) .mock-only{display:none!important}
 .pin2{position:relative;height:230vh;background:var(--char,#1b1b1d)}
 .pin2 .p2s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -2763,6 +2790,16 @@ document.querySelectorAll('#faq .fqcq>button').forEach(b=>b.addEventListener('cl
 
 /* 12/18 Liz: FAQ cards in 3 columns. ?faqcol=2 = the two-column version (8 + 8, doc order down then across) */
 (()=>{if(!/[?&]faqcol=2/.test(location.search))return;const g=document.querySelector('#faq .fqcg');if(!g)return;document.documentElement.classList.add('faqc2');const cards=[...g.querySelectorAll('.fqcq')],h=Math.ceil(cards.length/2);g.innerHTML='';[cards.slice(0,h),cards.slice(h)].forEach(L=>{const c=document.createElement('div');c.className='fqccol';L.forEach(x=>c.appendChild(x));g.appendChild(c)})})();
+/* 12/18 FAQ mocks: ?faqv=grid (even grid, answer panel under the row), ?faqv=lines (plain divider rows) */
+(()=>{const m=(location.search.match(/[?&]faqv=(grid|lines)/)||[])[1];if(!m)return;const h=document.documentElement,g=document.querySelector('#faq .fqcg');if(!g)return;
+if(m==='lines'){h.classList.add('faqlines');return}
+h.classList.add('faqgrid');const cards=[...g.querySelectorAll('.fqcq')];g.innerHTML='';cards.forEach(c=>g.appendChild(c));let pan=null,cur=null;
+const close=()=>{if(pan)pan.remove();pan=null;if(cur){cur.classList.remove('act');cur.querySelector('button').setAttribute('aria-expanded','false')}cur=null};
+cards.forEach((c,i)=>{const b=c.querySelector('button');b.addEventListener('click',e=>{e.stopImmediatePropagation();c.classList.remove('open');const same=cur===c;close();if(same)return;
+ const n=getComputedStyle(g).gridTemplateColumns.split(' ').length,end=Math.min(Math.ceil((i+1)/n)*n,cards.length)-1;
+ pan=document.createElement('div');pan.className='fqcp';pan.setAttribute('role','region');pan.innerHTML='<small>'+c.querySelector('small').textContent+'</small><b>'+b.querySelector('span').lastChild.textContent+'</b>'+c.querySelector('.fqca>div').innerHTML;
+ cards[end].after(pan);cur=c;c.classList.add('act');b.setAttribute('aria-expanded','true')},true)});
+const x=document.querySelector('#faq .fqcx');if(x){x.classList.add('ingrid');g.appendChild(x)}let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;close()}})})();
 </script><script>/* 12/17 Liz asked for more micro-interactions + scroll effects. Preview only: all off until switched on in the Motion panel (bottom left) or with ?mi=all / ?mi=words,drift,... Choices are remembered across pages. Everything stays off under Reduce Motion. */
 (()=>{
 const R=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
