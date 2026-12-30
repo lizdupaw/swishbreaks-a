@@ -3,8 +3,6 @@
 if (document.documentElement.classList.contains('mo')) {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), smooth = t => t * t * (3 - 2 * t);
-const bar = () => $('.top').offsetHeight;
-let view = null, ready = false;
 
 // ---- arriving: headlines rise line by line, cards are dealt, colors sweep in, stats count up
 const parts = [];
@@ -20,6 +18,7 @@ add('up', '.lead,.eye,.who dl>div,.says h3,.says th,.lines li,.says td,.cap,.lab
 const nums = $$('.who dt,.stat b').map(e => { const [, n, end] = e.textContent.match(/^([\d.]+)(.*)$/); return { e, to: +n, dec: (n.split('.')[1] || '').length, end, run: 0 }; });
 const show = (n, v) => { n.e.textContent = v.toFixed(n.dec) + n.end; };
 function count(n, wait = 250) {
+  show(n, n.to); n.e.style.minWidth = ''; n.e.style.minWidth = Math.ceil(n.e.offsetWidth) + 'px'; show(n, 0);
   const me = ++n.run, t0 = performance.now() + wait;
   requestAnimationFrame(function step(t) { if (me !== n.run) return; const k = clamp((t - t0) / 1800); show(n, n.to * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); });
 }
@@ -28,58 +27,43 @@ let first = 0;
 const seen = new IntersectionObserver(list => {
   let i = 0;
   list.filter(x => x.isIntersecting).sort((a, b) => a.target.compareDocumentPosition(b.target) & 4 ? -1 : 1).forEach(({ target: e }) => {
-    seen.unobserve(e); e.style.setProperty('--d', first + Math.min(i++, 9) * .08 + 's'); e.classList.add('came');
+    seen.unobserve(e); e.style.setProperty('--wait', first + Math.min(i++, 9) * .08 + 's'); e.classList.add('came');
     nums.forEach(n => { if (e.contains(n.e)) count(n); });
     if (e.matches('.end .mark')) e.classList.add('play');
-    clearTimeout(e.done); e.done = setTimeout(() => { e.classList.remove('came', 'rv', 'rise', 'deal', 'sweep', 'up'); e.style.removeProperty('--d'); }, 3600);
+    clearTimeout(e.done); e.done = setTimeout(() => { e.classList.remove('came', 'rv', 'rise', 'deal', 'sweep', 'up'); e.style.removeProperty('--wait'); }, 3600);
   });
   first = 0;
 }, { rootMargin: '0px 0px -8% 0px' });
-const near = new IntersectionObserver(l => { if (l.some(x => x.isIntersecting)) { near.disconnect(); spin(); } }, { threshold: .4 });
-function set(v) {
-  nums.forEach(n => { n.run++; show(n, n.to); if (v.contains(n.e)) { n.e.style.minWidth = ''; n.e.style.minWidth = Math.ceil(n.e.offsetWidth) + 'px'; show(n, 0); } });
-  parts.forEach(({ e, kind }) => {
-    seen.unobserve(e); if (!v.contains(e)) return;
-    clearTimeout(e.done); e.classList.remove('came', 'play'); e.classList.add('rv', kind);
-  });
-}
-function arrive() { if (!view || !ready) return; parts.forEach(({ e }) => { if (view.contains(e)) seen.observe(e); }); near.disconnect(); if (view.contains(globe)) near.observe(globe); }
+parts.forEach(({ e, kind }) => e.classList.add('rv', kind)); nums.forEach(n => show(n, 0));
 
-// ---- scenes that follow the scroll
+// ---- the cover: the S drifts apart as you leave, and the photo under it moves slower than the page
 const mark = $('#mark'), photo = $('.who .bg');
-const side = $('#kinds-of-photo'), win = $('.win', side), row = $('.kinds', side), line = $('.run b', side), roomy = matchMedia('(min-width:1101px) and (min-height:600px)');
-const fan = $('#big-hits'), pane = $('.pane', fan), deck = $$('.deck img', fan), ring = $('.ring', fan), title = $('.h', fan), copy = $$('.cp', fan).map(c => $$('.drop', c)), tall = matchMedia('(min-height:560px)');
-let dist = 0;
+function drift() {
+  const vh = innerHeight, r = photo.parentNode.getBoundingClientRect(); if (r.bottom < 0) return;
+  const k = clamp((vh - r.top) / (vh + r.height)); mark.style.setProperty('--o', smooth(clamp(scrollY / vh)));
+  photo.style.transform = `translate3d(0,${((k - .5) * 9).toFixed(2)}%,0) scale(${(1.1 + k * .05).toFixed(3)})`;
+}
+let due = false; addEventListener('scroll', () => { if (!due) { due = true; requestAnimationFrame(() => { due = false; drift(); }); } }, { passive: true });
+
+// ---- Big hits: five cards fan out, four fall away, the best one lands in the ring. Plays when you get there; press to deal again.
+const fan = $('#big-hits'), box5 = $('.deck', fan), deck = $$('img', box5), ring = $('.ring', fan), title = $('.h', fan), copy = $$('.cp', fan).map(c => $$('.drop,.again', c));
 const titleEnd = () => { const g = document.createRange(), w = document.createTreeWalker(title, 4); let x = 0; while (w.nextNode()) { g.selectNodeContents(w.currentNode); x = Math.max(x, g.getBoundingClientRect().right); } return x; };
-function size() {
-  side.classList.toggle('on', roomy.matches); fan.classList.toggle('on', tall.matches);
-  side.style.height = row.style.transform = '';
-  if (roomy.matches && view && view.contains(side)) { dist = Math.max(0, row.offsetWidth - win.clientWidth); side.style.height = innerHeight - bar() + dist + innerHeight * .3 + 'px'; }
-  if (!tall.matches) { [...deck, ...copy.flat(), ring].forEach(e => e.removeAttribute('style')); }
-  scene();
+let hand = 0, told = false;
+function pose(p) {
+  const vh = innerHeight, vw = innerWidth, open = smooth(clamp(p / .36)), go = clamp((p - .46) / .36), w = deck[0].offsetWidth, h = deck[0].offsetHeight;
+  const half = vw > 760 ? vw / 2 - titleEnd() - 56 : vw / 2 - 12, wide = clamp((half / w - .757) / 1.08, .3, 1);
+  deck.forEach(c => {
+    const s = +c.dataset.s, a = Math.abs(s), sg = Math.sign(s); c.style.visibility = 'visible';
+    if (!s) { c.style.transform = `translateY(${(-14 * open * (1 - go)).toFixed(1)}px) scale(${(1 - .06 * smooth(go)).toFixed(3)})`; return; }
+    c.style.transform = `translate(${(sg * w * (a > 1 ? 1.08 : .58) * open * wide + sg * vw * (a > 1 ? .1 : .06) * go).toFixed(1)}px,${(h * (a > 1 ? .09 : .015) * open + vh * .95 * go * (.5 + .5 * go)).toFixed(1)}px) rotate(${(sg * (a > 1 ? 26 : 13) * open * Math.max(.6, wide) + sg * 35 * go).toFixed(1)}deg)`;
+    c.style.opacity = go < 1 ? 1 : 0; c.style.setProperty('--sh', open.toFixed(2));
+  });
+  const land = clamp((go - .6) / .4); ring.style.opacity = land; ring.style.scale = .8 + .2 * smooth(land);
+  if (!told) copy.forEach(els => els.forEach((e, i) => { const t = clamp(clamp((go - .55) / .4) * 1.3 - i * .2); e.style.opacity = t.toFixed(2); e.style.transform = t < 1 ? `translateY(${(48 * (1 - smooth(t))).toFixed(1)}px)` : ''; }));
+  if (p >= 1) told = true;
 }
-const along = (sec, h) => clamp((bar() - sec.getBoundingClientRect().top) / Math.max(1, sec.offsetHeight - h));
-function scene() {
-  if (!view) return; const vh = innerHeight, vw = innerWidth;
-  if (view.contains(mark)) {
-    mark.style.setProperty('--o', smooth(clamp(scrollY / vh)));
-    const r = photo.parentNode.getBoundingClientRect(), k = clamp((vh - r.top) / (vh + r.height)); photo.style.transform = `translate3d(0,${((k - .5) * 9).toFixed(2)}%,0) scale(${(1.1 + k * .05).toFixed(3)})`;
-  }
-  if (view.contains(side) && roomy.matches) { const k = along(side, vh - bar()); row.style.transform = `translate3d(${(-k * dist).toFixed(1)}px,0,0)`; win.style.setProperty('--m', Math.min(k * dist, 72).toFixed(0) + 'px'); line.style.transform = `scaleX(${Math.max(.04, k)})`; }
-  if (view.contains(fan) && tall.matches) {
-    const p = along(fan, pane.offsetHeight), open = smooth(clamp(p / .36)), go = clamp((p - .46) / .36), w = deck[0].offsetWidth, h = deck[0].offsetHeight, half = vw > 760 ? vw / 2 - titleEnd() - 56 : vw / 2 - 12, wide = clamp((half / w - .757) / 1.08, .3, 1);
-    deck.forEach(c => {
-      const s = +c.dataset.s, a = Math.abs(s), sg = Math.sign(s);
-      if (!s) { c.style.transform = `translateY(${(-14 * open * (1 - go)).toFixed(1)}px) scale(${(1 - .06 * smooth(go)).toFixed(3)})`; return; }
-      c.style.transform = `translate(${(sg * w * (a > 1 ? 1.08 : .58) * open * wide + sg * vw * (a > 1 ? .1 : .06) * go).toFixed(1)}px,${(h * (a > 1 ? .09 : .015) * open + vh * .95 * go * (.5 + .5 * go)).toFixed(1)}px) rotate(${(sg * (a > 1 ? 26 : 13) * open * Math.max(.6, wide) + sg * 35 * go).toFixed(1)}deg)`;
-      c.style.opacity = go < 1 ? 1 : 0; c.style.setProperty('--sh', open.toFixed(2));
-    });
-    const land = clamp((go - .6) / .4); ring.style.opacity = land; ring.style.scale = .8 + .2 * smooth(land);
-    copy.forEach(els => els.forEach((e, i) => { const t = clamp(clamp((go - .55) / .4) * 1.3 - i * .2); e.style.opacity = t.toFixed(2); e.style.transform = `translateY(${(48 * (1 - smooth(t))).toFixed(1)}px)`; }));
-  }
-}
-let due = false; const soon = () => { if (!due) { due = true; requestAnimationFrame(() => { due = false; scene(); }); } };
-addEventListener('scroll', soon, { passive: true }); addEventListener('resize', size); addEventListener('load', size);
+function deal() { const me = ++hand, t0 = performance.now(); requestAnimationFrame(function step(t) { if (me !== hand) return; const p = clamp((t - t0) / 3600); pose(p); if (p < 1) requestAnimationFrame(step); }); }
+$('.again', fan).addEventListener('click', deal); box5.addEventListener('click', deal); pose(0);
 
 // ---- the globe: turns to New York while cities light up. Same drawing as the site; the cities are examples.
 const globe = $('#globe'), cv = document.createElement('canvas'), cx = cv.getContext('2d'), D = Math.PI / 180, NYC = [40.71, -74.01];
@@ -134,10 +118,11 @@ if (mouse) $('#pop').addEventListener('mousemove', e => { held.style.transform =
 const tally = { e: $('[data-demo=count] .num'), to: 2.9, dec: 1, end: 'M+', run: 0 };
 ['click', 'mouseenter'].forEach(t => $('[data-demo=count]').addEventListener(t, () => count(tally, 0)));
 
-// ---- script.js says which chapter is on, and when the headline font is in
-document.addEventListener('chapter', e => {
-  view = e.detail; first = view.contains(mark) && mark.classList.contains('play') && !ready ? 1.05 : 0; spinning++; turn = 0; globe.classList.remove('home');
-  set(view); size(); draw(0); arrive();
-});
-document.addEventListener('type-ready', () => { ready = true; size(); requestAnimationFrame(arrive); });
+// ---- start once script.js says the headline font is in
+const once = (e, share, run) => { const io = new IntersectionObserver(l => { if (l.some(x => x.isIntersecting)) { io.disconnect(); run(); } }, { threshold: share }); io.observe(e); };
+draw(0); drift();
+document.addEventListener('type-ready', () => requestAnimationFrame(() => {
+  first = mark.classList.contains('play') && scrollY < innerHeight / 2 ? 1.05 : 0; drift();
+  parts.forEach(({ e }) => seen.observe(e)); once(globe, .4, spin); once(box5, .6, deal);
+}), { once: true });
 }
