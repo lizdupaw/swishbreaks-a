@@ -15,7 +15,7 @@ function tuck() {
       was.set(h, h.innerHTML);
       const lines = [[]];
       const walk = (n, cls) => n.childNodes.forEach(k => k.nodeName === 'BR' ? (!k.className || phone.matches) && lines.push([]) : k.nodeType === 3 ? k.data.trim() && lines.at(-1).push([k.data.trim(), cls]) : walk(k, k.className));
-      walk(h, ''); h.replaceChildren(...lines.map(l => { const s = document.createElement('span'); s.className = 'ln ' + l[0][1]; s.textContent = l.map(p => p[0]).join(' '); return s; }));
+      walk(h, ''); h.replaceChildren(...lines.map(l => { const s = document.createElement('span'); s.className = 'ln ' + l[0][1]; s.textContent = l.map(p => p[0]).join(' '); s.style.setProperty('--i', lines.indexOf(l)); return s; }));
     }
     $$('.ln', h).forEach(s => { s.style.marginLeft = pull(s.textContent); });
   });
@@ -40,6 +40,7 @@ function route(first) {
   const nx = order[(order.indexOf(key) + 1) % order.length], f = $('#nextlink');
   f.href = '#' + nx; $('b', f).textContent = nx === 'start' ? 'Back to the start' : names[nx]; $('span', f).hidden = nx === 'start';
   openMenu(false); clearGlows(); if (document.fonts.check('900 20px "Science Gothic"')) tuck();
+  document.dispatchEvent(new CustomEvent('chapter', { detail: view }));
   if (target && target !== $('section', view)) target.scrollIntoView(); else if (!first || id) scrollTo(0, 0);
   if (!first) $('#main').focus({ preventScroll: true });
   if (key === 'motion' && !still) setTimeout(playIntro, 500);
@@ -162,5 +163,6 @@ if (!still) {
 }
 
 route(true);
+Promise.race([Promise.all([document.fonts.load('900 20px "Science Gothic"'), document.fonts.ready]), new Promise(r => setTimeout(r, 1500))]).then(() => { tuck(); document.dispatchEvent(new Event('type-ready')); }, () => document.dispatchEvent(new Event('type-ready')));
 document.fonts.ready.then(tuck);
 }

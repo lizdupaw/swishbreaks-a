@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;600;700&family=Science+Gothic:wdth,wght@50..100,700..900&display=swap">
 <link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>{const c=document.documentElement.classList;c.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('mo')}</script>
 </head>
 <body>
 
@@ -56,7 +56,7 @@
     <div><a class="big" href="#layout">Layout</a></div>
     <div><a class="big" href="#elements">Elements</a><a href="#shapes">Shapes</a><a href="#small-elements">Small elements</a></div>
     <div><a class="big" href="#photos">Photos</a><a href="#kinds-of-photo">Kinds of photo</a></div>
-    <div><a class="big" href="#cards">Cards</a></div>
+    <div><a class="big" href="#cards">Cards</a><a href="#big-hits">Big hits</a></div>
     <div><a class="big" href="#buttons">Buttons</a></div>
     <div><a class="big" href="#motion">Motion</a><a href="#easter-eggs">Easter eggs</a></div>
     <div><a class="big" href="#in-use">In use</a></div>
@@ -131,16 +131,16 @@
       <p class="lead">Ten channels on three platforms. Every name gets its own neon S. Use that color on the cover and in the name, nowhere&nbsp;else.</p>
     </div>
     <ul class="chans" tabindex="0" aria-label="The ten channels">
-      <li style="--k:#04A5FE"><img src="img/ch-breaks-wn.webp" alt="" loading="lazy"><h3>Breaks</h3><p>Whatnot</p></li>
-      <li style="--k:#DF7D00"><img src="img/ch-hits-wn.webp" alt="" loading="lazy"><h3>Hits</h3><p>Whatnot</p></li>
-      <li style="--k:#FBED00"><img src="img/ch-poke-wn.webp" alt="" loading="lazy"><h3>Poke</h3><p>Whatnot</p></li>
-      <li style="--k:#F84602"><img src="img/ch-smash-wn.webp" alt="" loading="lazy"><h3>Smash</h3><p>Whatnot</p></li>
-      <li style="--k:#57FC05"><img src="img/ch-bats-fl.webp" alt="" loading="lazy"><h3>Bats</h3><p>Fanatics Live</p></li>
-      <li style="--k:#04A5FE"><img src="img/ch-breaks-fl.webp" alt="" loading="lazy"><h3>Breaks</h3><p>Fanatics Live</p></li>
-      <li style="--k:#04A5FE"><img src="img/ch-breaks-tt.webp" alt="" loading="lazy"><h3>Breaks</h3><p>TikTok</p></li>
-      <li style="--k:#5D34F3"><img src="img/ch-rips-tt.webp" alt="" loading="lazy"><h3>Rips</h3><p>TikTok</p></li>
-      <li style="--k:#E4EAC8"><img src="img/ch-grails-tt.webp" alt="" loading="lazy"><h3>Grails</h3><p>TikTok</p></li>
-      <li style="--k:#FBED00"><img src="img/ch-poke-tt.webp" alt="" loading="lazy"><h3>Poke</h3><p>TikTok</p></li>
+      <li style="--k:#04A5FE" data-v="breaks"><span class="cv"><img src="img/ch-breaks-wn.webp" alt="" loading="lazy"></span><h3>Breaks</h3><p>Whatnot</p></li>
+      <li style="--k:#DF7D00" data-v="hits"><span class="cv"><img src="img/ch-hits-wn.webp" alt="" loading="lazy"></span><h3>Hits</h3><p>Whatnot</p></li>
+      <li style="--k:#FBED00" data-v="poke"><span class="cv"><img src="img/ch-poke-wn.webp" alt="" loading="lazy"></span><h3>Poke</h3><p>Whatnot</p></li>
+      <li style="--k:#F84602" data-v="smash"><span class="cv"><img src="img/ch-smash-wn.webp" alt="" loading="lazy"></span><h3>Smash</h3><p>Whatnot</p></li>
+      <li style="--k:#57FC05" data-v="bats"><span class="cv"><img src="img/ch-bats-fl.webp" alt="" loading="lazy"></span><h3>Bats</h3><p>Fanatics Live</p></li>
+      <li style="--k:#04A5FE" data-v="breaks"><span class="cv"><img src="img/ch-breaks-fl.webp" alt="" loading="lazy"></span><h3>Breaks</h3><p>Fanatics Live</p></li>
+      <li style="--k:#04A5FE" data-v="breaks"><span class="cv"><img src="img/ch-breaks-tt.webp" alt="" loading="lazy"></span><h3>Breaks</h3><p>TikTok</p></li>
+      <li style="--k:#5D34F3" data-v="rips"><span class="cv"><img src="img/ch-rips-tt.webp" alt="" loading="lazy"></span><h3>Rips</h3><p>TikTok</p></li>
+      <li style="--k:#E4EAC8"><span class="cv"><img src="img/ch-grails-tt.webp" alt="" loading="lazy"></span><h3>Grails</h3><p>TikTok</p></li>
+      <li style="--k:#FBED00" data-v="poke"><span class="cv"><img src="img/ch-poke-tt.webp" alt="" loading="lazy"></span><h3>Poke</h3><p>TikTok</p></li>
     </ul>
   </section>
 </div>
@@ -225,7 +225,7 @@
       <figure><div class="plate fadebox"><img class="fill" src="img/frame.webp" alt="A person in a grey hoodie leaning on a break table"><i class="gframe"></i></div><figcaption><h2>Blue fade and frame</h2><p>Blue rises from the bottom edge. The frame sits just&nbsp;inside.</p></figcaption></figure>
       <figure><div class="plate split"><svg class="t"><use href="#top"/></svg><img src="img/cut-split.webp" alt="Crew member with arms crossed between the two halves of the S"><svg class="b"><use href="#bot"/></svg></div><figcaption><h2>Split S</h2><p>Top half behind the person, bottom half in&nbsp;front.</p></figcaption></figure>
       <figure><div class="plate hit"><svg class="ring" viewBox="0 0 400 400" aria-hidden="true"><path id="circ" d="M200 200m-168 0a168 168 0 1 1 336 0a168 168 0 1 1-336 0" fill="none"/><text><textPath href="#circ" textLength="1050">SWISH BREAKS · BIG HITS · SWISH BREAKS · BIG HITS · </textPath></text></svg><img src="img/ring-card.webp" alt="A signed rookie card" loading="lazy"></div><figcaption><h2>Hit ring</h2><p>Shows off one card. Turns&nbsp;slowly.</p></figcaption></figure>
-      <figure><div class="plate"><img class="fill" src="img/globe.webp" alt="A dark blue globe. Lines run from New York City, Swish HQ, to live streams in other cities" loading="lazy"></div><figcaption><h2>Globe</h2><p>Cities light up and link to New York. Live streams pop in over&nbsp;them.</p></figcaption></figure>
+      <figure><div class="plate globe" id="globe" role="img" aria-label="A dark blue globe turning to New York City, Swish HQ, while lines run to live streams in other cities"><img class="fill" src="img/globe.webp" alt="" loading="lazy"></div><figcaption><h2>Globe</h2><p>Cities light up and link to New York. Live streams pop in over&nbsp;them.</p></figcaption></figure>
     </div>
   </section>
 
@@ -275,15 +275,15 @@
       </div>
     </div>
   </section>
-  <section class="sec char" id="kinds-of-photo">
-    <h2 class="h lone">Kinds <br class="ph">of photo</h2>
-    <div class="kinds">
+  <section class="sec char side" id="kinds-of-photo"><div class="pane">
+    <div><h2 class="h lone">Kinds<br>of photo</h2><i class="run" aria-hidden="true"><b></b></i></div>
+    <div class="win"><div class="kinds">
       <figure style="--r:455"><div class="ph fadebox"><img class="fill" src="img/group.webp" alt="A big group of crew members waving behind a break table" loading="lazy"><i class="gframe"></i></div><figcaption><h3>Group shot</h3><p>Lots of people, all facing us. Gets the blue fade and the hero&nbsp;frame.</p><p class="px">2880 × 1868 px</p></figcaption></figure>
       <figure style="--r:228"><div class="ph"><img class="fill" src="img/moment.webp" alt="A crew member shooting a basketball in a warehouse" loading="lazy"><i class="bframe"></i></div><figcaption><h3>Moment</h3><p>Tall and candid. Thin blue&nbsp;frame.</p><p class="px">750 × 1152 px</p></figcaption></figure>
       <figure style="--r:262"><div class="ph cut"><img src="img/cut-portrait.webp" alt="A crew member with arms crossed, smiling" loading="lazy"></div><figcaption><h3>Crew portrait</h3><p>Cut out, waist up, black Swish&nbsp;shirt.</p><p class="px">840 × 1260 px</p></figcaption></figure>
       <figure style="--r:246"><div class="ph"><img class="fill" src="img/wemby.webp" alt="A basketball patch card, whole and straight on" loading="lazy"></div><figcaption><h3>Trading card</h3><p>Whole and straight on. Never&nbsp;tint&nbsp;it.</p><p class="px">800 px tall or more</p></figcaption></figure>
       <figure style="--r:197"><div class="ph tile"><img class="fill" src="img/stream.webp" alt="A live stream with a card held up to the camera" loading="lazy"><span class="live">Live</span><b>New York</b></div><figcaption><h3>Stream still</h3><p>Rough is fine. Show&nbsp;the&nbsp;card.</p><p class="px">720 × 900 px</p></figcaption></figure>
-    </div>
+    </div></div></div>
   </section>
 </div>
 
@@ -299,6 +299,15 @@
       <figure><div class="cbox"><div class="pic"><div><img src="img/hq.webp" alt="People around a poker table covered in cards at a private event" loading="lazy"><i class="bframe"></i></div><p>Fanatics HQ private event</p></div></div><figcaption><h2>Photo</h2><p>Blue frame, short&nbsp;caption.</p></figcaption></figure>
     </div>
   </section>
+
+  <section class="char fan" id="big-hits"><div class="pane">
+    <div class="cp"><h2 class="h">Big<br>hits</h2><p class="lead drop">Five cards fan out, four fall away, and the best one lands in the&nbsp;ring.</p></div>
+    <div class="deck">
+      <svg class="ring" viewBox="0 0 400 400" aria-hidden="true"><text><textPath href="#circ" textLength="1050">SWISH BREAKS · BIG HITS · SWISH BREAKS · BIG HITS · </textPath></text></svg>
+      <img data-s="-2" src="img/fan-1.webp" alt=""><img data-s="2" src="img/fan-5.webp" alt=""><img data-s="-1" src="img/fan-2.webp" alt=""><img data-s="1" src="img/fan-4.webp" alt=""><img class="best" data-s="0" src="img/fan-3.webp" alt="A signed one-of-one basketball card with a league logo patch, in its case">
+    </div>
+    <div class="cp"><div class="drop"><h3 class="cap">The fan</h3><p>Five real pulls, the biggest in&nbsp;front.</p></div><div class="drop"><h3 class="cap">The ring</h3><p>One card at a time. A full turn takes 40&nbsp;seconds.</p></div></div>
+  </div></section>
 </div>
 
 <!-- ============ BUTTONS ============ -->
@@ -325,7 +334,7 @@
 <!-- ============ MOTION ============ -->
 <div class="view" data-view="motion">
   <section class="sec" id="motion">
-    <div class="head"><h1 class="h">Motion</h1><p class="lead">The intro plays once per visit, like a pack being ripped open. Everything after it stays small, except the Easter&nbsp;eggs.</p></div>
+    <div class="head"><h1 class="h">Motion</h1><p class="lead">The intro plays once per visit, like a pack being ripped open. After that, things arrive once and hold still. Only the hit ring, live dots and glows keep&nbsp;moving.</p></div>
     <div class="stagewrap">
       <div class="stage" id="stage">
         <div class="scene fadebox"><img class="fill" src="img/pack.webp" alt="A graded card on a pedestal behind glass"></div>
@@ -342,11 +351,16 @@
     </div>
     <h2 class="lab" id="after-l">Everything after</h2>
     <ul class="demos" aria-labelledby="after-l">
+      <li><button type="button" data-demo="rise"><span class="plate"><span class="mini"><span class="ln">Break now.</span><span class="ln c">Brag later.</span></span></span><b>Rise</b><span>0.8 s. Headlines, line by&nbsp;line.</span></button></li>
       <li><button type="button" data-demo="settle"><span class="plate"><img src="img/hit-kobe.webp" alt=""></span><b>Settle</b><span>0.7 to 0.9 s. Things&nbsp;arriving.</span></button></li>
-      <li><button type="button" data-demo="pop"><span class="plate"><i class="btn blue">Meet the team</i></span><b>Pop</b><span>0.4 s. A button&nbsp;lifts.</span></button></li>
-      <li><button type="button" data-demo="sweep"><span class="plate"><i class="btn blue">Meet the team</i></span><b>Sweep</b><span>0.45 s. A button&nbsp;fills.</span></button></li>
+      <li><button type="button" data-demo="deal"><span class="plate"><img src="img/hit-elly.webp" alt=""><img src="img/hit-flagg.webp" alt=""><img src="img/hit-steph.webp" alt=""></span><b>Deal</b><span>0.08 s apart. Rows of&nbsp;cards.</span></button></li>
+      <li><button type="button" data-demo="count"><span class="plate"><span class="num">2.9M+</span></span><b>Count</b><span>1.8 s. Stats run up from&nbsp;zero.</span></button></li>
+      <li><button type="button" data-demo="fan"><span class="plate"><img src="img/hit-brunson.webp" alt=""><img src="img/hit-ae.webp" alt=""><img src="img/hit-wemby.webp" alt=""></span><b>Fan</b><span>Follows the scroll. Big hits&nbsp;only.</span></button></li>
+      <li><button type="button" data-demo="pop"><span class="plate"><i class="btn blue">Meet the team</i></span><b>Pop</b><span>0.4 s. A&nbsp;button&nbsp;lifts.</span></button></li>
+      <li><button type="button" data-demo="sweep"><span class="plate"><i class="btn blue">Meet the team</i></span><b>Sweep</b><span>0.45 s. A&nbsp;button&nbsp;fills.</span></button></li>
       <li><button type="button" data-demo="loop"><span class="plate hit"><svg class="ring" viewBox="0 0 400 400" aria-hidden="true"><text><textPath href="#circ" textLength="1050">SWISH BREAKS · BIG HITS · SWISH BREAKS · BIG HITS · </textPath></text></svg></span><b>Loop</b><span>40 s a turn. One at a&nbsp;time.</span></button></li>
     </ul>
+    <p class="see">The deck in <a href="#big-hits">Big hits</a> and the row in <a href="#kinds-of-photo">Kinds of photo</a> move as you&nbsp;scroll.</p>
   </section>
 
   <section class="sec char" id="easter-eggs">
@@ -374,7 +388,7 @@
   </section>
   <section class="end">
     <p class="cap">Live breaking, all day, every&nbsp;day.</p>
-    <svg class="mark" viewBox="0 0 690 762.6" role="img" aria-label="Swish logo with crew photos inside the S"><g clip-path="url(#c-top)"><image href="img/close-top.webp" width="690" height="266" preserveAspectRatio="xMidYMid slice"/><rect class="hl" width="690" height="261" fill="url(#fade)"/></g><use href="#s-word" fill="#fff"/><g clip-path="url(#c-bot)"><image href="img/close-bottom.webp" y="501" width="690" height="266" preserveAspectRatio="xMidYMid slice"/><rect class="hl" y="501.6" width="690" height="261" fill="url(#fade)"/></g></svg>
+    <svg class="mark" viewBox="0 0 690 762.6" role="img" aria-label="Swish logo with crew photos inside the S"><g class="ht"><g clip-path="url(#c-top)"><image href="img/close-top.webp" width="690" height="266" preserveAspectRatio="xMidYMid slice"/><rect class="hl" width="690" height="261" fill="url(#fade)"/></g></g><use class="word" href="#s-word" fill="#fff"/><g class="hb"><g clip-path="url(#c-bot)"><image href="img/close-bottom.webp" y="501" width="690" height="266" preserveAspectRatio="xMidYMid slice"/><rect class="hl" y="501.6" width="690" height="261" fill="url(#fade)"/></g></g></svg>
     <div><h2 class="h">A new era<br><span class="c">for the hobby.</span></h2><p>Whatnot, TikTok, Fanatics Live, Instagram,&nbsp;Snapchat</p><p>help@swishbreaks.com</p></div>
   </section>
 </div>
@@ -385,6 +399,7 @@
 <div class="pop" id="pop" role="dialog" aria-modal="true" aria-label="A hidden pull" hidden><button class="x" type="button" aria-label="Close"></button><div class="card"><svg class="t" viewBox="-6 -6 702 273"><use href="#s-top"/></svg><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><svg class="b" viewBox="-6 495.6 702 273"><use href="#s-bot"/></svg></div><p><b></b><span></span></p></div>
 <div id="hidden-glows"></div>
 <p class="sr" role="status" id="say"></p>
-<script src="script.js"></script>
+<script src="motion.js" onerror="document.documentElement.classList.remove('mo')"></script>
+<script src="script.js" onerror="document.documentElement.classList.remove('mo')"></script>
 </body>
 </html>
