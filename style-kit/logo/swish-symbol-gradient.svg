@@ -1,0 +1,16 @@
+<svg width="101.874" height="112.593" viewBox="0 0 101.874 112.593" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Logo">
+<path id="S top" d="M71.1233 0L100.237 30.3829V38.5326H70.2546V25.2368C70.2546 23.3231 68.6984 21.771 66.7799 21.771H35.5411C33.6733 21.771 32.1592 23.281 32.1592 25.1442V38.3304L0.0029314 12.9021V0H71.1233Z" fill="url(#paint0_linear_0_24)"/>
+<path id="S bottom" d="M31.6221 74.058V87.3536C31.6223 89.2674 33.1783 90.8198 35.0969 90.8198H66.3357C68.2038 90.8198 69.7177 89.3095 69.7177 87.4461V74.2598L101.874 99.6882V112.593H30.7535L1.63957 82.2073V74.058H31.6221Z" fill="url(#paint1_linear_0_24)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_24" x1="101.874" y1="93.3255" x2="1.63957" y2="93.3255" gradientUnits="userSpaceOnUse">
+<stop stop-color="#02F0F8"/>
+<stop offset="1" stop-color="#0182FD"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_24" x1="101.874" y1="93.3255" x2="1.63957" y2="93.3255" gradientUnits="userSpaceOnUse">
+<stop stop-color="#02F0F8"/>
+<stop offset="1" stop-color="#0182FD"/>
+</linearGradient>
+</defs>
+</svg>
